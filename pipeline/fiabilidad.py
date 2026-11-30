@@ -31,7 +31,7 @@ import argparse
 import hashlib
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from math import comb, exp, factorial
 from pathlib import Path
 
@@ -43,6 +43,7 @@ OBJETIVO_O1 = 0.95            # calidad/objetivos.md (O1), fijado en E0
 VENTANA_REQUERIDA_DIAS = 7    # rúbrica E1: «medidos con 7 días de bitácoras»
 MINIMO_INCIDENTES_MTBF = 2
 CRON_UTC = (13, 17)           # captura-diaria.yml: "17 13 * * *"
+CRONES_UTC = ((13, 17), (19, 17))   # desde E3 hay un horario de respaldo: "17 19 * * *"
 
 
 def _t(texto: str) -> datetime:
@@ -184,7 +185,10 @@ def calcular(filas: list, objetivo: float = OBJETIVO_O1) -> dict:
     for f in validas:
         if f.get("disparador") == "schedule":
             t = _t(f["inicio_utc"])
-            programada = t.replace(hour=CRON_UTC[0], minute=CRON_UTC[1], second=0, microsecond=0)
+            # hora programada = la más reciente que no sea posterior al inicio real (con dos horarios, la de la tarde no es un retraso de la mañana)
+            posibles = [t.replace(hour=h, minute=m, second=0, microsecond=0) for h, m in CRONES_UTC]
+            posibles += [p - timedelta(days=1) for p in posibles]
+            programada = max(p for p in posibles if p <= t)
             retrasos.append({"ejecucion": f["ejecucion"], "retraso_min": round((t - programada).total_seconds() / 60, 1)})
     programadas = [f for f in validas if f.get("disparador") == "schedule"]
 
@@ -245,7 +249,7 @@ def calcular(filas: list, objetivo: float = OBJETIVO_O1) -> dict:
         "disponibilidad_A": disp,
         "estimacion_exploratoria": explor,
         "cobertura_diaria_descriptiva": {"dias_con_ejecucion": len(por_dia), "dias_con_captura_exitosa": dias_con_captura},
-        "puntualidad_schedule": {"cron_utc": f"{CRON_UTC[0]:02d}:{CRON_UTC[1]:02d}", "retrasos": retrasos,
+        "puntualidad_schedule": {"cron_utc": f"{CRON_UTC[0]:02d}:{CRON_UTC[1]:02d}", "crones_utc": [f"{h:02d}:{m:02d}" for h, m in CRONES_UTC], "retrasos": retrasos,
                                  "nota": "retraso = inicio real − hora programada del mismo día UTC"},
         "avisos": avisos,
     }

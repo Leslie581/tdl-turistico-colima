@@ -201,3 +201,9 @@ def test_el_nucleo_de_fiabilidad_no_depende_de_scipy():
     """La captura diaria solo instala requirements.txt; el módulo debe funcionar sin scipy."""
     codigo = (RAIZ / "pipeline" / "fiabilidad.py").read_text(encoding="utf-8")
     assert "import scipy" not in codigo and "from scipy" not in codigo
+
+
+def test_puntualidad_con_dos_horarios_no_cuenta_la_tarde_como_retraso_de_la_manana():
+    """Desde E3 hay un respaldo a las 19:17 UTC: una ejecución a las 19:30 se mide contra 19:17 (13 min), no contra 13:17 (373 min)."""
+    r = f.calcular([reg(0, disparador="schedule"), reg(6, disparador="schedule"), reg(24, disparador="schedule")])
+    assert [x["retraso_min"] for x in r["puntualidad_schedule"]["retrasos"]] == [13.0, 13.0, 13.0]
