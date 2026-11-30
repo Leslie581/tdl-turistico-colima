@@ -1,0 +1,48 @@
+{
+ "cargas_dominantes": {
+  "PC1": {
+   "estadia_noches": 0.9417334165,
+   "llegadas_por_100_cuartos": -0.504791834,
+   "log10_cuartos_disponibles": 0.7366095854,
+   "ocupacion_pct": 0.8143169295,
+   "pct_no_residentes": 0.679168346
+  },
+  "PC2": {
+   "cv_estacional_pct": -0.7810866519,
+   "llegadas_por_100_cuartos": 0.7836061768
+  },
+  "PC3": {
+   "densidad_ocupacion": 0.8022342011
+  }
+ },
+ "componentes": {
+  "PC1": {
+   "lectura": "Destinos grandes, con estadías largas, alta ocupación y mucho turista no residente; poca rotación de llegadas por cuarto.",
+   "nombre": "Escala y estancia larga",
+   "sostienen": {
+    "estadia_noches": 1,
+    "log10_cuartos_disponibles": 1,
+    "ocupacion_pct": 1,
+    "pct_no_residentes": 1
+   }
+  },
+  "PC2": {
+   "lectura": "Muchas llegadas por cuarto y ocupación pareja a lo largo del año (poca estacionalidad); en el extremo opuesto, destinos de temporada marcada.",
+   "nombre": "Rotación de llegadas y estabilidad estacional",
+   "sostienen": {
+    "cv_estacional_pct": -1,
+    "llegadas_por_100_cuartos": 1
+   }
+  },
+  "PC3": {
+   "lectura": "Más turistas por cuarto ocupado (viajes en grupo o familia), con algo más de estacionalidad.",
+   "nombre": "Densidad de ocupación por cuarto",
+   "sostienen": {
+    "densidad_ocupacion": 1
+   }
+  }
+ },
+ "componentes_retenidos": 3,
+ "criterio_retencion": "valor propio > 1 (Kaiser)",
+ "umbral_carga_interpretada": 0.5
+}

@@ -1,0 +1,4 @@
+grupo,ocupacion_pct,estadia_noches,llegadas_por_100_cuartos,pct_no_residentes,densidad_ocupacion,log10_cuartos_disponibles,cv_estacional_pct,centros,observaciones
+Integralmente Planeados,56.61690984,3.23627891,43.22023374,48.46599664,2.35545053,6.39786561,24.34736561,5,45
+Tradicionales,51.05543775,2.23619129,57.88065534,24.3272979,2.3894275,6.43508577,22.76320099,7,63
+Otros,43.5572027,2.53964141,53.50316002,47.37274428,2.46666923,6.04547901,30.49720435,7,63

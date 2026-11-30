@@ -1,0 +1,36 @@
+{
+ "anios": [
+  2016,
+  2024
+ ],
+ "bootstrap_centros": 1000,
+ "centros": 19,
+ "grupos": {
+  "Integralmente Planeados": 5,
+  "Otros": 7,
+  "Tradicionales": 7
+ },
+ "mardia_rechaza_normalidad": true,
+ "observaciones": 171,
+ "permutaciones": 9999,
+ "semilla": 20261130,
+ "sha256_base70": "a8ca3f9bf34edf46321a45c1abcd3f774363d02db0395f1d6132b8a7c4d7d671",
+ "unidad_de_analisis": "centro-año",
+ "variables": {
+  "cv_estacional_pct": "Estacionalidad (coeficiente de variación de la ocupación mensual, %)",
+  "densidad_ocupacion": "Densidad de ocupación (turistas-noche por cuarto ocupado)",
+  "estadia_noches": "Estadía promedio (turistas-noche por turista que llega)",
+  "llegadas_por_100_cuartos": "Llegadas de turistas por cada 100 cuartos-noche disponibles",
+  "log10_cuartos_disponibles": "Tamaño de la oferta (log10 de cuartos-noche disponibles en el año)",
+  "ocupacion_pct": "Ocupación (% de cuartos disponibles que se ocuparon en el año)",
+  "pct_no_residentes": "Proporción de no residentes (% de cuartos ocupados por no residentes)"
+ },
+ "varianza_pc1_pc2": 0.6809987116,
+ "versiones": {
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "python": "3.13.15",
+  "scipy": "1.18.1"
+ }
+}
