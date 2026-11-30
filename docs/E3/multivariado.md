@@ -1,0 +1,73 @@
+# Análisis multivariado de E3: matriz, normalidad, PCA, MANOVA y mapa
+
+Estado: **pendiente de revisión de Eimy** (compañera de equipo); no hay revisión registrada. Código: `laboratorio/multivariado/` (`python -m laboratorio.multivariado`). Resultados versionados y deterministas: `laboratorio/multivariado/resultados/` (CSV, JSON y `figuras/*.png`). Pruebas: `tests/test_multivariado.py`, `tests/test_tablero_*.py`. El tablero solo **lee** esos archivos (pestaña «Mapa multivariado»).
+
+## 1. Unidad de análisis y matriz
+- **Unidad: centro-año.** Los 19 centros de playa de Base70 (`tipo_centro = Centros de Playa`) por 9 años (2016-2024) = **171 observaciones**, como fijó E0 (`docs/E0/propuesta.md`, fila E3). Se eligió centro-año y no centro (n = 19) porque la matriz de 7 variables necesita más observaciones que variables y porque da 9 puntos por centro; el costo es la dependencia entre los años de un mismo centro (§5).
+- **Grupos de E0:** subtipo de centro: Integralmente Planeados (5 centros, 45 obs.), Tradicionales (7, 63) y Otros (7, 63).
+- **Siete variables**, todas calculadas con los conteos reales de Base70 (sumas de 12 meses y de las categorías de 2 a 5 estrellas; razones sobre sumas, no promedios de porcentajes): ocupación %, estadía (turistas-noche por llegada), llegadas por 100 cuartos-noche disponibles, % de cuartos ocupados por no residentes, densidad (turistas-noche por cuarto ocupado), tamaño de la oferta (log10 de cuartos-noche disponibles) y estacionalidad (coeficiente de variación de la ocupación mensual).
+- La lectura pasa por las reglas de la capa plata (`pipeline.plata_datatur`) con verificación de SHA-256. Un centro-año con un mes de turistas-noche faltante se excluiría; no hubo ninguno entre los 171. Los años 2020 y 2021 (COVID) **se conservan**.
+- Matrices: `covarianzas.csv`, `correlaciones.csv` (7 x 7), `matriz_multivariada.csv` (171 filas) y `figuras/01_correlaciones.png`. Hay relaciones mecánicas entre variables (densidad, estadía y llegadas comparten términos), por lo que algunas correlaciones altas no son hallazgos independientes.
+
+## 2. Normalidad multivariada (Mardia)
+Implementada con numpy/scipy (`estadistica.mardia`) y verificada en `test_multivariado.py`: con p = 1 coincide con la asimetría al cuadrado y la curtosis de scipy, es invariante a transformaciones afines y detecta colas pesadas simuladas.
+
+| Conjunto | Asimetría (A, gl, p) | Curtosis (z, p) | Decisión al 5 % |
+|---|---|---|---|
+| 7 variables, 171 centro-año | 577.3, 84 gl, p < 1e-70 | 6.38, p = 1.7e-10 | **Se rechaza la normalidad** |
+| 4 respuestas, 171 centro-año | 145.9, 20 gl, p < 1e-20 | -0.37, p = 0.71 | Se rechaza (por asimetría) |
+| Residuos de las medias por centro (4 variables, n = 19) | 17.4, 20 gl, p = 0.63 | -1.25, p = 0.21 | No se rechaza, con muy poca potencia |
+
+Gráfica Q-Q de distancias de Mahalanobis al cuadrado contra chi-cuadrada(7): `figuras/02_qq_mahalanobis.png` (datos en `qq_mahalanobis.csv`); la cola superior se separa de la línea, de acuerdo con la prueba. **Consecuencia:** todo p basado en normalidad es aproximado; por eso la comparación de grupos se confirma con permutaciones.
+
+## 3. Componentes principales
+PCA sobre variables **estandarizadas** (matriz de correlaciones; el signo de cada componente se fija con la mayor carga positiva). Sedimentación: `figuras/03_sedimentacion.png`; biplot: `figuras/04_biplot_pc1_pc2.png`; valores en `pca_varianza.csv` y `pca_cargas.csv` (con intervalos del 95 % por remuestreo de **centros completos**, 1,000 réplicas).
+
+| Componente | Valor propio | Varianza | Acumulada | IC 95 % de la varianza |
+|---|---|---|---|---|
+| PC1 | 2.99 | 42.7 % | 42.7 % | 32.7 a 52.5 % |
+| PC2 | 1.78 | 25.4 % | 68.1 % | 22.1 a 32.0 % |
+| PC3 | 1.08 | 15.4 % | 83.5 % | 11.6 a 19.6 % |
+| PC4 a PC7 | < 1 | 16.5 % juntos | 100 % | n. a. |
+
+Se retienen **3 componentes** (criterio de Kaiser, valor propio > 1; 83.5 %). Nombres de negocio, justificados con las cargas reales (mayores a 0.5 en valor absoluto):
+- **PC1 «Escala y estancia larga»:** estadía +0.94, ocupación +0.81, tamaño +0.74, % no residentes +0.68, llegadas/100 cuartos -0.50. Alto = destino grande, de estadías largas y ocupado, con mucho turista no residente.
+- **PC2 «Rotación de llegadas y estabilidad estacional»:** llegadas/100 cuartos +0.78, estacionalidad -0.78 (ocupación +0.49, densidad +0.44). Alto = muchas llegadas por cuarto y año parejo; bajo = temporada marcada.
+- **PC3 «Densidad de ocupación por cuarto»:** densidad +0.80 (estacionalidad +0.44, tamaño +0.37). Es el menos nítido: lo sostiene una sola variable.
+
+**Incertidumbre.** Los intervalos de las cargas son anchos (p. ej. la carga de la estadía en PC2 va de -0.57 a 0.04 y la de % no residentes en PC1, de 0.20 a 0.88): los nombres son una lectura razonable, no una estructura firme. Con solo 19 centros, un centro como Riviera Maya o Los Cabos mueve visiblemente los ejes.
+
+## 4. MANOVA de los grupos de E0
+Respuestas (las de E0): ocupación, estadía, llegadas por 100 cuartos y % no residentes. **Por qué no son cuatro ANOVA:** cada ANOVA ignora que las respuestas están correlacionadas (entre medias por centro: estadía con ocupación 0.84, con llegadas -0.76) y que probar cuatro veces infla el error tipo I (hay que ajustar, p. ej. Bonferroni); la MANOVA hace **una** prueba conjunta y puede ver diferencias en una combinación de respuestas que ninguna por separado muestra (verificado con datos simulados en `test_varios_anova_no_son_una_manova...`). Con 3 grupos la MANOVA tiene solo 2 dimensiones discriminantes.
+
+**Dependencia entre observaciones.** Los 9 años de un centro **no son independientes** y el factor (subtipo) es una propiedad del centro. Una MANOVA con las 171 filas trata 9 réplicas de un centro como 9 centros (pseudorreplicación): da Wilks = 0.619, Pillai = 0.418, p ≈ 1e-13, **cifra que no es válida y no se usa**. Lo que sí se reporta:
+
+| Análisis | Wilks | Pillai | Valor p |
+|---|---|---|---|
+| **Medias por centro (n = 19), MANOVA clásica** | 0.434 (F(8, 26) = 1.68) | 0.640 (F(8, 28) = 1.65) | Wilks 0.150, Pillai 0.156 |
+| Medias por centro, **permutación** de etiquetas entre centros (9,999) | n. a. | 0.640 | **0.151** |
+| 171 obs., Pillai con **permutación entre centros** (9,999) | n. a. | 0.418 | 0.248 |
+| Medias por centro sin 2020-2021 (sensibilidad) | 0.467 | 0.600 | 0.203 / 0.201 |
+| ANOVA por respuesta (medias por centro) | n. a. | n. a. | 0.30, 0.49, 0.35 y 0.25 (todos 1.0 tras Bonferroni) |
+
+**Resultado: no se detecta diferencia entre los tres tipos de centro** en el perfil conjunto (con ninguna de las pruebas válidas). No se concluye que sean iguales: con 5, 7 y 7 centros la potencia es baja.
+
+**Supuestos.**
+- *Independencia:* cumplida solo a nivel de centro (por eso el análisis principal es por centro).
+- *Normalidad multivariada:* no se rechaza en los residuos de n = 19, pero la prueba casi no tiene potencia; los datos de 171 filas sí la violan. La permutación no la requiere (sí intercambiabilidad de centros bajo la nula).
+- *Homogeneidad de covarianzas (M de Box):* medias por centro, M = 38.7, p = 0.23, pero con 5 centros y 4 respuestas la matriz del grupo menor está en el límite (n-1 = p), así que **no es confiable**. Con las 171 filas, p = 3e-32 (indicativo: ignora la dependencia y la no normalidad, a la que M de Box es muy sensible). **No se puede afirmar que el supuesto se cumpla.**
+- *Tamaño de muestra:* 5, 7 y 7 por grupo; el mínimo (5) apenas supera el número de respuestas (4). Es la limitación principal.
+
+## 5. Mapa en el tablero
+Pestaña «Mapa multivariado»: los 171 centro-año (o los 19 promedios por centro) en PC1-PC2 (68.1 % de la variación), por tipo de centro, con la interpretación para el cliente: los tipos se traslapan, no hay evidencia suficiente de perfiles distintos, los años de un centro no son independientes, los datos no son normales y COVID está incluido. Los textos salen de los archivos (varianza, valores p, nombres), no de cifras escritas a mano.
+
+## 6. Limitaciones
+- Solo 19 centros; el alcance es descriptivo y exploratorio, no causal.
+- La oferta de Base70 tuvo cambios de marco (contrato de datos, §1.1), que afectan la variable de tamaño; no se corrigieron.
+- COVID (2020-2021) infla la estacionalidad y la variación en esos años; la sensibilidad sin COVID está en §4 (conclusión sin cambio).
+- Las variables derivadas comparten términos (relaciones mecánicas); la PCA las resume, pero no son independientes.
+- El análisis es un solo conjunto de datos (Base70, versión de julio de 2025; SHA-256 en `resumen.json`).
+- Pendientes: revisión de Eimy y de la lectura de negocio con el cliente.
+
+## 7. Reproducir
+`python -m laboratorio.multivariado` (semilla 20261130, 9,999 permutaciones, 1,000 réplicas bootstrap). Dos ejecuciones producen los mismos bytes, incluidos los PNG con la misma versión de matplotlib; una prueba compara una corrida nueva con los resultados versionados.
