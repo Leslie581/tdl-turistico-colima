@@ -466,3 +466,72 @@ def test_un_conteo_exacto_en_una_celda_de_1_o_2_se_rechaza(copia):
     ficha_ruta.write_text(json.dumps(ficha), encoding="utf-8")
     with pytest.raises(cg.ErrorDatos, match="1 o 2"):
         cg.cargar_mapa_oferta(copia)
+
+
+# ---------------------------------------------------------------- E3: mapa multivariado y calidad de la captura
+def test_el_tablero_carga_los_resultados_multivariados_del_laboratorio():
+    mv = cg.cargar_multivariado()
+    assert len(mv["puntajes"]) == 171 and mv["centros"]["centro"].nunique() == 19 and mv["resumen"]["grupos"] == {"Integralmente Planeados": 5, "Otros": 7, "Tradicionales": 7}
+    assert mv["varianza"]["varianza_acumulada"].iloc[1] == pytest.approx(0.681, abs=0.002) and set(mv["puntajes"]["grupo"]) == set(cg.GRUPOS_MULTIVARIADO)
+    t = cg.textos_multivariado(mv)
+    assert t["varianza"] == "43 % + 25 % = 68 %" and t["significativo"] is False and "no hay evidencia suficiente" in t["veredicto"]
+    assert t["eje_x"].startswith("PC1: Escala y estancia larga") and "Rotación" in t["eje_y"]
+    assert mv["resumen"]["mardia_rechaza_normalidad"] is True
+
+
+def test_el_tablero_rechaza_resultados_multivariados_incoherentes(tmp_path):
+    """SINTÉTICA: copia de la carpeta de resultados, alterada."""
+    destino = tmp_path / cg.CARPETA_MULTIVARIADO
+    shutil.copytree(RAIZ / cg.CARPETA_MULTIVARIADO, destino)
+    csv = destino / "pca_puntajes.csv"
+    csv.write_text(csv.read_text(encoding="utf-8").replace("Tradicionales", "Inventado", 1), encoding="utf-8")
+    with pytest.raises(cg.ErrorDatos, match="grupo que no es de los definidos"):
+        cg.cargar_multivariado(tmp_path)
+    csv.write_text("centro,grupo,anio,PC1\nA,Otros,2016,0.1\n", encoding="utf-8")
+    with pytest.raises(cg.ErrorDatos, match="faltan las columnas"):
+        cg.cargar_multivariado(tmp_path)
+    shutil.rmtree(destino)
+    with pytest.raises(cg.ErrorDatos, match="Falta el archivo"):
+        cg.cargar_multivariado(tmp_path)
+
+
+def test_la_calidad_de_la_captura_concilia_con_actions_y_no_usa_la_hora_actual():
+    c = cg.cargar_calidad_captura()
+    assert (c["acumulada"]["exitos"], c["acumulada"]["validas"]) == (15, 23) and c["acumulada"]["tasa"] == pytest.approx(0.6522)
+    assert (c["solo_bitacora"]["exitos"], c["solo_bitacora"]["validas"]) == (15, 16) and c["solo_bitacora"]["tasa"] == pytest.approx(0.9375)
+    assert (c["ventana"]["exitos"], c["ventana"]["validas"], c["ventana"]["desde"], c["ventana"]["hasta"]) == (7, 14, "2026-11-16", "2026-11-29")
+    assert c["acumulada"]["cumple"] is False and c["ventana"]["cumple"] is False and c["solo_bitacora"]["cumple"] is False
+    assert c["fallos_sin_registro"] == 7 and c["objetivo"] == 0.95
+    assert cg.cargar_calidad_captura() == c                                                        # determinista
+
+
+def test_la_calidad_de_la_captura_con_registros_sinteticos(tmp_path):
+    """SINTÉTICA: 3 días en la bitácora y 1 fallo de Actions sin línea; la ventana de 2 días excluye el primer día."""
+    (tmp_path / "calidad").mkdir()
+
+    def fila(i, dia, res="exito"):
+        return {"resultado": res, "github_run_id": str(i), "inicio_utc": f"2026-11-{dia:02d}T13:17:00+00:00", "fin_utc": f"2026-11-{dia:02d}T13:18:00+00:00",
+                "fecha_local": f"2026-11-{dia:02d}"}
+    (tmp_path / cg.RUTA_BITACORA).write_text("\n".join(json.dumps(f) for f in (fila(1, 1, "fallo"), fila(2, 2), fila(3, 3))) + "\n", encoding="utf-8")
+    runs = [{"id": i, "run_number": i, "event": "schedule", "status": "completed", "conclusion": c, "run_started_at": f"2026-11-{i + 1:02d}T13:17:00Z",
+             "updated_at": f"2026-11-{i + 1:02d}T13:18:00Z", "created_at": f"2026-11-{i + 1:02d}T13:17:00Z"}
+            for i, c in ((1, "failure"), (2, "success"), (3, "success"), (4, "failure"))]
+    (tmp_path / cg.RUTA_ACTIONS).write_text(json.dumps({"consultado_el": "2026-11-05", "ejecuciones": runs}), encoding="utf-8")
+    c = cg.cargar_calidad_captura(tmp_path, dias=2)
+    assert c["solo_bitacora"]["tasa"] == pytest.approx(2 / 3) and c["fallos_sin_registro"] == 1
+    assert (c["acumulada"]["exitos"], c["acumulada"]["validas"]) == (2, 4)
+    assert (c["ventana"]["desde"], c["ventana"]["hasta"], c["ventana"]["exitos"], c["ventana"]["validas"]) == ("2026-11-04", "2026-11-05", 0, 1)
+    (tmp_path / cg.RUTA_BITACORA).write_text("{no es json\n", encoding="utf-8")
+    with pytest.raises(cg.ErrorDatos, match="no se pueden leer"):
+        cg.cargar_calidad_captura(tmp_path)
+    (tmp_path / cg.RUTA_BITACORA).write_text("", encoding="utf-8")
+    (tmp_path / cg.RUTA_ACTIONS).write_text(json.dumps({"ejecuciones": []}), encoding="utf-8")
+    with pytest.raises(cg.ErrorDatos, match="No hay ejecuciones válidas"):
+        cg.cargar_calidad_captura(tmp_path)
+
+
+def test_los_archivos_nuevos_que_lee_el_tablero_estan_versionados_y_no_son_bronce_ni_plata():
+    leidos = [cg.CARPETA_MULTIVARIADO / n for n in ("pca_puntajes.csv", "pca_centros.csv", "pca_cargas.csv", "pca_varianza.csv", "pca_componentes.json",
+                                                   "manova.json", "mardia.json", "resumen.json", "medias_por_grupo.csv")] + [cg.RUTA_ACTIONS, cg.RUTA_BITACORA]
+    assert all((RAIZ / r).is_file() for r in leidos)
+    assert all("denue" not in str(r).lower() and "bronce" not in str(r) and "plata" not in str(r) for r in leidos)

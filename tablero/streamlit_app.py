@@ -73,8 +73,8 @@ with st.container(border=True):
     st.caption("Fechas tomadas de los archivos versionados. El tablero no muestra una fecha de actualización propia porque no puede verificarla "
                "desde sus archivos.")
 
-tab_resumen, tab_2024, tab_modelos, tab_2025, tab_mapa, tab_leer, tab_fuentes = st.tabs(
-    ["Resumen", "Pronóstico 2024", "Comparación de modelos", "Proyección 2025–2027", "Mapa de oferta", "Cómo leerlo", "Fuentes y datos"])
+tab_resumen, tab_2024, tab_modelos, tab_2025, tab_mapa, tab_multi, tab_leer, tab_fuentes = st.tabs(
+    ["Resumen", "Pronóstico 2024", "Comparación de modelos", "Proyección 2025–2027", "Mapa de oferta", "Mapa multivariado", "Cómo leerlo", "Fuentes y datos"])
 
 def seccion_sin_normalidad(df, con_observado: bool, titulo: str):
     """Intervalo sin supuesto de normalidad (bootstrap de bloques) junto al gaussiano; la cobertura sale del origen móvil versionado."""
@@ -209,6 +209,50 @@ with tab_2025:
                 "es lo que el modelo puede decir sin información posterior, **no un pronóstico vigente**. No hay datos oficiales de 2025 en adelante en la fuente utilizada.")
     seccion_sin_normalidad(d.intervalos["proyeccion"], False, "Proyección histórica 2025–2027 con ambos intervalos")
 
+# ------------------------------------------------------------------ Mapa multivariado (E3)
+with tab_multi:
+    st.subheader("Mapa de los centros de playa: ¿en qué se parecen y en qué se distinguen?")
+    try:
+        mv = cg.cargar_multivariado()
+    except cg.ErrorDatos as error:
+        mv = None
+        st.info(f"El mapa multivariado no está disponible: {error}")
+    if mv is not None:
+        tm = cg.textos_multivariado(mv)
+        comp = mv["componentes"]["componentes"]
+        res = mv["resumen"]
+        st.info(
+            "**Qué muestra.** Cada punto es un centro turístico de playa en un año (19 centros, 2016 a 2024, 171 puntos), descrito a la vez por siete variables "
+            "(ocupación, estadía, llegadas por cuarto, proporción de no residentes, densidad, tamaño de la oferta y estacionalidad) resumidas en **dos ejes**. "
+            "Dos puntos cercanos son centros-año con perfiles parecidos; dos puntos lejanos, perfiles distintos. Los ejes no tienen unidades. "
+            f"Los dos ejes conservan **{tm['varianza']}** de la variación total: el resto no se ve en este plano.", icon=None)
+        vista = st.radio("Qué dibujar", ["Promedio de cada centro (19 puntos)", "Cada centro y año (171 puntos)"], horizontal=True, key="vista_multivariado")
+        por_centro = vista.startswith("Promedio")
+        st.altair_chart(gr.mapa_multivariado(mv["puntajes"], mv["centros"], por_centro, tm["eje_x"], tm["eje_y"]), width="stretch")
+        st.caption("Colores y formas: tipo de centro definido en E0 (Integralmente Planeados, 5 centros; Tradicionales, 7; Otros, 7). "
+                   "Las cruces marcan el promedio de cada tipo. Las líneas punteadas son el promedio de todos los centros (cero en cada eje). "
+                   "Fuente: Base70 de DataTur (SECTUR). Archivos del laboratorio versionados; el tablero no recalcula nada.")
+        st.markdown("#### Cómo leer los ejes")
+        for k in ("PC1", "PC2"):
+            st.markdown(f"- **Eje horizontal, {comp[k]['nombre']}**" if k == "PC1" else f"- **Eje vertical, {comp[k]['nombre']}**")
+            st.markdown(f"  {comp[k]['lectura']}")
+        st.markdown("#### Qué concluir, y con qué cautela")
+        st.markdown(
+            f"- **Comparación entre tipos.** {tm['veredicto']} Con solo 5, 7 y 7 centros la prueba tiene poca capacidad para detectar "
+            "diferencias; **no encontrar diferencia no demuestra que no la haya**.\n"
+            "- **Los años de un mismo centro no son independientes**, por eso la comparación entre tipos se hizo con el promedio de cada centro y con una "
+            "prueba de permutación a nivel de centro. Una prueba que tratara los 171 puntos como independientes saldría «muy significativa», pero sería engañosa.\n"
+            f"- **Normalidad:** {'los datos no son normales (prueba de Mardia)' if res['mardia_rechaza_normalidad'] else 'la prueba de Mardia no rechaza la normalidad'}; "
+            "las pruebas basadas en normalidad son aproximadas y la de permutación no la necesita.\n"
+            f"- **Los dos años de COVID (2020 y 2021) están incluidos**; en una prueba aparte sin esos años la conclusión no cambia ({'significativa' if mv['manova']['sensibilidad_sin_covid_medias_por_centro_n19']['p_pillai'] < 0.05 else 'no significativa'}).\n"
+            "- Los centros con rasgos propios (por ejemplo, de oferta muy grande o muy estacional) pueden verse aislados en el mapa sin que eso defina un tipo.")
+        with st.expander("Ver las cargas de cada variable en los dos ejes"):
+            etiquetas = {k: v for k, v in res["variables"].items()}
+            t = mv["cargas"][["variable", "PC1", "PC2"]].assign(variable=lambda x: x["variable"].map(etiquetas)).rename(
+                columns={"variable": "Variable", "PC1": "Eje horizontal", "PC2": "Eje vertical"})
+            st.dataframe(t, hide_index=True, column_config={c: st.column_config.NumberColumn(format="%.2f") for c in ("Eje horizontal", "Eje vertical")})
+            st.caption("Carga = correlación de la variable con el eje (de −1 a 1). Cargas altas en valor absoluto son las que definen el eje.")
+
 # ------------------------------------------------------------------ Cómo leerlo
 with tab_leer:
     st.subheader("Cómo leer este tablero")
@@ -261,13 +305,37 @@ with tab_fuentes:
         f"| **Software de los resultados** | Python {ej['versiones']['python']}, statsmodels {ej['versiones']['statsmodels']} |")
     st.markdown("**Atribución.** " + meta["atribucion"].split(", licencia")[0] + ". Los datos se redistribuyen con la misma licencia (CC BY 4.0), "
                 "agregados por mes y sin información de establecimientos individuales.")
+    st.markdown("#### Calidad de la captura")
+    try:
+        cap = cg.cargar_calidad_captura()
+    except cg.ErrorDatos as error:
+        cap = None
+        st.info(f"La calidad de la captura no está disponible: {error}")
+    if cap is not None:
+        ac, so, ve = cap["acumulada"], cap["solo_bitacora"], cap["ventana"]
+        q1, q2, q3 = st.columns(3)
+        q1.markdown(f"**Disponibilidad conciliada, acumulada**  \n{100 * ac['tasa']:.2f} % ({ac['exitos']} de {ac['validas']} ejecuciones)")
+        q2.markdown(f"**Solo la bitácora (incompleta)**  \n{100 * so['tasa']:.2f} % ({so['exitos']} de {so['validas']} ejecuciones)")
+        q3.markdown(f"**Últimos {ve['dias']} días ({ve['desde']} a {ve['hasta']})**  \n{100 * ve['tasa']:.2f} % ({ve['exitos']} de {ve['validas']} ejecuciones)")
+        objetivo = f"{100 * cap['objetivo']:.0f} %"
+        if ac["cumple"] and ve["cumple"]:
+            st.success(f"Objetivo de disponibilidad de {objetivo}: CUMPLIDO.")
+        else:
+            st.warning(f"Objetivo de disponibilidad de {objetivo}: **NO CUMPLIDO** (acumulada conciliada, {100 * ac['tasa']:.2f} %; últimos {ve['dias']} días, {100 * ve['tasa']:.2f} %).")
+        st.caption(
+            f"La **bitácora sola** da una cifra más alta porque no registra {cap['fallos_sin_registro']} ejecuciones que fallaron antes de que la captura escribiera su resultado; "
+            f"por eso se concilia con la lista real de ejecuciones del servicio de automatización (instantánea consultada el {cap['consultado_el']}). "
+            "El cálculo no usa la hora actual: la ventana termina en el último día con ejecuciones registradas.")
+
     with st.expander("Qué archivos lee este tablero"):
         st.markdown(
             "- `data/oro/manzanillo_ocupacion_mensual.csv` y su ficha `.meta.json` (capa oro)\n"
             "- `laboratorio/pronosticos/resultados/`: `comparacion_modelos_2024.csv`, `pronosticos_2024_por_modelo.csv`, "
             "`pronostico_modelo_elegido.csv`, `resumen.json` y `ejecucion.json`\n\n"
             "El tablero **no** reentrena modelos, no ejecuta el procesamiento de datos, no consulta servicios externos y no muestra establecimientos individuales (solo conteos por AGEB).\n\n"
-            "Mapa de oferta: `data/oro/manzanillo_oferta_ageb.csv` y `data/oro/manzanillo_ageb_poligonos.geojson`, con sus fichas.")
+            "Mapa de oferta: `data/oro/manzanillo_oferta_ageb.csv` y `data/oro/manzanillo_ageb_poligonos.geojson`, con sus fichas.\n\n"
+            "Mapa multivariado: `laboratorio/multivariado/resultados/` (puntajes, cargas, varianza, MANOVA y Mardia). "
+            "Calidad de la captura: `calidad/bitacora_capturas.jsonl` y `calidad/ejecuciones_actions.json`.")
 
 st.divider()
 st.caption("Observatorio de Ocupación Hotelera de Colima — Manzanillo · Proyecto Integrador Trusted Data Lab · Entrega E1 · Los modelos son estadísticos y las proyecciones no son datos observados.")

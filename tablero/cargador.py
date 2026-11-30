@@ -9,6 +9,7 @@ Las rutas se calculan a partir de la ubicación de ESTE archivo, así que funcio
 from __future__ import annotations
 
 import json
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -468,3 +469,95 @@ LIMITACIONES = (
     "Los modelos suponen que los patrones del pasado (estacionalidad y nivel) se mantienen; no anticipan eventos nuevos ni cambios de oferta.",
     "Los resultados se calcularon una vez y se leen de archivos versionados; el tablero no vuelve a entrenar modelos ni a consultar fuentes.",
 )
+
+
+# ---------------------------------------------------------------- E3: mapa multivariado (resultados versionados del laboratorio)
+CARPETA_MULTIVARIADO = Path("laboratorio") / "multivariado" / "resultados"
+GRUPOS_MULTIVARIADO = ("Integralmente Planeados", "Tradicionales", "Otros")
+
+
+def cargar_multivariado(raiz: Path = RAIZ) -> dict:
+    """Puntajes PC1-PC2 por centro-año y por centro, cargas, varianza explicada, MANOVA y Mardia, tal como los dejó ``python -m laboratorio.multivariado``."""
+    c = CARPETA_MULTIVARIADO
+    puntajes = _csv(raiz, c / "pca_puntajes.csv", {"centro", "grupo", "anio", "PC1", "PC2"})
+    centros = _csv(raiz, c / "pca_centros.csv", {"centro", "grupo", "PC1", "PC2"})
+    cargas = _csv(raiz, c / "pca_cargas.csv", {"variable", "PC1", "PC2"})
+    varianza = _csv(raiz, c / "pca_varianza.csv", {"componente", "varianza_explicada", "varianza_acumulada"})
+    d = {"puntajes": puntajes, "centros": centros, "cargas": cargas, "varianza": varianza, "componentes": _json(raiz, c / "pca_componentes.json"),
+         "manova": _json(raiz, c / "manova.json"), "mardia": _json(raiz, c / "mardia.json"), "resumen": _json(raiz, c / "resumen.json"),
+         "medias": _csv(raiz, c / "medias_por_grupo.csv", {"grupo", "centros", "observaciones"})}
+    if not set(puntajes["grupo"]) <= set(GRUPOS_MULTIVARIADO) or not set(centros["grupo"]) <= set(GRUPOS_MULTIVARIADO):
+        raise ErrorDatos("Los resultados multivariados traen un grupo que no es de los definidos en E0.")
+    if len(puntajes) != d["resumen"]["observaciones"] or centros["centro"].nunique() != d["resumen"]["centros"]:
+        raise ErrorDatos("Los puntajes multivariados no coinciden con el resumen (observaciones o centros).")
+    if not puntajes[["PC1", "PC2"]].notna().all().all():
+        raise ErrorDatos("Los puntajes multivariados tienen valores vacíos.")
+    return d
+
+
+def textos_multivariado(mv: dict) -> dict:
+    """Lectura para el cliente: todo sale de los archivos (varianza, valores p, nombres de componentes); nada se escribe a mano."""
+    v = mv["varianza"].set_index("componente")["varianza_explicada"]
+    man = mv["manova"]
+    p_perm = man["permutacion_pillai_medias_por_centro"]["p_permutacion"]
+    p_cent = man["principal_medias_por_centro_n19"]["p_pillai"]
+    comp = mv["componentes"]["componentes"]
+    significativo = p_perm < 0.05 and p_cent < 0.05
+    return {
+        "varianza": f"{100 * v['PC1']:.0f} % + {100 * v['PC2']:.0f} % = {100 * (v['PC1'] + v['PC2']):.0f} %",
+        "eje_x": f"PC1: {comp['PC1']['nombre']} ({100 * v['PC1']:.0f} % de la variación)",
+        "eje_y": f"PC2: {comp['PC2']['nombre']} ({100 * v['PC2']:.0f} % de la variación)",
+        "significativo": significativo, "p_permutacion": p_perm, "p_pillai_centros": p_cent,
+        "veredicto": ("Con 19 centros no hay evidencia suficiente de que los tres tipos de centro tengan perfiles distintos "
+                      f"(valor p {p_cent:.2f} con la prueba clásica y {p_perm:.2f} por permutación)." if not significativo else
+                      "Los tres tipos de centro muestran perfiles distintos con las pruebas a nivel de centro."),
+    }
+
+
+# ---------------------------------------------------------------- E3: calidad de la captura (conciliada con las ejecuciones reales del servicio de automatización)
+RUTA_ACTIONS = Path("calidad") / "ejecuciones_actions.json"
+RUTA_BITACORA = Path("calidad") / "bitacora_capturas.jsonl"
+OBJETIVO_DISPONIBILIDAD = 0.95
+DIAS_VENTANA = 14
+
+
+def _tasa(filas: list) -> dict:
+    validas = [f for f in filas if f.get("resultado") in ("exito", "fallo")]
+    ex = sum(f["resultado"] == "exito" for f in validas)
+    return {"exitos": ex, "validas": len(validas), "tasa": None if not validas else ex / len(validas)}
+
+
+def cargar_calidad_captura(raiz: Path = RAIZ, dias: int = DIAS_VENTANA, objetivo: float = OBJETIVO_DISPONIBILIDAD) -> dict:
+    """Disponibilidad de la captura CONCILIADA con las ejecuciones reales de Actions (``pipeline.conciliacion_actions``).
+
+    Determinista: no usa la hora actual. La ventana de ``dias`` días locales termina en el último día con ejecuciones válidas. Entrega la tasa
+    acumulada conciliada, la de la bitácora sola (que omite los fallos anteriores al extractor) y la de la ventana, con su cumplimiento del objetivo.
+    """
+    if str(raiz) not in sys.path:
+        sys.path.insert(0, str(raiz))
+    from pipeline import conciliacion_actions as ca
+
+    ruta_a, ruta_b = _ruta(raiz, RUTA_ACTIONS), _ruta(raiz, RUTA_BITACORA)
+    try:
+        filas = [json.loads(x) for x in ruta_b.read_text(encoding="utf-8").splitlines() if x.strip()]
+        instantanea = json.loads(ruta_a.read_text(encoding="utf-8"))
+        runs = ca.cargar_actions(ruta_a)
+    except (json.JSONDecodeError, KeyError) as e:
+        raise ErrorDatos(f"Los registros de la captura no se pueden leer: {e}") from e
+    todas, _ = ca.conciliar(filas, runs)
+    conc = ca.disponibilidad_conciliada(filas, runs, objetivo)
+    validas = [f for f in todas if f.get("resultado") in ("exito", "fallo")]
+    if not validas:
+        raise ErrorDatos("No hay ejecuciones válidas de la captura.")
+    fin = max(pd.Timestamp(f["fecha_local"]) for f in validas)
+    inicio = fin - pd.Timedelta(days=dias - 1)
+    ventana = [f for f in validas if inicio <= pd.Timestamp(f["fecha_local"]) <= fin]
+    sola, v14 = _tasa(filas), _tasa(ventana)
+
+    def cumple(t: dict):
+        return None if t["tasa"] is None else t["tasa"] >= objetivo
+
+    return {"acumulada": {"exitos": conc["exitosas"], "validas": conc["ejecuciones"], "tasa": conc["tasa_exito"], "cumple": conc["objetivo_cumplido"]},
+            "solo_bitacora": {**sola, "cumple": cumple(sola)},
+            "ventana": {**v14, "cumple": cumple(v14), "desde": inicio.date().isoformat(), "hasta": fin.date().isoformat(), "dias": dias},
+            "fallos_sin_registro": conc["conciliacion"]["fallos_sin_registro"], "objetivo": objetivo, "consultado_el": instantanea.get("consultado_el")}
