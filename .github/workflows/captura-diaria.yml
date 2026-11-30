@@ -23,6 +23,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  actions: read    # solo para listar las ejecuciones del propio flujo y conciliar la disponibilidad (ver pipeline/conciliacion_actions.py)
   contents: read   # el empuje de la bitácora y el bronce sanitizado lo hace la llave de despliegue (secreto CAPTURA_DEPLOY_KEY), no GITHUB_TOKEN
 
 defaults:
@@ -83,10 +84,22 @@ jobs:
       # Informativa: un indicador calculado por debajo del objetivo O1 (95 %) NO falla la ejecución
       # (código 0 con --informativo; se ve en el resumen). Un ERROR TÉCNICO al ejecutar el verificador
       # (código 2) sí la falla: se evalúa en el paso final.
+      # Las ejecuciones que fallan antes de la captura no dejan línea en la bitácora: se cruzan con la lista real de Actions.
+      # Si la consulta falla, la disponibilidad usa la instantánea versionada (calidad/ejecuciones_actions.json) y lo avisa.
+      - name: Ejecuciones reales de Actions (para conciliar la disponibilidad)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Auxiliar: si falla solo avisa (el paso de disponibilidad usa entonces la instantánea); nunca bloquea la captura.
+          { curl -fsS -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json"             "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/captura-diaria.yml/runs?per_page=100" -o logs/actions.tmp             && python -c "import json; assert json.load(open('logs/actions.tmp', encoding='utf-8'))['workflow_runs']"             && mv logs/actions.tmp logs/actions.json; } || echo "::warning::No se pudo consultar la API de Actions"
+
       - name: Disponibilidad (informativa)
         id: disponibilidad
         continue-on-error: true
-        run: python -m pipeline.verificar_e0 --solo disponibilidad --informativo | tee logs/disponibilidad.json
+        run: |
+          ARGS=()
+          if [ -s logs/actions.json ]; then ARGS=(--actions logs/actions.json); else echo "::warning::Sin la lista de Actions de esta ejecución; se usa la instantánea versionada"; fi
+          python -m pipeline.verificar_e0 --solo disponibilidad --informativo "${ARGS[@]}" | tee logs/disponibilidad.json
 
       - name: Resumen de la ejecución
         if: always()

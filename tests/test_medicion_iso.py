@@ -1,8 +1,22 @@
 """Mediciones ISO/IEC 25012 y 25010 (E2): se calculan sobre archivos reales y la evidencia versionada coincide con lo que producen."""
 import json
+import os
 from pathlib import Path
 
-from pipeline import medicion_iso as mi
+import pytest
+
+# geopandas, pyproj, shapely y pyshp son del laboratorio (requirements-lab.txt). La captura diaria solo instala requirements.txt:
+# sin ellos estas pruebas se OMITEN; con TDL_EXIGIR_PRONOSTICOS=1 (CI) su ausencia es un ERROR, no una omisión silenciosa.
+# (Defecto 37: antes el import fallaba en la colección y la captura diaria quedaba bloqueada.)
+try:
+    import geopandas  # noqa: F401
+    import shapely  # noqa: F401
+except ImportError as e:  # pragma: no cover
+    if os.environ.get("TDL_EXIGIR_PRONOSTICOS") == "1":
+        raise ImportError(f"falta {e.name} y TDL_EXIGIR_PRONOSTICOS=1 exige ejecutar las pruebas geoespaciales") from e
+    pytest.skip(f"sin {e.name} (requirements-lab.txt)", allow_module_level=True)
+
+from pipeline import medicion_iso as mi  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[1]
 EVID = RAIZ / "docs" / "E2" / "evidencia"

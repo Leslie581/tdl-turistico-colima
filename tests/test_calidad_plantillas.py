@@ -56,7 +56,7 @@ def test_totales_de_a_separan_prototipo_de_desarrollo_formal():
     _, filas = _leer("tiempo-integrante-a.csv")
     def suma(fs):
         return sum(int(f["minutos_estimados"] or 0) for f in fs)
-    e2 = [f for f in filas if f["fecha"] >= "2026-11-22"]
+    e2 = [f for f in filas if "2026-11-22" <= f["fecha"] <= "2026-11-23"]   # E2; las filas de E3 (desde 2026-11-30) se prueban aparte
     filas_e1 = [f for f in filas if f["fecha"] <= "2026-11-15"]
     filas = filas_e1
     proto = [f for f in filas if "[PROTOTIPO]" in f["actividad"]]
@@ -162,5 +162,5 @@ def test_b_conserva_sus_registros_propios_sin_horarios_inventados():
 
 def test_defectos_de_a_tienen_numeracion_continua_y_sin_duplicados():
     _, filas = _leer("defectos-integrante-a.csv")
-    assert [int(f["numero"]) for f in filas] == list(range(1, len(filas) + 1)) and len(filas) == 36
+    assert [int(f["numero"]) for f in filas] == list(range(1, len(filas) + 1)) and len(filas) == 37
     assert len({f["descripcion"] for f in filas}) == len(filas)
