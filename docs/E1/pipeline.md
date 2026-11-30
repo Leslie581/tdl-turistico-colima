@@ -23,7 +23,7 @@ Códigos de salida: **0** correcto · **2** la puerta de calidad impide una sali
 | `pipeline/oro.py` | Oro mensual (20 columnas), agregado DENUE, diccionario y esquema `pandera` |
 | `pipeline/jerarquias.py` | Jerarquías conceptuales: `dim_tiempo`, `dim_geografia` y `dim_ubicacion_denue`, su esquema `pandera`, sus claves foráneas y su parte del diccionario (§3.1) |
 | `pipeline/interfaz.py` | `cargar_oro_mensual`, `serie_objetivo`, `partir_entrenamiento_prueba` para el laboratorio |
-| `pipeline/ejecutar.py` | Orquestador; escribe solo cuando todo se calculó y validó |
+| `pipeline/ejecutar.py` | Orquestador; escribe solo cuando todo se calculó y validó. Desde E3 ejecuta, tras una captura validada, la etapa geoespacial (`--geoespacial auto|si|no`): en `auto` se omite con aviso si faltan geopandas o los polígonos (la captura diaria solo instala `requirements.txt`); con `si` es obligatoria y falla con código 3 |
 | `pipeline/transformaciones.py` | Min-max, z-score y discretización con parámetros ajustados solo con 2016–2023 ([`transformaciones.md`](transformaciones.md)) |
 | `pipeline/discretizacion_supervisada.py` | Discretización supervisada por entropía (Fayyad e Irani) sin fuga ([`transformaciones.md`](transformaciones.md) §8) |
 | `pipeline/respaldo.py` | Copia adicional del bronce con manifiesto SHA-256, verificación y restauración en un directorio temporal ([`seguridad.md`](seguridad.md) §6) |
