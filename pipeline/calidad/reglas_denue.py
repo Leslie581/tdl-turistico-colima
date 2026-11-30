@@ -58,7 +58,10 @@ def validar_plata(df: pd.DataFrame) -> None:
 
 def r_e05_privacidad(registros: list[dict], archivo: str) -> None:
     """R-E05: un campo excluido por privacidad en el bronce es un incidente: se detiene todo."""
-    presentes = sorted({k for r in registros if isinstance(r, dict) for k in r if _normalizar_clave(k) in CAMPOS_PROHIBIDOS})
+    # E3: las claves de miles de registros se repiten; se normaliza una vez cada clave DISTINTA (mismo resultado que
+    # normalizar cada aparición: la normalización es una función pura de la clave)
+    claves = set().union(*(r.keys() for r in registros if isinstance(r, dict)))
+    presentes = sorted(k for k in claves if _normalizar_clave(k) in CAMPOS_PROHIBIDOS)
     if presentes:
         raise ErrorPuertaCalidad("R-E05", f"{archivo} contiene campos excluidos por privacidad {presentes}: "
                                           "incidente de seguridad; no se genera ninguna salida")
