@@ -1,0 +1,39 @@
+# Cierre de la auditoría de E2 (estado al 2026-11-30)
+
+Este documento da seguimiento a los hallazgos de la auditoría cruzada **recibida** ([`docs/E2/auditoria-cruzada-recibida.md`](../E2/auditoria-cruzada-recibida.md)) y a los de la auditoría **interna** de E2 ([`docs/E2/ENTREGA.md`](../E2/ENTREGA.md), [`docs/E2/auditoria-cruzada-realizada.md`](../E2/auditoria-cruzada-realizada.md) y los defectos del PSP de la integrante A). La evidencia de E2 (`docs/E2/evidencia/`) describe el corte del 22-nov y **no se recalcula**: las mediciones nuevas están en [`docs/E3/evidencia/`](evidencia/iso25012.json).
+
+**Estados.** CERRADO: la acción está implementada y probada. CERRADO CON LIMITACIÓN: implementada y probada, con una limitación que se declara. ABIERTO: la acción no basta para cumplir el criterio. **Severidad** según el informe recibido (mayor, menor) o la de nuestro registro de defectos.
+
+**Resumen:** 0 hallazgos críticos abiertos. Abierto: 1 mayor (AC-E2-02) y 1 menor (seguimiento de la auditoría). El equipo auditor **no ha revalidado ni respondido**: no consta ninguna de las dos cosas.
+
+## 1. Hallazgos de la auditoría recibida
+
+| ID | Sev. | Hallazgo | Acción correctiva | Evidencia | Estado |
+|---|---|---|---|---|---|
+| AC-E2-01 | Mayor | RNF-PRI-03: 28 de 88 celdas con 1 o 2 establecimientos con conteo exacto en `manzanillo_oferta_hospedaje.csv` | Supresión en el pipeline (contrato de la oferta 1.1.0): las celdas con menos de 3 publican su rango («1-2») y no el conteo ni el personal; supresión complementaria por captura para que no se recupere por diferencia con el total; si no hay forma de protegerlas, la corrida falla. El archivo se regeneró con `python -m pipeline.ejecutar` (14 capturas, 308 celdas, 98 suprimidas, 0 con conteo exacto menor a 3) | `pipeline/oro.py` (`suprimir_celdas`, `construir_oferta_hospedaje`, `validar_oferta`); `tests/test_privacidad_oferta.py` (incluye 300 casos aleatorios contra una verificación por fuerza bruta); `tests/test_medicion_iso.py`; medición en `docs/E3/evidencia/iso25012.json`; contrato en `docs/E1/contrato_datos.md` §9; estado en `docs/E1/requerimientos.md` y `docs/etica-datos.md` | **CERRADO CON LIMITACIÓN** |
+| AC-E2-02 | Mayor | Objetivo O1 no alcanzado: peor ventana 9 de 10 (90 %) y tasa global 15 de 16 | El dictamen histórico **NO CUMPLE** se conserva y no se reescribe. El incidente de captura de noviembre y su tratamiento están en `docs/E3/incidente-captura-2026-11.md` (a cargo de la coordinación; se integra por separado). La disponibilidad real conciliada es **65.22 %**, por debajo del objetivo | `docs/E2/evidencia/iso25010.json` (corte de E2, sin cambios); `calidad/bitacora_capturas.jsonl`; `docs/E3/incidente-captura-2026-11.md` | **ABIERTO** (O1 histórico NO CUMPLE; la validación previa de configuración sigue sin ejecutarse en GitHub, según `ENTREGA.md`) |
+| AC-E2-03 | Menor | El diccionario no tiene las 12 columnas del agregado AGEB | `pipeline/oro.py` genera 12 entradas de `manzanillo_oferta_ageb` y la de `rango_establecimientos`; `COLUMNAS_AGEB` es la única definición, compartida con `pipeline/geoespacial.py`; `data/oro/diccionario_datos.csv` regenerado por el pipeline | `tests/test_privacidad_oferta.py::test_el_diccionario_cubre_todas_las_columnas_de_los_tres_productos_del_oro` (compara con los CSV reales) y `::test_el_diccionario_versionado_es_el_que_genera_el_pipeline`; `tests/test_pipeline_oro.py`; la medición de comprensibilidad pasa a 12 de 12 | **CERRADO** |
+| AC-E2-04 | Menor | La etapa geoespacial está fuera de `pipeline.ejecutar` y de la captura diaria | `pipeline.ejecutar` ejecuta la etapa tras una captura validada y escrita (`--geoespacial auto\|si\|no`, `--fecha-geo`). Sin geopandas (la captura diaria solo instala `requirements.txt`) se omite con aviso y código 0; con `si` falla con código 3. **No se agregó la etapa al workflow `captura-diaria.yml`**: ese flujo no instala las librerías y la etapa se omite allí por diseño | `pipeline/ejecutar.py` (`etapa_geoespacial`); `tests/test_pipeline_etapa_geoespacial.py` (omisión sin librerías, códigos de salida, `requirements.txt` sin geopandas, regeneración byte a byte del agregado con `TDL_EXIGIR_PRONOSTICOS`) | **CERRADO CON LIMITACIÓN** (el mapa por AGEB se actualiza donde hay librerías geoespaciales: CI y entorno de laboratorio; no en la captura diaria) |
+| OBS-1 | Obs. | Rezago de 23 meses de DataTur | Sin acción: Base70 está congelado en 2024-12 y la fuente se publica con rezago; ya declarado | `docs/E2/iso25012.md` | ABIERTO (limitación de la fuente, sin acción posible aquí) |
+| OBS-2 | Obs. | Matrices 2⁴ y 2⁴⁻¹ teóricas | Sin acción en E3 | `docs/E2/diseno_completo_fraccionado.md` | ABIERTO (declarado como teórico) |
+| OBS-3 | Obs. | Carácter documental de la revisión | Es una observación sobre el método del equipo auditor, no sobre nuestro producto | `docs/E2/auditoria-cruzada-recibida.md` §2 | Sin acción |
+
+## 2. Hallazgos de la auditoría interna de E2
+
+| ID | Sev. | Hallazgo | Acción correctiva | Evidencia | Estado |
+|---|---|---|---|---|---|
+| INT-E2-01 | Mayor | La evaluación de confidencialidad (`iso25012.md`) marcó «Sí» al medir solo el agregado AGEB y omitió la oferta municipal; la seguridad de `iso25010.md` figuraba «Comprobada» por lo mismo (defecto 35 de A) | Se corrigió en E2 (métrica nueva en `pipeline/medicion_iso.py` y documentos) y en E3 la métrica mide el producto vigente | `calidad/defectos-integrante-a.csv` #35; `docs/E2/evidencia/iso25012.json`; `docs/E3/evidencia/iso25012.json` | CERRADO |
+| INT-E2-02 | Mayor | `docs/etica-datos.md` afirmaba que CLEE, coordenadas, AGEB y manzana del bronce no se redistribuían, pero el bronce está versionado en un repositorio público (defecto 36 de A) | Se corrigió la afirmación en E2 (commit `5f6b7b8`) y se mantiene en E3: el bronce y su historial conservan esos datos y no se reescriben | `calidad/defectos-integrante-a.csv` #36; `docs/etica-datos.md` §2 | **CERRADO CON LIMITACIÓN** (el bronce público sigue conteniendo los datos exactos, públicos en el DENUE) |
+| INT-E2-03 | Menor | Capturas de oferta en el oro: el archivo traía 4 de las 14 capturas | El oro regenerado con el pipeline incluye las 14 capturas válidas disponibles | `data/oro/manzanillo_oferta_hospedaje.csv` (`filas`: 308 en la ficha) | CERRADO |
+| INT-E2-04 | Menor | Seguimiento de la auditoría cruzada: faltan confirmación de recepción, respuesta y revalidación del equipo externo y constancia del canal y la fecha del envío (`ENTREGA.md`, pendiente 1) | Ninguna acción posible desde el repositorio | `docs/E2/ENTREGA.md` | **ABIERTO** (no consta respuesta ni revalidación) |
+| INT-E2-05 | Menor | La validación previa de configuración (`--validar-configuracion`, `solo_validar`) no se ha ejecutado en GitHub (`ENTREGA.md`, pendiente 2) | Pendiente: ejecutarla en GitHub | `docs/E2/ENTREGA.md` | ABIERTO (parte de AC-E2-02) |
+
+Las observaciones IN-01 a IN-09 de `auditoria-cruzada-realizada.md` son hallazgos **nuestros sobre el otro equipo**; su seguimiento corresponde a ese equipo y no se registra aquí. Los defectos 29 a 34 de A y los de B etiquetados `[E2]` ya figuran corregidos en `calidad/` y no quedan abiertos.
+
+## 3. Lo que NO se afirma
+
+- El equipo auditor no ha revalidado ni respondido; no hay constancia de ninguna de las dos cosas.
+- O1 sigue **NO CUMPLE** en su medición histórica y la disponibilidad real conciliada es 65.22 %.
+- La supresión de AC-E2-01 protege el producto publicado vigente. El bronce versionado y el historial de Git conservan los conteos exactos (y, por establecimiento, `CLEE` y coordenadas públicas del DENUE); no se reescribieron.
+- La supresión complementaria cubre la oferta municipal. El agregado por AGEB oculta las celdas de 1 y 2 pero no tiene supresión complementaria; su total (`establecimientos_con_ageb`) está en su ficha.
+- Este seguimiento se elaboró con asistencia de Claude Code; no hay revisión independiente ni firma.

@@ -79,7 +79,11 @@ def test_denue_real_invariantes(corrida):
     assert plata.municipio_clave.eq("06007").all()
     oferta = pd.read_csv(raiz / "data/oro/manzanillo_oferta_hospedaje.csv")
     assert not ({"clee", "latitud", "longitud"} & set(oferta.columns))
-    por_dia = oferta.groupby("fecha_captura_local").establecimientos.sum()
-    assert (por_dia == plata.groupby("fecha_captura_local").size()).all()
+    # RNF-PRI-03: las celdas suprimidas no publican conteo; lo publicado nunca excede lo real y las ocultas aportan al menos 1 cada una
+    real = plata.groupby("fecha_captura_local").size()
+    exacto = oferta.groupby("fecha_captura_local").establecimientos.sum()
+    ocultas = oferta[oferta.rango_establecimientos.notna()].groupby("fecha_captura_local").size().reindex(real.index).fillna(0)
+    assert ((exacto <= real) & (exacto + ocultas <= real)).all()
+    assert not (oferta.establecimientos < 3).any()
     d = res["calidad"]["denue_establecimientos"]
     assert d["leidos"] == d["aceptados"] + d["rechazados"]

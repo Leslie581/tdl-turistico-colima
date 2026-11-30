@@ -33,7 +33,8 @@ import shapely
 from pyproj import CRS
 from shapely.geometry import shape
 
-from .config import MUNICIPIO_CLAVE, RAIZ
+from .oro import COLUMNAS_AGEB
+from .config import MUNICIPIO_CLAVE, RAIZ, RANGOS_CELDA, UMBRAL_CELDA
 
 URL_MG = ("https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/marcogeo/"
           "889463807469/06_colima.zip")
@@ -44,13 +45,11 @@ ATRIBUCION_MG = ("Fuente: INEGI, Marco Geoestadístico, Censo de Población y Vi
 CRS_MG = CRS.from_epsg(6372)        # Mexico ITRF2008 / LCC, la proyección de los .prj del Marco Geoestadístico
 CRS_SALIDA = "EPSG:4326"
 CVE_ENT, CVE_MUN = MUNICIPIO_CLAVE[:2], MUNICIPIO_CLAVE[2:]
-UMBRAL_CELDA = 3
-RANGOS = ((1, 2, "1-2"), (3, 5, "3-5"), (6, 10, "6-10"))
+RANGOS = RANGOS_CELDA
 
 RUTA_AGEB = RAIZ / "data" / "oro" / "manzanillo_ageb_poligonos.geojson"
 RUTA_AGREGADO = RAIZ / "data" / "oro" / "manzanillo_oferta_ageb.csv"
-COLUMNAS_AGREGADO = ["fecha_referencia", "cvegeo", "cve_loc", "cve_ageb", "tipo_ageb", "area_km2", "n_establecimientos", "rango",
-                     "establecimientos_por_km2", "sha256_bronce", "sha256_poligonos", "ejecucion"]
+COLUMNAS_AGREGADO = COLUMNAS_AGEB   # una sola definición (pipeline/oro.py) para el agregado, el diccionario y su prueba
 
 ESQUEMA_AGREGADO = pa.DataFrameSchema({
     "fecha_referencia": pa.Column(str, pa.Check.str_matches(r"^\d{4}-\d{2}-\d{2}$")),

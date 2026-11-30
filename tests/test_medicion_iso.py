@@ -52,12 +52,25 @@ def test_exactitud_y_consistencia_de_denue_cumplen_con_los_datos_reales():
 def test_los_incumplimientos_se_informan_y_no_se_ocultan():
     r = mi.medir_25012(corte="2026-11-22")
     assert r["actualidad"]["datatur_rezago_en_meses"]["valor"] == 23 and not r["actualidad"]["datatur_rezago_en_meses"]["cumple"]
-    assert not r["comprensibilidad"]["columnas_documentadas_en_el_diccionario"]["manzanillo_oferta_ageb"]["cumple"]
-    celdas = r["confidencialidad"]["oferta_municipal_celdas_con_menos_de_3_establecimientos"]                 # RNF-PRI-03: incumplimiento real, no se oculta
-    assert not celdas["cumple"] and celdas["valor"] == {"celdas": 28, "con_1": 12, "con_2": 16, "total_de_celdas": 88}
+    ev_e2 = json.loads((EVID / "iso25012.json").read_text(encoding="utf-8"))["comprensibilidad"]["columnas_documentadas_en_el_diccionario"]
+    assert not ev_e2["manzanillo_oferta_ageb"]["cumple"]                    # corte de E2 (congelado): 0 de 12 columnas
+    assert r["comprensibilidad"]["columnas_documentadas_en_el_diccionario"]["manzanillo_oferta_ageb"]["cumple"]   # AC-E2-03 cerrado en E3
+    # RNF-PRI-03: el CORTE DE E2 (evidencia congelada, 22-nov) midió 28 de 88 celdas con 1 o 2 establecimientos y NO CUMPLE; no se recalcula.
+    # La medición de hoy (oferta 1.1.0, E3) se prueba aparte, en test_la_oferta_actual_cumple_rnf_pri_03.
+    e2 = json.loads((EVID / "iso25012.json").read_text(encoding="utf-8"))["confidencialidad"]["oferta_municipal_celdas_con_menos_de_3_establecimientos"]
+    assert not e2["cumple"] and e2["valor"] == {"celdas": 28, "con_1": 12, "con_2": 16, "total_de_celdas": 88}
     texto = (RAIZ / "docs" / "E2" / "iso25012.md").read_text(encoding="utf-8")
     assert "23 meses" in texto and "0 de 12 columnas" in texto               # el documento declara lo mismo que mide el código
     assert "28 de 88 celdas" in texto and "RNF-PRI-03" in texto and "**Oferta municipal: No**" in texto
+
+
+def test_la_oferta_actual_cumple_rnf_pri_03_y_no_se_sobrescribe_la_evidencia_de_e2():
+    r = mi.medir_25012(corte="2026-11-22")["confidencialidad"]["oferta_municipal_celdas_con_menos_de_3_establecimientos"]
+    assert r["cumple"] and r["valor"]["celdas"] == 0 and r["valor"]["nulos_coherentes_con_el_rango"] is True
+    assert r["valor"]["celdas_suprimidas"] > 0 and r["valor"]["total_de_celdas"] > 88
+    assert mi.SALIDA != mi.SALIDA_E2 and mi.SALIDA.parts[-2:] == ("E3", "evidencia")
+    with pytest.raises(SystemExit):                       # la evidencia de E2 no se recalcula ni por error
+        mi.main(["25012", "--salida", str(mi.SALIDA_E2)])
 
 
 def test_la_evidencia_de_25010_trae_las_metricas_y_el_documento_cubre_las_ocho_caracteristicas():
