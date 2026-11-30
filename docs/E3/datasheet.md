@@ -15,7 +15,7 @@ Conjunto: **capa oro del Observatorio de Ocupación Hotelera de Colima — Manza
 | `manzanillo_ageb_poligonos.geojson` | Polígonos AGEB del municipio, EPSG:4326 | 154 | Marco Geoestadístico (INEGI) |
 | `dim_*.csv`, `diccionario_datos.csv` | Dimensiones de tiempo, geografía, ubicación y diccionario de columnas | 108, 1, 49, 45 | Derivados |
 Cada tabla tiene su ficha `.meta.json` con SHA-256, versión del contrato, corrida y fecha de proceso.
-- **No contiene** personas, nombres, razón social, teléfonos, correos, domicilios ni CLEE de establecimientos (se eliminan antes de escribir bronce; ver [`denue.md`](../fuentes/denue.md)); sí hay conteos por AGEB. Las celdas con pocos establecimientos están tratadas según RNF-PRI-03 (estado exacto en [`cierre-auditoria.md`](cierre-auditoria.md)).
+- **No contiene** personas, nombres, razón social, teléfonos, correos, domicilios ni CLEE de establecimientos (se eliminan antes de escribir bronce; ver [`denue.md`](../fuentes/denue.md)); sí hay conteos por AGEB. Las celdas con pocos establecimientos están tratadas según RNF-PRI-03 (estado exacto en `cierre-auditoria.md` (rama de privacidad, aún sin integrar)).
 - **Errores, ruido y faltantes:** DataTur trae ocupación calculada por SECTUR; la ocupación del oro es un cociente de sumas, no un promedio de porcentajes. Se verificaron faltantes y atípicos ([`faltantes_y_atipicos.md`](../E1/faltantes_y_atipicos.md)).
 - **Conjuntos de referencia:** `data/bronce/` y `data/plata/` (trazabilidad, no producto).
 
@@ -38,4 +38,4 @@ Repositorio público de GitHub (`Leslie581/tdl-turistico-colima`), `data/oro/`, 
 ## 7. Mantenimiento
 - **Responsables:** A y B (repositorio del proyecto). Contacto: por *issues* del repositorio.
 - **Actualización:** DENUE por captura programada, condicionada a que el flujo corregido se valide en GitHub; DataTur no se actualiza. Las versiones se identifican por la versión del contrato (hoy 1.0.0 u otra que registre la rama de privacidad) y por los SHA-256 de las fichas.
-- **Erratas y correcciones:** se registran como defectos en `calidad/`; las auditorías cruzadas y su cierre están en [`cierre-auditoria.md`](cierre-auditoria.md).
+- **Erratas y correcciones:** se registran como defectos en `calidad/`; las auditorías cruzadas y su cierre están en `cierre-auditoria.md` (rama de privacidad, aún sin integrar).
