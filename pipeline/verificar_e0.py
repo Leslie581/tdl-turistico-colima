@@ -17,7 +17,8 @@ Comprobaciones:
 - integridad: SHA-256 y tamaño de cada archivo de bronce contra su .meta.json.
 - privacidad: ningún JSON crudo del DENUE en bronce conserva campos personales ni el detalle
   de domicilio que se minimiza (ver extractores/denue.py).
-- disponibilidad: tasa de ejecuciones exitosas de calidad/bitacora_capturas.jsonl (objetivo O1).
+- disponibilidad: tasa de ejecuciones exitosas de calidad/bitacora_capturas.jsonl (objetivo O1), conciliada con las ejecuciones reales
+  de GitHub Actions: un fallo sin línea en la bitácora cuenta como fallo (pipeline/conciliacion_actions.py).
 """
 from __future__ import annotations
 
@@ -141,24 +142,38 @@ def privacidad(bronce: Path = BRONCE) -> dict:
             "nota": "El campo Nombre no se guarda en bronce; la lista de campos excluidos está en docs/fuentes/denue.md."}
 
 
-def disponibilidad(bitacora: Path = BITACORA, objetivo: float = 0.95) -> dict:
+def disponibilidad(bitacora: Path = BITACORA, objetivo: float = 0.95, actions: Path | None = None) -> dict:
+    """Tasa de éxito de la bitácora. Con ``actions`` (lista de ejecuciones de GitHub Actions) las ejecuciones fallidas que no dejaron
+    línea en la bitácora cuentan como fallo (ver pipeline/conciliacion_actions.py); sin él, es la tasa de la bitácora sola."""
     if not Path(bitacora).exists():
         return {"ok": None, "estado": "sin_datos", "motivo": "aún no hay bitácora de ejecuciones", "ejecuciones": 0}
     filas = [json.loads(x) for x in Path(bitacora).read_text(encoding="utf-8").splitlines() if x.strip()]
     validas = [f for f in filas if f.get("resultado") in ("exito", "fallo")]
     if not validas:
         return {"ok": None, "estado": "sin_datos", "motivo": "sin ejecuciones exitosas ni fallidas", "ejecuciones": len(filas)}
+    extra = {}
+    if actions is not None:
+        from .conciliacion_actions import cargar_actions, conciliar
+        antes = sum(f["resultado"] == "exito" for f in validas) / len(validas)
+        filas, resumen = conciliar(filas, cargar_actions(actions))
+        validas = [f for f in filas if f.get("resultado") in ("exito", "fallo")]
+        extra = {"tasa_exito_solo_bitacora": round(antes, 4), "conciliacion_con_actions": resumen}
     exitos = sum(f["resultado"] == "exito" for f in validas)
     tasa = exitos / len(validas)
-    return {"ok": tasa >= objetivo, "estado": _estado(tasa >= objetivo), "ejecuciones": len(validas),
+    return {**extra, "ok": tasa >= objetivo, "estado": _estado(tasa >= objetivo), "ejecuciones": len(validas),
             "exitosas": exitos, "tasa_exito": round(tasa, 4), "objetivo": objetivo,
             "objetivo_cumplido": tasa >= objetivo,
             "dias_con_captura": len({f["fecha_local"] for f in validas if f["resultado"] == "exito"}),
             "nota": "La medición completa de fiabilidad (MTBF, MTTR) corresponde a E1"}
 
 
+def _disponibilidad_conciliada(actions: Path | None = None) -> dict:
+    from .conciliacion_actions import ACTIONS
+    return disponibilidad(actions=actions or ACTIONS)
+
+
 COMPROBACIONES = {"historico": historico, "integridad": integridad, "privacidad": privacidad,
-                  "disponibilidad": disponibilidad}
+                  "disponibilidad": _disponibilidad_conciliada}
 
 
 EXIT_ERROR_TECNICO = 2
@@ -185,13 +200,20 @@ def main(argv=None) -> int:
     p.add_argument("--informativo", action="store_true",
                    help="un indicador calculado por debajo de su objetivo no da código distinto de 0; "
                         "un error técnico de ejecución sí (código 2)")
+    p.add_argument("--actions", type=Path,
+                   help="JSON de ejecuciones de GitHub Actions para conciliar la disponibilidad (por omisión, la instantánea calidad/ejecuciones_actions.json)")
+    p.add_argument("--bitacora", type=Path, help="bitácora a evaluar (por omisión, calidad/bitacora_capturas.jsonl)")
     args = p.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")  # JSON legible igual en Windows y Linux
     informe = {}
     for n in (args.solo or COMPROBACIONES):
         try:
-            informe[n] = COMPROBACIONES[n]()
+            if n == "disponibilidad" and (args.actions or args.bitacora):
+                from .conciliacion_actions import ACTIONS
+                informe[n] = disponibilidad(args.bitacora or BITACORA, actions=args.actions or ACTIONS)
+            else:
+                informe[n] = COMPROBACIONES[n]()
         except Exception as e:  # noqa: BLE001 - un error técnico nunca se oculta
             informe[n] = {"ok": None, "estado": "error", "error": f"{type(e).__name__}: {e}"}
     print(json.dumps(informe, ensure_ascii=False, indent=2))

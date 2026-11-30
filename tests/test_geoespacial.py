@@ -1,18 +1,33 @@
 """Fuente geoespacial de E2: extracción de polígonos, unión espacial, agregación con supresión de celdas pequeñas, integridad y linaje."""
 import io
 import json
+import os
 import shutil
 import zipfile
 from pathlib import Path
 
-import geopandas as gpd
 import pandas as pd
 import pytest
-import shapefile
-from pyproj import Transformer
-from shapely.geometry import Polygon, box
 
-from pipeline import geoespacial as geo
+# geopandas, pyproj, shapely y pyshp son del laboratorio (requirements-lab.txt). La captura diaria solo instala requirements.txt:
+# sin ellos estas pruebas se OMITEN; con TDL_EXIGIR_PRONOSTICOS=1 (CI) su ausencia es un ERROR, no una omisión silenciosa.
+# (Defecto 37: antes el import fallaba en la colección y la captura diaria quedaba bloqueada.)
+try:
+    import geopandas  # noqa: F401
+    import pyproj  # noqa: F401
+    import shapefile  # noqa: F401
+    import shapely  # noqa: F401
+except ImportError as e:  # pragma: no cover
+    if os.environ.get("TDL_EXIGIR_PRONOSTICOS") == "1":
+        raise ImportError(f"falta {e.name} y TDL_EXIGIR_PRONOSTICOS=1 exige ejecutar las pruebas geoespaciales") from e
+    pytest.skip(f"sin {e.name} (requirements-lab.txt)", allow_module_level=True)
+
+import geopandas as gpd  # noqa: E402
+import shapefile  # noqa: E402
+from pyproj import Transformer  # noqa: E402
+from shapely.geometry import Polygon, box  # noqa: E402
+
+from pipeline import geoespacial as geo  # noqa: E402
 from pipeline import linaje
 from pipeline.calidad.cuarentena import Cuarentena
 from pipeline.plata_denue import procesar_capturas

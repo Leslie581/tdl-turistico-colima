@@ -214,7 +214,7 @@ def test_ci_no_deja_el_token_guardado_en_git_config():
 
 def test_la_captura_diaria_solo_lee_con_el_token_y_empuja_con_una_llave_de_despliegue():
     wf = _carga(CAPTURA)
-    assert wf["permissions"] == {"contents": "read"}                                        # GITHUB_TOKEN ya no escribe
+    assert wf["permissions"] == {"contents": "read", "actions": "read"}                                        # GITHUB_TOKEN ya no escribe
     texto = CAPTURA.read_text(encoding="utf-8")
     assert texto.count("secrets.") == 2 and "secrets.INEGI_TOKEN" in texto                  # el del extractor y la llave de despliegue
     assert texto.count("secrets.CAPTURA_DEPLOY_KEY") == 1

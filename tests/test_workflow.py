@@ -27,7 +27,7 @@ def test_disparadores_y_permisos(wf):
     on = wf.get("on", wf.get(True))
     assert set(on) == {"schedule", "workflow_dispatch"}
     assert on["schedule"][0]["cron"].count(" ") == 4
-    assert wf["permissions"] == {"contents": "read"}   # el empuje lo hace la llave de despliegue, no GITHUB_TOKEN
+    assert wf["permissions"] == {"contents": "read", "actions": "read"}   # solo lectura; el empuje lo hace la llave de despliegue, no GITHUB_TOKEN
     assert wf["concurrency"]["cancel-in-progress"] is False
     assert wf["defaults"]["run"]["shell"] == "bash"
 
@@ -124,3 +124,9 @@ def test_validacion_previa_de_configuracion_sin_registrar_ejecucion(wf, pasos):
     assert captura.index("--validar-configuracion") < captura.index("--forzar")        # la validación va antes de capturar
     assert 'if [ "$SOLO_VALIDAR" = "true" ]' in captura and "exit $?" in captura        # con solo_validar no se captura ni se registra
     assert '--validar-configuracion || echo "::warning::' in captura                    # en una captura normal solo avisa: el fallo queda en la bitácora
+
+
+def test_hay_captura_de_respaldo_el_mismo_dia(wf):
+    """Desde E3 hay dos horarios (07:17 y 13:17 local): el de respaldo recupera el día si el primero falló; el extractor omite el duplicado."""
+    on = wf.get("on", wf.get(True))
+    assert [x["cron"] for x in on["schedule"]] == ["17 13 * * *", "17 19 * * *"]

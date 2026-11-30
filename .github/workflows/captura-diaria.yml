@@ -6,6 +6,8 @@ name: captura-diaria-denue
 on:
   schedule:
     - cron: "17 13 * * *"   # diario 07:17 hora de Ciudad de México (UTC-6 fijo, sin horario de verano)
+    - cron: "17 19 * * *"   # respaldo (desde E3): 13:17 hora local. Si la captura de la mañana falló, esta la recupera el mismo día;
+                            # si ya existe, el extractor la omite (omitida_duplicada, que O1 no cuenta) sin consultar la API
   workflow_dispatch:
     inputs:
       forzar:
@@ -23,6 +25,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  actions: read    # solo para listar las ejecuciones del propio flujo y conciliar la disponibilidad (ver pipeline/conciliacion_actions.py)
   contents: read   # el empuje de la bitácora y el bronce sanitizado lo hace la llave de despliegue (secreto CAPTURA_DEPLOY_KEY), no GITHUB_TOKEN
 
 defaults:
@@ -83,10 +86,22 @@ jobs:
       # Informativa: un indicador calculado por debajo del objetivo O1 (95 %) NO falla la ejecución
       # (código 0 con --informativo; se ve en el resumen). Un ERROR TÉCNICO al ejecutar el verificador
       # (código 2) sí la falla: se evalúa en el paso final.
+      # Las ejecuciones que fallan antes de la captura no dejan línea en la bitácora: se cruzan con la lista real de Actions.
+      # Si la consulta falla, la disponibilidad usa la instantánea versionada (calidad/ejecuciones_actions.json) y lo avisa.
+      - name: Ejecuciones reales de Actions (para conciliar la disponibilidad)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Auxiliar: si falla solo avisa (el paso de disponibilidad usa entonces la instantánea); nunca bloquea la captura.
+          { curl -fsS -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json"             "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/captura-diaria.yml/runs?per_page=100" -o logs/actions.tmp             && python -c "import json; assert json.load(open('logs/actions.tmp', encoding='utf-8'))['workflow_runs']"             && mv logs/actions.tmp logs/actions.json; } || echo "::warning::No se pudo consultar la API de Actions"
+
       - name: Disponibilidad (informativa)
         id: disponibilidad
         continue-on-error: true
-        run: python -m pipeline.verificar_e0 --solo disponibilidad --informativo | tee logs/disponibilidad.json
+        run: |
+          ARGS=()
+          if [ -s logs/actions.json ]; then ARGS=(--actions logs/actions.json); else echo "::warning::Sin la lista de Actions de esta ejecución; se usa la instantánea versionada"; fi
+          python -m pipeline.verificar_e0 --solo disponibilidad --informativo "${ARGS[@]}" | tee logs/disponibilidad.json
 
       - name: Resumen de la ejecución
         if: always()
@@ -165,3 +180,26 @@ jobs:
             echo "::error::Captura, verificación obligatoria o ejecución técnica del verificador no satisfactorias; revise el resumen y el artefacto de evidencia."
             exit 1
           fi
+
+  # Alerta automática: si la ejecución falla (también antes de que la captura escriba la bitácora) se abre o se actualiza una incidencia.
+  # Es un trabajo aparte con su propio permiso de escritura en incidencias; el trabajo de captura sigue con permisos de solo lectura.
+  alerta:
+    needs: capturar
+    if: ${{ always() && needs.capturar.result != 'success' && needs.capturar.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Abrir o actualizar la incidencia de captura fallida
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          URL_EJECUCION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          titulo="Captura diaria fallida"
+          cuerpo="La ejecución ${GITHUB_RUN_NUMBER} del flujo captura-diaria-denue terminó con resultado ${{ needs.capturar.result }}: ${URL_EJECUCION}"
+          gh label create captura-fallida --color B60205 --description "Alerta automática de la captura diaria" 2>/dev/null || true
+          n=$(gh issue list --label captura-fallida --state open --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$cuerpo"
+          else gh issue create --title "$titulo" --label captura-fallida --body "$cuerpo"; fi
