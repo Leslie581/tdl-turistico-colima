@@ -1,0 +1,211 @@
+{
+  "base_antes": "49da2f5fa852ec69deb862401df21c480e268525",
+  "codigo_sin_confirmar": false,
+  "commit_despues": "5118b3f3292926e77b8b7bdeca62b6572053ce16",
+  "entorno": {
+    "arquitectura": "AMD64",
+    "bibliotecas": {
+      "numpy": "2.5.3",
+      "orjson": "3.13.0",
+      "pandas": "3.0.5",
+      "pandera": "0.36.0",
+      "pyarrow": null
+    },
+    "cpu": "AMD Ryzen 7 7445HS w/ Radeon 740M Graphics",
+    "cpu_logicas": 12,
+    "equipo": "equipo Windows personal (no es el runner de GitHub Actions)",
+    "python": "3.13.15",
+    "ram_gb": 15.3,
+    "sistema": "Windows-11-10.0.26200-SP0"
+  },
+  "escenarios": {
+    "pipeline_completo": {
+      "calidad": {
+        "antes": {
+          "fuentes": {
+            "datatur_base70": {
+              "aceptados": 31145,
+              "leidos": 31147,
+              "marcados": {
+                "R-D07_faltante_turistas_noche": 1
+              },
+              "rechazados": 2,
+              "rechazos_por_regla": {
+                "R-D06": 2
+              }
+            },
+            "denue_establecimientos": {
+              "aceptados": 2010,
+              "leidos": 2010,
+              "marcados": {
+                "registros_aceptados_reemplazados_por_captura_posterior_del_dia": 134
+              },
+              "rechazados": 0,
+              "rechazos_por_regla": {}
+            }
+          },
+          "lotes_rechazados": 0,
+          "oro": {
+            "dim_geografia": 1,
+            "dim_tiempo": 108,
+            "dim_ubicacion_denue": 49,
+            "manzanillo_ocupacion_mensual": 108,
+            "manzanillo_oferta_hospedaje": 308
+          },
+          "plata": {
+            "datatur_base70": 31145,
+            "denue_establecimientos": 1876
+          }
+        },
+        "despues": {
+          "fuentes": {
+            "datatur_base70": {
+              "aceptados": 31145,
+              "leidos": 31147,
+              "marcados": {
+                "R-D07_faltante_turistas_noche": 1
+              },
+              "rechazados": 2,
+              "rechazos_por_regla": {
+                "R-D06": 2
+              }
+            },
+            "denue_establecimientos": {
+              "aceptados": 2010,
+              "leidos": 2010,
+              "marcados": {
+                "registros_aceptados_reemplazados_por_captura_posterior_del_dia": 134
+              },
+              "rechazados": 0,
+              "rechazos_por_regla": {}
+            }
+          },
+          "lotes_rechazados": 0,
+          "oro": {
+            "dim_geografia": 1,
+            "dim_tiempo": 108,
+            "dim_ubicacion_denue": 49,
+            "manzanillo_ocupacion_mensual": 108,
+            "manzanillo_oferta_hospedaje": 308
+          },
+          "plata": {
+            "datatur_base70": 31145,
+            "denue_establecimientos": 1876
+          }
+        }
+      },
+      "contraste": {
+        "dz_cohen": -0.10838314947649628,
+        "ic95_mediana_dif_s": [
+          -0.11272329999974318,
+          0.11904709999907936
+        ],
+        "mediana_antes_s": 1.5052606999997806,
+        "mediana_despues_s": 1.4437123000006977,
+        "mediana_dif_pareada_s": -0.04710590000013326,
+        "mejora_mediana_pct": 4.088886396827598,
+        "metodo_p": "exacta (32768 combinaciones de signo)",
+        "n_pares": 15,
+        "p_permutacion_bilateral": 0.6844482421875,
+        "pares_donde_despues_es_mas_rapido": 6
+      },
+      "detalle_errores": [],
+      "errores": {
+        "antes": 0,
+        "despues": 0
+      },
+      "mediciones": 30,
+      "salidas": {
+        "identicas_antes_y_despues": true,
+        "salidas_distintas_antes": 1,
+        "salidas_distintas_despues": 1
+      },
+      "tiempos": {
+        "antes": {
+          "de_s": 0.2881812740118256,
+          "max_s": 2.5062944000001153,
+          "media_s": 1.572426513333327,
+          "mediana_s": 1.5052606999997806,
+          "min_s": 1.3181213999996544,
+          "n": 15,
+          "p90_s": 1.7663384799998312
+        },
+        "despues": {
+          "de_s": 0.24514609974009816,
+          "max_s": 2.08843060000072,
+          "media_s": 1.596323413333448,
+          "mediana_s": 1.4437123000006977,
+          "min_s": 1.3652272999997876,
+          "n": 15,
+          "p90_s": 1.9635701599998356
+        }
+      }
+    },
+    "tramo_carga16": {
+      "calidad": {
+        "antes": {
+          "capturas": 240,
+          "capturas_con_excepcion_de_puerta": 0,
+          "filas_validas": 32160,
+          "lotes_rechazados": 0,
+          "registros_en_cuarentena": 0
+        },
+        "despues": {
+          "capturas": 240,
+          "capturas_con_excepcion_de_puerta": 0,
+          "filas_validas": 32160,
+          "lotes_rechazados": 0,
+          "registros_en_cuarentena": 0
+        }
+      },
+      "contraste": {
+        "dz_cohen": -0.06896847007045487,
+        "ic95_mediana_dif_s": [
+          -0.11073990000022604,
+          0.4166023000007044
+        ],
+        "mediana_antes_s": 5.5675576000003275,
+        "mediana_despues_s": 5.32985860000008,
+        "mediana_dif_pareada_s": 0.14977230000022246,
+        "mejora_mediana_pct": 4.26935861427341,
+        "metodo_p": "exacta (32768 combinaciones de signo)",
+        "n_pares": 15,
+        "p_permutacion_bilateral": 0.87286376953125,
+        "pares_donde_despues_es_mas_rapido": 10
+      },
+      "detalle_errores": [],
+      "errores": {
+        "antes": 0,
+        "despues": 0
+      },
+      "mediciones": 30,
+      "salidas": {
+        "identicas_antes_y_despues": true,
+        "salidas_distintas_antes": 1,
+        "salidas_distintas_despues": 1
+      },
+      "tiempos": {
+        "antes": {
+          "de_s": 0.5370550703483226,
+          "max_s": 6.65617469999961,
+          "media_s": 5.641453406666794,
+          "mediana_s": 5.5675576000003275,
+          "min_s": 4.848371900000529,
+          "n": 15,
+          "p90_s": 6.2567337200003745
+        },
+        "despues": {
+          "de_s": 1.251872801362298,
+          "max_s": 9.469824900000276,
+          "media_s": 5.712288400000094,
+          "mediana_s": 5.32985860000008,
+          "min_s": 4.792901000000711,
+          "n": 15,
+          "p90_s": 6.979729860000043
+        }
+      }
+    }
+  },
+  "repeticiones": 15,
+  "semilla": 20261130
+}
