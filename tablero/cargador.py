@@ -332,7 +332,7 @@ def cargar_mapa_oferta(raiz: Path = RAIZ) -> dict:
         raise ErrorDatos("El agregado por AGEB debe traer solo las columnas publicadas, sin datos de establecimientos individuales.")
     if not set(df["rango"]) <= set(RANGOS_MAPA) or df["cvegeo"].duplicated().any():
         raise ErrorDatos("El agregado por AGEB tiene rangos o claves inválidos.")
-    if (df.loc[df["rango"] == "1-2", "n_establecimientos"].notna()).any():
+    if (df.loc[df["rango"] == "1-2", "n_establecimientos"].notna()).any() or (df["n_establecimientos"].between(1, 2)).any():
         raise ErrorDatos("Las celdas con 1 o 2 establecimientos no deben publicar el conteo exacto.")
     geo = json.loads(ruta_poligonos.read_text(encoding="utf-8"))
     por_clave = df.set_index("cvegeo")
@@ -342,9 +342,10 @@ def cargar_mapa_oferta(raiz: Path = RAIZ) -> dict:
         fila = por_clave.loc[f["properties"]["cvegeo"]]
         n = fila["n_establecimientos"]
         f["properties"] = {"cvegeo": f["properties"]["cvegeo"], "ageb": f["properties"]["cve_ageb"], "tipo": f["properties"]["tipo_ageb"], "rango": fila["rango"],
-                           "establecimientos": "menos de 3" if fila["rango"] == "1-2" else str(int(n)),
+                           "establecimientos": (str(int(n)) if pd.notna(n) else "menos de 3" if fila["rango"] == "1-2" else f"{fila['rango']} (suprimido)"),
                            "densidad": None if pd.isna(fila["establecimientos_por_km2"]) else float(fila["establecimientos_por_km2"])}
-    return {"agebs": df, "geojson": geo, "ficha": ficha, "ficha_poligonos": ficha_poligonos}
+    from pipeline.frescura import frescura_agregado
+    return {"agebs": df, "geojson": geo, "ficha": ficha, "ficha_poligonos": ficha_poligonos, "frescura": frescura_agregado(raiz)}
 
 
 def cargar_todo(raiz: Path = RAIZ, validar: bool = True) -> Datos:

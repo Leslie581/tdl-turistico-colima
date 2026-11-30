@@ -1,6 +1,8 @@
 {
   "agebs_con_conteo_oculto": 22,
   "agebs_con_establecimientos": 41,
+  "agebs_suprimidas_complementarias": 0,
+  "agebs_suprimidas_primarias_1_2": 22,
   "archivo": "manzanillo_oferta_ageb.csv",
   "atribucion": "Fuente: INEGI, Marco Geoestadístico, Censo de Población y Vivienda 2020. Transformación propia (filtro del municipio 06007 y reproyección a EPSG:4326); no es un producto del INEGI ni está avalada por él. Establecimientos: Fuente: INEGI, DENUE (términos de libre uso del INEGI).",
   "concordancia_ageb_denue_poligono": 1.0,
@@ -16,6 +18,7 @@
     "sha256_poligonos": "82dfb73a1ea790737188fd6613dda714e5264a4d1e47de91f25630a2c985bce4"
   },
   "nota": "Conteo de establecimientos del DENUE por AGEB; no es ocupación hotelera ni mide demanda. Sin CLEE, nombres ni coordenadas.",
-  "sha256_csv": "40a94a84a9631bd7c6fbec9c081ef4b669a23b75855f601a636c704a308e0751",
-  "umbral_celda": 3
+  "sha256_csv": "564dc9ce3bedd8858c3c46b05dcc1518fc3aa68acb5c72a99d2cf1f7588d2144",
+  "umbral_celda": 3,
+  "version_contrato_agregado": "1.1.0"
 }
