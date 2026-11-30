@@ -272,7 +272,10 @@ with tab_mapa:
     st.info(
         "**Qué muestra.** Cuántos establecimientos del subsector 721 (alojamiento temporal) registra el DENUE del INEGI en cada AGEB "
         "(área geoestadística básica) de Manzanillo. **Es oferta registrada, no ocupación hotelera ni demanda.** Una AGEB con más "
-        "establecimientos no tiene necesariamente más huéspedes. Las AGEB con 1 o 2 establecimientos no muestran el conteo exacto.", icon=None)
+        "establecimientos no tiene necesariamente más huéspedes. Las AGEB con 1 o 2 establecimientos, y algunas AGEB adicionales (supresión complementaria que evita deducir esos conteos por diferencia con el total), no muestran el conteo exacto sino su rango.", icon=None)
+    fr = mp.get("frescura") or {}
+    if fr.get("vigente") is False:
+        st.warning(f"**Mapa desactualizado.** {fr['mensaje']}")
     st.altair_chart(gr.mapa_oferta_ageb(mp["geojson"]), width="stretch")
     m1, m2, m3 = st.columns(3)
     m1.metric("Establecimientos ubicados", f"{ficha['establecimientos_con_ageb']} de {ficha['establecimientos_en_plata']}")

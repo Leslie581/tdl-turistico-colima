@@ -33,8 +33,8 @@ import shapely
 from pyproj import CRS
 from shapely.geometry import shape
 
-from .oro import COLUMNAS_AGEB
-from .config import MUNICIPIO_CLAVE, RAIZ, RANGOS_CELDA, UMBRAL_CELDA
+from .oro import COLUMNAS_AGEB, etiqueta_rango, suprimir_celdas
+from .config import MUNICIPIO_CLAVE, RAIZ, RANGOS_CELDA, UMBRAL_CELDA, VERSION_CONTRATO_AGREGADO
 
 URL_MG = ("https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/marcogeo/"
           "889463807469/06_colima.zip")
@@ -59,13 +59,18 @@ ESQUEMA_AGREGADO = pa.DataFrameSchema({
     "tipo_ageb": pa.Column(str, pa.Check.isin(["urbana", "rural"])),
     "area_km2": pa.Column(float, pa.Check.gt(0)),
     "n_establecimientos": pa.Column("Int64", pa.Check.ge(0), nullable=True),
-    "rango": pa.Column(str, pa.Check.isin(["0", "1-2", "3-5", "6-10", "11 o más"])),
+    "rango": pa.Column(str, pa.Check.isin(["0", "1-2", "3-5", "6-10", "11 o más"])),   # con n_establecimientos vacío: celda suprimida
     "establecimientos_por_km2": pa.Column(float, pa.Check.ge(0), nullable=True),
     "sha256_bronce": pa.Column(str, pa.Check.str_matches(r"^[0-9a-f]{64}$")),
     "sha256_poligonos": pa.Column(str, pa.Check.str_matches(r"^[0-9a-f]{64}$")),
     "ejecucion": pa.Column(str, pa.Check.str_startswith("geo-")),
 }, strict=True, ordered=True, checks=[
-    pa.Check(lambda d: (d["n_establecimientos"].isna()) == (d["rango"] == "1-2"), error="solo el rango 1-2 oculta el conteo exacto"),
+    pa.Check(lambda d: ~((d["rango"] == "1-2") & d["n_establecimientos"].notna()), error="el rango 1-2 no puede traer el conteo exacto"),
+    pa.Check(lambda d: ~((d["rango"] == "0") & (d["n_establecimientos"].isna() | (d["n_establecimientos"] != 0))), error="el rango 0 es el conteo 0"),
+    pa.Check(lambda d: d["n_establecimientos"].isna() | (d["n_establecimientos"].fillna(0).astype(int).map(lambda n: "0" if n == 0 else etiqueta_rango(n)) == d["rango"]),
+             error="el conteo publicado debe coincidir con su rango y no puede ser menor a 3 salvo 0"),
+    pa.Check(lambda d: d["n_establecimientos"].isna() | (d["n_establecimientos"] == 0) | (d["n_establecimientos"] >= UMBRAL_CELDA), error="RNF-PRI-03: conteo exacto menor a 3"),
+    pa.Check(lambda d: d["n_establecimientos"].notna() | d["establecimientos_por_km2"].isna(), error="la densidad no puede revelar un conteo suprimido"),
 ])
 
 
@@ -182,17 +187,25 @@ def _rango(n: int) -> str:
 
 
 def agregar_por_ageb(unido: gpd.GeoDataFrame, ageb: gpd.GeoDataFrame, fecha: str, sha_bronce: str, sha_poligonos: str) -> pd.DataFrame:
-    """Un renglón por AGEB del municipio; conteo exacto solo si hay 3 o más establecimientos."""
+    """Un renglón por AGEB del municipio; conteo exacto solo si hay 3 o más establecimientos y la AGEB no es complementaria.
+
+    Contrato del agregado 1.1.0 (E3): además de ocultar 1 y 2, se suprimen AGEB complementarias (``oro.suprimir_celdas``) para que,
+    conociendo el total municipal de la captura, no se recupere por diferencia el conteo de una AGEB oculta. Las complementarias
+    publican su rango y no el conteo (``n_establecimientos`` y densidad vacíos)."""
     n = unido.dropna(subset=["cvegeo"]).groupby("cvegeo").size()
     base = pd.DataFrame(ageb.drop(columns="geometry")).copy()
     base["n_real"] = base["cvegeo"].map(n).fillna(0).astype(int)
     base["rango"] = base["n_real"].map(_rango)
-    oculto = (base["n_real"] > 0) & (base["n_real"] < UMBRAL_CELDA)
+    positivas = base["n_real"] > 0
+    etiquetas = pd.Series("", index=base.index)
+    if positivas.any():
+        etiquetas[positivas] = suprimir_celdas(base.loc[positivas, "n_real"])
+    oculto = etiquetas != ""
     base["n_establecimientos"] = pd.array(base["n_real"].where(~oculto, None), dtype="Int64")
     base["establecimientos_por_km2"] = (base["n_real"] / base["area_km2"]).where(~oculto, None).astype(float).round(3)
     base["fecha_referencia"] = fecha
     base["sha256_bronce"], base["sha256_poligonos"] = sha_bronce, sha_poligonos
-    base["ejecucion"] = f"geo-{sha_bronce[:12]}-{sha_poligonos[:12]}-v1"
+    base["ejecucion"] = f"geo-{sha_bronce[:12]}-{sha_poligonos[:12]}-v2"
     return base[COLUMNAS_AGREGADO].sort_values("cvegeo").reset_index(drop=True)
 
 
@@ -226,7 +239,9 @@ def ejecutar(raiz: Path = RAIZ, plata: pd.DataFrame | None = None, fecha: str | 
     ficha = {
         "archivo": salida.name, "sha256_csv": sha256_bytes(csv.encode("utf-8")), "filas": int(len(agregado)), "fecha_referencia": fecha_ref,
         "establecimientos_en_plata": int(len(ref)), "establecimientos_con_ageb": int(len(ok)), "establecimientos_sin_ageb": sin_ageb,
-        "agebs_con_establecimientos": int((agregado["rango"] != "0").sum()), "agebs_con_conteo_oculto": int((agregado["rango"] == "1-2").sum()),
+        "agebs_con_establecimientos": int((agregado["rango"] != "0").sum()), "agebs_con_conteo_oculto": int(agregado["n_establecimientos"].isna().sum()),
+        "agebs_suprimidas_primarias_1_2": int((agregado["rango"] == "1-2").sum()), "agebs_suprimidas_complementarias": int(((agregado["rango"] != "1-2") & (agregado["rango"] != "0") & agregado["n_establecimientos"].isna()).sum()),
+        "version_contrato_agregado": VERSION_CONTRATO_AGREGADO,
         "concordancia_ageb_denue_poligono": round(concordancia, 4), "umbral_celda": UMBRAL_CELDA,
         "fuentes": {"denue": f"plata de DENUE, captura {fecha_ref} (data/bronce/denue/{fecha_ref}/)", "poligonos": RUTA_AGEB.name, "sha256_bronce": agregado["sha256_bronce"].iloc[0],
                     "sha256_poligonos": agregado["sha256_poligonos"].iloc[0]},

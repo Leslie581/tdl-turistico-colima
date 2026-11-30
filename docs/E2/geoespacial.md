@@ -23,6 +23,8 @@ GDAL no es necesario: los polígonos se leen con `pyshp` y se guardan como GeoJS
 - El agregado se regenera idéntico, byte a byte, desde el bronce (prueba `test_el_agregado_se_regenera_identico_desde_el_bronce`).
 - **Nota sobre la captura del 2026-11-22:** el agregado no se regeneró y el mapa mantiene el 2026-11-21 como fecha de referencia. La captura del 22 trae los mismos 134 establecimientos (mismos registros y campos, comprobado comparando cada registro) y difiere de la del 21 solo en el orden de los registros y, por tanto, en su SHA-256 (`d3ce38ae…` frente a `5f247698…`). Son equivalentes en contenido: regenerar no cambiaría los conteos, la supresión de celdas de 1–2 ni el mapa, solo la fecha y el hash de referencia.
 
+**Actualización E3 (2026-11-30).** El agregado pasó al contrato 1.1.0: además de ocultar las AGEB de 1 o 2, aplica supresión complementaria (`pipeline/oro.py`, `suprimir_celdas`) para que no se recupere por diferencia con el total; en estos datos no hizo falta ocultar AGEB adicionales y el contenido numérico no cambió (solo `ejecucion` pasó a `-v2` y la ficha trae `version_contrato_agregado`). La cifras de arriba describen el corte de E2. `pipeline.ejecutar` incluye ahora la etapa y avisa si el mapa queda viejo (`pipeline/frescura.py`).
+
 ## 4. Linaje (`python -m pipeline.linaje`)
 | Capa oro | Cadena verificada contra los archivos reales |
 |---|---|

@@ -29,6 +29,7 @@ from . import jerarquias as j
 from . import oro as o
 from .calidad.cuarentena import Cuarentena, ErrorPuertaCalidad, csv_bytes, escribir_atomico
 from .config import ATRIBUCION, CATEGORIAS_OBJETIVO, CENTRO_OBJETIVO, RAIZ, UMBRAL_CELDA, VERSION_CONTRATO, VERSION_CONTRATO_OFERTA, rutas
+from .frescura import frescura_agregado
 from .plata_datatur import procesar_base70
 from .plata_denue import listar_capturas, procesar_capturas
 
@@ -121,6 +122,7 @@ def ejecutar(raiz: Path = RAIZ, ahora: "str | None" = None, geoespacial: str = "
     cuar_paths = cuar.escribir(r["cuarentena"], corrida)
     res = cuar.resumen()
     geo_res = etapa_geoespacial(raiz, plata_e, geoespacial, fecha_geo)
+    geo_res["frescura"] = frescura_agregado(raiz)       # aviso si el mapa por AGEB quedó viejo (pipeline/frescura.py)
     m_filas = int(((plata_d["centro"] == CENTRO_OBJETIVO) & plata_d["categoria"].isin(CATEGORIAS_OBJETIVO)).sum())
     reduccion = {   # reducción de datos (rúbrica de E1): agregación categoría x mes -> mes, y selección de Manzanillo dentro de todo Base70
         "filas_plata_datatur": int(len(plata_d)), "filas_manzanillo_2_a_5_estrellas": m_filas, "filas_oro_mensual": int(len(oro_m)),
@@ -151,6 +153,8 @@ def main(argv=None) -> int:
     if res["estado"] != "ok":
         return 2
     geo = res["geoespacial"]
+    if (geo.get("frescura") or {}).get("vigente") is False:
+        print(f"AVISO: {geo['frescura']['mensaje']}", file=sys.stderr)
     if geo["estado"] == "omitida":
         print(f"AVISO: etapa geoespacial omitida: {geo['motivo']}", file=sys.stderr)
     elif geo["estado"] in ("error", "no_disponible"):
