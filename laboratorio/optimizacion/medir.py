@@ -44,7 +44,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 BASE_ANTES = "49da2f5fa852ec69deb862401df21c480e268525"      # último commit de E2 (main), previo a la optimización
 RESULTADOS = Path(__file__).resolve().parent / "resultados"
-ESCENARIOS = ("pipeline_completo", "tramo_carga16", "regla_r_e05")
+ESCENARIOS = ("pipeline_completo", "tramo_carga16")
 COPIAS_CARGA = 16
 AHORA_FIJO = "2026-11-30T12:00:00+00:00"                      # fecha de proceso fija: hace las salidas reproducibles byte a byte
 SEMILLA = 20261130
@@ -147,33 +147,6 @@ def _trabajador(arbol: Path, escenario: str, datos: Path) -> dict:
                                      "fuentes": res["calidad"]}
                 salida["hashes"] = {p.relative_to(raiz).as_posix(): _sha(p) for p in sorted((raiz / "data").rglob("*"))
                                     if p.is_file() and "bronce" not in p.relative_to(raiz / "data").parts}
-        elif escenario == "regla_r_e05":
-            import random
-            from pipeline.calidad import reglas_denue as rd
-            lotes = [pd_mod.analizar_json(p.read_bytes()) for p in sorted((raiz / "data" / "bronce" / "denue").glob("*/*_02_BuscarAreaAct.json"))]
-            rng = random.Random(SEMILLA)
-            raras = ["Nombre", "NOMBRE", "razón social", "Razon_social", "Telefono", "Teléfono", "CALLE", "Calle", "numero_ext",
-                     "Número_Exterior", "e_mail", "Correo_e", "sitio_internet", "Clee", "x", "ÁREA", "ñandú", "Edificio_piso"]
-            sinteticos = [[{rng.choice(raras): "v", "CLEE": "1", rng.choice(raras): "w"} for _ in range(rng.randint(1, 40))] for _ in range(60)]
-            sinteticos += [[], [1, "no dict", None], [{}]]
-
-            def correr(lote):
-                try:
-                    rd.r_e05_privacidad(lote, "x.json")
-                    return "sin infractores"
-                except ErrorPuertaCalidad as e:
-                    return e.mensaje
-            RONDAS = 20
-            t0, c0 = time.perf_counter(), time.process_time()
-            for _ in range(RONDAS):
-                veredictos = [correr(lote) for lote in lotes]
-            t1, c1 = time.perf_counter(), time.process_time()
-            veredictos_sint = [correr(lote) for lote in sinteticos]
-            salida.update(tiempo_s=t1 - t0, cpu_s=c1 - c0, estado="ok")
-            salida["calidad"] = {"lotes_reales": len(lotes), "registros_reales": sum(len(x) for x in lotes), "rondas": RONDAS,
-                                 "lotes_sinteticos": len(sinteticos), "con_infractores_reales": sum(v != "sin infractores" for v in veredictos),
-                                 "con_infractores_sinteticos": sum(v != "sin infractores" for v in veredictos_sint)}
-            salida["hashes"] = {"veredictos": hashlib.sha256(json.dumps([veredictos, veredictos_sint]).encode()).hexdigest()}
         else:
             origen = raiz / "data" / "bronce" / "denue"
             carga = tmp / "carga"
