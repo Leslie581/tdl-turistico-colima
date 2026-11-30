@@ -20,6 +20,6 @@ Esta compatibilidad es la lectura del equipo de los términos publicados, **no u
 
 ## Lo que la licencia no cubre
 - Marcas, logotipos o endoso de SECTUR, INEGI o de la institución educativa.
-- El **código** del repositorio: no tiene licencia declarada todavía (decisión pendiente del equipo). Mientras no se defina, no se concede permiso de uso del código.
+- El **código** del repositorio: se publica con licencia MIT ([`LICENSE`](LICENSE)), decisión de A del 2026-11-30; la autora y autor de la licencia son los integrantes, y B aún no la ha revisado.
 
 Ficha técnica del conjunto: [`docs/E3/datasheet.md`](docs/E3/datasheet.md).

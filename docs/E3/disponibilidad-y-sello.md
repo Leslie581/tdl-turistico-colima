@@ -31,3 +31,30 @@ Corte: 2026-11-30. Datos: [`calidad/bitacora_capturas.jsonl`](../../calidad/bita
 - El criterio **«Disponibilidad medida de la captura ≥ 95 % en 14 días»** figura en la solicitud del Sello como **NO CUMPLE** al 30-nov-2026 (50 % en los 14 días, con evidencia). La solicitud entrega la evidencia de los otros cinco criterios y declara este como abierto con la fecha mínima condicionada. No se solicita aprobación del Sello sobre este criterio.
 - Para que la medición futura sea honesta, la verificación diaria incluye la conciliación con Actions y una alerta automática ante fallos (`captura-diaria.yml`, trabajo `alerta`).
 - Pendiente de validar en GitHub: que el flujo corregido pase «Pruebas sin red», que el paso de Actions con `actions: read` funcione, y que la alerta abra la incidencia.
+
+## 5. Investigación adicional (2026-11-30)
+**Definición literal.** El PDF (tabla del Sello) solo dice «Disponibilidad medida de la captura — 95 % en los últimos 14 días». No define fórmula, unidad ni qué cuenta como ejecución. El PDF de E0 pone «disponibilidad de la captura de al menos 95 %» como **ejemplo** de objetivo; el de E1 pide «tasa de éxito por ejecución, MTBF, MTTR y disponibilidad», con la fórmula `A = MTBF/(MTBF+MTTR)` en la teoría de la unidad 3. El Kit de arranque **no está en el repositorio** y no se pudo revisar; lo que el equipo conserva de él es lo que se cita en `calidad/objetivos.md`. Nuestro SQA y O1 (por ejecución, ventana de 7 días) los fijó el equipo en E0 y E1.
+
+**¿Por ejecución, por tiempo o por días?** El texto permite las tres lecturas; ninguna la prohíbe. Se calcularon las tres sobre los últimos 14 días y **ninguna alcanza 95 %**:
+
+| Lectura | Resultado |
+|---|---|
+| Por ejecución (tasa de éxito, O1) | 7 de 14 = 50 % |
+| Por días con captura exitosa | 7 de 14 días locales = 50 % |
+| Por tiempo operativo (`A` por tiempo observado) | El incidente dura desde el 24-nov 00:48 UTC; incluso si se repara hoy, más de 7 de los 14 días estuvo caído: a lo sumo ≈ 57 % |
+El resultado no depende de la lectura, porque el incidente ocupa por sí solo la mitad de la ventana.
+
+**Recuperar fechas perdidas con históricos oficiales.** No sirve para este criterio. La API de DENUE devuelve el estado **actual** del directorio, así que una consulta hoy no es la captura del 23-nov. INEGI publica ediciones del DENUE (la documentación menciona quince desde 2010) y una descarga masiva, pero son cortes del directorio, no capturas diarias: podrían enriquecer el análisis como fuente nueva, no convertirse en ejecuciones de los días perdidos. Contarlas sería inventar capturas, y el equipo decidió no añadir fuentes en E3. No se verificó el contenido de esos archivos.
+
+**Frecuencia y reintentos.** Se evaluó con el límite documentado en [`denue.md`](../fuentes/denue.md): 2–3 solicitudes por ejecución con pausa ≥ 1.5 s, sin cuota publicada.
+- *Reintentos dentro de la ejecución:* no se implementan. Cada intento fallido escribe su propia línea de `fallo`, así que empeorarían la tasa; y la falla de noviembre era determinista (colección de pruebas), no transitoria.
+- *Segunda captura diaria de respaldo (implementada, hacia adelante):* nuevo horario 19:17 UTC (13:17 local) en `captura-diaria.yml`. Si la de la mañana falla, la de respaldo recupera el día; si ya existe, el extractor la omite sin consultar la API (`omitida_duplicada`, que O1 no cuenta). Sube la cobertura de días (RF-01), no cambia la definición ni los resultados pasados, y añade como máximo 3 solicitudes diarias. **No eleva la tasa histórica** y, por la regla de duplicados, no sirve para inflarla.
+- *Alertas:* ya implementadas (trabajo `alerta`).
+
+**Pruebas intensivas locales.** Para el criterio no aportan evidencia: la disponibilidad se mide sobre ejecuciones reales en GitHub, no en local. Sí se midió la estabilidad de lo que bloqueó la captura: 15 repeticiones seguidas de las pruebas del flujo de captura, la conciliación y la fiabilidad (118 pruebas cada una): **0 fallos en 15**, y el entorno limpio con solo `requirements.txt` recolecta sin errores. Demuestra que la causa de noviembre no reaparece en local; no sustituye la validación en GitHub.
+
+**Histórico y posterior a la reparación (separados).**
+- *Disponibilidad histórica:* 65.22 % acumulada (15 de 23); 50 % en los últimos 14 días; O1 NO CUMPLE. No se modifica.
+- *Fiabilidad posterior a la reparación:* **sin datos todavía**; la corrección no se ha validado en GitHub. Solo existirá cuando haya ejecuciones programadas posteriores a la integración. Antes de ese momento no se afirma recuperación.
+
+**Conclusión.** No existe una alternativa válida que alcance 95 % hoy sin cambiar la metodología a posteriori, eliminar evidencia o inventar capturas, y no se implementó ninguna de esas. El criterio queda NO CUMPLE en la solicitud del Sello (apartado 4).

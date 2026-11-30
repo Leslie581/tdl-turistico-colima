@@ -6,6 +6,8 @@ name: captura-diaria-denue
 on:
   schedule:
     - cron: "17 13 * * *"   # diario 07:17 hora de Ciudad de México (UTC-6 fijo, sin horario de verano)
+    - cron: "17 19 * * *"   # respaldo (desde E3): 13:17 hora local. Si la captura de la mañana falló, esta la recupera el mismo día;
+                            # si ya existe, el extractor la omite (omitida_duplicada, que O1 no cuenta) sin consultar la API
   workflow_dispatch:
     inputs:
       forzar:
