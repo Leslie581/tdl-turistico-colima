@@ -12,7 +12,7 @@ Rúbrica E3 del PDF del profesor («Mapa multivariado y sello»; puntos en el PD
 | Calidad | Modelos de proceso (25) | MoProSoft, CMMI y comparativa | `docs/E3/modelos-proceso.md` | CUMPLE (fuentes de pago no consultadas) |
 | Calidad | Retrospectiva PSP (30) | Exactitud de estimaciones, defectos por fase, revisiones, E0→E3 | `docs/E3/retrospectiva-psp.md` | CUMPLE con limitaciones (exactitud de estimaciones no calculable) |
 | Calidad | Tendencias (10) | Una página aplicada al observatorio | `docs/E3/tendencias.md` | CUMPLE |
-| Ing. de Datos | Optimización medida (50) | Antes y después en tiempo, errores y calidad | `docs/E3/optimizacion.md` | CUMPLE: medición real; mejora 2.2 % en el pipeline completo y 92.8 % en la regla aislada |
+| Ing. de Datos | Optimización medida (50) | Antes y después en tiempo, errores y calidad | `docs/E3/optimizacion.md` | CUMPLE la medición real; **mejora no demostrada** (segunda optimización sin integrar, CI fallido) |
 | Ing. de Datos | Dataset publicado (40) | Licencia abierta y datasheet | `docs/E3/datasheet.md`, `LICENCIA-DATOS.md`, `LICENSE` | CUMPLE |
 | Las tres | Relatoría de etapa (10) | `docs/relatoria-E3.md` (≤ 2 páginas) | [`relatoria-E3.md`](../relatoria-E3.md) | CUMPLE; conformidad de A y B pendiente |
 | Transversal | Ficha de entrega | `docs/E3/ENTREGA.md` | [`ENTREGA.md`](ENTREGA.md) | CUMPLE |
