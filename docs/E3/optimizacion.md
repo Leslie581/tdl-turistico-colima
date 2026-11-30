@@ -69,3 +69,25 @@ Un perfil (`cProfile`) de `procesar_capturas` con 15 capturas (0.63 s) muestra q
 ## 7. Recomendaciones pendientes
 - Optimizar donde sí está el tiempo: `reglas_denue.r_e05_privacidad` recorre ~46,000 claves repitiendo `_normalizar_clave`; normalizar solo las claves distintas de cada captura (o `functools.lru_cache`) evitaría la mayor parte de ese costo (~0.07 s de 0.63 s). No se aplicó para no tocar las reglas de privacidad en paralelo con otro trabajo; el hash de salida lo verificaría.
 - Si el volumen de capturas alcanzara el orden de 140 por corrida, repetir el 3×2 con el nuevo analizador y paralelizar entonces.
+
+## 8. Segunda optimización: `r_e05_privacidad` (clave normalizada una vez)
+**Qué y por qué.** La recomendación de §7 se aplicó: `pipeline/calidad/reglas_denue.py::r_e05_privacidad` llamaba a `_normalizar_clave` por **cada aparición de cada clave** (unas 46,000 veces con las 15 capturas, aunque las claves distintas son unas decenas). Ahora reúne las claves distintas de la captura (`set().union`) y normaliza cada una una sola vez; la normalización es una función pura de la clave, así que el veredicto no cambia. No cambia ningún contrato ni dependencia.
+
+**Otros puntos calientes.** Tras el cambio, el perfil de `procesar_capturas` queda dominado por `reglas_denue.aplicar` (~0.2 s de ~0.7 s) y por las operaciones de texto de pandas. No se tocaron: mejorarlos exige reescribir reglas de calidad por registro y el beneficio no es tan claro ni tan libre de riesgo como el de `r_e05`.
+
+**Equivalencia comprobada.**
+- Prueba contra la implementación anterior copiada literalmente, con 300 lotes aleatorios (claves con tildes, mayúsculas, espacios, vacías, valores que no son diccionarios), con y sin infractores: mismo veredicto y mismo mensaje (`tests/test_optimizacion_e3.py`).
+- Sobre las 15 capturas reales (2,010 registros): sin infractores antes y después. Sobre 63 lotes sintéticos con claves raras: el SHA-256 de la lista de veredictos es el mismo antes y después (60 lotes con infractores).
+- Pipeline completo y tramo de 16 copias: el SHA-256 de cada archivo de `data/plata`, `data/oro` y `data/cuarentena` es idéntico antes y después en las 15 repeticiones; mismas cifras de calidad.
+
+**Medición** (mismo protocolo: `python -m laboratorio.optimizacion.medir --base 1b5ff13 --repeticiones 15 --salida laboratorio/optimizacion/resultados/segunda_optimizacion`; antes = `1b5ff13`, después = `7bfe837`; proceso nuevo por medición, orden alternado, 15 repeticiones, mismo equipo personal de §3 y sin controlar OneDrive; 0 errores en 90 mediciones). Cifras de [`resultados/segunda_optimizacion/resumen.json`](../../laboratorio/optimizacion/resultados/segunda_optimizacion/resumen.json).
+
+| Escenario | Mediana antes → después (s) | p90 antes → después | Rango antes → después | Mejora de la mediana | dz | p (permutación) | Pares a favor |
+|---|---|---|---|---|---|---|---|
+| Regla aislada (20 rondas sobre 15 capturas) | 0.354 → 0.026 | 0.384 → 0.032 | 0.341–0.391 → 0.025–0.056 | 92.8 % | 22.1 | 0.0001 | 15 de 15 |
+| Pipeline completo (15 capturas) | 1.270 → 1.243 | 1.426 → 1.306 | 1.248–1.555 → 1.220–1.531 | 2.2 % | 0.69 | 0.0037 | 12 de 15 |
+| Tramo bronce a plata, 16 copias | 4.747 → 4.510 | 4.878 → 4.701 | 4.419–5.378 → 4.138–5.144 | 5.0 % | 0.65 | 0.0176 | 13 de 15 |
+
+Lectura: la regla aislada mejora de forma enorme y clara (unos 22 ms menos por captura), pero en el pipeline completo el efecto es **pequeño en términos absolutos** (≈ 28 ms, 2.2 %) porque la regla pesaba una fracción pequeña del total. Es distinguible del ruido en esta tanda (p = 0.004; IC95 % de la diferencia de medianas 0.019 a 0.040 s) y en la carga de 16 copias es de 5.0 % (p = 0.018). Las medianas absolutas de esta tanda no son comparables con las de §4 (otra sesión, otra base de código, otra carga del equipo); solo se comparan antes y después dentro de la tanda.
+
+**Defectos hallados.** Ninguno en el código. Una rama se creó primero sobre una referencia local desactualizada de `feature/e3-integracion` (sin P4); se detectó antes de medir y se rehízo sobre `1b5ff13`.
