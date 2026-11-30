@@ -31,3 +31,6 @@ Conclusión: la supresión protege el **producto vigente** (oro y tablero). La i
 3. **No** reescribir el historial (A) ni modificar el bronce ya publicado (B): rompen hashes, linaje y el CI, y no retiran lo que es público en el INEGI.
 
 Las decisiones A, B y D no se aplicaron. Quien decida debe registrar la fecha y las personas (no consta ninguna decisión sobre este punto en esta fecha).
+
+## Decisión del 2026-11-30 (A)
+A decidió **conservar las coordenadas y demás campos del bronce** necesarios para el análisis geoespacial (opción de aceptar el riesgo residual) y **no** dejar de guardar latitud, longitud ni manzana en las capturas nuevas. Riesgo residual aceptado y vigente: el bronce y el historial de Git publican, por establecimiento, CLEE y coordenadas (campos públicos del DENUE del INEGI) y los conteos exactos de celdas pequeñas son deducibles de ellos; la supresión rige solo para los productos vigentes (oro y tablero). **Sin revisión de B.** Se reevaluaría si cambian los términos del INEGI, si se detecta un caso de reidentificación o si B lo objeta en su revisión.
