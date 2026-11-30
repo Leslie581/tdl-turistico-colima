@@ -148,31 +148,46 @@
         },
         "E3": {
           "con_minutos_de_correccion": 0,
-          "defectos": 1,
+          "defectos": 7,
           "eliminados_en_la_misma_fase": 0,
-          "eliminados_en_pruebas": 0,
-          "eliminados_en_revision": 1,
+          "eliminados_en_pruebas": 2,
+          "eliminados_en_revision": 2,
           "eliminados_por_fase": {
-            "revision": 1
+            "codigo": 3,
+            "pruebas": 2,
+            "revision": 2
           },
           "fecha_max": "2026-11-30",
           "fecha_min": "2026-11-30",
           "inyectados_por_fase": {
-            "pruebas": 1
+            "codigo": 1,
+            "diseno": 2,
+            "documentacion": 2,
+            "pruebas": 2
           },
           "minutos_de_correccion": 0,
           "numeros": [
-            37
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
           ],
           "por_tipo": {
-            "verificacion": 1
+            "datos": 1,
+            "documentacion": 2,
+            "entorno": 1,
+            "sistema": 1,
+            "verificacion": 2
           },
-          "proporcion_revision_vs_pruebas": 1.0,
-          "sin_minutos_de_correccion": 1
+          "proporcion_revision_vs_pruebas": 0.5,
+          "sin_minutos_de_correccion": 7
         }
       },
-      "proporcion_revision_vs_pruebas_total": 0.5714,
-      "total": 37
+      "proporcion_revision_vs_pruebas_total": 0.5526,
+      "total": 43
     },
     "densidad_defectos_por_hora": {
       "E0": {
@@ -254,10 +269,10 @@
         "E3": {
           "fecha_max": "2026-11-30",
           "fecha_min": "2026-11-30",
-          "filas": 1,
+          "filas": 7,
           "filas_estimadas_retrospectivas": 0,
           "filas_medidas": 0,
-          "filas_pendientes": 1,
+          "filas_pendientes": 7,
           "minutos_estimados_retrospectivos": 0,
           "minutos_medidos": 0,
           "minutos_por_fase": {}
