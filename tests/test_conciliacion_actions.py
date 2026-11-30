@@ -53,7 +53,7 @@ def test_disponibilidad_conciliada_baja_la_tasa():
     assert d["ejecuciones"] == 12 and d["exitosas"] == 10 and d["tasa_exito"] == round(10 / 12, 4) and d["objetivo_cumplido"] is False
 
 
-def test_instantanea_real_siete_fallos_del_24_al_29_de_noviembre():
+def test_instantanea_real_siete_fallos_del_23_al_29_de_noviembre():
     bit = [json.loads(x) for x in (RAIZ / "calidad" / "bitacora_capturas.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
     runs = c.cargar_actions()
     d = c.disponibilidad_conciliada(bit, runs)
@@ -62,6 +62,7 @@ def test_instantanea_real_siete_fallos_del_24_al_29_de_noviembre():
     fallos = [r for r in runs if r["run_number"] in range(21, 28)]
     assert {r["conclusion"] for r in fallos} == {"failure"} and {r["head_sha"][:7] for r in fallos} == {"49da2f5"}
     assert min(r["run_started_at"] for r in fallos).startswith("2026-11-24") and max(r["run_started_at"] for r in fallos).startswith("2026-11-29")
+    assert [x["fecha_local"] for x in c.conciliar(bit, runs)[0] if x.get("origen") == c.ORIGEN] == [f"2026-11-{d}" for d in range(23, 30)]   # siete días locales consecutivos
     assert sin["exitosas_sin_registro"] == [] and len(runs) == 24
     assert (d["ejecuciones"], d["exitosas"]) == (23, 15) and d["tasa_exito"] == 0.6522 and d["objetivo_cumplido"] is False
     assert d["ventanas_7_dias"]["peor_ventana"]["tasa"] < 0.95
@@ -84,7 +85,7 @@ def test_ventanas_coinciden_con_las_de_medicion_iso_sobre_la_bitacora_sola():
 
 
 def test_la_captura_diaria_no_se_bloquea_sin_las_librerias_geoespaciales():
-    """Regresión del incidente del 24 al 29-nov-2026: sin geopandas (el flujo solo instala requirements.txt) la colección debe OMITIR, no fallar."""
+    """Regresión del incidente del 23 al 29-nov-2026: sin geopandas (el flujo solo instala requirements.txt) la colección debe OMITIR, no fallar."""
     codigo = ("import sys; sys.modules['geopandas'] = None; import pytest; "
               "sys.exit(pytest.main(['-q', '-p', 'no:cacheprovider', 'tests/test_geoespacial.py', 'tests/test_medicion_iso.py']))")
     env = {k: x for k, x in os.environ.items() if k != "TDL_EXIGIR_PRONOSTICOS"}
@@ -93,3 +94,23 @@ def test_la_captura_diaria_no_se_bloquea_sin_las_librerias_geoespaciales():
     assert r.returncode in (0, 5) and "error" not in r.stdout.lower() and "skipped" in r.stdout, r.stdout[-800:]
     r = subprocess.run([sys.executable, "-c", codigo], cwd=RAIZ, env={**env, "TDL_EXIGIR_PRONOSTICOS": "1"}, capture_output=True, text=True, encoding="utf-8")
     assert r.returncode != 0                                          # con la exigencia del CI, la falta SÍ es un error
+
+
+def test_cli_concilia_cuando_la_ejecucion_falla_antes_de_escribir_la_bitacora(tmp_path, capsys):
+    """Extremo a extremo: la bitácora no tiene la línea de la ejecución fallida (falló en «Pruebas sin red»); el verificador la cuenta igual."""
+    bit = tmp_path / "bitacora.jsonl"
+    bit.write_text("\n".join(json.dumps(_b(i, dia=i)) for i in range(1, 11)) + "\n", encoding="utf-8")
+    act = tmp_path / "actions.json"
+    act.write_text(json.dumps({"workflow_runs": [_r(i, i, "success", i) for i in range(1, 11)] + [_r(99, 11, "failure", 11)]}), encoding="utf-8")
+    assert v.main(["--solo", "disponibilidad", "--informativo", "--bitacora", str(bit), "--actions", str(act)]) == 0
+    r = json.loads(capsys.readouterr().out)["disponibilidad"]
+    assert (r["ejecuciones"], r["exitosas"], r["tasa_exito_solo_bitacora"], r["tasa_exito"]) == (11, 10, 1.0, round(10 / 11, 4))
+    assert r["conciliacion_con_actions"]["fallos_sin_registro_run_number"] == [11]
+
+
+def test_el_flujo_tiene_alerta_automatica_con_permiso_minimo():
+    import yaml
+    wf = yaml.safe_load((RAIZ / ".github" / "workflows" / "captura-diaria.yml").read_text(encoding="utf-8"))
+    a = wf["jobs"]["alerta"]
+    assert a["needs"] == "capturar" and a["permissions"] == {"issues": "write"} and "failure" not in str(wf["permissions"])
+    assert "needs.capturar.result != 'success'" in a["if"] and wf["permissions"] == {"contents": "read", "actions": "read"}

@@ -178,3 +178,26 @@ jobs:
             echo "::error::Captura, verificación obligatoria o ejecución técnica del verificador no satisfactorias; revise el resumen y el artefacto de evidencia."
             exit 1
           fi
+
+  # Alerta automática: si la ejecución falla (también antes de que la captura escriba la bitácora) se abre o se actualiza una incidencia.
+  # Es un trabajo aparte con su propio permiso de escritura en incidencias; el trabajo de captura sigue con permisos de solo lectura.
+  alerta:
+    needs: capturar
+    if: ${{ always() && needs.capturar.result != 'success' && needs.capturar.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Abrir o actualizar la incidencia de captura fallida
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          URL_EJECUCION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          titulo="Captura diaria fallida"
+          cuerpo="La ejecución ${GITHUB_RUN_NUMBER} del flujo captura-diaria-denue terminó con resultado ${{ needs.capturar.result }}: ${URL_EJECUCION}"
+          gh label create captura-fallida --color B60205 --description "Alerta automática de la captura diaria" 2>/dev/null || true
+          n=$(gh issue list --label captura-fallida --state open --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$cuerpo"
+          else gh issue create --title "$titulo" --label captura-fallida --body "$cuerpo"; fi

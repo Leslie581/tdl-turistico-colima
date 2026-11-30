@@ -1,4 +1,4 @@
-# Incidente de la captura diaria, 24 al 29 de noviembre de 2026
+# Incidente de la captura diaria, 23 al 29 de noviembre de 2026
 
 | | |
 |---|---|
@@ -7,19 +7,19 @@
 | **Elaboración** | A, con asistencia de Claude Code. Sin revisión independiente |
 
 ## 1. Qué pasó
-Las **siete** ejecuciones programadas del flujo `captura-diaria-denue` entre el 24 y el 29 de noviembre terminaron en `failure`. No se capturó DENUE en esos días y la bitácora no registró nada.
+Las **siete** ejecuciones programadas del flujo `captura-diaria-denue` del 23 al 29 de noviembre (hora local) terminaron en `failure`. No se capturó DENUE en esos días y la bitácora no registró nada.
 
-| N.º | ID de ejecución | Inicio (UTC) | Resultado | Commit |
-|---|---|---|---|---|
-| 21 | 45300204521 | 2026-11-24 00:48 | failure | `49da2f5` |
-| 22 | 45506040960 | 2026-11-24 22:59 | failure | `49da2f5` |
-| 23 | 45713566374 | 2026-11-25 22:28 | failure | `49da2f5` |
-| 24 | 45904030790 | 2026-11-26 22:19 | failure | `49da2f5` |
-| 25 | 46073535171 | 2026-11-27 21:56 | failure | `49da2f5` |
-| 26 | 46188800115 | 2026-11-28 20:54 | failure | `49da2f5` |
-| 27 | 46311235873 | 2026-11-29 21:16 | failure | `49da2f5` |
+| N.º | ID de ejecución | Inicio (UTC) | Día local (UTC−6) | Resultado | Commit |
+|---|---|---|---|---|---|
+| 21 | 45300204521 | 2026-11-24 00:48 | 23-nov | failure | `49da2f5` |
+| 22 | 45506040960 | 2026-11-24 22:59 | 24-nov | failure | `49da2f5` |
+| 23 | 45713566374 | 2026-11-25 22:28 | 25-nov | failure | `49da2f5` |
+| 24 | 45904030790 | 2026-11-26 22:19 | 26-nov | failure | `49da2f5` |
+| 25 | 46073535171 | 2026-11-27 21:56 | 27-nov | failure | `49da2f5` |
+| 26 | 46188800115 | 2026-11-28 20:54 | 28-nov | failure | `49da2f5` |
+| 27 | 46311235873 | 2026-11-29 21:16 | 29-nov | failure | `49da2f5` |
 
-Fuente: [`calidad/ejecuciones_actions.json`](../../calidad/ejecuciones_actions.json), instantánea de metadatos de la API pública de Actions (consultada el 2026-11-30). La ejecución n.º 20 (22-nov, `8265e35`) fue la última exitosa. Las n.º 21 y 22 caen ambas el 24-nov UTC (23-nov y 24-nov en hora local): no es un duplicado, el programador de GitHub retrasó una de ellas. De las siete, se consultó el detalle de los pasos de la n.º 21 y de la n.º 27 en la API de trabajos: en ambas falló el paso 5 «Pruebas sin red» y, como consecuencia, el paso final «Fallar si la captura…». Las otras cinco comparten commit y flujo, pero **no se consultó su detalle paso a paso**.
+Fuente: [`calidad/ejecuciones_actions.json`](../../calidad/ejecuciones_actions.json), instantánea de metadatos de la API pública de Actions (consultada el 2026-11-30). La ejecución n.º 20 (22-nov, `8265e35`) fue la última exitosa. La n.º 21 figura el 24-nov en UTC porque empezó a las 00:48, pero en hora local (UTC−6) es el 23-nov: son **siete días locales consecutivos, del 23 al 29**, uno por ejecución, como muestra la vista de Actions. De las siete, se consultó el detalle de los pasos de la n.º 21 y de la n.º 27 en la API de trabajos: en ambas falló el paso 5 «Pruebas sin red» y, como consecuencia, el paso final «Fallar si la captura…». Las otras cinco comparten commit y flujo, pero **no se consultó su detalle paso a paso**.
 
 ## 2. Causa raíz
 **Confirmada por reproducción, no por los registros de Actions** (la API de registros exige autenticación y no se consultó). Se reprodujo el entorno del flujo: copia limpia de `main` (`49da2f5`), entorno virtual nuevo con **solo `requirements.txt`** (lo único que instala `captura-diaria.yml`) y `python -m pytest -q -rs`:
@@ -36,7 +36,7 @@ Interrupted: 2 errors during collection
 - **Origen:** la etapa geoespacial y la medición ISO de E2. El propio `ci.yml` lo advertía («la captura diaria NO instala las dependencias opcionales del laboratorio»): las pruebas nuevas no siguieron el patrón de omisión que ya usan las demás pruebas del laboratorio.
 
 ## 3. Impacto
-- **Siete capturas diarias de DENUE no se hicieron** (24 a 29-nov). No son recuperables: DENUE se consulta al momento. El efecto sobre el análisis es probablemente pequeño (las capturas del 21 y el 22-nov traen los mismos 134 establecimientos), pero no se midió para esos días.
+- **Siete capturas diarias de DENUE no se hicieron** (23 a 29-nov, hora local). No son recuperables: DENUE se consulta al momento. El efecto sobre el análisis es probablemente pequeño (las capturas del 21 y el 22-nov traen los mismos 134 establecimientos), pero no se midió para esos días.
 - **La bitácora no refleja el incidente**: sin línea, la tasa de la bitácora sola sigue en 93.75 % (15 de 16) y la disponibilidad parecía intacta. Es una segunda falla: la medición dependía de que el extractor llegara a escribir.
 - Sin pérdida ni alteración de datos existentes; el bronce y el oro no se tocaron.
 - Agrava el incumplimiento ya declarado de O1 (sigue en NO CUMPLE).

@@ -47,8 +47,9 @@ def condiciones_equipo() -> dict:
     """Condiciones observables del equipo antes de correr (Windows). Lo que no se puede leer queda en None."""
     def ps(comando: str) -> str | None:
         try:
-            return subprocess.run(["powershell", "-NoProfile", "-Command", comando], capture_output=True, text=True,
-                                  timeout=30, check=True).stdout.strip()
+            # errors="replace": powercfg escribe en la página de códigos OEM; con UTF-8 forzado un acento rompía la lectura y stdout quedaba en None.
+            return (subprocess.run(["powershell", "-NoProfile", "-Command", comando], capture_output=True, text=True, encoding="utf-8",
+                                   errors="replace", timeout=30, check=True).stdout or "").strip()
         except (OSError, subprocess.SubprocessError):
             return None
     bateria = ps("(Get-CimInstance Win32_Battery | Select-Object -First 1).BatteryStatus")

@@ -202,13 +202,18 @@ def main(argv=None) -> int:
                         "un error técnico de ejecución sí (código 2)")
     p.add_argument("--actions", type=Path,
                    help="JSON de ejecuciones de GitHub Actions para conciliar la disponibilidad (por omisión, la instantánea calidad/ejecuciones_actions.json)")
+    p.add_argument("--bitacora", type=Path, help="bitácora a evaluar (por omisión, calidad/bitacora_capturas.jsonl)")
     args = p.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")  # JSON legible igual en Windows y Linux
     informe = {}
     for n in (args.solo or COMPROBACIONES):
         try:
-            informe[n] = COMPROBACIONES[n](args.actions) if n == "disponibilidad" and args.actions else COMPROBACIONES[n]()
+            if n == "disponibilidad" and (args.actions or args.bitacora):
+                from .conciliacion_actions import ACTIONS
+                informe[n] = disponibilidad(args.bitacora or BITACORA, actions=args.actions or ACTIONS)
+            else:
+                informe[n] = COMPROBACIONES[n]()
         except Exception as e:  # noqa: BLE001 - un error técnico nunca se oculta
             informe[n] = {"ok": None, "estado": "error", "error": f"{type(e).__name__}: {e}"}
     print(json.dumps(informe, ensure_ascii=False, indent=2))
