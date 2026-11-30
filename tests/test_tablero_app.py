@@ -117,7 +117,7 @@ def test_la_app_arranca_sin_errores_desde_otro_directorio_y_muestra_lo_pedido(tm
     at = _app().run()
     assert not at.exception and not at.error
     assert at.title[0].value == "Observatorio de Ocupación Hotelera de Colima — Manzanillo"
-    assert [t.label for t in at.tabs] == ["Resumen", "Pronóstico 2024", "Comparación de modelos", "Proyección 2025–2027", "Mapa de oferta", "Cómo leerlo", "Fuentes y datos"]
+    assert [t.label for t in at.tabs] == ["Resumen", "Pronóstico 2024", "Comparación de modelos", "Proyección 2025–2027", "Mapa de oferta", "Mapa multivariado", "Cómo leerlo", "Fuentes y datos"]
     assert dict((m.label.split(" (")[0], m.value) for m in at.metric) == {
         "Ocupación media 2016–2024": "45.9 %", "Ocupación media 2024": "54.7 %", "Mes más bajo": "1.5 %", "Meses de 2024 dentro del intervalo": "12 de 12",
         "Media del periodo seleccionado": "45.9 %", "Mínimo del periodo": "1.5 %", "Máximo del periodo": "66.3 %",
@@ -246,3 +246,38 @@ def test_la_pestana_del_mapa_aclara_que_es_oferta_y_no_ocupacion():
     at = _app().run()
     texto = " ".join(x.value for x in [*at.markdown, *at.info, *at.caption])
     assert "oferta registrada, no ocupación hotelera" in texto and "Marco Geoestadístico" in texto and "no incluye nombres ni coordenadas" in texto
+
+
+# ---------------------------------------------------------------- E3: mapa multivariado y calidad de la captura
+def test_el_mapa_multivariado_dibuja_171_puntos_y_los_19_centros_con_nombre():
+    mv = cg.cargar_multivariado()
+    spec, capas = _capas(gr.mapa_multivariado(mv["puntajes"], mv["centros"], False, "PC1", "PC2"))
+    puntos = [c for c in capas if c["mark"] == "point" and len(c["datos"]) == 171]
+    assert len(puntos) == 1 and set(puntos[0]["datos"]["grupo"]) == set(cg.GRUPOS_MULTIVARIADO)
+    assert capas[2]["enc"]["color"]["scale"]["domain"] == list(cg.GRUPOS_MULTIVARIADO)                      # leyenda en español y orden de E0
+    assert sum(len(c["datos"]) == 3 for c in capas if c["mark"] == "point") == 1                           # las 3 cruces con el promedio por tipo
+    spec, capas = _capas(gr.mapa_multivariado(mv["puntajes"], mv["centros"], True, "PC1", "PC2"))
+    assert [len(c["datos"]) for c in capas if c["mark"] == "point"] == [19] and [len(c["datos"]) for c in capas if c["mark"] == "text"] == [19]
+    assert {"Manzanillo", "Cancún"} <= set([c for c in capas if c["mark"] == "text"][0]["datos"]["centro"])
+
+
+def test_la_pestana_multivariada_explica_ejes_incertidumbre_y_limitaciones():
+    at = _app().run()
+    assert not at.exception and not at.error
+    texto = " ".join(x.value for x in [*at.markdown, *at.info, *at.warning, *at.caption])
+    assert "43 % + 25 % = 68 %" in texto and "Escala y estancia larga" in texto and "Rotación de llegadas y estabilidad estacional" in texto
+    assert "no hay evidencia suficiente" in texto and "no demuestra que no la haya" in texto and "no son independientes" in texto
+    assert "los datos no son normales (prueba de Mardia)" in texto and "sin esos años la conclusión no cambia (no significativa)" in texto
+    assert "StayMetrics" not in texto and "CLEE" not in texto
+    at.radio(key="vista_multivariado").set_value("Cada centro y año (171 puntos)").run()
+    assert not at.exception and not at.error
+
+
+def test_el_bloque_de_calidad_de_la_captura_muestra_la_disponibilidad_conciliada_y_el_objetivo_no_cumplido():
+    at = _app().run()
+    assert not at.exception and not at.error
+    texto = " ".join(x.value for x in [*at.markdown, *at.warning, *at.caption])
+    assert "Calidad de la captura" in texto and "65.22 % (15 de 23 ejecuciones)" in texto and "93.75 % (15 de 16 ejecuciones)" in texto
+    assert "50.00 % (7 de 14 ejecuciones)" in texto and "2026-11-16 a 2026-11-29" in texto
+    assert any("NO CUMPLIDO" in w.value and "95 %" in w.value for w in at.warning)
+    assert "no registra 7 ejecuciones" in texto and "no usa la hora actual" in texto

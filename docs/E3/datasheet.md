@@ -10,17 +10,17 @@ Conjunto: **capa oro del Observatorio de Ocupación Hotelera de Colima — Manza
 | Archivo | Contenido | Filas | Origen |
 |---|---|---|---|
 | `manzanillo_ocupacion_mensual.csv` | Ocupación (%), cuartos disponibles y ocupados, llegadas, estadía y más, mensual, hoteles de 2 a 5 estrellas | 108 (2016-01 a 2024-12) | DataTur (SECTUR) |
-| `manzanillo_oferta_hospedaje.csv` | Establecimientos de hospedaje por clase SCIAN y estrato de personal, municipio 06007 | 88 | DENUE (INEGI), capturas de nov-2026 |
+| `manzanillo_oferta_hospedaje.csv` | Establecimientos de hospedaje por clase SCIAN y estrato de personal, municipio 06007, 14 capturas (nov-2026). Las celdas con menos de 3 establecimientos se suprimen y se publica `rango_establecimientos` («1-2») | 308 (98 celdas suprimidas) | DENUE (INEGI) |
 | `manzanillo_oferta_ageb.csv` | Establecimientos por AGEB, con rangos para celdas pequeñas, área y densidad | 154 | DENUE + Marco Geoestadístico |
 | `manzanillo_ageb_poligonos.geojson` | Polígonos AGEB del municipio, EPSG:4326 | 154 | Marco Geoestadístico (INEGI) |
-| `dim_*.csv`, `diccionario_datos.csv` | Dimensiones de tiempo, geografía, ubicación y diccionario de columnas | 108, 1, 49, 45 | Derivados |
+| `dim_*.csv`, `diccionario_datos.csv` | Dimensiones de tiempo, geografía, ubicación y diccionario de columnas | 108, 1, 49, ver archivo | Derivados |
 Cada tabla tiene su ficha `.meta.json` con SHA-256, versión del contrato, corrida y fecha de proceso.
-- **No contiene** personas, nombres, razón social, teléfonos, correos, domicilios ni CLEE de establecimientos (se eliminan antes de escribir bronce; ver [`denue.md`](../fuentes/denue.md)); sí hay conteos por AGEB. Las celdas con pocos establecimientos están tratadas según RNF-PRI-03 (estado exacto en `cierre-auditoria.md` (rama de privacidad, aún sin integrar)).
+- **No contiene** personas, nombres, razón social, teléfonos, correos, domicilios ni CLEE de establecimientos (se eliminan antes de escribir bronce; ver [`denue.md`](../fuentes/denue.md)); sí hay conteos por AGEB. Las celdas con menos de 3 establecimientos de la oferta municipal y de la AGEB se publican como rango, con supresión complementaria en la oferta municipal (contrato de la oferta 1.1.0; estado y limitaciones en [`cierre-auditoria.md`](cierre-auditoria.md): el bronce y el historial de Git conservan los conteos exactos).
 - **Errores, ruido y faltantes:** DataTur trae ocupación calculada por SECTUR; la ocupación del oro es un cociente de sumas, no un promedio de porcentajes. Se verificaron faltantes y atípicos ([`faltantes_y_atipicos.md`](../E1/faltantes_y_atipicos.md)).
 - **Conjuntos de referencia:** `data/bronce/` y `data/plata/` (trazabilidad, no producto).
 
 ## 3. Proceso de recolección
-- **DataTur:** descarga manual con navegador de `Base70centros.csv` (datos.gob.mx); no se usa la API CKAN porque su `robots.txt` la prohíbe. La serie termina en 2024-12 y **no se actualiza**: el profesor autorizó conservarla y tratar los periodos posteriores como pronósticos.
+- **DataTur:** descarga manual con navegador de `Base70centros.csv` (datos.gob.mx); no se usa la API CKAN porque su `robots.txt` la prohíbe. La serie termina en 2024-12 y **no se actualiza**: el profesor autorizó conservarla y tratar los periodos posteriores como pronósticos (autorización verbal; la fecha no quedó registrada).
 - **DENUE:** API de INEGI con token gratuito, subsector SCIAN 721, una captura diaria programada (GitHub Actions), pausa ≥ 1.5 s y 2–3 solicitudes por ejecución. La captura del 24-nov al 29-nov falló por un defecto de pruebas y **no tiene datos** ([incidente](incidente-captura-2026-11.md)); la disponibilidad conciliada es 65.22 %.
 - **Marco Geoestadístico:** descarga única del INEGI (Censo 2020), filtrada al municipio 06007.
 
@@ -38,4 +38,4 @@ Repositorio público de GitHub (`Leslie581/tdl-turistico-colima`), `data/oro/`, 
 ## 7. Mantenimiento
 - **Responsables:** A y B (repositorio del proyecto). Contacto: por *issues* del repositorio.
 - **Actualización:** DENUE por captura programada, condicionada a que el flujo corregido se valide en GitHub; DataTur no se actualiza. Las versiones se identifican por la versión del contrato (hoy 1.0.0 u otra que registre la rama de privacidad) y por los SHA-256 de las fichas.
-- **Erratas y correcciones:** se registran como defectos en `calidad/`; las auditorías cruzadas y su cierre están en `cierre-auditoria.md` (rama de privacidad, aún sin integrar).
+- **Erratas y correcciones:** se registran como defectos en `calidad/`; las auditorías cruzadas y su cierre están en [`cierre-auditoria.md`](cierre-auditoria.md).

@@ -175,3 +175,36 @@ def grafica_proyeccion(oro: pd.DataFrame, proyeccion: pd.DataFrame) -> alt.Layer
     regla = alt.Chart(corte).mark_rule(color=GRIS, strokeDash=[2, 3]).encode(x="fecha:T")
     texto = alt.Chart(corte).mark_text(align="right", dx=-6, color=GRIS, fontSize=11, baseline="top").encode(x="fecha:T", y=alt.Y("y:Q"), text="etiqueta:N")
     return _estilo((banda + linea + obs + regla + texto).properties(height=ALTURA))
+
+
+COLORES_GRUPOS = {"Integralmente Planeados": "#0072B2", "Tradicionales": "#D55E00", "Otros": "#009E73"}
+FORMAS_GRUPOS = {"Integralmente Planeados": "circle", "Tradicionales": "square", "Otros": "triangle-up"}
+
+
+def mapa_multivariado(puntajes: pd.DataFrame, centros: pd.DataFrame, por_centro: bool, etiqueta_x: str, etiqueta_y: str) -> alt.LayerChart:
+    """Mapa de los centros de playa en PC1-PC2, coloreado por tipo de centro (E0). ``por_centro`` dibuja el promedio de cada centro con su nombre;
+    si no, los 171 puntos centro-año con el promedio de cada tipo. Los ejes no tienen unidades: solo importan las posiciones relativas."""
+    dominio = list(COLORES_GRUPOS)
+    escala = alt.Scale(domain=dominio, range=list(COLORES_GRUPOS.values()))
+    color = alt.Color("grupo:N", title="Tipo de centro", scale=escala, legend=alt.Legend(orient="bottom"))
+    forma = alt.Shape("grupo:N", scale=alt.Scale(domain=dominio, range=list(FORMAS_GRUPOS.values())), legend=None)
+    x = alt.X("PC1:Q", title=etiqueta_x, scale=alt.Scale(zero=False))
+    y = alt.Y("PC2:Q", title=etiqueta_y, scale=alt.Scale(zero=False))
+    ejes = alt.Chart(pd.DataFrame({"v": [0]}))
+    cero_x = ejes.mark_rule(color="#9ca3af", strokeDash=[4, 3]).encode(x="v:Q")
+    cero_y = ejes.mark_rule(color="#9ca3af", strokeDash=[4, 3]).encode(y="v:Q")
+    if por_centro:
+        base = alt.Chart(centros)
+        puntos = base.mark_point(filled=True, size=130, opacity=0.9).encode(
+            x=x, y=y, color=color, shape=forma, tooltip=[alt.Tooltip("centro:N", title="Centro"), alt.Tooltip("grupo:N", title="Tipo"),
+                                                         alt.Tooltip("PC1:Q", format=".2f"), alt.Tooltip("PC2:Q", format=".2f")])
+        nombres = base.mark_text(dx=9, dy=-8, align="left", fontSize=11, color=TINTA).encode(x=x, y=y, text="centro:N")
+        return alt.layer(cero_x, cero_y, puntos, nombres).properties(height=ALTURA + 40)
+    puntos = alt.Chart(puntajes).mark_point(filled=True, size=45, opacity=0.55).encode(
+        x=x, y=y, color=color, shape=forma, tooltip=[alt.Tooltip("centro:N", title="Centro"), alt.Tooltip("anio:O", title="Año"), alt.Tooltip("grupo:N", title="Tipo"),
+                                                     alt.Tooltip("PC1:Q", format=".2f"), alt.Tooltip("PC2:Q", format=".2f")])
+    medias = puntajes.groupby("grupo", as_index=False)[["PC1", "PC2"]].mean()
+    cruces = alt.Chart(medias).mark_point(shape="cross", size=380, strokeWidth=4, filled=False).encode(
+        x=x, y=y, color=alt.Color("grupo:N", scale=escala, legend=None),
+        tooltip=[alt.Tooltip("grupo:N", title="Promedio del tipo"), alt.Tooltip("PC1:Q", format=".2f"), alt.Tooltip("PC2:Q", format=".2f")])
+    return alt.layer(cero_x, cero_y, puntos, cruces).properties(height=ALTURA + 40)

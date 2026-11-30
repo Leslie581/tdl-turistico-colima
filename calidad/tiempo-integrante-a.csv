@@ -69,3 +69,9 @@ fecha,inicio,fin,interrupcion_min,fase,actividad,minutos_estimados
 2026-11-23,,,,documentacion,"[E2][ESTIMADO RETROSPECTIVO POR LESLIE] Correcciones finales de privacidad (RNF-PRI-03), ISO 25010 y 25012, ENTREGA y README (COR)",15
 2026-11-23,,,,revision,"[E2][ESTIMADO RETROSPECTIVO POR LESLIE] Auditoria cruzada de E2: informe realizado sobre el observatorio externo, valoracion del informe recibido y revision conjunta con B; incluye unos 45 min de revision conjunta (tiempo aproximado, no cronometrado) (XAU)",90
 2026-11-30,,,,pruebas,"[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Reparacion de la captura diaria: reproduccion del fallo, correccion, conciliacion de la disponibilidad con GitHub Actions y documentacion del incidente (P0)",
+2026-11-30,,,,diseno,"[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Privacidad RNF-PRI-03 en el pipeline (supresion complementaria), diccionario AGEB, etapa geoespacial en pipeline.ejecutar y cierre de auditoria (P1)",
+2026-11-30,,,,codigo,"[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Analisis multivariado: matriz, Mardia, PCA, MANOVA y mapa PC1-PC2 en el tablero (P2)",
+2026-11-30,,,,documentacion,"[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] MoProSoft, CMMI, comparativa normativa, retrospectiva PSP y tendencia (P3)",
+2026-11-30,,,,pruebas,"[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Optimizacion medida del pipeline antes y despues (P4)",
+2026-11-30,,,,documentacion,"[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Licencias (MIT y CC BY 4.0), datasheet y analisis de disponibilidad para el Sello (P5 y P6)",
+2026-11-30,,,,documentacion,"[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Relatoria E3, ficha ENTREGA, matriz de cumplimiento y verificacion integral (P7)",

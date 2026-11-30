@@ -96,12 +96,14 @@ def test_oferta_denue_es_agregada_sin_coordenadas_ni_clee(tmp_path):
     oferta = o.construir_oferta_hospedaje(plata)
     assert list(oferta.columns) == o.COLUMNAS_OFERTA
     assert not ({"clee", "id", "latitud", "longitud", "ageb", "manzana"} & set(oferta.columns))
-    assert oferta.establecimientos.sum() == 5 and set(oferta.estrato) == {"0 a 5 personas", "6 a 10 personas"}
-    assert oferta.loc[oferta.estrato == "6 a 10 personas", "personal_min_total"].item() == 12
+    assert set(oferta.estrato) == {"0 a 5 personas", "6 a 10 personas"}
+    # RNF-PRI-03 (oferta 1.1.0): la celda de 2 establecimientos (6 a 10 personas) no publica conteo ni personal; ver tests/test_privacidad_oferta.py
+    assert oferta.loc[oferta.estrato == "6 a 10 personas", "establecimientos"].isna().all()
 
 
 def test_el_diccionario_documenta_todas_las_columnas_de_oro():
     d = o.diccionario_df()
-    for dataset, columnas in (("manzanillo_ocupacion_mensual", o.COLUMNAS_ORO), ("manzanillo_oferta_hospedaje", o.COLUMNAS_OFERTA)):
+    for dataset, columnas in (("manzanillo_ocupacion_mensual", o.COLUMNAS_ORO), ("manzanillo_oferta_hospedaje", o.COLUMNAS_OFERTA),
+                              ("manzanillo_oferta_ageb", o.COLUMNAS_AGEB)):
         assert set(columnas) == set(d[d.dataset == dataset].columna), dataset
     assert (d.definicion.str.len() > 10).all() and not d.isna().any().any()

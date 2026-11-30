@@ -1,7 +1,10 @@
 """Mediciones de calidad de E2: ISO/IEC 25012 (datos de la capa oro) y la parte medible por código de ISO/IEC 25010 (producto).
 
-    python -m pipeline.medicion_iso 25012 [--corte 2026-11-22]     -> docs/E2/evidencia/iso25012.json
-    python -m pipeline.medicion_iso 25010 [--herramientas]         -> docs/E2/evidencia/iso25010.json
+    python -m pipeline.medicion_iso 25012 [--corte 2026-11-22]     -> docs/E3/evidencia/iso25012.json
+    python -m pipeline.medicion_iso 25010 [--herramientas]         -> docs/E3/evidencia/iso25010.json
+
+La evidencia de E2 (docs/E2/evidencia/, corte del 22-nov) NO se sobrescribe: describe ese corte y se conserva tal cual. Las mediciones
+nuevas se escriben en docs/E3/evidencia/ (o donde indique ``--salida``).
 
 Todo sale de archivos reales del repositorio (oro, bronce y fichas). Cada métrica trae su valor, su umbral y si lo cumple; los umbrales los
 fija esta evaluación (docs/E2/iso25012.md) y no son requisitos del PDF. ``--herramientas`` ejecuta ``ruff`` y ``pip-audit`` (esta última requiere red).
@@ -26,7 +29,8 @@ from .calidad import reglas_denue as rd
 from .config import CAJA_COLIMA, RAIZ
 from .linaje import verificar_linaje
 
-SALIDA = RAIZ / "docs" / "E2" / "evidencia"
+SALIDA_E2 = RAIZ / "docs" / "E2" / "evidencia"   # evidencia congelada del corte de E2: solo lectura
+SALIDA = RAIZ / "docs" / "E3" / "evidencia"
 CORTE_POR_OMISION = "2026-11-22"
 UMBRALES = {"completitud": 1.0, "completitud_captura_min": 0.98, "completitud_captura_max": 1.02, "exactitud_dif_max": 1e-5, "consistencia_violaciones": 0,
             "rezago_datatur_meses": 12, "rezago_denue_dias": 2, "trazabilidad": 1.0, "comprension": 1.0}
@@ -62,6 +66,7 @@ def medir_25012(raiz: Path = RAIZ, corte: str = CORTE_POR_OMISION) -> dict:
                                             "cuartos_ocupados_no_residentes", "pct_cuartos_no_residentes")}
     ofe, ag = _oro(raiz, "manzanillo_oferta_hospedaje.csv"), _oro(raiz, "manzanillo_oferta_ageb.csv")
     ficha_ag = json.loads((raiz / "data" / "oro" / "manzanillo_oferta_ageb.meta.json").read_text(encoding="utf-8"))
+    _ofe_sin_supresion = ofe.drop(columns=[c for c in ("establecimientos", "rango_establecimientos", "personal_min_total") if c in ofe.columns])
     caps = _capturas_bronce(raiz)
     esperados = pd.period_range("2016-01", "2024-12", freq="M").astype(str)
     out: dict = {"corte": corte, "conjuntos": {"DataTur": "data/oro/manzanillo_ocupacion_mensual.csv", "DENUE": ["data/oro/manzanillo_oferta_hospedaje.csv", "data/oro/manzanillo_oferta_ageb.csv"]}}
@@ -75,7 +80,8 @@ def medir_25012(raiz: Path = RAIZ, corte: str = CORTE_POR_OMISION) -> dict:
         "datatur_periodos_presentes": _m(f"{len(set(m['periodo']) & set(esperados))} de {len(esperados)}", "108 de 108", set(esperados) <= set(m["periodo"])),
         "denue_registros_frente_a_cuantificar": _m({"capturas": len(caps), "razon_min": round(min(razones), 4), "razon_max": round(max(razones), 4)},
                                                   "0.98 a 1.02 (regla R-E02)", all(0.98 <= r <= 1.02 for r in razones)),
-        "denue_oferta_celdas_no_nulas": _m(1 - int((ofe == "").sum().sum()) / ofe.size, UMBRALES["completitud"], int((ofe == "").sum().sum()) == 0),
+        "denue_oferta_celdas_no_nulas": _m(1 - int((_ofe_sin_supresion == "").sum().sum()) / _ofe_sin_supresion.size, UMBRALES["completitud"], int((_ofe_sin_supresion == "").sum().sum()) == 0,
+                                           "sin contar las columnas de la supresión RNF-PRI-03 (establecimientos, rango_establecimientos, personal_min_total), vacías por diseño en las celdas suprimidas"),
         "denue_ageb_vacios_no_intencionales": _m(int((ag == "").sum().sum()) - (2 * int(ocultas.sum()) + int((ag["tipo_ageb"] == "rural").sum())), 0,
                                                  int((ag == "").sum().sum()) == 2 * int(ocultas.sum()) + int((ag["tipo_ageb"] == "rural").sum()),
                                                  "los vacíos esperados son el conteo y la densidad de las celdas de 1-2 (privacidad) y la localidad de las AGEB rurales (no aplica)"),
@@ -154,13 +160,21 @@ def medir_25012(raiz: Path = RAIZ, corte: str = CORTE_POR_OMISION) -> dict:
     columnas = [c for nombre in ("manzanillo_ocupacion_mensual", "manzanillo_oferta_hospedaje", "manzanillo_oferta_ageb") for c in _oro(raiz, nombre + ".csv").columns]
     con_dato = [c for c in columnas if any(p in c.lower() for p in PERSONALES)]
     exactos = int((~ocultas & (ag["rango"] == "1-2")).sum())
-    n_ofe = pd.to_numeric(ofe["establecimientos"])
+    n_ofe = pd.to_numeric(ofe["establecimientos"])                    # vacío (NaN) en las celdas suprimidas (oferta 1.1.0)
+    rango_ofe = ofe["rango_establecimientos"] if "rango_establecimientos" in ofe.columns else pd.Series("", index=ofe.index)
+    suprimidas = rango_ofe != ""
+    personal_ofe = pd.to_numeric(ofe["personal_min_total"])
+    menores = int((n_ofe < 3).sum())                                   # conteo EXACTO publicado menor a 3
+    coherente = bool((n_ofe.isna() == suprimidas).all() and (personal_ofe.isna() == suprimidas).all())
     out["confidencialidad"] = {
         "columnas_de_datos_personales_o_de_establecimientos_individuales": _m(con_dato, [], not con_dato),
         "ageb_con_1_o_2_establecimientos_con_conteo_exacto": _m(exactos, 0, exactos == 0),
         "oferta_municipal_celdas_con_menos_de_3_establecimientos": _m(
-            {"celdas": int((n_ofe < 3).sum()), "con_1": int((n_ofe == 1).sum()), "con_2": int((n_ofe == 2).sum()), "total_de_celdas": int(len(n_ofe))}, 0, not (n_ofe < 3).any(),
-            "RNF-PRI-03 (docs/E1/requerimientos.md): ninguna celda publicada con menos de 3; el archivo publica el conteo exacto de esas celdas"),
+            {"celdas": menores, "con_1": int((n_ofe == 1).sum()), "con_2": int((n_ofe == 2).sum()), "total_de_celdas": int(len(n_ofe)),
+             "celdas_suprimidas": int(suprimidas.sum()), "suprimidas_con_rango_1_2": int((rango_ofe == "1-2").sum()),
+             "suprimidas_complementarias": int(suprimidas.sum() - (rango_ofe == "1-2").sum()), "nulos_coherentes_con_el_rango": coherente}, 0, menores == 0 and coherente,
+            "RNF-PRI-03 (docs/E1/requerimientos.md): ninguna celda publicada con menos de 3; las celdas suprimidas publican rango y no conteo ni personal (oferta 1.1.0, E3). "
+            "El bronce publicado conserva los conteos exactos (docs/etica-datos.md)"),
     }
     # --- Comprensibilidad
     dic = pd.read_csv(raiz / "data" / "oro" / "diccionario_datos.csv", dtype=str)
@@ -352,10 +366,13 @@ def main(argv=None) -> int:
     ap.add_argument("norma", choices=("25010", "25012"))
     ap.add_argument("--corte", default=CORTE_POR_OMISION)
     ap.add_argument("--herramientas", action="store_true")
+    ap.add_argument("--salida", type=Path, default=SALIDA, help="carpeta de la evidencia (por omisión docs/E3/evidencia; la de E2 no se sobrescribe)")
     a = ap.parse_args(argv)
+    if a.salida.resolve() == SALIDA_E2.resolve():
+        ap.error("docs/E2/evidencia describe el corte del 22-nov de E2 y no se recalcula; use otra carpeta")
     res = medir_25012(corte=a.corte) if a.norma == "25012" else medir_25010(herramientas=a.herramientas)
-    SALIDA.mkdir(parents=True, exist_ok=True)
-    (SALIDA / f"iso{a.norma}.json").write_bytes((json.dumps(res, ensure_ascii=False, indent=2, sort_keys=True, default=str) + "\n").encode("utf-8"))
+    a.salida.mkdir(parents=True, exist_ok=True)
+    (a.salida / f"iso{a.norma}.json").write_bytes((json.dumps(res, ensure_ascii=False, indent=2, sort_keys=True, default=str) + "\n").encode("utf-8"))
     print(json.dumps(res, ensure_ascii=False, indent=2, sort_keys=True, default=str))
     return 0
 

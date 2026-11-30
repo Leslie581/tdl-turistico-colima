@@ -6,6 +6,12 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 
 VERSION_CONTRATO = "1.0.0"  # versión del ESQUEMA del oro; la valida el laboratorio de pronósticos
+# Versión del producto «oferta municipal de hospedaje» (E3): 1.1.0 agrega la supresión RNF-PRI-03 (columna rango_establecimientos,
+# conteo y personal nulos en celdas suprimidas). Es independiente de VERSION_CONTRATO: el oro mensual no cambia de esquema.
+VERSION_CONTRATO_OFERTA = "1.1.0"
+VERSION_CONTRATO_AGREGADO = "1.1.0"   # agregado por AGEB (E3): agrega supresión complementaria; 1.0.0 era E2 (solo 1-2)
+UMBRAL_CELDA = 3                                                 # RNF-PRI-03: ninguna celda publicada con menos de 3 establecimientos
+RANGOS_CELDA = ((1, 2, "1-2"), (3, 5, "3-5"), (6, 10, "6-10"))   # etiquetas de rango; arriba de 10: «11 o más»
 
 # --- DATATUR / variable objetivo (contrato §1.1b y §4.1)
 CENTRO_OBJETIVO = "Manzanillo"

@@ -1,0 +1,514 @@
+{
+  "defecto_37_de_a": {
+    "descripcion": "[E3] tests/test_geoespacial.py (importa geopandas en el nivel superior) y tests/test_medicion_iso.py (la importa via pipeline.medicion_iso, pipeline.linaje y pipeline.geoespacial) se recolectaban sin comprobar que las dependencias del laboratorio estuvieran instaladas; la captura diaria solo instala requirements.txt, asi que su paso obligatorio Pruebas sin red fallaba en la coleccion (2 errores) y no llegaba a la captura: 7 ejecuciones programadas fallidas (n.os 21 a 27, 23 a 29-nov-2026, hora local) sin linea en la bitacora. Introducido por los PR de E2 que anadieron la etapa geoespacial (aa4bf67) y la medicion ISO; no lo detecto el CI porque instala todos los requirements; reproducido en un entorno limpio con solo requirements.txt; corregido en la rama feature/e3-captura-fiabilidad con omision condicional (TDL_EXIGIR_PRONOSTICOS=1 en el CI la convierte en error) y conciliacion de la disponibilidad con Actions.",
+    "fase_eliminado": "revision",
+    "fase_introducido": "pruebas",
+    "fecha": "2026-11-30",
+    "minutos_correccion": "",
+    "numero": "37",
+    "tipo": "verificacion"
+  },
+  "fuentes": [
+    "calidad/tiempo-integrante-a.csv",
+    "calidad/tiempo-mejoras-e1-integrante-a.csv",
+    "calidad/tiempo-integrante-b.csv",
+    "calidad/defectos-integrante-a.csv",
+    "calidad/defectos-integrante-b.csv"
+  ],
+  "integrante_a": {
+    "defectos": {
+      "por_etapa": {
+        "E0": {
+          "con_minutos_de_correccion": 11,
+          "defectos": 11,
+          "eliminados_en_la_misma_fase": 3,
+          "eliminados_en_pruebas": 7,
+          "eliminados_en_revision": 3,
+          "eliminados_por_fase": {
+            "codigo": 1,
+            "pruebas": 7,
+            "revision": 3
+          },
+          "fecha_max": "2026-11-09",
+          "fecha_min": "2026-11-08",
+          "inyectados_por_fase": {
+            "codigo": 9,
+            "pruebas": 2
+          },
+          "minutos_de_correccion": 235,
+          "numeros": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "por_tipo": {
+            "datos": 1,
+            "entorno": 2,
+            "funcion": 5,
+            "sistema": 2,
+            "verificacion": 1
+          },
+          "proporcion_revision_vs_pruebas": 0.3,
+          "sin_minutos_de_correccion": 0
+        },
+        "E1": {
+          "con_minutos_de_correccion": 17,
+          "defectos": 17,
+          "eliminados_en_la_misma_fase": 2,
+          "eliminados_en_pruebas": 5,
+          "eliminados_en_revision": 12,
+          "eliminados_por_fase": {
+            "pruebas": 5,
+            "revision": 12
+          },
+          "fecha_max": "2026-11-13",
+          "fecha_min": "2026-11-12",
+          "inyectados_por_fase": {
+            "codigo": 6,
+            "documentacion": 9,
+            "pruebas": 2
+          },
+          "minutos_de_correccion": 205,
+          "numeros": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "por_tipo": {
+            "documentacion": 9,
+            "entorno": 2,
+            "funcion": 2,
+            "sintaxis": 1,
+            "verificacion": 3
+          },
+          "proporcion_revision_vs_pruebas": 0.7059,
+          "sin_minutos_de_correccion": 0
+        },
+        "E2": {
+          "con_minutos_de_correccion": 0,
+          "defectos": 8,
+          "eliminados_en_la_misma_fase": 0,
+          "eliminados_en_pruebas": 3,
+          "eliminados_en_revision": 4,
+          "eliminados_por_fase": {
+            "codigo": 1,
+            "pruebas": 3,
+            "revision": 4
+          },
+          "fecha_max": "2026-11-23",
+          "fecha_min": "2026-11-22",
+          "inyectados_por_fase": {
+            "codigo": 3,
+            "diseno": 3,
+            "documentacion": 2
+          },
+          "minutos_de_correccion": 0,
+          "numeros": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ],
+          "por_tipo": {
+            "construccion": 1,
+            "datos": 1,
+            "documentacion": 3,
+            "entorno": 1,
+            "interfaz": 1,
+            "verificacion": 1
+          },
+          "proporcion_revision_vs_pruebas": 0.5714,
+          "sin_minutos_de_correccion": 8
+        },
+        "E3": {
+          "con_minutos_de_correccion": 0,
+          "defectos": 7,
+          "eliminados_en_la_misma_fase": 0,
+          "eliminados_en_pruebas": 2,
+          "eliminados_en_revision": 2,
+          "eliminados_por_fase": {
+            "codigo": 3,
+            "pruebas": 2,
+            "revision": 2
+          },
+          "fecha_max": "2026-11-30",
+          "fecha_min": "2026-11-30",
+          "inyectados_por_fase": {
+            "codigo": 1,
+            "diseno": 2,
+            "documentacion": 2,
+            "pruebas": 2
+          },
+          "minutos_de_correccion": 0,
+          "numeros": [
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
+          ],
+          "por_tipo": {
+            "datos": 1,
+            "documentacion": 2,
+            "entorno": 1,
+            "sistema": 1,
+            "verificacion": 2
+          },
+          "proporcion_revision_vs_pruebas": 0.5,
+          "sin_minutos_de_correccion": 7
+        }
+      },
+      "proporcion_revision_vs_pruebas_total": 0.5526,
+      "total": 43
+    },
+    "densidad_defectos_por_hora": {
+      "E0": {
+        "defectos_por_hora": 0.88,
+        "minutos": 750,
+        "tipo_de_tiempo": "estimado_retrospectivo"
+      },
+      "E1": {
+        "defectos_por_hora": 1.062,
+        "minutos": 960,
+        "tipo_de_tiempo": "estimado_retrospectivo"
+      },
+      "E2": {
+        "defectos_por_hora": 0.901,
+        "minutos": 533,
+        "tipo_de_tiempo": "estimado_retrospectivo"
+      },
+      "E3": {
+        "defectos_por_hora": null,
+        "motivo": "sin minutos registrados"
+      }
+    },
+    "tiempo": {
+      "exactitud_de_estimaciones": "no_calculable: ninguna fila tiene a la vez una estimacion previa y un tiempo medido",
+      "pares_estimado_vs_real": [],
+      "por_etapa": {
+        "E0": {
+          "fecha_max": "2026-11-09",
+          "fecha_min": "2026-11-08",
+          "filas": 12,
+          "filas_estimadas_retrospectivas": 12,
+          "filas_medidas": 0,
+          "filas_pendientes": 0,
+          "minutos_estimados_retrospectivos": 750,
+          "minutos_medidos": 0,
+          "minutos_por_fase": {
+            "codigo": 465,
+            "documentacion": 75,
+            "planeacion": 60,
+            "pruebas": 120,
+            "revision": 30
+          }
+        },
+        "E1": {
+          "fecha_max": "2026-11-15",
+          "fecha_min": "2026-11-12",
+          "filas": 45,
+          "filas_estimadas_retrospectivas": 45,
+          "filas_medidas": 0,
+          "filas_pendientes": 0,
+          "minutos_estimados_retrospectivos": 960,
+          "minutos_medidos": 0,
+          "minutos_por_fase": {
+            "codigo": 435,
+            "diseno": 25,
+            "documentacion": 175,
+            "planeacion": 60,
+            "pruebas": 125,
+            "revision": 140
+          }
+        },
+        "E2": {
+          "fecha_max": "2026-11-23",
+          "fecha_min": "2026-11-22",
+          "filas": 20,
+          "filas_estimadas_retrospectivas": 20,
+          "filas_medidas": 0,
+          "filas_pendientes": 0,
+          "minutos_estimados_retrospectivos": 533,
+          "minutos_medidos": 0,
+          "minutos_por_fase": {
+            "codigo": 118,
+            "diseno": 35,
+            "documentacion": 200,
+            "pruebas": 35,
+            "revision": 145
+          }
+        },
+        "E3": {
+          "fecha_max": "2026-11-30",
+          "fecha_min": "2026-11-30",
+          "filas": 7,
+          "filas_estimadas_retrospectivas": 0,
+          "filas_medidas": 0,
+          "filas_pendientes": 7,
+          "minutos_estimados_retrospectivos": 0,
+          "minutos_medidos": 0,
+          "minutos_por_fase": {}
+        }
+      }
+    }
+  },
+  "integrante_b": {
+    "defectos": {
+      "por_etapa": {
+        "E0": {
+          "con_minutos_de_correccion": 0,
+          "defectos": 0,
+          "eliminados_en_la_misma_fase": 0,
+          "eliminados_en_pruebas": 0,
+          "eliminados_en_revision": 0,
+          "eliminados_por_fase": {},
+          "fecha_max": null,
+          "fecha_min": null,
+          "inyectados_por_fase": {},
+          "minutos_de_correccion": 0,
+          "numeros": [],
+          "por_tipo": {},
+          "proporcion_revision_vs_pruebas": null,
+          "sin_minutos_de_correccion": 0
+        },
+        "E1": {
+          "con_minutos_de_correccion": 14,
+          "defectos": 14,
+          "eliminados_en_la_misma_fase": 3,
+          "eliminados_en_pruebas": 7,
+          "eliminados_en_revision": 7,
+          "eliminados_por_fase": {
+            "pruebas": 7,
+            "revision": 7
+          },
+          "fecha_max": "2026-11-13",
+          "fecha_min": "2026-11-12",
+          "inyectados_por_fase": {
+            "codigo": 5,
+            "diseno": 1,
+            "documentacion": 3,
+            "pruebas": 5
+          },
+          "minutos_de_correccion": 24,
+          "numeros": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "por_tipo": {
+            "construccion": 3,
+            "documentacion": 3,
+            "funcion": 3,
+            "interfaz": 3,
+            "verificacion": 2
+          },
+          "proporcion_revision_vs_pruebas": 0.5,
+          "sin_minutos_de_correccion": 0
+        },
+        "E2": {
+          "con_minutos_de_correccion": 11,
+          "defectos": 12,
+          "eliminados_en_la_misma_fase": 7,
+          "eliminados_en_pruebas": 8,
+          "eliminados_en_revision": 3,
+          "eliminados_por_fase": {
+            "documentacion": 1,
+            "pruebas": 8,
+            "revision": 3
+          },
+          "fecha_max": "2026-11-22",
+          "fecha_min": "2026-11-21",
+          "inyectados_por_fase": {
+            "codigo": 3,
+            "documentacion": 3,
+            "pruebas": 6
+          },
+          "minutos_de_correccion": 12,
+          "numeros": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "por_tipo": {
+            "asignacion": 1,
+            "construccion": 1,
+            "documentacion": 3,
+            "funcion": 1,
+            "sintaxis": 1,
+            "verificacion": 5
+          },
+          "proporcion_revision_vs_pruebas": 0.2727,
+          "sin_minutos_de_correccion": 1
+        },
+        "E3": {
+          "con_minutos_de_correccion": 0,
+          "defectos": 0,
+          "eliminados_en_la_misma_fase": 0,
+          "eliminados_en_pruebas": 0,
+          "eliminados_en_revision": 0,
+          "eliminados_por_fase": {},
+          "fecha_max": null,
+          "fecha_min": null,
+          "inyectados_por_fase": {},
+          "minutos_de_correccion": 0,
+          "numeros": [],
+          "por_tipo": {},
+          "proporcion_revision_vs_pruebas": null,
+          "sin_minutos_de_correccion": 0
+        }
+      },
+      "proporcion_revision_vs_pruebas_total": 0.4,
+      "total": 26
+    },
+    "densidad_defectos_por_hora": {
+      "E0": {
+        "defectos_por_hora": null,
+        "minutos": 633,
+        "motivo": "sin defectos registrados en la etapa"
+      },
+      "E1": {
+        "defectos_por_hora": 7.119,
+        "minutos": 118,
+        "tipo_de_tiempo": "medido"
+      },
+      "E2": {
+        "defectos_por_hora": 6.102,
+        "minutos": 118,
+        "tipo_de_tiempo": "mixto"
+      },
+      "E3": {
+        "defectos_por_hora": null,
+        "motivo": "sin minutos registrados"
+      }
+    },
+    "tiempo": {
+      "exactitud_de_estimaciones": "no_calculable: ninguna fila tiene a la vez una estimacion previa y un tiempo medido",
+      "pares_estimado_vs_real": [],
+      "por_etapa": {
+        "E0": {
+          "fecha_max": "2026-11-09",
+          "fecha_min": "2026-11-09",
+          "filas": 9,
+          "filas_estimadas_retrospectivas": 9,
+          "filas_medidas": 0,
+          "filas_pendientes": 0,
+          "minutos_estimados_retrospectivos": 633,
+          "minutos_medidos": 0,
+          "minutos_por_fase": {
+            "diseno": 150,
+            "documentacion": 214,
+            "entrevista": 45,
+            "planeacion": 64,
+            "pruebas": 120,
+            "revision": 40
+          }
+        },
+        "E1": {
+          "fecha_max": "2026-11-13",
+          "fecha_min": "2026-11-12",
+          "filas": 23,
+          "filas_estimadas_retrospectivas": 0,
+          "filas_medidas": 23,
+          "filas_pendientes": 0,
+          "minutos_estimados_retrospectivos": 0,
+          "minutos_medidos": 118,
+          "minutos_por_fase": {
+            "codigo": 19,
+            "documentacion": 17,
+            "planeacion": 6,
+            "pruebas": 36,
+            "revision": 40
+          }
+        },
+        "E2": {
+          "fecha_max": "2026-11-23",
+          "fecha_min": "2026-11-21",
+          "filas": 32,
+          "filas_estimadas_retrospectivas": 1,
+          "filas_medidas": 31,
+          "filas_pendientes": 0,
+          "minutos_estimados_retrospectivos": 45,
+          "minutos_medidos": 73,
+          "minutos_por_fase": {
+            "codigo": 10,
+            "documentacion": 9,
+            "planeacion": 2,
+            "pruebas": 47,
+            "revision": 50
+          }
+        },
+        "E3": {
+          "fecha_max": null,
+          "fecha_min": null,
+          "filas": 0,
+          "filas_estimadas_retrospectivas": 0,
+          "filas_medidas": 0,
+          "filas_pendientes": 0,
+          "minutos_estimados_retrospectivos": 0,
+          "minutos_medidos": 0,
+          "minutos_por_fase": {}
+        }
+      }
+    }
+  },
+  "limitaciones": [
+    "El tiempo de A (E0 a E3) es estimado retrospectivo o pendiente: no hay una sola fila cronometrada; no son mediciones.",
+    "El tiempo de B es medido (inicio y fin) en E1 y E2, salvo las 9 filas de E0 (633 min, estimadas) y la revision conjunta de E2 (45 min, aproximada); casi todas las filas medidas se declaran asistidas por Claude Code, asi que son minutos de sesion con la herramienta, no esfuerzo humano exclusivo, y no son comparables con los de A.",
+    "B no tiene defectos registrados en E0 y ninguno en E3 (el registro de defectos de B empieza el 2026-11-12): un cero es ausencia de registro, no evidencia de ausencia de defectos.",
+    "Ninguna fila tiene estimacion previa y tiempo real a la vez: la exactitud de las estimaciones no se puede calcular.",
+    "Las muestras son pequenas (14 a 37 defectos por persona) y desiguales entre etapas; las proporciones no son significativas estadisticamente y no se extrapolan.",
+    "A no registra minutos de correccion desde el defecto 29 (E2 y E3): la densidad de tiempo de correccion solo cubre E0 y E1, y los 440 min de los defectos 1 a 28 son estimaciones retrospectivas.",
+    "No hay fase de compilacion en el registro: el rendimiento PSP clasico (yield de fase) no se calcula; se informa la proporcion de defectos eliminados en revision frente a pruebas.",
+    "No se calcula densidad por KLOC: el registro no asocia defectos a lineas de codigo; contar lineas de Git mezclaria documentacion, datos y codigo.",
+    "La asignacion de etapa de las filas sin etiqueta usa la fecha (regla del encabezado); la fecha de E1 de A es la del commit.",
+    "Los registros de A y B no son comparables en rigor: criterios de severidad y granularidad de filas distintos."
+  ]
+}

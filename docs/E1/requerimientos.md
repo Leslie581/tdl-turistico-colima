@@ -84,7 +84,7 @@ Ninguna cifra de esta tabla es una suposición: las que no se pudieron medir apa
 |---|---|---|---|---|
 | **RNF-PRI-01** | El bronce no contiene datos personales ni de domicilio (origen: **O3a**). | 0 campos personales o de domicilio en `data/bronce/`. | `verificar_e0 --solo privacidad`. | **CUMPLIDO.** 0 infractores, también en el clon restaurado. |
 | **RNF-PRI-02** | El extractor respeta robots.txt, mantiene una pausa mínima y se identifica (origen: PDF pág. 14, ética). | Pausa ≥ 1 s (se rechaza una menor); reintentos ≤ 5; bloqueo por robots.txt; User-Agent con contacto. | `tests/test_base.py` (8). | **CUMPLIDO.** |
-| **RNF-PRI-03** | Los agregados publicados no exponen a un establecimiento individual (**PROPUESTO**; origen: auditoría 3, R5). | Ninguna celda publicada con menos de 3 establecimientos. | Consulta de `manzanillo_oferta_hospedaje.csv`. | **NO CUMPLIDO (medido).** 12 de las 88 celdas tienen 1 establecimiento (3 por fecha) y 28 tienen menos de 3. El riesgo es bajo (DENUE es público y nominativo) y hoy el dataset **no se publica en el tablero**; hay que decidir antes de publicarlo. |
+| **RNF-PRI-03** | Los agregados publicados no exponen a un establecimiento individual (**PROPUESTO**; origen: auditoría 3, R5). | Ninguna celda publicada con menos de 3 establecimientos. | Consulta de `manzanillo_oferta_hospedaje.csv`. | **CUMPLIDO PARA EL PRODUCTO PUBLICADO VIGENTE (E3, 2026-11-30), con limitación.** En E1 y E2 estaba NO CUMPLIDO (medido: 28 de 88 celdas con menos de 3, 12 con 1 y 16 con 2; esa medición del corte de E2 se conserva en `docs/E2/evidencia/`). Desde la oferta 1.1.0 el pipeline suprime las celdas con menos de 3 (conteo y personal vacíos, `rango_establecimientos` «1-2») y agrega supresión complementaria para que no se recupere por diferencia; medición actual: 0 celdas con conteo exacto menor a 3 (`docs/E3/evidencia/iso25012.json`) y pruebas en `tests/test_privacidad_oferta.py`. **Limitación:** el bronce publicado y el historial de Git conservan los conteos exactos (no se reescribe); ver `docs/etica-datos.md` §2. |
 | **RNF-MAN-01** | El código pasa el linter (origen: CI). | `ruff check .` sin hallazgos. | `python -m ruff check .` y CI. | **CUMPLIDO.** |
 | **RNF-MAN-02** | Los defectos y el tiempo se registran con el formato PSP, sin inventar datos (origen: **O3b**). | 100 % de las filas con tipo PSP válido, fases válidas y sin minutos de corrección inventados. | `tests/test_calidad_plantillas.py` (10) y revisión del Quality Lead. | **PARCIAL.** El formato lo verifica una prueba automática y el Quality Lead revisó el contenido (2026-11-14). **La parte de los minutos se cumple solo con estimaciones:** los 28 defectos de A llevan `minutos_correccion` (440 min), estimaciones retrospectivas sujetas a confirmación y no mediciones; no se inventaron horarios. |
 | **RNF-MAN-03** | Todo cambio se integra por pull request revisado por la otra integrante antes de fusionar (origen: [`plan_trabajo.md`](plan_trabajo.md) §3). | 100 % de los PR con al menos una revisión registrada antes de la fusión. | Historial de pull requests (API de GitHub) y [`auditorias.md`](../../calidad/auditorias.md). | **NO CUMPLIDO en los PR #7 a #16** (0 revisiones registradas en GitHub; se fusionaron en 9 a 68 s). Hay revisiones **posteriores** de #8 (Auditoría 3), #10 (Auditoría 4), #11 (Auditoría 5), #12 (Auditoría 6) y #15 (Auditoría 7), todas integradas en `main`; no hay revisión registrada de #7, #9, #13 ni #14. Desde la activación del ruleset (2026-11-15) la aprobación de un propietario del código es obligatoria para fusionar; desviaciones y acción correctiva: [`plan_sqa.md`](plan_sqa.md) §5.1. |
@@ -93,9 +93,9 @@ Ninguna cifra de esta tabla es una suposición: las que no se pudieron medir apa
 ## 5. Cobertura y trazabilidad
 | Estado | RF | RNF | Total |
 |---|---|---|---|
-| CUMPLIDO | 14 | 22 | 36 |
+| CUMPLIDO | 14 | 23 | 37 |
 | PARCIAL | 1 | 2 | 3 |
-| NO CUMPLIDO | 0 | 3 | 3 |
+| NO CUMPLIDO | 0 | 2 | 2 |
 | PENDIENTE | 0 | 0 | 0 |
 | PROPUESTO (sin conclusión) | 0 | 1 | 1 |
 | **Total** | **15** | **28** | **43** |

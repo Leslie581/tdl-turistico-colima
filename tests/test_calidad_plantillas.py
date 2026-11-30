@@ -162,5 +162,5 @@ def test_b_conserva_sus_registros_propios_sin_horarios_inventados():
 
 def test_defectos_de_a_tienen_numeracion_continua_y_sin_duplicados():
     _, filas = _leer("defectos-integrante-a.csv")
-    assert [int(f["numero"]) for f in filas] == list(range(1, len(filas) + 1)) and len(filas) == 37
+    assert [int(f["numero"]) for f in filas] == list(range(1, len(filas) + 1)) and len(filas) == 43
     assert len({f["descripcion"] for f in filas}) == len(filas)

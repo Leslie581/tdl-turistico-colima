@@ -1,0 +1,151 @@
+{
+ "box_m_171_observaciones_indicativo": {
+  "M": 210.3916466,
+  "chi2": 202.9984241,
+  "gl": 20.0,
+  "n_por_grupo": [
+   45,
+   63,
+   63
+  ],
+  "nota": "tamano_suficiente solo verifica n_i - 1 > p; no implica validez (no considera dependencia ni normalidad)",
+  "p": 2.869008114e-32,
+  "tamano_suficiente": true
+ },
+ "box_m_medias_por_centro_n19": {
+  "M": 38.72892382,
+  "chi2": 24.2728151,
+  "gl": 20.0,
+  "n_por_grupo": [
+   5,
+   7,
+   7
+  ],
+  "nota": "tamano_suficiente solo verifica n_i - 1 > p; no implica validez (no considera dependencia ni normalidad)",
+  "p": 0.2306781476,
+  "tamano_suficiente": false
+ },
+ "correlacion_entre_respuestas_medias_por_centro": {
+  "estadia_noches": {
+   "estadia_noches": 1.0,
+   "llegadas_por_100_cuartos": -0.76129324,
+   "ocupacion_pct": 0.84032366,
+   "pct_no_residentes": 0.63214081
+  },
+  "llegadas_por_100_cuartos": {
+   "estadia_noches": -0.76129324,
+   "llegadas_por_100_cuartos": 1.0,
+   "ocupacion_pct": -0.4851029,
+   "pct_no_residentes": -0.42599784
+  },
+  "ocupacion_pct": {
+   "estadia_noches": 0.84032366,
+   "llegadas_por_100_cuartos": -0.4851029,
+   "ocupacion_pct": 1.0,
+   "pct_no_residentes": 0.49929469
+  },
+  "pct_no_residentes": {
+   "estadia_noches": 0.63214081,
+   "llegadas_por_100_cuartos": -0.42599784,
+   "ocupacion_pct": 0.49929469,
+   "pct_no_residentes": 1.0
+  }
+ },
+ "ingenuo_171_observaciones_NO_VALIDO": {
+  "F_pillai": 10.9816536,
+  "F_wilks": 11.17793832,
+  "N": 171,
+  "gl1_pillai": 8.0,
+  "gl1_wilks": 8.0,
+  "gl2_pillai": 332.0,
+  "gl2_wilks": 330.0,
+  "grupos": 3,
+  "hotelling_lawley": 0.5547489882,
+  "p": 4,
+  "p_pillai": 9.210271257e-14,
+  "p_wilks": 5.281250305e-14,
+  "pillai": 0.4184949538,
+  "roy": 0.4050248647,
+  "valores_propios": [
+   0.4050248647,
+   0.1497241236,
+   0.0,
+   0.0
+  ],
+  "wilks": 0.6190451796
+ },
+ "permutacion_pillai_171_etiquetas_entre_centros": {
+  "B": 9999,
+  "p_permutacion": 0.2481,
+  "pillai_observado": 0.4184949538
+ },
+ "permutacion_pillai_medias_por_centro": {
+  "B": 9999,
+  "p_permutacion": 0.1511,
+  "pillai_observado": 0.6401063753
+ },
+ "principal_medias_por_centro_n19": {
+  "F_pillai": 1.647461443,
+  "F_wilks": 1.684356432,
+  "N": 19,
+  "gl1_pillai": 8.0,
+  "gl1_wilks": 8.0,
+  "gl2_pillai": 28.0,
+  "gl2_wilks": 26.0,
+  "grupos": 3,
+  "hotelling_lawley": 1.13472358,
+  "p": 4,
+  "p_pillai": 0.1561958306,
+  "p_wilks": 0.1498766417,
+  "pillai": 0.6401063753,
+  "roy": 0.9565903494,
+  "valores_propios": [
+   0.9565903494,
+   0.1781332304,
+   0.0,
+   0.0
+  ],
+  "wilks": 0.4338161213
+ },
+ "respuestas": [
+  "ocupacion_pct",
+  "estadia_noches",
+  "llegadas_por_100_cuartos",
+  "pct_no_residentes"
+ ],
+ "sensibilidad_sin_covid_medias_por_centro_n19": {
+  "F_pillai": 1.501440633,
+  "F_wilks": 1.50572093,
+  "N": 19,
+  "gl1_pillai": 8.0,
+  "gl1_wilks": 8.0,
+  "gl2_pillai": 28.0,
+  "gl2_wilks": 26.0,
+  "grupos": 3,
+  "hotelling_lawley": 0.9968770346,
+  "p": 4,
+  "p_pillai": 0.201405295,
+  "p_wilks": 0.2033462139,
+  "pillai": 0.600403261,
+  "roy": 0.8210447254,
+  "valores_propios": [
+   0.8210447254,
+   0.1758323092,
+   0.0,
+   0.0
+  ],
+  "wilks": 0.4670184071
+ },
+ "tamanos": {
+  "centros_por_grupo": {
+   "Integralmente Planeados": 5,
+   "Otros": 7,
+   "Tradicionales": 7
+  },
+  "observaciones_por_grupo": {
+   "Integralmente Planeados": 45,
+   "Otros": 63,
+   "Tradicionales": 63
+  }
+ }
+}

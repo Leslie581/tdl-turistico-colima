@@ -15,6 +15,11 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
+try:                                       # orjson es OPCIONAL (requirements-lab.txt): la captura diaria solo instala requirements.txt
+    import orjson as _orjson
+except ImportError:                        # pragma: no cover - depende del entorno
+    _orjson = None
+
 from .calidad import reglas_denue as re_
 from .calidad.cuarentena import Cuarentena, ErrorPuertaCalidad
 from .config import ZONA_LOCAL
@@ -49,7 +54,24 @@ def analizar_json(contenido: bytes):
     return json.loads(contenido.decode("utf-8-sig"))
 
 
-def _cargar_captura(ruta: Path, raiz_bronce: Path, cuarentena: Cuarentena, analizar: Callable[[bytes], object] = analizar_json):
+def analizar_rapido(contenido: bytes):
+    """Analizador por omisión del pipeline (E3): ``orjson`` si está instalado y la biblioteca estándar si no.
+
+    Aplica el factor B ganador del experimento de E2 (T8 usa orjson). ``orjson`` es más estricto que ``json`` (rechaza NaN
+    y sustitutos sueltos), así que ante CUALQUIER fallo se vuelve a analizar con ``json``, que decide si el contenido es
+    válido. Límite conocido: un entero sin comillas de más de 64 bits no falla en orjson, lo convierte en silencio a float
+    (``json`` lo conserva como int). Una guarda por expresión regular lo evitaba, pero costaba más (2.4 ms por captura) que
+    lo que orjson ahorra (0.4 ms); la API de DENUE entrega todo como texto y plata lo guarda como texto.
+    """
+    if _orjson is not None:
+        try:
+            return _orjson.loads(contenido[3:] if contenido.startswith(b"\xef\xbb\xbf") else contenido)
+        except ValueError:                 # orjson.JSONDecodeError es ValueError: el veredicto lo da la biblioteca estándar
+            pass
+    return analizar_json(contenido)
+
+
+def _cargar_captura(ruta: Path, raiz_bronce: Path, cuarentena: Cuarentena, analizar: Callable[[bytes], object] = analizar_rapido):
     """Devuelve (DataFrame de la captura, meta) o None si el lote se rechaza completo.
 
     ``analizar`` convierte los bytes del bronce en objetos de Python; por omisión es ``json`` (comportamiento de E1). El
@@ -89,7 +111,7 @@ def _cargar_captura(ruta: Path, raiz_bronce: Path, cuarentena: Cuarentena, anali
 
 
 def procesar_una_captura(ruta: Path, raiz_bronce: Path, cuarentena: Cuarentena,
-                         analizar: Callable[[bytes], object] = analizar_json) -> pd.DataFrame | None:
+                         analizar: Callable[[bytes], object] = analizar_rapido) -> pd.DataFrame | None:
     """Bronce de UNA captura -> filas de plata (con ``_capturado_utc``), o None si la puerta rechaza el lote completo.
 
     Integridad, privacidad (R-E05), esquema (R-E01), completitud (R-E02) y reglas por registro; los rechazos van a la
@@ -134,7 +156,7 @@ def procesar_capturas(raiz_bronce: Path, cuarentena: Cuarentena) -> pd.DataFrame
         raise ErrorPuertaCalidad("R-E01", f"no hay capturas DENUE en {raiz_bronce}")
     filas, aceptadas = [], []
     for ruta in capturas:
-        r = _procesar_una(ruta, raiz_bronce, cuarentena, analizar_json)
+        r = _procesar_una(ruta, raiz_bronce, cuarentena, analizar_rapido)
         if r is None:
             continue
         out, utc = r

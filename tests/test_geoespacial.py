@@ -125,7 +125,8 @@ def test_agregado_cuenta_oculta_celdas_de_1_o_2_y_valida_el_esquema(ageb_sinteti
     pts = [(-104.315, 19.055, "0001")] * 4 + [(-104.295, 19.055, "0002")]          # 4 en la AGEB 0001, 1 en la 0002
     u = geo.unir_espacial(_plata(pts), ageb)
     ag = geo.agregar_por_ageb(u, ageb, "2026-11-21", "a" * 64, "b" * 64).set_index("cve_ageb")
-    assert ag.loc["0001", "n_establecimientos"] == 4 and ag.loc["0001", "rango"] == "3-5"
+    # 4 + 1 establecimientos: con el total (5) la AGEB 0002 se recuperaría por diferencia; la 0001 es complementaria (rango sin conteo, contrato 1.1.0)
+    assert pd.isna(ag.loc["0001", "n_establecimientos"]) and ag.loc["0001", "rango"] == "3-5" and pd.isna(ag.loc["0001", "establecimientos_por_km2"])
     assert pd.isna(ag.loc["0002", "n_establecimientos"]) and ag.loc["0002", "rango"] == "1-2" and pd.isna(ag.loc["0002", "establecimientos_por_km2"])
     assert ag.loc["004A", "rango"] == "0" and ag.loc["004A", "n_establecimientos"] == 0
     geo.ESQUEMA_AGREGADO.validate(ag.reset_index()[geo.COLUMNAS_AGREGADO])
