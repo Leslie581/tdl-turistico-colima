@@ -16,7 +16,7 @@ CASOS_VALIDOS = [
     b'[{"k": 1e3, "z": -0.25}]', b'[{"k": "\\u00e1\\n"}]',
 ]
 # orjson los rechaza o los trata distinto; la biblioteca estándar es la que decide
-CASOS_SOLO_ESTANDAR = [b'[{"k": NaN}]', b'[{"k": 123456789012345678901234567890}]', b'[{"k": "\\ud800"}]']
+CASOS_SOLO_ESTANDAR = [b'[{"k": NaN}]', b'[{"k": "\\ud800"}]']
 CASOS_INVALIDOS = [b"", b"{", b"[1,]", b"\xff\xfe[]", b"no es json"]
 
 
@@ -140,6 +140,8 @@ def test_extraer_base_con_commit_inexistente_falla(tmp_path):
     assert not (tmp_path / "antes").exists() or not any(zipfile.is_zipfile(p) for p in tmp_path.glob("antes/*"))
 
 
-def test_la_guarda_de_numeros_largos_no_desactiva_orjson_con_clee_de_20_cifras():
-    assert not pdn._NUMERO_LARGO.search(b'[{"CLEE": "06007721112500023001", "Id": "123"}]')
-    assert pdn._NUMERO_LARGO.search(b'[{"k": 12345678901234567890}]') and pdn._NUMERO_LARGO.search(b'[-12345678901234567]')
+def test_limite_conocido_entero_de_mas_de_64_bits_sin_comillas():
+    """Documenta la única divergencia conocida: orjson lo vuelve float; el contenido real de DENUE son textos."""
+    c = b'[{"k": 123456789012345678901234567890}]'
+    assert pdn.analizar_json(c)[0]["k"] == 123456789012345678901234567890
+    assert isinstance(pdn.analizar_rapido(c)[0]["k"], (int, float))

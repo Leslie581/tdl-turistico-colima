@@ -54,20 +54,16 @@ def analizar_json(contenido: bytes):
     return json.loads(contenido.decode("utf-8-sig"))
 
 
-_NUMERO_LARGO = re.compile(rb'(?<![\w".])\d{16}')   # no cuenta el texto entre comillas que empieza en dígito (CLEE de 20 cifras)
-
-
 def analizar_rapido(contenido: bytes):
     """Analizador por omisión del pipeline (E3): ``orjson`` si está instalado y la biblioteca estándar si no.
 
-    Aplica el factor B ganador del experimento de E2 (T8 usa orjson) sin cambiar ningún veredicto: ``orjson`` es más
-    estricto que ``json`` (rechaza NaN y sustitutos sueltos), así que ante CUALQUIER fallo de ``orjson`` se vuelve a
-    analizar con ``json``, que decide si el contenido es válido y con qué valores. Un entero muy largo no falla en orjson:
-    lo convierte en silencio a float (``json`` lo conserva como int); por eso un número de 16 o más cifras seguidas se
-    analiza siempre con ``json``. En las capturas reales los valores son texto. Las dos rutas producen los mismos objetos
-    (se comprueba en tests y con el hash de plata y oro).
+    Aplica el factor B ganador del experimento de E2 (T8 usa orjson). ``orjson`` es más estricto que ``json`` (rechaza NaN
+    y sustitutos sueltos), así que ante CUALQUIER fallo se vuelve a analizar con ``json``, que decide si el contenido es
+    válido. Límite conocido: un entero sin comillas de más de 64 bits no falla en orjson, lo convierte en silencio a float
+    (``json`` lo conserva como int). Una guarda por expresión regular lo evitaba, pero costaba más (2.4 ms por captura) que
+    lo que orjson ahorra (0.4 ms); la API de DENUE entrega todo como texto y plata lo guarda como texto.
     """
-    if _orjson is not None and not _NUMERO_LARGO.search(contenido):
+    if _orjson is not None:
         try:
             return _orjson.loads(contenido[3:] if contenido.startswith(b"\xef\xbb\xbf") else contenido)
         except ValueError:                 # orjson.JSONDecodeError es ValueError: el veredicto lo da la biblioteca estándar
