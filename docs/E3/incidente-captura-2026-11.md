@@ -73,6 +73,9 @@ Reproducible con `python -m pipeline.verificar_e0 --solo disponibilidad --inform
 | Conjunto completo | Entorno de desarrollo local | Ver la descripción del PR |
 | **Flujo real en GitHub** | Actions | **PENDIENTE, no verificado.** Tras integrar: lanzar `workflow_dispatch` con `solo_validar` y después una captura normal; confirmar que «Pruebas sin red» pasa, que el paso de Actions funciona con `actions: read` y que aparece la línea en la bitácora |
 
+## 6.1 Limitación: una ejecución manual fallida eliminada
+Después de integrar la corrección, A lanzó el flujo a mano en GitHub y **la ejecución falló**; A la **eliminó** desde Actions, por lo que ya no aparece en la API, no figura en [`calidad/ejecuciones_actions.json`](../../calidad/ejecuciones_actions.json) ni en la conciliación (65.22 %, 50 %) y **no hay registros (logs) para diagnosticarla**. Su ausencia no es evidencia de éxito: la disponibilidad conciliada es, en ese sentido, una cota **optimista** (no cuenta esa ejecución). Fecha, hora y paso fallido de esa ejecución: no registrados. Plan: volver a ejecutar el flujo corregido, primero con `solo_validar` y luego una captura normal; si falla, **conservar la ejecución** y descargar sus registros antes de diagnosticarla.
+
 ## 7. Lo que no se resuelve aquí
 - El flujo no avisa por sí solo de un fallo (sin alertas): hay que mirar Actions. Pendiente.
 - La consulta de la API trae hasta 100 ejecuciones; con una captura diaria alcanza unos tres meses.

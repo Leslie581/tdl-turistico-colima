@@ -42,6 +42,7 @@ Repositorio: https://github.com/Leslie581/tdl-turistico-colima · Corte: **2026-
 Nada de lo siguiente se ha ejecutado en GitHub: que «Pruebas sin red» pase con solo `requirements.txt`; que el paso de consulta a Actions funcione con `actions: read`; que el trabajo `alerta` abra la incidencia ante un fallo; que la captura de respaldo (13:17 hora local) se omita sin duplicar; que `solo_validar` sirva. Instrucciones en [`incidente-captura-2026-11.md`](incidente-captura-2026-11.md) §6. El CI (`ci.yml`) sí corrió en verde sobre la rama de integración (ejecución n.º 143).
 
 ## Pendientes y limitaciones
+- **Ejecución manual fallida eliminada:** una ejecución manual del flujo corregido falló y fue eliminada por A en Actions; no hay registros ni causa. No se cuenta en la conciliación (cota optimista) y su ausencia no es evidencia de éxito. Falta repetir la validación real ([`incidente-captura-2026-11.md`](incidente-captura-2026-11.md) §6.1).
 - **Disponibilidad:** NO CUMPLE (50 % en 14 días; 65.22 % acumulada conciliada); el Sello solo podría cumplirse con una ventana de 14 días sin fallos posterior a la reparación.
 - **Revisión de B:** su revisión registrada es la estadística del PR #36 (MANOVA entre plataformas, M de Box, autorización del profesor). El resto de entregables de E3 no tiene revisión suya; no se simula.
 - **Privacidad residual:** decisión del equipo sobre dejar de guardar coordenadas en capturas nuevas ([`decision-privacidad-residual.md`](decision-privacidad-residual.md)).

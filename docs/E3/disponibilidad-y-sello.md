@@ -32,6 +32,8 @@ Corte: 2026-11-30. Datos: [`calidad/bitacora_capturas.jsonl`](../../calidad/bita
 - Para que la medición futura sea honesta, la verificación diaria incluye la conciliación con Actions y una alerta automática ante fallos (`captura-diaria.yml`, trabajo `alerta`).
 - Pendiente de validar en GitHub: que el flujo corregido pase «Pruebas sin red», que el paso de Actions con `actions: read` funcione, y que la alerta abra la incidencia.
 
+> **Limitación (2026-11-30):** una ejecución manual fallida del flujo corregido fue eliminada por A de Actions y no está en las cifras de arriba; las cifras son una cota optimista. Ver [`incidente-captura-2026-11.md`](incidente-captura-2026-11.md) §6.1.
+
 ## 5. Investigación adicional (2026-11-30)
 **Definición literal.** El PDF (tabla del Sello) solo dice «Disponibilidad medida de la captura — 95 % en los últimos 14 días». No define fórmula, unidad ni qué cuenta como ejecución. El PDF de E0 pone «disponibilidad de la captura de al menos 95 %» como **ejemplo** de objetivo; el de E1 pide «tasa de éxito por ejecución, MTBF, MTTR y disponibilidad», con la fórmula `A = MTBF/(MTBF+MTTR)` en la teoría de la unidad 3. El Kit de arranque **no está en el repositorio** y no se pudo revisar; lo que el equipo conserva de él es lo que se cita en `calidad/objetivos.md`. Nuestro SQA y O1 (por ejecución, ventana de 7 días) los fijó el equipo en E0 y E1.
 
