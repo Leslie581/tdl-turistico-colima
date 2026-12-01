@@ -17,6 +17,10 @@ import numpy as np
 import pandas as pd
 
 RAIZ = Path(__file__).resolve().parent.parent
+# Streamlit Community Cloud solo agrega ``tablero/`` al sys.path (no la raíz del repositorio): sin esto ``from pipeline.frescura import ...``
+# lanza ModuleNotFoundError en la nube aunque funcione en local (donde ``python -m streamlit`` sí agrega el directorio actual).
+if str(RAIZ) not in sys.path:
+    sys.path.insert(0, str(RAIZ))
 RUTA_ORO = Path("data") / "oro" / "manzanillo_ocupacion_mensual.csv"
 RUTA_META_ORO = Path("data") / "oro" / "manzanillo_ocupacion_mensual.meta.json"
 CARPETA_RESULTADOS = Path("laboratorio") / "pronosticos" / "resultados"
