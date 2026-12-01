@@ -25,7 +25,7 @@ import pandas as pd
 
 from . import indicadores as ind
 from .calidad.cuarentena import Cuarentena
-from .config import ATRIBUCION, CENTRO_OBJETIVO, RAIZ, UMBRAL_CELDA, rutas
+from .config import ATRIBUCION, CENTRO_OBJETIVO, RAIZ, UMBRAL_CELDA
 from .plata_datatur import procesar_base70
 
 ESQUEMA_VERSION = "1.0.0"
