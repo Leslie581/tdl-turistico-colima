@@ -138,13 +138,21 @@ def test_la_app_arranca_sin_errores_desde_otro_directorio_y_muestra_lo_pedido(tm
     assert "StayMetrics" not in texto and "CLEE" not in texto and "pronóstico para 2025" not in texto.lower()
 
 
-def test_la_app_muestra_un_error_claro_y_no_cifras_si_los_datos_no_son_coherentes(monkeypatch):
-    def falla(*a, **k):
-        raise cg.ErrorDatos("prueba: falta un archivo")
+def test_la_app_muestra_un_error_claro_y_no_cifras_si_los_datos_no_son_coherentes(tmp_path):
+    """Una copia del tablero SIN la carpeta de datos (la app importa sus módulos del disco, así que no se parchea el cargador en memoria)."""
+    import shutil
 
-    monkeypatch.setattr(cg, "cargar_todo", falla)
-    at = _app().run()
-    assert not at.exception and len(at.error) == 1 and "prueba: falta un archivo" in at.error[0].value
+    copia = tmp_path / "tablero"
+    shutil.copytree(RAIZ / "tablero", copia, ignore=shutil.ignore_patterns("__pycache__"))
+    import streamlit as st
+    from streamlit.testing.v1 import AppTest
+
+    st.cache_data.clear()                      # la caché de otras pruebas ocultaría el fallo de lectura
+    try:
+        at = AppTest.from_file(str(copia / "streamlit_app.py"), default_timeout=120).run()
+    finally:
+        st.cache_data.clear()                  # y no debe quedar un resultado de error para las pruebas siguientes
+    assert not at.exception and len(at.error) == 1 and "No se pueden mostrar los resultados" in at.error[0].value
     assert not list(at.metric) and not list(at.tabs)  # no se muestra ninguna cifra
 
 

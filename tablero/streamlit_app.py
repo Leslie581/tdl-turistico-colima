@@ -12,17 +12,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # los módulos hermano
 
 import streamlit as st  # noqa: E402
 
-import importlib  # noqa: E402
+# Streamlit Community Cloud actualiza el código EN CALIENTE (registros: «Pulling code changes from Github... Updated app!») sin reiniciar el proceso de Python:
+# el script de la app se vuelve a leer, pero los módulos hermanos ya importados siguen en memoria (sys.modules) con su versión ANTERIOR. Así, tras el
+# merge del 2026-12-01 el script nuevo ejecutó un `cargador` viejo y falló con ModuleNotFoundError. Se descartan para importarlos siempre desde el disco.
+for _modulo in ("cargador", "graficas"):
+    sys.modules.pop(_modulo, None)
 
 import cargador as cg  # noqa: E402
 import graficas as gr  # noqa: E402
-
-# Streamlit conserva en memoria los módulos hermanos entre ejecuciones: tras un redespliegue puede quedar una versión anterior de `cargador` o
-# `graficas` sin las funciones nuevas (AttributeError en la pestaña del mapa multivariado). Si falta algo que la aplicación usa, se recarga.
-if not hasattr(cg, "cargar_multivariado") or not hasattr(cg, "textos_multivariado"):
-    cg = importlib.reload(cg)
-if not hasattr(gr, "mapa_multivariado") and hasattr(gr, "__file__"):
-    gr = importlib.reload(gr)
 
 TITULO = "Observatorio de Ocupación Hotelera de Colima — Manzanillo"
 

@@ -134,3 +134,32 @@ def test_cargar_todo_funciona_como_en_la_nube_sin_la_raiz_en_sys_path_y_sin_libr
 def test_el_mapa_de_oferta_se_convierte_en_grafica_una_sola_vez_por_version_de_datos():
     texto = (TABLERO / "streamlit_app.py").read_text(encoding="utf-8")
     assert "def _grafica_mapa_oferta" in texto and "gr.mapa_oferta_ageb(mp[" not in texto
+
+
+def test_un_modulo_cargador_obsoleto_en_memoria_no_rompe_la_aplicacion():
+    """Regresión del tablero público (2026-12-01): tras un redespliegue en caliente, el SCRIPT de la app era el nuevo pero el módulo ``cargador`` en memoria
+    (sys.modules) era el anterior, y fallaba con ModuleNotFoundError en cargar_mapa_oferta. La app debe importar siempre sus módulos hermanos desde el disco."""
+    import types
+
+    import streamlit as st
+
+    obsoleto = types.ModuleType("cargador")
+
+    def cargar_todo(*_a, **_k):
+        raise ModuleNotFoundError("No module named 'pipeline'")
+
+    obsoleto.cargar_todo = cargar_todo
+    obsoleto.ErrorDatos = type("ErrorDatos", (Exception,), {})
+    previo = sys.modules.get("cargador")
+    sys.modules["cargador"] = obsoleto
+    st.cache_data.clear()                       # sin esto, una caché de otra prueba ocultaría la llamada a cargar_todo
+    try:
+        at = AppTest.from_file(str(TABLERO / "streamlit_app.py"), default_timeout=180)
+        at.run()
+        assert not at.exception, [e.value for e in at.exception]
+        assert [t.label for t in at.tabs] == PESTANAS
+    finally:
+        if previo is not None:
+            sys.modules["cargador"] = previo
+        else:
+            sys.modules.pop("cargador", None)
