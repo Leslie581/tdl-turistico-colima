@@ -1,8 +1,8 @@
 {
  "fuente": "API pública de GitHub Actions: GET /repos/Leslie581/tdl-turistico-colima/actions/workflows/412468923/runs (workflow .github/workflows/captura-diaria.yml)",
  "consultado_el": "2026-12-01",
- "total_count_api": 28,
- "nota": "Instantánea de metadatos, sin modificar (consulta del 2026-12-01 UTC). La API listó las ejecuciones n.º 4 a 27, 29 y 30; las n.º 1 a 3 (10-nov, con líneas en la bitácora) no aparecen y no se reconstruyen. La n.º 28 no aparece: según A, una ejecución manual fallida fue eliminada de Actions; no se conoce su fecha ni su causa y no se cuenta. La n.º 29 (id 46564378583) fue una validación manual con solo_validar activado (según los registros descargados por A): falló por falta de TDL_CONTACTO, no intentó capturar y no cuenta como ejecución de captura (campo solo_validar). La n.º 30 fue una captura manual efectiva (con línea en la bitácora). Las n.º 31 (programada) y 32 (manual) fallaron en el paso «Pruebas sin red» por pruebas fijadas a la bitácora viva; no dejaron línea y se cuentan como fallos (no hay evidencia de que la 32 fuera solo_validar). No incluye registros (logs); ver docs/E3/incidente-captura-2026-11.md.",
+ "total_count_api": 30,
+ "nota": "Instantánea de metadatos, sin modificar (consulta del 2026-12-01 UTC). La API listó las ejecuciones n.º 4 a 27, 29 y 30; las n.º 1 a 3 (10-nov, con líneas en la bitácora) no aparecen y no se reconstruyen. La n.º 28 no aparece: según A, una ejecución manual fallida fue eliminada de Actions; no se conoce su fecha ni su causa y no se cuenta. La n.º 29 (id 46564378583) fue una validación manual con solo_validar activado (según los registros descargados por A): falló por falta de TDL_CONTACTO, no intentó capturar y no cuenta como ejecución de captura (campo solo_validar). La n.º 33 (id 46579222395) fue una validación con solo_validar según A (no dejó línea en la bitácora; campo solo_validar). La n.º 35 (id 46579417733) fue una ejecución normal sobre `main` ya corregido: terminó en verde y su línea en la bitácora es omitida_duplicada (ya existía la captura del 30-nov; no consultó la API; O1 no la cuenta). La n.º 34 no aparece en la API (no se conoce su causa). La n.º 30 fue una captura manual efectiva (con línea en la bitácora). Las n.º 31 (programada) y 32 (manual) fallaron en el paso «Pruebas sin red» por pruebas fijadas a la bitácora viva; no dejaron línea y se cuentan como fallos (no hay evidencia de que la 32 fuera solo_validar). No incluye registros (logs); ver docs/E3/incidente-captura-2026-11.md.",
  "ejecuciones": [
   {
    "id": 42733220215,
@@ -340,6 +340,31 @@
    "run_started_at": "2026-12-01T03:54:01Z",
    "updated_at": "2026-12-01T03:55:47Z",
    "html_url": "https://github.com/Leslie581/tdl-turistico-colima/actions/runs/46571852926"
+  },
+  {
+   "id": 46579222395,
+   "run_number": 33,
+   "event": "workflow_dispatch",
+   "status": "completed",
+   "conclusion": "success",
+   "run_attempt": 1,
+   "head_sha": "05ce6973ac46c605e2527695b3ea40950c3e9843",
+   "run_started_at": "2026-12-01T04:55:28Z",
+   "updated_at": "2026-12-01T04:58:01Z",
+   "html_url": "https://github.com/Leslie581/tdl-turistico-colima/actions/runs/46579222395",
+   "solo_validar": true
+  },
+  {
+   "id": 46579417733,
+   "run_number": 35,
+   "event": "workflow_dispatch",
+   "status": "completed",
+   "conclusion": "success",
+   "run_attempt": 1,
+   "head_sha": "05ce6973ac46c605e2527695b3ea40950c3e9843",
+   "run_started_at": "2026-12-01T04:57:06Z",
+   "updated_at": "2026-12-01T05:00:37Z",
+   "html_url": "https://github.com/Leslie581/tdl-turistico-colima/actions/runs/46579417733"
   }
  ]
 }
