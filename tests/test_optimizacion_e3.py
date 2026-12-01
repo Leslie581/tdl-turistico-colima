@@ -145,3 +145,51 @@ def test_limite_conocido_entero_de_mas_de_64_bits_sin_comillas():
     c = b'[{"k": 123456789012345678901234567890}]'
     assert pdn.analizar_json(c)[0]["k"] == 123456789012345678901234567890
     assert isinstance(pdn.analizar_rapido(c)[0]["k"], (int, float))
+
+
+# ------------------------------------------------------------------ segunda optimización: r_e05_privacidad
+def _r_e05_anterior(registros, archivo):
+    """Implementación previa (E1/E2), copiada literalmente: normaliza cada aparición de cada clave."""
+    from extractores.denue import _normalizar_clave
+    from pipeline.calidad.cuarentena import ErrorPuertaCalidad
+    from pipeline.calidad.reglas_denue import CAMPOS_PROHIBIDOS
+    presentes = sorted({k for r in registros if isinstance(r, dict) for k in r if _normalizar_clave(k) in CAMPOS_PROHIBIDOS})
+    if presentes:
+        raise ErrorPuertaCalidad("R-E05", f"{archivo} contiene campos excluidos por privacidad {presentes}: "
+                                          "incidente de seguridad; no se genera ninguna salida")
+
+
+def _veredicto(f, lote):
+    from pipeline.calidad.cuarentena import ErrorPuertaCalidad
+    try:
+        f(lote, "x.json")
+        return None
+    except ErrorPuertaCalidad as e:
+        return (e.regla, e.mensaje)
+
+
+def test_r_e05_nueva_equivale_a_la_anterior_con_datos_aleatorios():
+    import random
+    from pipeline.calidad.reglas_denue import CAMPOS_PROHIBIDOS, r_e05_privacidad
+    rng = random.Random(7)
+    base = sorted(CAMPOS_PROHIBIDOS) + ["CLEE", "Id", "Nombre", "NOMBRE", "Razón social", "razon_social", "Teléfono", "Correo_e",
+                                        "Calle", "CALLE", "Número_Exterior", "ñandú", "", " Nombre ", "AGEB", "Latitud", "Ünï"]
+    con_infractor = sin_infractor = 0
+    for _ in range(300):
+        lote = [rng.choice([{rng.choice(base): "v" for _ in range(rng.randint(0, 5))}, {}, None, 7, "texto", [1]])
+                for _ in range(rng.randint(0, 12))]
+        a, b = _veredicto(_r_e05_anterior, lote), _veredicto(r_e05_privacidad, lote)
+        assert a == b
+        con_infractor += a is not None
+        sin_infractor += a is None
+    assert con_infractor > 20 and sin_infractor > 20          # el azar ejercita las dos ramas
+
+
+def test_r_e05_sobre_las_capturas_reales_no_encuentra_infractores_igual_que_antes():
+    from pipeline.calidad.reglas_denue import r_e05_privacidad
+    capturas = sorted(Path(__file__).resolve().parents[1].glob("data/bronce/denue/*/*_02_BuscarAreaAct.json"))
+    if not capturas:
+        pytest.skip("sin bronce DENUE")
+    for p in capturas:
+        lote = pdn.analizar_json(p.read_bytes())
+        assert _veredicto(r_e05_privacidad, lote) is None and _veredicto(_r_e05_anterior, lote) is None

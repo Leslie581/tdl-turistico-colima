@@ -1,0 +1,277 @@
+{
+  "base_antes": "1b5ff13",
+  "codigo_sin_confirmar": false,
+  "commit_despues": "7bfe8378eb79f60eff5a79fa8f7d828778d832ac",
+  "entorno": {
+    "arquitectura": "AMD64",
+    "bibliotecas": {
+      "numpy": "2.5.3",
+      "orjson": "3.13.0",
+      "pandas": "3.0.5",
+      "pandera": "0.36.0",
+      "pyarrow": null
+    },
+    "cpu": "AMD Ryzen 7 7445HS w/ Radeon 740M Graphics",
+    "cpu_logicas": 12,
+    "equipo": "equipo Windows personal (no es el runner de GitHub Actions)",
+    "python": "3.13.15",
+    "ram_gb": 15.3,
+    "sistema": "Windows-11-10.0.26200-SP0"
+  },
+  "escenarios": {
+    "pipeline_completo": {
+      "calidad": {
+        "antes": {
+          "fuentes": {
+            "datatur_base70": {
+              "aceptados": 31145,
+              "leidos": 31147,
+              "marcados": {
+                "R-D07_faltante_turistas_noche": 1
+              },
+              "rechazados": 2,
+              "rechazos_por_regla": {
+                "R-D06": 2
+              }
+            },
+            "denue_establecimientos": {
+              "aceptados": 2010,
+              "leidos": 2010,
+              "marcados": {
+                "registros_aceptados_reemplazados_por_captura_posterior_del_dia": 134
+              },
+              "rechazados": 0,
+              "rechazos_por_regla": {}
+            }
+          },
+          "lotes_rechazados": 0,
+          "oro": {
+            "dim_geografia": 1,
+            "dim_tiempo": 108,
+            "dim_ubicacion_denue": 49,
+            "manzanillo_ocupacion_mensual": 108,
+            "manzanillo_oferta_hospedaje": 308
+          },
+          "plata": {
+            "datatur_base70": 31145,
+            "denue_establecimientos": 1876
+          }
+        },
+        "despues": {
+          "fuentes": {
+            "datatur_base70": {
+              "aceptados": 31145,
+              "leidos": 31147,
+              "marcados": {
+                "R-D07_faltante_turistas_noche": 1
+              },
+              "rechazados": 2,
+              "rechazos_por_regla": {
+                "R-D06": 2
+              }
+            },
+            "denue_establecimientos": {
+              "aceptados": 2010,
+              "leidos": 2010,
+              "marcados": {
+                "registros_aceptados_reemplazados_por_captura_posterior_del_dia": 134
+              },
+              "rechazados": 0,
+              "rechazos_por_regla": {}
+            }
+          },
+          "lotes_rechazados": 0,
+          "oro": {
+            "dim_geografia": 1,
+            "dim_tiempo": 108,
+            "dim_ubicacion_denue": 49,
+            "manzanillo_ocupacion_mensual": 108,
+            "manzanillo_oferta_hospedaje": 308
+          },
+          "plata": {
+            "datatur_base70": 31145,
+            "denue_establecimientos": 1876
+          }
+        }
+      },
+      "contraste": {
+        "dz_cohen": 0.6887321906462517,
+        "ic95_mediana_dif_s": [
+          0.018536300000050687,
+          0.03957590000027267
+        ],
+        "mediana_antes_s": 1.270308400000431,
+        "mediana_despues_s": 1.2429622999998173,
+        "mediana_dif_pareada_s": 0.027799100000265753,
+        "mejora_mediana_pct": 2.1527134671080175,
+        "metodo_p": "exacta (32768 combinaciones de signo)",
+        "n_pares": 15,
+        "p_permutacion_bilateral": 0.003662109375,
+        "pares_donde_despues_es_mas_rapido": 12
+      },
+      "detalle_errores": [],
+      "errores": {
+        "antes": 0,
+        "despues": 0
+      },
+      "mediciones": 30,
+      "salidas": {
+        "identicas_antes_y_despues": true,
+        "salidas_distintas_antes": 1,
+        "salidas_distintas_despues": 1
+      },
+      "tiempos": {
+        "antes": {
+          "de_s": 0.09245546616047239,
+          "max_s": 1.5548603000006551,
+          "media_s": 1.306031453333344,
+          "mediana_s": 1.270308400000431,
+          "min_s": 1.2482263000001694,
+          "n": 15,
+          "p90_s": 1.4263355200002479
+        },
+        "despues": {
+          "de_s": 0.07723485186115145,
+          "max_s": 1.531315799999902,
+          "media_s": 1.2714482266665679,
+          "mediana_s": 1.2429622999998173,
+          "min_s": 1.2203179000007367,
+          "n": 15,
+          "p90_s": 1.3063975399998526
+        }
+      }
+    },
+    "regla_r_e05": {
+      "calidad": {
+        "antes": {
+          "con_infractores_reales": 0,
+          "con_infractores_sinteticos": 60,
+          "lotes_reales": 15,
+          "lotes_sinteticos": 63,
+          "registros_reales": 2010,
+          "rondas": 20
+        },
+        "despues": {
+          "con_infractores_reales": 0,
+          "con_infractores_sinteticos": 60,
+          "lotes_reales": 15,
+          "lotes_sinteticos": 63,
+          "registros_reales": 2010,
+          "rondas": 20
+        }
+      },
+      "contraste": {
+        "dz_cohen": 22.109015664986938,
+        "ic95_mediana_dif_s": [
+          0.32305859999996756,
+          0.3347771999997349
+        ],
+        "mediana_antes_s": 0.3543688999998267,
+        "mediana_despues_s": 0.025514599999951315,
+        "mediana_dif_pareada_s": 0.3248608999992939,
+        "mejora_mediana_pct": 92.7999889380914,
+        "metodo_p": "exacta (32768 combinaciones de signo)",
+        "n_pares": 15,
+        "p_permutacion_bilateral": 6.103515625e-05,
+        "pares_donde_despues_es_mas_rapido": 15
+      },
+      "detalle_errores": [],
+      "errores": {
+        "antes": 0,
+        "despues": 0
+      },
+      "mediciones": 30,
+      "salidas": {
+        "identicas_antes_y_despues": true,
+        "salidas_distintas_antes": 1,
+        "salidas_distintas_despues": 1
+      },
+      "tiempos": {
+        "antes": {
+          "de_s": 0.015453115486716955,
+          "max_s": 0.3906323999999586,
+          "media_s": 0.3600037666666443,
+          "mediana_s": 0.3543688999998267,
+          "min_s": 0.34126240000023245,
+          "n": 15,
+          "p90_s": 0.3840374600002178
+        },
+        "despues": {
+          "de_s": 0.008047673893859492,
+          "max_s": 0.056342400000175985,
+          "media_s": 0.02838791333336606,
+          "mediana_s": 0.025514599999951315,
+          "min_s": 0.025010900000779657,
+          "n": 15,
+          "p90_s": 0.03180396000007022
+        }
+      }
+    },
+    "tramo_carga16": {
+      "calidad": {
+        "antes": {
+          "capturas": 240,
+          "capturas_con_excepcion_de_puerta": 0,
+          "filas_validas": 32160,
+          "lotes_rechazados": 0,
+          "registros_en_cuarentena": 0
+        },
+        "despues": {
+          "capturas": 240,
+          "capturas_con_excepcion_de_puerta": 0,
+          "filas_validas": 32160,
+          "lotes_rechazados": 0,
+          "registros_en_cuarentena": 0
+        }
+      },
+      "contraste": {
+        "dz_cohen": 0.6468641596752965,
+        "ic95_mediana_dif_s": [
+          0.17713060000005498,
+          0.3058925999994244
+        ],
+        "mediana_antes_s": 4.7468697000003885,
+        "mediana_despues_s": 4.510219899999356,
+        "mediana_dif_pareada_s": 0.24080580000008922,
+        "mejora_mediana_pct": 4.985386474817563,
+        "metodo_p": "exacta (32768 combinaciones de signo)",
+        "n_pares": 15,
+        "p_permutacion_bilateral": 0.017578125,
+        "pares_donde_despues_es_mas_rapido": 13
+      },
+      "detalle_errores": [],
+      "errores": {
+        "antes": 0,
+        "despues": 0
+      },
+      "mediciones": 30,
+      "salidas": {
+        "identicas_antes_y_despues": true,
+        "salidas_distintas_antes": 1,
+        "salidas_distintas_despues": 1
+      },
+      "tiempos": {
+        "antes": {
+          "de_s": 0.25260557798172356,
+          "max_s": 5.37809870000001,
+          "media_s": 4.718756693333307,
+          "mediana_s": 4.7468697000003885,
+          "min_s": 4.4188874999999825,
+          "n": 15,
+          "p90_s": 4.878194359999907
+        },
+        "despues": {
+          "de_s": 0.2616241021162908,
+          "max_s": 5.1440527000004295,
+          "media_s": 4.485174860000128,
+          "mediana_s": 4.510219899999356,
+          "min_s": 4.1383372999998755,
+          "n": 15,
+          "p90_s": 4.70083078000007
+        }
+      }
+    }
+  },
+  "repeticiones": 15,
+  "semilla": 20261130
+}
