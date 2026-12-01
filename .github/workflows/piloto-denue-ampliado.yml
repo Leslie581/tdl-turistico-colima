@@ -1,0 +1,81 @@
+name: piloto-denue-ampliado
+
+# Piloto D6 (E4): agencias de viajes y operadores de tours (SCIAN 561510 y 561520) en Manzanillo. SOLO manual.
+# No confirma nada en el repositorio: sube el agregado y la bitácora como ARTEFACTO para que el equipo lo revise y decida.
+# No toca la captura hotelera (captura-diaria.yml) ni su bronce ni su bitácora. Documentación: docs/fuentes/denue-ampliado.md
+on:
+  workflow_dispatch:
+    inputs:
+      solo_validar:
+        description: "Solo validar la configuración (token y contacto): sin red y sin captura"
+        type: boolean
+        default: false
+
+concurrency:
+  group: piloto-denue-ampliado
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash   # bash -e -o pipefail
+
+jobs:
+  piloto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUNBUFFERED: "1"
+      TDL_CONTACTO: ${{ vars.TDL_CONTACTO }}
+      SOLO_VALIDAR: ${{ inputs.solo_validar }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false   # solo lectura: el token de Git no queda guardado
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Instalar dependencias fijadas
+        run: python -m pip install -r requirements.txt
+
+      - name: Pruebas del piloto (sin red)
+        run: |
+          mkdir -p logs
+          python -m pytest -q -rs tests/test_ecosistema.py 2>&1 | tee logs/pytest-ampliado.txt
+
+      # El token se expone solo a este paso. El extractor lo enmascara en bitácoras y fichas.
+      - name: Piloto DENUE ampliado
+        env:
+          INEGI_TOKEN: ${{ secrets.INEGI_TOKEN }}
+        run: |
+          if [ "$SOLO_VALIDAR" = "true" ]; then python -m extractores.captura_denue_ampliado --validar-configuracion; exit $?; fi
+          python -m extractores.captura_denue_ampliado --validar-configuracion
+          python -m extractores.captura_denue_ampliado
+
+      - name: Resumen
+        if: always()
+        run: |
+          {
+            echo "## Piloto DENUE ampliado · run ${GITHUB_RUN_ID}"
+            echo "Pruebas: $(tail -n 1 logs/pytest-ampliado.txt 2>/dev/null || echo 'sin salida')"
+            echo '```json'; tail -n 1 calidad/bitacora_ampliado.jsonl 2>/dev/null || echo '{"sin_bitacora": true}'; echo '```'
+            if [ -f data/ampliado/ecosistema_turistico_ageb.csv ]; then echo "Agregado: $(wc -l < data/ampliado/ecosistema_turistico_ageb.csv) líneas (con encabezado)"; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Nada se confirma en main: el equipo descarga el artefacto, lo revisa y decide si se versiona.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: always()
+        with:
+          name: piloto-denue-ampliado-${{ github.run_id }}
+          path: |
+            data/ampliado/ecosistema_turistico_ageb.csv
+            data/ampliado/ecosistema_turistico_ageb.csv.meta.json
+            calidad/bitacora_ampliado.jsonl
+            logs/pytest-ampliado.txt
+          if-no-files-found: ignore
+          retention-days: 30
