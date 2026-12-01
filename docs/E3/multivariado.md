@@ -63,6 +63,7 @@ Pestaña «Mapa multivariado»: los 171 centro-año (o los 19 promedios por cent
 
 ## 6. Limitaciones
 - Solo 19 centros; el alcance es descriptivo y exploratorio, no causal.
+- **Ventana 2016-2024:** Base70 termina en 2024-12 y no se actualiza. El profesor autorizó conservar ese histórico y usar pronósticos para los periodos posteriores (autorización verbal; la fecha no quedó registrada). Por eso el multivariado usa solo años observados completos y no incluye 2025 ni cifras pronosticadas.
 - La oferta de Base70 tuvo cambios de marco (contrato de datos, §1.1), que afectan la variable de tamaño; no se corrigieron.
 - COVID (2020-2021) infla la estacionalidad y la variación en esos años; la sensibilidad sin COVID está en §4 (conclusión sin cambio).
 - Las variables derivadas comparten términos (relaciones mecánicas); la PCA las resume, pero no son independientes.

@@ -156,10 +156,10 @@ def test_box_m_es_cero_con_covarianzas_iguales_y_grande_con_covarianzas_distinta
     Y = np.vstack([B, B + 5, B - 2])                                     # misma dispersión en los tres grupos
     g = np.repeat(["a", "b", "c"], 30)
     r = est.box_m(Y, g)
-    assert abs(r["M"]) < 1e-8 and r["p"] > 0.99 and r["confiable"] is True and r["gl"] == 12
+    assert abs(r["M"]) < 1e-8 and r["p"] > 0.99 and r["tamano_suficiente"] is True and r["gl"] == 12
     Y2 = np.vstack([B, B * 3, B * 0.3])
     assert est.box_m(Y2, g)["p"] < 1e-6
-    assert est.box_m(B[:12], np.repeat(["a", "b", "c"], 4))["confiable"] is False        # n_i - 1 <= p no es confiable
+    assert est.box_m(B[:12], np.repeat(["a", "b", "c"], 4))["tamano_suficiente"] is False  # n_i - 1 <= p: tamaño insuficiente
 
 
 def test_las_permutaciones_son_deterministas_y_la_p_tiene_el_piso_1_sobre_B_mas_1():
@@ -262,3 +262,24 @@ def test_el_orquestador_es_reproducible_y_los_resultados_versionados_estan_al_di
 def test_la_cli_escribe_en_la_carpeta_pedida(tmp_path, capsys):
     assert ej.main(["--salida", str(tmp_path / "x"), "--permutaciones", "19", "--bootstrap", "10"]) == 0
     assert "171 centro-año, 19 centros" in capsys.readouterr().out and (tmp_path / "x" / "resumen.json").is_file()
+
+
+def test_valores_propios_fuera_del_rango_de_H_son_cero_exacto_y_no_dependen_del_orden():
+    """Regresión: con p = 4 y 3 grupos, rango(H) <= 2; los valores propios 3 y 4 salían ~1e-17 y cambiaban entre plataformas."""
+    rng = np.random.default_rng(7)
+    Y = rng.normal(size=(19, 4))
+    g = np.array(["a"] * 5 + ["b"] * 7 + ["c"] * 7)
+    r = est.manova(Y, g)
+    assert r["valores_propios"][2:] == [0.0, 0.0] and min(r["valores_propios"][:2]) > 0
+    orden = rng.permutation(len(Y))                                  # otro orden de suma en H y E: mismo resultado
+    r2 = est.manova(Y[orden], g[orden])
+    assert r2["valores_propios"][2:] == [0.0, 0.0]
+    assert r2["valores_propios"][:2] == pytest.approx(r["valores_propios"][:2], rel=1e-12)
+    assert r2["pillai"] == pytest.approx(r["pillai"], rel=1e-12) and r2["wilks"] == pytest.approx(r["wilks"], rel=1e-12)
+
+
+def test_un_valor_propio_no_despreciable_fuera_del_rango_esperado_no_se_oculta():
+    H = np.diag([1.0, 0.5, 1e-3])                                    # el tercero no es ruido: debe fallar si se pide s = 2
+    with pytest.raises(ArithmeticError):
+        est._estadisticos(H, np.eye(3), 2)
+    assert est._estadisticos(H, np.eye(3), 3).tolist() == pytest.approx([1.0, 0.5, 1e-3])

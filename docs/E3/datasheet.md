@@ -20,7 +20,7 @@ Cada tabla tiene su ficha `.meta.json` con SHA-256, versión del contrato, corri
 - **Conjuntos de referencia:** `data/bronce/` y `data/plata/` (trazabilidad, no producto).
 
 ## 3. Proceso de recolección
-- **DataTur:** descarga manual con navegador de `Base70centros.csv` (datos.gob.mx); no se usa la API CKAN porque su `robots.txt` la prohíbe. La serie termina en 2024-12 y **no se actualiza**: el profesor autorizó conservarla y tratar los periodos posteriores como pronósticos.
+- **DataTur:** descarga manual con navegador de `Base70centros.csv` (datos.gob.mx); no se usa la API CKAN porque su `robots.txt` la prohíbe. La serie termina en 2024-12 y **no se actualiza**: el profesor autorizó conservarla y tratar los periodos posteriores como pronósticos (autorización verbal; la fecha no quedó registrada).
 - **DENUE:** API de INEGI con token gratuito, subsector SCIAN 721, una captura diaria programada (GitHub Actions), pausa ≥ 1.5 s y 2–3 solicitudes por ejecución. La captura del 24-nov al 29-nov falló por un defecto de pruebas y **no tiene datos** ([incidente](incidente-captura-2026-11.md)); la disponibilidad conciliada es 65.22 %.
 - **Marco Geoestadístico:** descarga única del INEGI (Censo 2020), filtrada al municipio 06007.
 

@@ -2,26 +2,28 @@
  "box_m_171_observaciones_indicativo": {
   "M": 210.3916466,
   "chi2": 202.9984241,
-  "confiable": true,
   "gl": 20.0,
   "n_por_grupo": [
    45,
    63,
    63
   ],
-  "p": 2.869008114e-32
+  "nota": "tamano_suficiente solo verifica n_i - 1 > p; no implica validez (no considera dependencia ni normalidad)",
+  "p": 2.869008114e-32,
+  "tamano_suficiente": true
  },
  "box_m_medias_por_centro_n19": {
   "M": 38.72892382,
   "chi2": 24.2728151,
-  "confiable": false,
   "gl": 20.0,
   "n_por_grupo": [
    5,
    7,
    7
   ],
-  "p": 0.2306781476
+  "nota": "tamano_suficiente solo verifica n_i - 1 > p; no implica validez (no considera dependencia ni normalidad)",
+  "p": 0.2306781476,
+  "tamano_suficiente": false
  },
  "correlacion_entre_respuestas_medias_por_centro": {
   "estadia_noches": {
@@ -67,7 +69,7 @@
   "valores_propios": [
    0.4050248647,
    0.1497241236,
-   4.805222161e-17,
+   0.0,
    0.0
   ],
   "wilks": 0.6190451796
@@ -100,7 +102,7 @@
   "valores_propios": [
    0.9565903494,
    0.1781332304,
-   2.07442147e-16,
+   0.0,
    0.0
   ],
   "wilks": 0.4338161213
@@ -129,7 +131,7 @@
   "valores_propios": [
    0.8210447254,
    0.1758323092,
-   9.348003579e-17,
+   0.0,
    0.0
   ],
   "wilks": 0.4670184071

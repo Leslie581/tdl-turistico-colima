@@ -124,16 +124,32 @@ def _sscp(Y: np.ndarray, g: np.ndarray) -> tuple[np.ndarray, np.ndarray, int, in
     return H, E, len(Y), len(niveles), Y.shape[1]
 
 
-def _estadisticos(H: np.ndarray, E: np.ndarray) -> np.ndarray:
-    """Valores propios de E^-1 H (positivos, ordenados de mayor a menor)."""
-    lam = eigh(H, E, eigvals_only=True)
-    return np.clip(np.sort(lam)[::-1], 0, None)
+# Umbral relativo para aceptar que un valor propio de E^-1 H que el álgebra obliga a ser 0 lo es numéricamente. El ruido de
+# punto flotante observado es ~1e-17 (4.8e-17 en Linux y 1.2e-17 en Windows sobre el mismo dato, con lam_max ~ 1); 1e-8 deja
+# varios órdenes de margen y queda muy por debajo de cualquier efecto que se interprete. Si se supera, no se anula: se falla.
+TOL_RANGO = 1e-8
+
+
+def _estadisticos(H: np.ndarray, E: np.ndarray, s: int | None = None) -> np.ndarray:
+    """Valores propios de E^-1 H (positivos, ordenados de mayor a menor).
+
+    rango(H) <= s = min(p, grupos - 1), así que los valores propios a partir del s-ésimo son 0 por construcción. Se fijan en 0.0
+    exacto porque su valor calculado (~1e-17) es ruido que cambia entre plataformas y BLAS; si alguno no es despreciable
+    frente al mayor (TOL_RANGO), se lanza un error en lugar de ocultarlo.
+    """
+    lam = np.clip(np.sort(eigh(H, E, eigvals_only=True))[::-1], 0, None)
+    if s is not None and s < len(lam):
+        escala = max(float(lam[0]), 1.0)
+        if np.any(lam[s:] > TOL_RANGO * escala):
+            raise ArithmeticError(f"valores propios que deberían ser 0 no lo son: {lam[s:].tolist()} (escala {escala})")
+        lam[s:] = 0.0
+    return lam
 
 
 def manova(Y: np.ndarray, g: np.ndarray) -> dict:
     """MANOVA de un factor: lambda de Wilks (F de Rao) y traza de Pillai (F aproximada); incluye además Hotelling-Lawley y Roy."""
     H, E, N, a, p = _sscp(Y, g)
-    lam = _estadisticos(H, E)
+    lam = _estadisticos(H, E, min(p, a - 1))
     q, v = a - 1, N - a
     wilks = float(np.prod(1 / (1 + lam)))
     pillai = float(np.sum(lam / (1 + lam)))
@@ -228,7 +244,11 @@ def prueba_permutacion_observaciones_por_centro(Y: np.ndarray, centros: np.ndarr
 
 # ------------------------------------------------------------------ homogeneidad de covarianzas
 def box_m(Y: np.ndarray, g: np.ndarray) -> dict:
-    """M de Box (aproximación chi2). Es sensible a la no normalidad; con n_i - 1 <= p no es confiable (se señala)."""
+    """M de Box (aproximación chi2). Es sensible a la no normalidad.
+
+    ``tamano_suficiente`` solo comprueba que cada grupo tenga n_i - 1 > p (matriz de covarianzas de rango completo). No dice que
+    la prueba sea válida: no considera la dependencia entre observaciones ni la falta de normalidad (ver ``nota``).
+    """
     Y = np.asarray(Y, dtype=float)
     niveles = np.unique(g)
     p, a, N = Y.shape[1], len(niveles), len(Y)
@@ -241,4 +261,5 @@ def box_m(Y: np.ndarray, g: np.ndarray) -> dict:
     gl = p * (p + 1) * (a - 1) / 2
     chi = M * (1 - c)
     return {"M": float(M), "chi2": float(chi), "gl": float(gl), "p": float(stats.chi2.sf(chi, gl)),
-            "n_por_grupo": ni.tolist(), "confiable": bool((ni - 1 > p).all())}
+            "n_por_grupo": ni.tolist(), "tamano_suficiente": bool((ni - 1 > p).all()),
+            "nota": "tamano_suficiente solo verifica n_i - 1 > p; no implica validez (no considera dependencia ni normalidad)"}
