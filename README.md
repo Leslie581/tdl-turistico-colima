@@ -4,7 +4,7 @@ Proyecto integrador **Trusted Data Lab** (Ingeniería de Datos · Análisis Esta
 
 **Qué observa:** ocupación hotelera mensual de Manzanillo (SECTUR/DataTur, 2016–2024) y la oferta de hospedaje (INEGI, DENUE, captura diaria).
 **Para quién:** propietarios, administradores, gerentes e inversionistas hoteleros (hipótesis por validar).
-**Estado:** **E3 entregada para evaluación** (análisis multivariado con mapa PC1–PC2, cierre de auditoría, modelos de proceso, optimización medida, dataset con licencia y datasheet). **El Sello TDL no está obtenido:** la disponibilidad de la captura (43.75 % en 14 días) no alcanza el 95 %; recuperación proyectada al 2026-12-14 (proyección, no resultado). Ver [`docs/E3/ENTREGA.md`](docs/E3/ENTREGA.md) y [`docs/relatoria-E3.md`](docs/relatoria-E3.md).
+**Estado:** **E3 (entrega del 2026-11-30)** (análisis multivariado con mapa PC1–PC2, cierre de auditoría, modelos de proceso, optimización medida, dataset con licencia y datasheet). **El Sello TDL no está obtenido:** la disponibilidad de la captura (43.75 % en 14 días; 61.54 % acumulada conciliada) no alcanza el 95 %; recuperación proyectada al 2026-12-14 (proyección, no resultado). Ver [`docs/E3/ENTREGA.md`](docs/E3/ENTREGA.md) y [`docs/relatoria-E3.md`](docs/relatoria-E3.md).
 
 ## Documentación
 | Documento | Contenido |
@@ -15,6 +15,8 @@ Proyecto integrador **Trusted Data Lab** (Ingeniería de Datos · Análisis Esta
 | [`docs/E3/ENTREGA.md`](docs/E3/ENTREGA.md), [`docs/relatoria-E3.md`](docs/relatoria-E3.md) | Ficha de entrega de E3 (criterio por criterio, con pendientes) y relatoría de la etapa |
 | [`disponibilidad-y-sello.md`](docs/E3/disponibilidad-y-sello.md), [`solicitud-sello-tdl.md`](docs/E3/solicitud-sello-tdl.md), [`matriz_cumplimiento.md`](docs/E3/matriz_cumplimiento.md) | E3: justificación de la disponibilidad, solicitud del Sello TDL y matriz de cumplimiento |
 | [`multivariado.md`](docs/E3/multivariado.md), [`datasheet.md`](docs/E3/datasheet.md), [`tablero-verificacion.md`](docs/E3/tablero-verificacion.md) | E3: análisis multivariado, ficha técnica del dataset y verificación del tablero |
+| [`cierre-auditoria.md`](docs/E3/cierre-auditoria.md), [`modelos-proceso.md`](docs/E3/modelos-proceso.md), [`retrospectiva-psp.md`](docs/E3/retrospectiva-psp.md), [`tendencias.md`](docs/E3/tendencias.md) | E3 (Calidad): cierre de la auditoría, MoProSoft y CMMI, retrospectiva PSP y tendencia aplicada |
+| [`optimizacion.md`](docs/E3/optimizacion.md), [`incidente-captura-2026-11.md`](docs/E3/incidente-captura-2026-11.md), [`auditoria-rubricas.md`](docs/E3/auditoria-rubricas.md) | E3: optimización medida, incidente de la captura y simulación de evaluación contra la rúbrica del PDF |
 | [`docs/E2/ENTREGA.md`](docs/E2/ENTREGA.md), [`docs/relatoria-E2.md`](docs/relatoria-E2.md) | Ficha de entrega de E2 (criterio por criterio, con pendientes) y relatoría de la etapa |
 | [`auditoria-cruzada-realizada.md`](docs/E2/auditoria-cruzada-realizada.md), [`auditoria-cruzada-recibida.md`](docs/E2/auditoria-cruzada-recibida.md) | E2: auditoría cruzada que realizamos y la que recibimos, con su evidencia |
 | [`docs/E2/geoespacial.md`](docs/E2/geoespacial.md), [`docs/etica-datos.md`](docs/etica-datos.md) | E2: fuente geoespacial (DENUE por AGEB), linaje de datos y declaración de ética y legalidad |
@@ -35,8 +37,8 @@ calidad/             PSP (tiempo y defectos por integrante), auditorías, riesgo
 extractores/         captura ética de DENUE y DataTur
 pipeline/            bronce → plata → oro con cuarentena, verificaciones y respaldo del bronce
 data/                bronce/, plata/, oro/, cuarentena/
-laboratorio/         pronosticos/, exploracion/, experimento/, encuesta_e0/
-notebooks/           pronostico_e1.ipynb (reutiliza los módulos de laboratorio)
+laboratorio/         pronosticos/, exploracion/, experimento/, encuesta_e0/, multivariado/, optimizacion/
+notebooks/           pronostico_e1.ipynb y multivariado_e3.ipynb (reutilizan los módulos de laboratorio)
 tablero/             tablero Streamlit
 tests/               pytest
 ```
@@ -96,4 +98,4 @@ Respeto a `robots.txt`; User-Agent identificable; pausa ≥ 1 s entre peticiones
 - `data/bronce/datatur/Base70centros.csv`: SECTUR, **CC BY 4.0**, sin modificaciones ([atribución](data/bronce/datatur/LEEME.md)).
 - DENUE: *Fuente: INEGI, DENUE*, términos de libre uso del INEGI, sin campos personales.
 - Código: licencia MIT ([`LICENSE`](LICENSE)); datos de `data/oro/`: CC BY 4.0 ([`LICENCIA-DATOS.md`](LICENCIA-DATOS.md)).
-- Declaración de IA generativa: ver [`docs/relatoria-E1.md`](docs/relatoria-E1.md) y [`docs/E0/ENTREGA.md`](docs/E0/ENTREGA.md).
+- Declaración de IA generativa: ver [`docs/relatoria-E3.md`](docs/relatoria-E3.md), [`docs/relatoria-E1.md`](docs/relatoria-E1.md) y [`docs/E0/ENTREGA.md`](docs/E0/ENTREGA.md).

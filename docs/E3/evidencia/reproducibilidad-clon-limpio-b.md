@@ -5,7 +5,7 @@ Criterio 6 del Sello TDL: «un tercero clona y obtiene los mismos resultados». 
 ## Entorno
 - Windows 11 (10.0.26300), CPython 3.14.3 y un entorno virtual nuevo, creado dentro del clon.
 - Versiones instaladas: pandas 3.0.5, numpy 2.5.3, scipy 1.18.1, pyarrow 26.0.1, geopandas 1.2.0, matplotlib 3.11.2, streamlit 1.67.0, pytest 9.2.0 y ruff 0.17.5.
-- Clon nuevo en un directorio temporal fuera de cualquier copia de trabajo previa: rama `feature/e3-integracion`, commit **`59b9ae01072b72959487dd361515e380342cbcf2`**.
+- Clon nuevo en un directorio temporal fuera de cualquier copia de trabajo previa: rama de trabajo `feature/e3-integracion` (anterior a la etiqueta `e3`; el commit es ancestro de la entrega), commit **`59b9ae01072b72959487dd361515e380342cbcf2`**.
 
 ## Comandos (los de `solicitud-sello-tdl.md` §2, más el multivariado)
 ```bash

@@ -36,7 +36,7 @@ Rúbrica E3 del PDF del Proyecto Integrador («Rúbrica E3 — Mapa multivariado
 | Cobertura de pruebas automáticas | 60 % | 87 % de `pipeline` y `extractores` (verificación independiente de B en `59b9ae0` y clon de A) | **CUMPLE** |
 | Secretos expuestos | 0 | `gitleaks` 8.30.1 en el CI sobre el historial completo | **CUMPLE** |
 | Hallazgos críticos de auditoría abiertos | 0 | La auditoría recibida no tuvo críticos ([`cierre-auditoria.md`](cierre-auditoria.md)) | **CUMPLE** |
-| Reproducibilidad por un tercero | Un tercero clona y obtiene los mismos resultados | Clon limpio de A y de B (otra persona del equipo, otro equipo; [`evidencia`](evidencia/reproducibilidad-clon-limpio-b.md)); no hay verificación por un tercero ajeno al equipo | **PARCIAL** |
+| Reproducibilidad por un tercero | Un tercero clona y obtiene los mismos resultados | Clon limpio de A y revisión independiente dentro del equipo de B (otra persona, otro equipo de cómputo, Python 3.14.3, 628 pruebas, 87 %; [`evidencia`](evidencia/reproducibilidad-clon-limpio-b.md)); no existe verificación por un tercero ajeno al equipo | **PARCIAL** |
 
 **El Sello TDL no se declara obtenido**: exige los seis criterios.
 

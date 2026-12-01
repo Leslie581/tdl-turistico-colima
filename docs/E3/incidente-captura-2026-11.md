@@ -41,7 +41,9 @@ Interrupted: 2 errors during collection
 - Sin pérdida ni alteración de datos existentes; el bronce y el oro no se tocaron.
 - Agrava el incumplimiento ya declarado de O1 (sigue en NO CUMPLE).
 
-## 4. Disponibilidad real (conciliada)
+## 4. Disponibilidad real (conciliada): corte intermedio del 30-nov
+**Corte histórico:** las cifras de esta sección son las de la primera conciliación (24 ejecuciones); las vigentes (61.54 %, 16 de 26; 43.75 % en 14 días) están en §6.3 y en [`disponibilidad-y-sello.md`](disponibilidad-y-sello.md) §3.
+
 Se cruzaron las 24 ejecuciones que lista la API (n.º 4 a 27) con los `github_run_id` de las 20 líneas de la bitácora, con [`pipeline/conciliacion_actions.py`](../../pipeline/conciliacion_actions.py):
 
 | Medida | Solo bitácora | Conciliada con Actions |
