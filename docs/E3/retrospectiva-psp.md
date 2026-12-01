@@ -9,7 +9,7 @@ Etapa de cada fila: por su etiqueta (`[PROTOTIPO]` y `[DEFINITIVO]` = E0; `[E1]`
 - **Exactitud de estimaciones: no calculable.** Ninguna fila tiene a la vez una estimación hecha **antes** y un tiempo medido (el script busca esos pares y encuentra 0). Decir un «error de estimación» sería inventarlo.
 - Muestras pequeñas: 43 defectos de A y 26 de B en todo el proyecto; las proporciones no son estadísticamente concluyentes.
 - No hay fase de compilación ni líneas de código asociadas a cada defecto: **no se calcula el rendimiento (yield) PSP clásico ni la densidad por KLOC**. Se informa la proporción de defectos eliminados en revisión frente a pruebas, y la densidad por hora **solo como indicador** (tiempo estimado en A).
-- A **no registra minutos de corrección desde el defecto 29** (E2 y E3: 15 defectos sin minutos; los minutos de los defectos 37 a 43 están pendientes de confirmar); los 440 min de los defectos 1 a 28 son estimaciones retrospectivas.
+- A **no registró minutos de corrección en E2** (los defectos 29 a 36, de E2, siguen sin minutos; los 37 a 43, de E3, tienen 110 min de corrección **estimados retrospectivamente por A**, incluidos dentro de los 300 min de E3 y no sumados otra vez: 45, 15, 10, 10, 15, 5 y 10); los 440 min de los defectos 1 a 28 son estimaciones retrospectivas.
 
 ## 1. Tiempo por etapa
 | Persona | Etapa | Filas | Fechas de las filas | Minutos | Tipo de tiempo |
@@ -62,7 +62,7 @@ Lectura: en E1 A pasó de encontrar casi todo en pruebas (E0) a encontrar la may
 | E0 | 11 (2026-11-08 a 11-09) | pruebas 7, revisión 3, código 1 | 235 (estimados) | 0 | — |
 | E1 | 17 (11-12 a 11-13) | revisión 12, pruebas 5 | 205 (estimados) | 14 (11-12 a 11-13) | 24 |
 | E2 | 8 (11-22 a 11-23) | revisión 4, pruebas 3, código 1 | sin minutos | 12 (11-21 a 11-22) | 12 (11 de 12 con minutos) |
-| E3 | 7 (11-30; el 37 llegó a producción y 38 a 43 se hallaron durante el desarrollo) | revisión 2, código 3, pruebas 2 | sin minutos | 0 | — |
+| E3 | 7 (11-30; el 37 llegó a producción y 38 a 43 se hallaron durante el desarrollo) | revisión 2, código 3, pruebas 2 | 110 (estimados) | 0 | — |
 
 **Qué cambió, con evidencia:**
 - **E0 → E1:** los defectos de A pasan de errores de código/entorno hallados al ejecutar a **errores de documentación** (cifras y recuentos), y se mecaniza su detección: `tests/test_requerimientos.py` (defecto 18) y `tests/test_documentos_e1.py` (que detectó el enlace roto del defecto 25 de B). En E0, los defectos 5, 6 y 7 de A se eliminaron en revisión antes del primer push (el 5, según su descripción, en revisión independiente).
@@ -71,11 +71,11 @@ Lectura: en E1 A pasó de encontrar casi todo en pruebas (E0) a encontrar la may
 - **Sin cambio:** ninguna etapa tiene estimación previa; los minutos de corrección de A se dejaron de registrar.
 
 ### 5.1 Defecto 37 (incidente de captura de E3), tal como está en el registro de A
-Fecha 2026-11-30, tipo `verificacion`, introducido en **pruebas**, eliminado en **revisión**, minutos de corrección **vacíos**. Resumen: `tests/test_geoespacial.py` y `tests/test_medicion_iso.py` importaban `geopandas` (solo está en `requirements-lab.txt`) y la captura diaria solo instala `requirements.txt`; su paso obligatorio de pruebas fallaba en la colección y **7 capturas programadas (23 a 29-nov, hora local) fallaron sin dejar línea en la bitácora**. Lo introdujeron los PR de E2 de la etapa geoespacial; el CI no lo vio porque instala todos los requisitos. Detalle y causa raíz: [`incidente-captura-2026-11.md`](incidente-captura-2026-11.md).
+Fecha 2026-11-30, tipo `verificacion`, introducido en **pruebas**, eliminado en **revisión**, minutos de corrección **45** (estimación retrospectiva de A). Resumen: `tests/test_geoespacial.py` y `tests/test_medicion_iso.py` importaban `geopandas` (solo está en `requirements-lab.txt`) y la captura diaria solo instala `requirements.txt`; su paso obligatorio de pruebas fallaba en la colección y **7 capturas programadas (23 a 29-nov, hora local) fallaron sin dejar línea en la bitácora**. Lo introdujeron los PR de E2 de la etapa geoespacial; el CI no lo vio porque instala todos los requisitos. Detalle y causa raíz: [`incidente-captura-2026-11.md`](incidente-captura-2026-11.md).
 Dos notas para leerlo bien: (1) la fase «revisión» del registro significa que lo encontró una revisión humana de la lista de ejecuciones de Actions, **siete días después** de introducirse: es un defecto que **escapó** a todas las pruebas automatizadas; (2) su costo no está medido (sin minutos de corrección ni de tiempo, fila pendiente) y su impacto sí lo está: 7 capturas perdidas y disponibilidad conciliada de 65.22 % frente al 95 % del objetivo O1 (NO CUMPLE).
 
 ## 6. Qué haría distinto el equipo (acciones, no promesas)
 1. Registrar la estimación **antes** de cada bloque y el inicio y fin reales; si no, la retrospectiva de E4 volverá a decir «no calculable».
-2. Confirmar los minutos de corrección de los defectos 37 a 43; el tiempo de las filas de E3 ya está confirmado por A (300 min).
+2. Los minutos de los defectos 29 a 36 (E2) siguen sin registrarse; los de 37 a 43 (110 min) y el tiempo de las filas de E3 (300 min) ya están confirmados por A como estimaciones retrospectivas.
 3. Agregar al CI una comprobación con solo `requirements.txt` (el defecto 37 es una clase de defecto, «entorno de ejecución distinto del de pruebas», que se repetirá).
 4. Revisión por la otra integrante antes de fusionar, también para los cambios de A en E3; es la práctica que más defectos atrapó en E1.

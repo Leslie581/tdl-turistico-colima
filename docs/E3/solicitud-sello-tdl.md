@@ -1,6 +1,6 @@
 # Solicitud del Sello TDL
 
-Observatorio de Ocupación Hotelera de Colima — Manzanillo · equipo A (`Leslie581`) y B (`eimymuz`) · Corte 2026-11-30 · Elaborada por A con asistencia de Claude Code; **sin revisión de B ni del equipo auditor**.
+Observatorio de Ocupación Hotelera de Colima — Manzanillo · equipo A (`Leslie581`) y B (`eimymuz`) · Corte 2026-11-30 · Elaborada por A con asistencia de Claude Code; **sin revisión de B del conjunto (solo su revisión estadística del PR #36) ni del equipo auditor**.
 
 **Resultado de la autoevaluación: el Sello no se cumple todavía.** Cinco de los seis criterios cumplen con evidencia; **la disponibilidad de la captura no** (50 % en los últimos 14 días frente a 95 %). Se solicita el Sello con ese criterio declarado abierto y no se pide su otorgamiento mientras no se cumpla. No se ocultó ni se corrigió retrospectivamente ninguna ejecución.
 

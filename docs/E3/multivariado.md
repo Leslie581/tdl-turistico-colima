@@ -1,6 +1,6 @@
 # Análisis multivariado de E3: matriz, normalidad, PCA, MANOVA y mapa
 
-Estado: **pendiente de revisión de Eimy** (compañera de equipo); no hay revisión registrada. Código: `laboratorio/multivariado/` (`python -m laboratorio.multivariado`). Resultados versionados y deterministas: `laboratorio/multivariado/resultados/` (CSV, JSON y `figuras/*.png`). Pruebas: `tests/test_multivariado.py`, `tests/test_tablero_*.py`. El tablero solo **lee** esos archivos (pestaña «Mapa multivariado»).
+Estado: revisión estadística de Eimy registrada en el PR #36 (ver abajo); **sin conformidad de B sobre el resto del documento**. Código: `laboratorio/multivariado/` (`python -m laboratorio.multivariado`). Resultados versionados y deterministas: `laboratorio/multivariado/resultados/` (CSV, JSON y `figuras/*.png`). Pruebas: `tests/test_multivariado.py`, `tests/test_tablero_*.py`. El tablero solo **lee** esos archivos (pestaña «Mapa multivariado»).
 
 ## 1. Unidad de análisis y matriz
 - **Unidad: centro-año.** Los 19 centros de playa de Base70 (`tipo_centro = Centros de Playa`) por 9 años (2016-2024) = **171 observaciones**, como fijó E0 (`docs/E0/propuesta.md`, fila E3). Se eligió centro-año y no centro (n = 19) porque la matriz de 7 variables necesita más observaciones que variables y porque da 9 puntos por centro; el costo es la dependencia entre los años de un mismo centro (§5).
@@ -68,7 +68,7 @@ Pestaña «Mapa multivariado»: los 171 centro-año (o los 19 promedios por cent
 - COVID (2020-2021) infla la estacionalidad y la variación en esos años; la sensibilidad sin COVID está en §4 (conclusión sin cambio).
 - Las variables derivadas comparten términos (relaciones mecánicas); la PCA las resume, pero no son independientes.
 - El análisis es un solo conjunto de datos (Base70, versión de julio de 2025; SHA-256 en `resumen.json`).
-- Pendientes: revisión de Eimy y de la lectura de negocio con el cliente.
+- **Revisión de B:** B (`eimymuz`) hizo una revisión estadística registrada en el PR #36 (commits `c96785b` y `fb4feb4`; según su descripción: reproducibilidad numérica de la MANOVA entre Windows y Linux, aclaración de los supuestos de la M de Box, pruebas de regresión y la autorización verbal del profesor sobre el histórico 2016–2024; se conservan las conclusiones); A aprobó ese PR. Pendientes: la lectura de negocio con el cliente y la conformidad de B sobre el conjunto.
 
 ## 7. Reproducir
 `python -m laboratorio.multivariado` (semilla 20261130, 9,999 permutaciones, 1,000 réplicas bootstrap). Dos ejecuciones producen los mismos bytes, incluidos los PNG con la misma versión de matplotlib; una prueba compara una corrida nueva con los resultados versionados.

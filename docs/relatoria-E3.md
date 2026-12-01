@@ -1,7 +1,7 @@
 # Relatoría E3 · Observatorio de Ocupación Hotelera de Colima — Manzanillo
 
-Equipo: Leslie Valadez Macías (A) y Eimy Melissa Urbina Meza (B) · Periodo documentado: 2026-11-24 a 2026-11-30 (entrega: 2026-11-30) · **Estado: revisión final; sin revisión de B ni conformidad registrada de A ni de B.**
-Horas de la Ciudad de México (UTC−6). **Todo el trabajo de E3 que figura aquí lo hizo A con Claude Code; B no ha intervenido ni revisado.** Los tiempos de A son estimaciones retrospectivas confirmadas por A (300 min el 30-nov), no cronometraje; no incluyen la ejecución autónoma de los agentes.
+Equipo: Leslie Valadez Macías (A) y Eimy Melissa Urbina Meza (B) · Periodo documentado: 2026-11-24 a 2026-11-30 (entrega: 2026-11-30) · **Estado: revisión final; conformidad de A y de B pendiente.**
+Horas de la Ciudad de México (UTC−6). **El trabajo de E3 que figura aquí lo hizo A con Claude Code, salvo la revisión estadística de B del PR #36 (reproducibilidad numérica de la MANOVA, supuestos de M de Box y autorización del profesor sobre el histórico), aprobada por A; B no tiene tiempos registrados en E3.** Los tiempos de A son estimaciones retrospectivas confirmadas por A (300 min el 30-nov), no cronometraje; no incluyen la ejecución autónoma de los agentes.
 
 ## 1. Qué nos propusimos
 Cerrar el ciclo: análisis multivariado de los centros de playa (matriz, normalidad, PCA, MANOVA y mapa en el tablero), cerrar la auditoría cruzada, autoevaluar el proceso (MoProSoft, CMMI, retrospectiva PSP, tendencia), optimizar la obtención de datos con medición, publicar el dataset con licencia y datasheet, y solicitar el Sello TDL.

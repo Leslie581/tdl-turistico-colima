@@ -1,7 +1,7 @@
 # Entrega E3 · Observatorio de Ocupación Hotelera de Colima — Manzanillo
 
 Equipo: Leslie Valadez Macías (integrante A, `Leslie581`) y Eimy Melissa Urbina Meza (integrante B, `eimymuz`) · Etiqueta: `e3` (**pendiente: no está creada**) · Tablero: https://tdl-turistico-colima.streamlit.app
-Repositorio: https://github.com/Leslie581/tdl-turistico-colima · Corte: **2026-11-30** · Rama de entrega: `feature/e3-integracion` (PR pendiente de integrar en `main`). **Todo el trabajo de E3 fue de A con Claude Code; B no lo ha revisado y no hay conformidad registrada de A ni de B.**
+Repositorio: https://github.com/Leslie581/tdl-turistico-colima · Corte: **2026-11-30** · Rama de entrega: `feature/e3-integracion` (PR pendiente de integrar en `main`). **El trabajo de E3 fue de A con Claude Code, salvo la revisión estadística de B (PR #36, aprobada por A); no hay conformidad registrada de A ni de B sobre el conjunto.**
 
 ## Resumen en tres líneas
 1. Análisis multivariado de 19 centros de playa (171 observaciones, 7 variables): Mardia rechaza la normalidad, PCA con PC1 42.7 % y PC2 25.4 %, MANOVA sin diferencia detectable entre los tres tipos (Wilks p = 0.150), y mapa PC1–PC2 en el tablero.
@@ -26,7 +26,7 @@ Repositorio: https://github.com/Leslie581/tdl-turistico-colima · Corte: **2026-
 | **Retrospectiva PSP** con sus datos | [`retrospectiva-psp.md`](retrospectiva-psp.md), [`retrospectiva_psp_e3.json`](../../calidad/retrospectiva_psp_e3.json) | Cumple, con limitaciones | La exactitud de estimaciones no es calculable (0 pares estimado/real); los tiempos de A son estimaciones retrospectivas |
 | **Tendencias** | [`tendencias.md`](tendencias.md) | Cumple | DataOps y observabilidad de datos, aplicadas al incidente de captura |
 | **Solicitud del Sello TDL** con evidencia de cada criterio | [`solicitud-sello-tdl.md`](solicitud-sello-tdl.md), [`disponibilidad-y-sello.md`](disponibilidad-y-sello.md) | **Parcial**: 5 de 6 criterios; disponibilidad NO CUMPLE | Se solicita revisión sabiendo que el criterio 1 está abierto |
-| **Registros PSP** de ambas integrantes | [`tiempo-integrante-a.csv`](../../calidad/tiempo-integrante-a.csv), [`defectos-integrante-a.csv`](../../calidad/defectos-integrante-a.csv), [`tiempo-integrante-b.csv`](../../calidad/tiempo-integrante-b.csv), [`defectos-integrante-b.csv`](../../calidad/defectos-integrante-b.csv) | Cumple, con filas pendientes | Siete filas de A de E3 (300 min, estimación retrospectiva confirmada por A, sin la ejecución autónoma de los agentes); defectos 37 a 43 de A sin minutos de corrección (pendientes de confirmar); B sin registros de E3 |
+| **Registros PSP** de ambas integrantes | [`tiempo-integrante-a.csv`](../../calidad/tiempo-integrante-a.csv), [`defectos-integrante-a.csv`](../../calidad/defectos-integrante-a.csv), [`tiempo-integrante-b.csv`](../../calidad/tiempo-integrante-b.csv), [`defectos-integrante-b.csv`](../../calidad/defectos-integrante-b.csv) | Cumple, con filas pendientes | Siete filas de A de E3 (300 min, estimación retrospectiva confirmada por A, sin la ejecución autónoma de los agentes); defectos 37 a 43 de A con 110 min de corrección (estimación retrospectiva incluida en los 300, no sumada) y 29 a 36 sin minutos; B sin registros de tiempo ni defectos de E3 |
 
 ## Ingeniería de Datos
 | Criterio de la rúbrica E3 | Evidencia | Estado | Nota del equipo |
@@ -43,8 +43,8 @@ Nada de lo siguiente se ha ejecutado en GitHub: que «Pruebas sin red» pase con
 
 ## Pendientes y limitaciones
 - **Disponibilidad:** NO CUMPLE (50 % en 14 días; 65.22 % acumulada conciliada); el Sello solo podría cumplirse con una ventana de 14 días sin fallos posterior a la reparación.
-- **Revisión de B:** ningún entregable de E3 está revisado por ella; no se simula.
+- **Revisión de B:** su revisión registrada es la estadística del PR #36 (MANOVA entre plataformas, M de Box, autorización del profesor). El resto de entregables de E3 no tiene revisión suya; no se simula.
 - **Privacidad residual:** decisión del equipo sobre dejar de guardar coordenadas en capturas nuevas ([`decision-privacidad-residual.md`](decision-privacidad-residual.md)).
 - **Tablero local:** `streamlit` no se instaló bien en el equipo de A; sus pruebas se validaron en el CI de GitHub.
-- **Minutos de corrección** de los defectos 37 a 43 de A: pendientes de confirmar; el tiempo de las actividades de E3 (300 min) ya está registrado como estimación retrospectiva.
+- **Minutos de corrección** de los defectos 29 a 36 de A (E2): sin registrar; los de 37 a 43 (110 min) y el tiempo de E3 (300 min) son estimaciones retrospectivas de A. **B no tiene registros de tiempo de E3** (su revisión del PR #36 no está cronometrada).
 - **Etiqueta `e3`:** no creada; se publicará solo tras la verificación integral y la integración en `main`.

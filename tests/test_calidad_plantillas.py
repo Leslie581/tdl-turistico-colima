@@ -107,7 +107,9 @@ def test_defectos_a_usan_tipos_psp_y_no_inventan_minutos():
     e1 = [f for f in filas if int(f["numero"]) <= 28]
     assert all(f["minutos_correccion"].isdigit() and "estimacion retrospectiva" in f["descripcion"] for f in e1)
     assert sum(int(f["minutos_correccion"]) for f in e1) == 440
-    assert all(f["minutos_correccion"] == "" for f in filas if int(f["numero"]) > 28)   # E2: observados, sin minutos medidos ("no registrado")
+    assert all(f["minutos_correccion"] == "" for f in filas if 28 < int(f["numero"]) < 37)   # E2: observados, sin minutos medidos ("no registrado")
+    e3 = [f for f in filas if int(f["numero"]) >= 37]                                         # E3: estimaciones retrospectivas de Leslie, dentro de los 300 min de E3
+    assert [int(f["minutos_correccion"]) for f in e3] == [45, 15, 10, 10, 15, 5, 10] and all("estimacion retrospectiva" in f["descripcion"] for f in e3)
     assert not any("duplicad" in f["descripcion"].lower() and "fecha" in f["descripcion"].lower() for f in filas)
     assert not any("manova" in f["descripcion"].lower() for f in filas)  # MANOVA es riesgo, no defecto
 

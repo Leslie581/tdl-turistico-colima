@@ -1,6 +1,6 @@
 # Matriz de cumplimiento de E3
 
-Rúbrica E3 del PDF del profesor («Mapa multivariado y sello»; puntos en el PDF por materia). **Estado al 2026-11-30**, actualizado al integrar cada rama. Los estados son del equipo; no hay calificación ni revisión independiente. Pendiente de la revisión de B (Eimy) en todo lo marcado «sin revisión de B».
+Rúbrica E3 del PDF del profesor («Mapa multivariado y sello»; puntos en el PDF por materia). **Estado al 2026-11-30**, actualizado al integrar cada rama. Los estados son del equipo; no hay calificación ni revisión independiente. B (Eimy) revisó lo estadístico en el PR #36; lo marcado «sin revisión de B» no tiene revisión suya adicional.
 
 | Materia | Criterio (pts) | Entregable | Evidencia | Estado |
 |---|---|---|---|---|

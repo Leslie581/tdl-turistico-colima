@@ -1,10 +1,10 @@
 {
   "defecto_37_de_a": {
-    "descripcion": "[E3] tests/test_geoespacial.py (importa geopandas en el nivel superior) y tests/test_medicion_iso.py (la importa via pipeline.medicion_iso, pipeline.linaje y pipeline.geoespacial) se recolectaban sin comprobar que las dependencias del laboratorio estuvieran instaladas; la captura diaria solo instala requirements.txt, asi que su paso obligatorio Pruebas sin red fallaba en la coleccion (2 errores) y no llegaba a la captura: 7 ejecuciones programadas fallidas (n.os 21 a 27, 23 a 29-nov-2026, hora local) sin linea en la bitacora. Introducido por los PR de E2 que anadieron la etapa geoespacial (aa4bf67) y la medicion ISO; no lo detecto el CI porque instala todos los requirements; reproducido en un entorno limpio con solo requirements.txt; corregido en la rama feature/e3-captura-fiabilidad con omision condicional (TDL_EXIGIR_PRONOSTICOS=1 en el CI la convierte en error) y conciliacion de la disponibilidad con Actions.",
+    "descripcion": "[E3] tests/test_geoespacial.py (importa geopandas en el nivel superior) y tests/test_medicion_iso.py (la importa via pipeline.medicion_iso, pipeline.linaje y pipeline.geoespacial) se recolectaban sin comprobar que las dependencias del laboratorio estuvieran instaladas; la captura diaria solo instala requirements.txt, asi que su paso obligatorio Pruebas sin red fallaba en la coleccion (2 errores) y no llegaba a la captura: 7 ejecuciones programadas fallidas (n.os 21 a 27, 23 a 29-nov-2026, hora local) sin linea en la bitacora. Introducido por los PR de E2 que anadieron la etapa geoespacial (aa4bf67) y la medicion ISO; no lo detecto el CI porque instala todos los requirements; reproducido en un entorno limpio con solo requirements.txt; corregido en la rama feature/e3-captura-fiabilidad con omision condicional (TDL_EXIGIR_PRONOSTICOS=1 en el CI la convierte en error) y conciliacion de la disponibilidad con Actions. (Minutos de correccion: estimacion retrospectiva de Leslie, 2026-11-30; incluidos en los 300 min de E3, no se suman).",
     "fase_eliminado": "revision",
     "fase_introducido": "pruebas",
     "fecha": "2026-11-30",
-    "minutos_correccion": "",
+    "minutos_correccion": "45",
     "numero": "37",
     "tipo": "verificacion"
   },
@@ -147,7 +147,7 @@
           "sin_minutos_de_correccion": 8
         },
         "E3": {
-          "con_minutos_de_correccion": 0,
+          "con_minutos_de_correccion": 7,
           "defectos": 7,
           "eliminados_en_la_misma_fase": 0,
           "eliminados_en_pruebas": 2,
@@ -165,7 +165,7 @@
             "documentacion": 2,
             "pruebas": 2
           },
-          "minutos_de_correccion": 0,
+          "minutos_de_correccion": 110,
           "numeros": [
             37,
             38,
@@ -183,7 +183,7 @@
             "verificacion": 2
           },
           "proporcion_revision_vs_pruebas": 0.5,
-          "sin_minutos_de_correccion": 7
+          "sin_minutos_de_correccion": 0
         }
       },
       "proporcion_revision_vs_pruebas_total": 0.5526,
