@@ -12,8 +12,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # los módulos hermano
 
 import streamlit as st  # noqa: E402
 
+import importlib  # noqa: E402
+
 import cargador as cg  # noqa: E402
 import graficas as gr  # noqa: E402
+
+# Streamlit conserva en memoria los módulos hermanos entre ejecuciones: tras un redespliegue puede quedar una versión anterior de `cargador` o
+# `graficas` sin las funciones nuevas (AttributeError en la pestaña del mapa multivariado). Si falta algo que la aplicación usa, se recarga.
+if not hasattr(cg, "cargar_multivariado") or not hasattr(cg, "textos_multivariado"):
+    cg = importlib.reload(cg)
+if not hasattr(gr, "mapa_multivariado") and hasattr(gr, "__file__"):
+    gr = importlib.reload(gr)
 
 TITULO = "Observatorio de Ocupación Hotelera de Colima — Manzanillo"
 
