@@ -4,8 +4,17 @@ Ingeniería de Datos, rúbrica E3: aplicar la combinación ganadora del experime
 
 ## Resumen honesto
 - Se aplicó lo que **sí es aplicable** de la combinación ganadora: el analizador `orjson` (con respaldo a `json`). Los otros dos factores no se aplican al pipeline real y se explica por qué (§2).
-- **No se midió una mejora estadísticamente distinguible del ruido**: en el pipeline real la mediana pasó de 1.505 s a 1.444 s (4.1 %, p = 0.68) y en la carga de 16 copias de 5.568 s a 5.330 s (4.3 %, p = 0.87). La mejora del experimento de E2 (36.8 %) **no se reproduce** con este cambio aislado, porque venía de combinar procesos, orjson y parquet sobre una tarea que escribe y relee el archivo, y aquí solo cambia un analizador que pesa ~3 % del tiempo.
+- **No se midió una mejora estadísticamente distinguible del ruido**: en el pipeline real la mediana pasó de 1.505 s a 1.444 s (4.1 %, p = 0.68) y en la carga de 16 copias de 5.568 s a 5.330 s (4.3 %, p = 0.87). La mejora del experimento de E2 (36.8 %) **no se reproduce** con este cambio aislado, porque venía de combinar procesos, orjson y parquet sobre una tarea que escribe y relee el archivo, y aquí solo cambia un analizador que pesa unos pocos puntos porcentuales del tiempo (§5).
 - Errores y calidad: 0 errores en 60 mediciones (15 por versión y escenario) y salidas **idénticas byte a byte** antes y después.
+- Una **segunda optimización** (§8, `r_e05_privacidad`) sí dio una mejora distinguible del ruido: 92.8 % en la regla aislada y 2.2 % (pequeña) en el pipeline completo, también con 0 errores y salidas idénticas.
+
+**Las tres dimensiones de un vistazo** (cifras de `resultados/resumen.json` y `resultados/segunda_optimizacion/resumen.json`; medianas de 15 repeticiones por versión):
+
+| Dimensión | Primera optimización (`orjson`) | Segunda optimización (`r_e05_privacidad`) |
+|---|---|---|
+| **Tiempo** (pipeline completo, mediana antes → después) | 1.505 s → 1.444 s (4.1 %, p = 0.684: no distinguible del ruido) | 1.270 s → 1.243 s (2.2 %, p = 0.0037) |
+| **Errores** (mediciones fallidas) | 0 de 30 por escenario (15 antes y 15 después) | 0 de 90 mediciones |
+| **Calidad** (filas válidas, cuarentena, lotes rechazados, SHA-256 de salidas) | Idénticas antes y después; una sola salida distinta por versión | Idénticas antes y después; una sola salida distinta por versión |
 
 ## 1. Qué eran T1 y T8 en el arnés
 Definidos en [`arnes.py`](../../laboratorio/experimento/arnes.py) y [`confirmacion.py`](../../laboratorio/experimento/confirmacion.py). La tarea del arnés es bronce → plata de DENUE, **más escribir la plata en el formato elegido y releerla**.
@@ -28,7 +37,7 @@ Por defecto el analizador del arnés (`analizar_json`, nivel `json`) **no cambia
 
 ## 3. Método de medición
 `python -m laboratorio.optimizacion.medir --repeticiones 15` (el script exige al menos 10).
-- **Antes**: código del commit `49da2f5` (último de E2 en `main`), extraído con `git archive` a una carpeta temporal. **Después**: commit `5118b3f` de la rama `feature/e3-optimizacion-medida` (`codigo_sin_confirmar = false`).
+- **Antes**: código del commit `49da2f5` (último de E2 en `main`), extraído con `git archive` a una carpeta temporal. **Después**: commit `5118b3f` (ya integrado en el historial de la entrega; `codigo_sin_confirmar = false` en el resumen: se midió código confirmado).
 - Cada medición corre en un **proceso nuevo** de Python sobre una copia temporal del bronce (mismos bytes de entrada para ambos); 15 repeticiones por escenario con orden alternado (antes/después y después/antes) y una pareja de calentamiento no registrada. Se mide solo el cálculo (`perf_counter`), sin importar bibliotecas.
 - **Escenario `pipeline_completo`**: `pipeline.ejecutar.ejecutar` completo (bronce → plata → oro, puerta de calidad, escritura) con las 15 capturas reales. **Escenario `tramo_carga16`**: tramo bronce → plata de DENUE sobre 16 copias (240 capturas), la carga sintética del experimento de E2 (no es dato analítico).
 - Estadística sin SciPy: prueba de permutación por cambio de signo sobre las diferencias pareadas (exacta, 2¹⁵ combinaciones), dz de Cohen pareado e IC95 % bootstrap de la mediana de las diferencias.
@@ -55,10 +64,10 @@ Lectura: los intervalos incluyen el cero, los p son altos y el tamaño de efecto
 
 **Calidad** (idéntica antes y después en ambos escenarios): plata DATATUR 31,145 filas de 31,147 leídas (2 en cuarentena por R-D06, 1 marca R-D07); plata DENUE 1,876 filas (2,010 aceptadas antes de conservar la última captura de cada día; 134 reemplazadas); oro mensual 108 filas; 0 lotes rechazados. En `tramo_carga16`: 240 capturas, 32,160 filas válidas, 0 registros en cuarentena, 0 lotes rechazados.
 
-**Igualdad de salidas**: el SHA-256 de cada archivo de `data/plata` y `data/oro` (y del CSV de plata del tramo) es el mismo en las 15 mediciones de cada versión y escenario (una sola salida distinta por versión, `identicas_antes_y_despues = true`). Además, al ejecutar el pipeline sobre el bronce actual, los CSV de oro `diccionario_datos`, `dim_geografia`, `dim_tiempo`, `dim_ubicacion_denue` y `manzanillo_ocupacion_mensual` son idénticos a los versionados. `manzanillo_oferta_hospedaje.csv` difiere del versionado (el bronce recibió capturas posteriores a la última regeneración del oro versionado); esa diferencia no proviene de este cambio, porque antes y después coinciden entre sí.
+**Igualdad de salidas**: el SHA-256 de cada archivo de `data/plata` y `data/oro` (y del CSV de plata del tramo) es el mismo en las 15 mediciones de cada versión y escenario (una sola salida distinta por versión, `identicas_antes_y_despues = true`). Además, al cierre de E3 se ejecutó `python -m pipeline.ejecutar --geoespacial no` sobre el bronce versionado (16 capturas DENUE en 15 fechas, 2,144 registros leídos): los seis CSV de oro que dependen del bronce y de Base70 (`diccionario_datos`, `dim_geografia`, `dim_tiempo`, `dim_ubicacion_denue`, `manzanillo_ocupacion_mensual` y `manzanillo_oferta_hospedaje`) salieron idénticos byte a byte a los versionados, y solo cambió `fecha_proceso_utc` de las fichas. (En la medición de §4 el bronce tenía 15 capturas y 2,010 registros; las cifras de calidad de §4 corresponden a esa copia y no se recalcularon.) El agregado por AGEB (`manzanillo_oferta_ageb.csv` y los polígonos) no se regenera con `--geoespacial no`; ver [`datasheet.md`](datasheet.md) §7.
 
 ## 5. Por qué el efecto es pequeño (perfil real)
-Un perfil (`cProfile`) de `procesar_capturas` con 15 capturas (0.63 s) muestra que lo más caro es `reglas_denue.aplicar` (0.19 s), la conversión a texto de pandas, `r_e05_privacidad` (0.08 s) y la validación pandera (0.07 s); el análisis JSON no figura entre los principales. Microbenchmark sobre una captura de 96 KB: `json` 0.85 ms, `orjson` 0.43 ms, es decir, 0.4 ms ahorrados de unos 25 ms por captura (~1.5 %). En E2 el beneficio de T8 venía sobre todo de que Parquet y los 4 procesos aliviaban la escritura, la lectura y el análisis de una carga de 224 capturas.
+Un perfil (`cProfile`) de `procesar_capturas` con 15 capturas (0.63 s) muestra que lo más caro es `reglas_denue.aplicar` (0.19 s), la conversión a texto de pandas, `r_e05_privacidad` (0.08 s) y la validación pandera (0.07 s); el análisis JSON no figura entre los principales. Microbenchmark sobre una captura de 96 KB: `json` 0.85 ms, `orjson` 0.43 ms, es decir, 0.4 ms ahorrados de unos 42 ms por captura (0.63 s entre 15 capturas), es decir, cerca del 1 %. Este microbenchmark no tiene archivo de resultados en el repositorio: es una cifra de apoyo, no una medición versionada. En E2 el beneficio de T8 venía sobre todo de que Parquet y los 4 procesos aliviaban la escritura, la lectura y el análisis de una carga de 224 capturas.
 
 ## 6. Límites y defectos hallados
 - **Mejora no demostrada** (§4). El cambio es seguro y barato, pero su efecto está por debajo de la resolución de esta medición.
@@ -88,6 +97,6 @@ Un perfil (`cProfile`) de `procesar_capturas` con 15 capturas (0.63 s) muestra q
 | Pipeline completo (15 capturas) | 1.270 → 1.243 | 1.426 → 1.306 | 1.248–1.555 → 1.220–1.531 | 2.2 % | 0.69 | 0.0037 | 12 de 15 |
 | Tramo bronce a plata, 16 copias | 4.747 → 4.510 | 4.878 → 4.701 | 4.419–5.378 → 4.138–5.144 | 5.0 % | 0.65 | 0.0176 | 13 de 15 |
 
-Lectura: la regla aislada mejora de forma enorme y clara (unos 22 ms menos por captura), pero en el pipeline completo el efecto es **pequeño en términos absolutos** (≈ 28 ms, 2.2 %) porque la regla pesaba una fracción pequeña del total. Es distinguible del ruido en esta tanda (p = 0.004; IC95 % de la diferencia de medianas 0.019 a 0.040 s) y en la carga de 16 copias es de 5.0 % (p = 0.018). Las medianas absolutas de esta tanda no son comparables con las de §4 (otra sesión, otra base de código, otra carga del equipo); solo se comparan antes y después dentro de la tanda.
+Lectura: la regla aislada mejora de forma enorme y clara (0.325 s menos en 20 rondas sobre 15 capturas, es decir, unos 16 ms menos por ronda de 15 capturas), pero en el pipeline completo el efecto es **pequeño en términos absolutos** (≈ 28 ms, 2.2 %) porque la regla pesaba una fracción pequeña del total. Es distinguible del ruido en esta tanda (p = 0.004; IC95 % de la diferencia de medianas 0.019 a 0.040 s) y en la carga de 16 copias es de 5.0 % (p = 0.018). Las medianas absolutas de esta tanda no son comparables con las de §4 (otra sesión, otra base de código, otra carga del equipo); solo se comparan antes y después dentro de la tanda.
 
-**Defectos hallados.** Ninguno en el código. Una rama se creó primero sobre una referencia local desactualizada de `feature/e3-integracion` (sin P4); se detectó antes de medir y se rehízo sobre `1b5ff13`.
+**Defectos hallados.** Ninguno en el código. La medición se preparó primero sobre una base desactualizada (sin una de las mejoras de la rama de integración); se detectó antes de medir y se rehízo sobre `1b5ff13`.
