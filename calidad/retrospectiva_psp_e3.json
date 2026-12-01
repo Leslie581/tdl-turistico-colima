@@ -396,23 +396,36 @@
         },
         "E3": {
           "con_minutos_de_correccion": 0,
-          "defectos": 0,
+          "defectos": 3,
           "eliminados_en_la_misma_fase": 0,
           "eliminados_en_pruebas": 0,
-          "eliminados_en_revision": 0,
-          "eliminados_por_fase": {},
-          "fecha_max": null,
-          "fecha_min": null,
-          "inyectados_por_fase": {},
+          "eliminados_en_revision": 3,
+          "eliminados_por_fase": {
+            "revision": 3
+          },
+          "fecha_max": "2026-11-30",
+          "fecha_min": "2026-11-30",
+          "inyectados_por_fase": {
+            "codigo": 2,
+            "documentacion": 1
+          },
           "minutos_de_correccion": 0,
-          "numeros": [],
-          "por_tipo": {},
-          "proporcion_revision_vs_pruebas": null,
-          "sin_minutos_de_correccion": 0
+          "numeros": [
+            27,
+            28,
+            29
+          ],
+          "por_tipo": {
+            "documentacion": 1,
+            "funcion": 1,
+            "verificacion": 1
+          },
+          "proporcion_revision_vs_pruebas": 1.0,
+          "sin_minutos_de_correccion": 3
         }
       },
-      "proporcion_revision_vs_pruebas_total": 0.4,
-      "total": 26
+      "proporcion_revision_vs_pruebas_total": 0.4643,
+      "total": 29
     },
     "densidad_defectos_por_hora": {
       "E0": {
@@ -431,8 +444,9 @@
         "tipo_de_tiempo": "mixto"
       },
       "E3": {
-        "defectos_por_hora": null,
-        "motivo": "sin minutos registrados"
+        "defectos_por_hora": 6.429,
+        "minutos": 28,
+        "tipo_de_tiempo": "medido"
       }
     },
     "tiempo": {
@@ -492,15 +506,18 @@
           }
         },
         "E3": {
-          "fecha_max": null,
-          "fecha_min": null,
-          "filas": 0,
+          "fecha_max": "2026-11-30",
+          "fecha_min": "2026-11-30",
+          "filas": 3,
           "filas_estimadas_retrospectivas": 0,
-          "filas_medidas": 0,
+          "filas_medidas": 3,
           "filas_pendientes": 0,
           "minutos_estimados_retrospectivos": 0,
-          "minutos_medidos": 0,
-          "minutos_por_fase": {}
+          "minutos_medidos": 28,
+          "minutos_por_fase": {
+            "codigo": 5,
+            "revision": 23
+          }
         }
       }
     }

@@ -7,7 +7,7 @@ Etapa de cada fila: por su etiqueta (`[PROTOTIPO]` y `[DEFINITIVO]` = E0; `[E1]`
 - **El tiempo de A es 100 % estimado retrospectivo** (las 84 filas de A carecen de inicio y fin reales y dicen `[ESTIMADO RETROSPECTIVO POR LESLIE]`): **no son mediciones**. Los 300 min de E3 (2026-11-30) son una distribución retrospectiva propuesta y confirmada por A; **no incluyen el tiempo de ejecución autónoma de los agentes de Claude Code**.
 - **El tiempo de B es medido** (inicio y fin) en E1 y E2, salvo E0 (633 min estimados) y 45 min de revisión conjunta (aproximados). Casi todas sus filas son sesiones asistidas por Claude Code: no es esfuerzo humano exclusivo ni comparable con el de A.
 - **Exactitud de estimaciones: no calculable.** Ninguna fila tiene a la vez una estimación hecha **antes** y un tiempo medido (el script busca esos pares y encuentra 0). Decir un «error de estimación» sería inventarlo.
-- Muestras pequeñas: 43 defectos de A y 26 de B en todo el proyecto; las proporciones no son estadísticamente concluyentes.
+- Muestras pequeñas: 43 defectos de A y 29 de B en todo el proyecto; las proporciones no son estadísticamente concluyentes.
 - No hay fase de compilación ni líneas de código asociadas a cada defecto: **no se calcula el rendimiento (yield) PSP clásico ni la densidad por KLOC**. Se informa la proporción de defectos eliminados en revisión frente a pruebas, y la densidad por hora **solo como indicador** (tiempo estimado en A).
 - A **no registró minutos de corrección en E2** (los defectos 29 a 36, de E2, siguen sin minutos; los 37 a 43, de E3, tienen 110 min de corrección **estimados retrospectivamente por A**, incluidos dentro de los 300 min de E3 y no sumados otra vez: 45, 15, 10, 10, 15, 5 y 10); los 440 min de los defectos 1 a 28 son estimaciones retrospectivas.
 
@@ -21,7 +21,7 @@ Etapa de cada fila: por su etiqueta (`[PROTOTIPO]` y `[DEFINITIVO]` = E0; `[E1]`
 | B | E0 | 9 | 11-09 | 633 | estimado retrospectivo |
 | B | E1 | 23 | 11-12 a 11-13 | 118 | medido (asistido) |
 | B | E2 | 32 | 11-21 a 11-23 | 73 + 45 | 73 medidos y 45 aproximados |
-| B | E3 | 0 | — | — | sin filas |
+| B | E3 | 3 | 11-30 | 28 | medido (asistido): revisión 23, código 5 |
 
 Las cifras de A coinciden con `calidad/README.md` (750, 960, 533). La fecha de cada fila de A en E1 es la del commit, no la de la sesión.
 
@@ -34,11 +34,11 @@ Totales de todo el proyecto (el desglose por etapa está en el JSON).
 | Fase | A inyectados | A eliminados | B inyectados | B eliminados |
 |---|---|---|---|---|
 | diseño | 5 | 0 | 1 | 0 |
-| código | 19 | 5 | 8 | 0 |
-| revisión | 0 | **21** | 0 | **10** |
+| código | 19 | 5 | 10 | 0 |
+| revisión | 0 | **21** | 0 | **13** |
 | pruebas | 6 | **17** | 11 | **15** |
-| documentación | 13 | 0 | 6 | 1 |
-| **Total** | **43** | **43** | **26** | **26** |
+| documentación | 13 | 0 | 7 | 1 |
+| **Total** | **43** | **43** | **29** | **29** |
 
 Por tipo PSP: en A dominan `documentacion` (en E1: 9 de 17) y `funcion` (5 de 11 en E0). En B, `verificacion` es el tipo más frecuente en E2 (5 de 12) y las 11 inyecciones en la fase pruebas son errores de las propias pruebas.
 
@@ -50,11 +50,11 @@ Proporción de defectos eliminados en **revisión** frente a la suma de revisió
 | E0 | 3 de 10 = 0.30 | sin defectos registrados |
 | E1 | 12 de 17 = 0.71 | 7 de 14 = 0.50 |
 | E2 | 4 de 7 = 0.57 | 3 de 11 = 0.27 |
-| E3 | 2 de 4 = 0.50 (n pequeña) | sin defectos |
-| **Total** | **21 de 38 = 0.55** | **10 de 25 = 0.40** |
+| E3 | 2 de 4 = 0.50 (n pequeña) | 3 de 3 = 1.00 (n pequeña; los tres hallados en la revisión independiente del multivariado de A) |
+| **Total** | **21 de 38 = 0.55** | **13 de 28 = 0.46** |
 
 Lectura: en E1 A pasó de encontrar casi todo en pruebas (E0) a encontrar la mayoría en revisión, pero buena parte de esos defectos de revisión son de **documentación** (cifras desactualizadas) encontradas por las Auditorías 5 y 8 de B, es decir, **revisión independiente de la otra integrante**, no autorrevisión. La caída en E2 coincide con que B registra más errores que atrapan sus propias pruebas.
-**Densidad por hora (solo indicativa):** A: 0.88 (E0), 1.06 (E1), 0.90 (E2), 1.40 (E3: 7 defectos en 300 min) defectos por hora **de tiempo estimado**. B: 7.1 (E1) y 6.1 (E2) por hora de sesión asistida. **No son comparables entre personas** (tiempo estimado frente a minutos de sesión con la herramienta) y B no tiene registro de defectos en E0.
+**Densidad por hora (solo indicativa):** A: 0.88 (E0), 1.06 (E1), 0.90 (E2), 1.40 (E3: 7 defectos en 300 min) defectos por hora **de tiempo estimado**. B: 7.1 (E1), 6.1 (E2) y 6.4 (E3: 3 defectos en 28 min) por hora de sesión asistida. **No son comparables entre personas** (tiempo estimado frente a minutos de sesión con la herramienta) y B no tiene registro de defectos en E0.
 
 ## 5. Tendencia E0 → E3
 | Etapa | A: defectos | A: dónde se eliminaron | A: min de corrección | B: defectos | B: min de corrección |
@@ -62,7 +62,7 @@ Lectura: en E1 A pasó de encontrar casi todo en pruebas (E0) a encontrar la may
 | E0 | 11 (2026-11-08 a 11-09) | pruebas 7, revisión 3, código 1 | 235 (estimados) | 0 | — |
 | E1 | 17 (11-12 a 11-13) | revisión 12, pruebas 5 | 205 (estimados) | 14 (11-12 a 11-13) | 24 |
 | E2 | 8 (11-22 a 11-23) | revisión 4, pruebas 3, código 1 | sin minutos | 12 (11-21 a 11-22) | 12 (11 de 12 con minutos) |
-| E3 | 7 (11-30; el 37 llegó a producción y 38 a 43 se hallaron durante el desarrollo) | revisión 2, código 3, pruebas 2 | 110 (estimados) | 0 | — |
+| E3 | 7 (11-30; el 37 llegó a producción y 38 a 43 se hallaron durante el desarrollo) | revisión 2, código 3, pruebas 2 | 110 (estimados) | 3 (11-30; 27 a 29, hallados por B en su revisión del multivariado de A) | sin desglose (incluidos en los 5 min de la fila de corrección) |
 
 **Qué cambió, con evidencia:**
 - **E0 → E1:** los defectos de A pasan de errores de código/entorno hallados al ejecutar a **errores de documentación** (cifras y recuentos), y se mecaniza su detección: `tests/test_requerimientos.py` (defecto 18) y `tests/test_documentos_e1.py` (que detectó el enlace roto del defecto 25 de B). En E0, los defectos 5, 6 y 7 de A se eliminaron en revisión antes del primer push (el 5, según su descripción, en revisión independiente).
