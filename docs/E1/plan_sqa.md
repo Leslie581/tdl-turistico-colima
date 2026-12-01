@@ -40,6 +40,11 @@ Los umbrales de O4 a O7 se fijan hoy, antes de tener más datos, y requieren la 
 ### 3.2 Métricas de proceso
 Tiempo y defectos por fase (PSP), tasa de éxito de la captura, MTTR/MTBF (cuando existan datos), defectos por severidad en auditoría, número de reglas de calidad con prueba, pruebas aprobadas/omitidas y PR revisados antes de fusionar.
 
+### 3.3 Actualización de E3 (la tabla 3.1 conserva el corte histórico de E1)
+- **O1, medición vigente.** La definición (éxitos ÷ éxitos + fallos, ventana de 7 días) y el umbral (95 %) **no cambian**. Desde E3 la tasa se **concilia con las ejecuciones reales de GitHub Actions** (`pipeline/conciliacion_actions.py`), porque la bitácora omitía los fallos ocurridos antes de que la captura escribiera. Resultado: 66.67 % acumulado (16 de 24) al 2026-11-30 y 61.54 % (16 de 26) tras las ejecuciones 31 y 32; **O1 sigue NO CUMPLE**. Cifras vigentes en [`docs/E3/disponibilidad-y-sello.md`](../E3/disponibilidad-y-sello.md); historial de cambios en [`calidad/objetivos.md`](../../calidad/objetivos.md).
+- **O5 y las pruebas de la captura.** El paso «Pruebas sin red» de la captura diaria no puede depender de datos que la propia captura modifica. Tras el incidente de las ejecuciones 31 y 32 (commits `9b5e49a` y `83db20b`), las pruebas que contrastan cifras de calidad de la captura usan una copia congelada (`tests/fixtures/captura_corte_2026-11-30/`) y no la bitácora viva ni el número de capturas del bronce. Regla de revisión: una prueba nueva que lea `calidad/bitacora_capturas.jsonl` o cuente archivos del bronce versionado debe usar la copia congelada.
+- **Consistencia de capas.** El flujo de captura versiona bronce y bitácora, pero no regenera plata ni oro; el oro se regenera al cerrar cada entrega y el CI lo verifica contra el bronce de ese commit (`verificar_oro`). Política y brecha en [`docs/E3/datasheet.md`](../E3/datasheet.md) §7.
+
 ## 4. Pruebas
 **Estrategia:** pruebas automatizadas en capas, ejecutadas en cada push por `ci.yml`, más verificaciones independientes por la otra integrante.
 | Capa | Qué comprueba | Pruebas (corte) |
