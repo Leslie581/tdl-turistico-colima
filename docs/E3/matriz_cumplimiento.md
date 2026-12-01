@@ -4,9 +4,9 @@ Rúbrica E3 del PDF del profesor («Mapa multivariado y sello»; puntos en el PD
 
 | Materia | Criterio (pts) | Entregable | Evidencia | Estado |
 |---|---|---|---|---|
-| Estadística | Matriz y normalidad multivariada (15) | Matriz ≥ 5 variables, covarianzas y correlaciones, Mardia, Q-Q de Mahalanobis | `docs/E3/multivariado.md`, `laboratorio/multivariado/` | CUMPLE (sin revisión de B) |
-| Estadística | Componentes principales (25) | Estandarización, sedimentación, varianza, cargas, biplot, componentes nombrados | ídem | CUMPLE (sin revisión de B) |
-| Estadística | MANOVA (25) | Wilks y Pillai, supuestos, dependencia por centro, diferencia con varios ANOVA | ídem | CUMPLE (sin revisión de B) |
+| Estadística | Matriz y normalidad multivariada (15) | Matriz ≥ 5 variables, covarianzas y correlaciones, Mardia, Q-Q de Mahalanobis | `docs/E3/multivariado.md`, `laboratorio/multivariado/` | CUMPLE (revisado por B, conforme el 2026-11-30) |
+| Estadística | Componentes principales (25) | Estandarización, sedimentación, varianza, cargas, biplot, componentes nombrados | ídem | CUMPLE (revisado por B, conforme el 2026-11-30) |
+| Estadística | MANOVA (25) | Wilks y Pillai, supuestos, dependencia por centro, diferencia con varios ANOVA | ídem | CUMPLE (revisado por B, conforme el 2026-11-30) |
 | Estadística | Mapa en el tablero (25) | PC1–PC2 con interpretación | `tablero/` | CUMPLE |
 | Calidad | Cierre de auditoría (35) | Hallazgos con acción, evidencia y estado; cero críticos abiertos | `docs/E3/cierre-auditoria.md` | CUMPLE: 0 críticos abiertos; AC-E2-02 (mayor) abierto |
 | Calidad | Modelos de proceso (15) | MoProSoft, CMMI y comparativa | `docs/E3/modelos-proceso.md` | CUMPLE (fuentes de pago no consultadas) |
