@@ -15,7 +15,7 @@ Corte: **2026-11-30**. Elegida porque el proyecto ya la practica y porque su inc
 ## Qué falló, con esta lente
 | Pilar | Qué pasó | Estado |
 |---|---|---|
-| **Frescura** | Las capturas del 23 al 29-nov fallaron antes de la bitácora: 94.12 % según la bitácora, **66.67 %** conciliado con Actions | Corregido en código ([`conciliacion_actions.py`](../../pipeline/conciliacion_actions.py)) |
+| **Frescura** | Las capturas del 23 al 29-nov fallaron antes de la bitácora: 94.12 % según la bitácora, **61.54 %** conciliado con Actions (16 de 26; 43.75 % en 14 días) | Corregido en código ([`conciliacion_actions.py`](../../pipeline/conciliacion_actions.py)) |
 | **Alerta** | Nadie se enteró en siete días | El trabajo `alerta` abrió la incidencia en los fallos 31 y 32; falta una captura programada exitosa posterior |
 | **Entorno real** | El CI instala todos los requisitos; la captura solo `requirements.txt` (defecto 37), y pruebas fijadas a la bitácora viva bloquearon dos capturas | Pruebas independientes de la bitácora viva; **falta un trabajo de CI con entorno mínimo** |
 | **Volumen** | No hay alerta si cambia el tamaño de una captura | Sin chequeo automático |

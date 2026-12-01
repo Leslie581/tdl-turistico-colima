@@ -17,7 +17,7 @@ File ".../tablero/cargador.py", line 347, in cargar_mapa_oferta   from pipeline.
 
 **Corrección** (`tablero/cargador.py`, 4 líneas): la raíz del repositorio se agrega a `sys.path` al importar el módulo. Regresión: `tests/test_tablero_arranque.py::test_cargar_todo_funciona_como_en_la_nube_...` replica la nube (solo `tablero/` en `sys.path`, otro directorio de trabajo); se comprobó que **falla sin la corrección y pasa con ella**.
 
-Hasta que esta rama llegue a `main` y la app se reinicie, el sitio público seguirá mostrando ese error.
+Hasta que la corrección llegue a `main` y la app se reinicie, el sitio público seguirá mostrando ese error.
 
 ## 2. Lo que se probó LOCALMENTE
 
@@ -75,7 +75,7 @@ Cuellos de botella: (a) importaciones (~3 s en frío), (b) la gráfica del mapa 
 
 ## 5. Instrucciones exactas para el equipo
 
-1. Integrar esta rama en `main` (el despliegue lee `main`).
+1. Integrar la corrección en `main` (el despliegue lee `main`).
 2. Entrar a https://share.streamlit.io, abrir la app y verificar en **Settings → General**: *Repository* `Leslie581/tdl-turistico-colima`, *Branch* `main`, *Main file path* `tablero/streamlit_app.py`, *Python version* 3.12 o 3.13.
 3. **Reiniciar:** en la app, abajo a la derecha **Manage app** → menú de tres puntos → **Reboot app** (vacía los módulos en memoria y la caché de `st.cache_data`). Alternativa en el menú de la app (⋮ arriba a la derecha): **Clear cache** y recargar.
 4. **Registros:** Manage app → **Logs** (panel lateral). Buscar `Traceback`, `ModuleNotFoundError`, `AttributeError`, `ERROR: Could not find a version` (Python incompatible) o `Installing dependencies`. Mientras instala, es normal esperar.
