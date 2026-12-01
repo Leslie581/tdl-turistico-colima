@@ -283,3 +283,17 @@ def test_un_valor_propio_no_despreciable_fuera_del_rango_esperado_no_se_oculta()
     with pytest.raises(ArithmeticError):
         est._estadisticos(H, np.eye(3), 2)
     assert est._estadisticos(H, np.eye(3), 3).tolist() == pytest.approx([1.0, 0.5, 1e-3])
+
+
+def test_el_notebook_de_e3_se_ejecuta_y_verifica_contra_los_resultados_versionados():
+    """El notebook recalcula Mardia (con implementación independiente), PCA y MANOVA y los compara con los archivos publicados."""
+    from pathlib import Path
+
+    nb = json.loads((Path(__file__).resolve().parents[1] / "notebooks" / "multivariado_e3.ipynb").read_text(encoding="utf-8"))
+    espacio: dict = {}
+    n = 0
+    for c in nb["cells"]:
+        if c["cell_type"] == "code":
+            exec(compile("".join(c["source"]), "multivariado_e3.ipynb", "exec"), espacio)  # noqa: S102 - código propio versionado
+            n += 1
+    assert n == 6 and len(espacio["M"]) == 171 and espacio["man"]["N"] == 19
