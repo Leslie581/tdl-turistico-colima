@@ -17,6 +17,10 @@ import numpy as np
 import pandas as pd
 
 RAIZ = Path(__file__).resolve().parent.parent
+# Streamlit Community Cloud solo agrega ``tablero/`` al sys.path (no la raíz del repositorio): sin esto ``from pipeline.frescura import ...``
+# lanza ModuleNotFoundError en la nube aunque funcione en local (donde ``python -m streamlit`` sí agrega el directorio actual).
+if str(RAIZ) not in sys.path:
+    sys.path.insert(0, str(RAIZ))
 RUTA_ORO = Path("data") / "oro" / "manzanillo_ocupacion_mensual.csv"
 RUTA_META_ORO = Path("data") / "oro" / "manzanillo_ocupacion_mensual.meta.json"
 CARPETA_RESULTADOS = Path("laboratorio") / "pronosticos" / "resultados"
@@ -528,6 +532,10 @@ def _tasa(filas: list) -> dict:
     return {"exitos": ex, "validas": len(validas), "tasa": None if not validas else ex / len(validas)}
 
 
+# Corrección de la captura (PR #35) integrada en main el 2026-11-30 22:00:48 UTC: separa la disponibilidad histórica de la posterior a la reparación.
+REPARACION_UTC = "2026-11-30T22:00:48+00:00"
+
+
 def cargar_calidad_captura(raiz: Path = RAIZ, dias: int = DIAS_VENTANA, objetivo: float = OBJETIVO_DISPONIBILIDAD) -> dict:
     """Disponibilidad de la captura CONCILIADA con las ejecuciones reales de Actions (``pipeline.conciliacion_actions``).
 
@@ -554,6 +562,7 @@ def cargar_calidad_captura(raiz: Path = RAIZ, dias: int = DIAS_VENTANA, objetivo
     inicio = fin - pd.Timedelta(days=dias - 1)
     ventana = [f for f in validas if inicio <= pd.Timestamp(f["fecha_local"]) <= fin]
     sola, v14 = _tasa(filas), _tasa(ventana)
+    posterior = _tasa([f for f in validas if pd.Timestamp(f["inicio_utc"]) >= pd.Timestamp(REPARACION_UTC)])
 
     def cumple(t: dict):
         return None if t["tasa"] is None else t["tasa"] >= objetivo
@@ -561,4 +570,20 @@ def cargar_calidad_captura(raiz: Path = RAIZ, dias: int = DIAS_VENTANA, objetivo
     return {"acumulada": {"exitos": conc["exitosas"], "validas": conc["ejecuciones"], "tasa": conc["tasa_exito"], "cumple": conc["objetivo_cumplido"]},
             "solo_bitacora": {**sola, "cumple": cumple(sola)},
             "ventana": {**v14, "cumple": cumple(v14), "desde": inicio.date().isoformat(), "hasta": fin.date().isoformat(), "dias": dias},
+            "posterior_a_la_reparacion": {**posterior, "desde": REPARACION_UTC},
             "fallos_sin_registro": conc["conciliacion"]["fallos_sin_registro"], "objetivo": objetivo, "consultado_el": instantanea.get("consultado_el")}
+
+
+# ---------------------------------------------------------------- E3: proyeccion de recuperacion de la disponibilidad (ESCENARIO, no resultado)
+RUTA_PROYECCION = Path("calidad") / "proyeccion_recuperacion.json"
+
+
+def cargar_proyeccion_recuperacion(raiz: Path = RAIZ) -> "dict | None":
+    """Lee ``calidad/proyeccion_recuperacion.json`` (lo escribe ``pipeline.proyeccion_recuperacion``). Tolerante: ``None`` si falta o no es valido."""
+    try:
+        d = json.loads(_ruta(raiz, RUTA_PROYECCION).read_text(encoding="utf-8"))
+        if not isinstance(d.get("tabla"), list) or not all({"fecha", "tipo", "tasa"} <= set(f) for f in d["tabla"]):
+            return None
+        return d
+    except (OSError, ValueError, ErrorDatos, AttributeError, TypeError):
+        return None

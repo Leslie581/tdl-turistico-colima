@@ -497,13 +497,13 @@ def test_el_tablero_rechaza_resultados_multivariados_incoherentes(tmp_path):
 
 def test_la_calidad_de_la_captura_concilia_con_actions_y_no_usa_la_hora_actual(tmp_path):
     """Sobre una copia congelada de los registros (la bitácora viva crece con cada captura y no debe fijar cifras en las pruebas)."""
-    import shutil
     (tmp_path / "calidad").mkdir()
     for nombre in ("bitacora_capturas.jsonl", "ejecuciones_actions.json"):
         shutil.copy(Path(__file__).resolve().parent / "fixtures" / "captura_corte_2026-11-30" / nombre, tmp_path / "calidad" / nombre)
     c = cg.cargar_calidad_captura(tmp_path)
     assert (c["acumulada"]["exitos"], c["acumulada"]["validas"]) == (16, 24) and c["acumulada"]["tasa"] == pytest.approx(0.6667, abs=1e-4)
     assert (c["solo_bitacora"]["exitos"], c["solo_bitacora"]["validas"]) == (16, 17) and c["solo_bitacora"]["tasa"] == pytest.approx(0.9412, abs=1e-4)
+    assert (c["posterior_a_la_reparacion"]["exitos"], c["posterior_a_la_reparacion"]["validas"]) == (1, 1)   # la captura manual del 30-nov; no sustituye a la histórica
     assert (c["ventana"]["exitos"], c["ventana"]["validas"], c["ventana"]["desde"], c["ventana"]["hasta"]) == (7, 14, "2026-11-17", "2026-11-30")
     assert c["acumulada"]["cumple"] is False and c["ventana"]["cumple"] is False and c["solo_bitacora"]["cumple"] is False
     assert c["fallos_sin_registro"] == 7 and c["objetivo"] == 0.95
@@ -540,3 +540,16 @@ def test_los_archivos_nuevos_que_lee_el_tablero_estan_versionados_y_no_son_bronc
                                                    "manova.json", "mardia.json", "resumen.json", "medias_por_grupo.csv")] + [cg.RUTA_ACTIONS, cg.RUTA_BITACORA]
     assert all((RAIZ / r).is_file() for r in leidos)
     assert all("denue" not in str(r).lower() and "bronce" not in str(r) and "plata" not in str(r) for r in leidos)
+
+
+def test_la_proyeccion_de_recuperacion_se_lee_y_es_tolerante_a_archivo_ausente_o_invalido(tmp_path):
+    assert cg.cargar_proyeccion_recuperacion(tmp_path) is None                                   # ausente
+    (tmp_path / "calidad").mkdir()
+    (tmp_path / cg.RUTA_PROYECCION).write_text("{no es json", encoding="utf-8")
+    assert cg.cargar_proyeccion_recuperacion(tmp_path) is None                                   # inválido
+    (tmp_path / cg.RUTA_PROYECCION).write_text(json.dumps({"tabla": [{"fecha": "2026-11-30"}]}), encoding="utf-8")
+    assert cg.cargar_proyeccion_recuperacion(tmp_path) is None                                   # sin las columnas esperadas
+    doc = {"tabla": [{"fecha": "2026-11-30", "tipo": "REAL", "tasa": 0.5}], "fecha_cumplimiento_escenario": "2026-12-14"}
+    (tmp_path / cg.RUTA_PROYECCION).write_text(json.dumps(doc), encoding="utf-8")
+    assert cg.cargar_proyeccion_recuperacion(tmp_path) == doc
+    assert cg.cargar_proyeccion_recuperacion()["tabla"][0]["tipo"] == "REAL"                     # el archivo versionado del repositorio

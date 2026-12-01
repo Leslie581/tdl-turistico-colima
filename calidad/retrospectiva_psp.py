@@ -182,13 +182,14 @@ LIMITACIONES = [
     "El tiempo de B es medido (inicio y fin) en E1 y E2, salvo las 9 filas de E0 (633 min, estimadas) y la revision conjunta "
     "de E2 (45 min, aproximada); casi todas las filas medidas se declaran asistidas por Claude Code, asi que son minutos de "
     "sesion con la herramienta, no esfuerzo humano exclusivo, y no son comparables con los de A.",
-    "B no tiene defectos registrados en E0 y ninguno en E3 (el registro de defectos de B empieza el 2026-11-12): un cero "
+    "B no tiene defectos registrados en E0 (el registro de defectos de B empieza el 2026-11-12): un cero "
     "es ausencia de registro, no evidencia de ausencia de defectos.",
     "Ninguna fila tiene estimacion previa y tiempo real a la vez: la exactitud de las estimaciones no se puede calcular.",
-    "Las muestras son pequenas (14 a 37 defectos por persona) y desiguales entre etapas; las proporciones no son "
+    "Las muestras son pequenas (14 a 49 defectos por persona) y desiguales entre etapas; las proporciones no son "
     "significativas estadisticamente y no se extrapolan.",
-    "A no registra minutos de correccion desde el defecto 29 (E2 y E3): la densidad de tiempo de correccion solo cubre E0 y E1, "
+    "A no registra minutos de correccion en los defectos 29 a 36 (E2) ni 44 a 49 (E3); los defectos 37 a 43 llevan 110 min estimados dentro de los 300 de E3, "
     "y los 440 min de los defectos 1 a 28 son estimaciones retrospectivas.",
+    "Los 410 min de E3 de A son estimaciones retrospectivas de A (300 min confirmados el 2026-11-30 y 110 min de siete actividades posteriores confirmados despues, sin solape verificable con los primeros mas alla de lo declarado por A); no son cronometraje ni incluyen el tiempo de ejecucion autonoma de los agentes de IA.",
     "No hay fase de compilacion en el registro: el rendimiento PSP clasico (yield de fase) no se calcula; se informa la "
     "proporcion de defectos eliminados en revision frente a pruebas.",
     "No se calcula densidad por KLOC: el registro no asocia defectos a lineas de codigo; contar lineas de Git mezclaria "

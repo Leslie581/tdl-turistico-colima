@@ -87,7 +87,7 @@ def test_cifras_reales_de_a(datos):
     assert a["tiempo"]["exactitud_de_estimaciones"].startswith("no_calculable")
     d = {e: v["defectos"] for e, v in a["defectos"]["por_etapa"].items()}
     assert (d["E0"], d["E1"], d["E2"]) == (11, 17, 8) and d["E3"] >= 1  # el defecto 37 es de E3
-    assert sum(v["minutos_de_correccion"] for v in a["defectos"]["por_etapa"].values()) == 440
+    assert sum(v["minutos_de_correccion"] for v in a["defectos"]["por_etapa"].values()) == 635   # 440 (defectos 1 a 28) + 110 (37 a 43) + 85 (44 a 49), estimaciones retrospectivas de Leslie incluidas en los 410 min de E3
     assert a["defectos"]["por_etapa"]["E2"]["sin_minutos_de_correccion"] == 8
 
 
@@ -102,7 +102,7 @@ def test_cifras_reales_de_b(datos):
 
 def test_defecto_37_y_limitaciones(datos):
     d37 = datos["defecto_37_de_a"]
-    assert d37["numero"] == "37" and d37["fecha"] == "2026-11-30" and d37["minutos_correccion"] == ""
+    assert d37["numero"] == "37" and d37["fecha"] == "2026-11-30" and d37["minutos_correccion"] == "45"
     assert (d37["fase_introducido"], d37["fase_eliminado"]) == ("pruebas", "revision")
     assert "geopandas" in d37["descripcion"]
     assert any("estimado" in x for x in datos["limitaciones"])

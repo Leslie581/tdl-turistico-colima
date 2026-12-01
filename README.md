@@ -4,7 +4,7 @@ Proyecto integrador **Trusted Data Lab** (Ingeniería de Datos · Análisis Esta
 
 **Qué observa:** ocupación hotelera mensual de Manzanillo (SECTUR/DataTur, 2016–2024) y la oferta de hospedaje (INEGI, DENUE, captura diaria).
 **Para quién:** propietarios, administradores, gerentes e inversionistas hoteleros (hipótesis por validar).
-**Estado:** **E2 en cierre** (fuente geoespacial, experimentos y evaluación ISO fusionados en `main`; **la auditoría cruzada está documentada en ambas direcciones, con revisión y entrega pendientes**, RNF-PRI-03 (celdas pequeñas de la oferta municipal) sigue sin cumplirse y la etiqueta `e2` no está creada: [`docs/E2/ENTREGA.md`](docs/E2/ENTREGA.md)). **E1 entregada** (etiqueta `e1` sobre `134c333`; no se mueve). Tablero: <https://tdl-turistico-colima.streamlit.app>. Las **mejoras de E1** (fortalecimiento y correcciones) se fusionaron a `main` (PR #20): se resumen al final de [`docs/E1/ENTREGA.md`](docs/E1/ENTREGA.md) y figuran con su fecha en cada documento técnico. Siguen vigentes las limitaciones declaradas: el objetivo O1 de disponibilidad de la captura **no se cumple** (85.7 % con 6 de 7 ejecuciones al corte de E1; en E2, peor ventana de 7 días 9 de 10 y tasa global 93.8 % al 2026-11-22; [`iso25010.md`](docs/E2/iso25010.md)), y la copia externa del bronce es puntual (al 2026-11-14) y no se actualiza sola.
+**Estado:** **E3 (entrega del 2026-11-30)** (análisis multivariado con mapa PC1–PC2, cierre de auditoría, modelos de proceso, optimización medida, dataset con licencia y datasheet). **El Sello TDL no está obtenido:** la disponibilidad de la captura (43.75 % en 14 días; 61.54 % acumulada conciliada) no alcanza el 95 %; recuperación proyectada al 2026-12-14 (proyección, no resultado). Ver [`docs/E3/ENTREGA.md`](docs/E3/ENTREGA.md) y [`docs/relatoria-E3.md`](docs/relatoria-E3.md).
 
 ## Documentación
 | Documento | Contenido |
@@ -12,6 +12,11 @@ Proyecto integrador **Trusted Data Lab** (Ingeniería de Datos · Análisis Esta
 | [`docs/E1/ENTREGA.md`](docs/E1/ENTREGA.md) | Ficha de entrega de E1, con enlaces a evidencias |
 | [`docs/relatoria-E1.md`](docs/relatoria-E1.md) | Relatoría (2 páginas): qué hicimos, tiempo por bloque, desviaciones y aprendizajes |
 | [`docs/E1/matriz_cumplimiento.md`](docs/E1/matriz_cumplimiento.md) | Matriz de cumplimiento: requisito del PDF, implementación, pruebas, evidencias y limitaciones |
+| [`docs/E3/ENTREGA.md`](docs/E3/ENTREGA.md), [`docs/relatoria-E3.md`](docs/relatoria-E3.md) | Ficha de entrega de E3 (criterio por criterio, con pendientes) y relatoría de la etapa |
+| [`disponibilidad-y-sello.md`](docs/E3/disponibilidad-y-sello.md), [`solicitud-sello-tdl.md`](docs/E3/solicitud-sello-tdl.md), [`matriz_cumplimiento.md`](docs/E3/matriz_cumplimiento.md) | E3: justificación de la disponibilidad, solicitud del Sello TDL y matriz de cumplimiento |
+| [`multivariado.md`](docs/E3/multivariado.md), [`datasheet.md`](docs/E3/datasheet.md), [`tablero-verificacion.md`](docs/E3/tablero-verificacion.md) | E3: análisis multivariado, ficha técnica del dataset y verificación del tablero |
+| [`cierre-auditoria.md`](docs/E3/cierre-auditoria.md), [`modelos-proceso.md`](docs/E3/modelos-proceso.md), [`retrospectiva-psp.md`](docs/E3/retrospectiva-psp.md), [`tendencias.md`](docs/E3/tendencias.md) | E3 (Calidad): cierre de la auditoría, MoProSoft y CMMI, retrospectiva PSP y tendencia aplicada |
+| [`optimizacion.md`](docs/E3/optimizacion.md), [`incidente-captura-2026-11.md`](docs/E3/incidente-captura-2026-11.md), [`conformidad.md`](docs/E3/conformidad.md) | E3: optimización medida, incidente de la captura y registro de conformidad de las integrantes |
 | [`docs/E2/ENTREGA.md`](docs/E2/ENTREGA.md), [`docs/relatoria-E2.md`](docs/relatoria-E2.md) | Ficha de entrega de E2 (criterio por criterio, con pendientes) y relatoría de la etapa |
 | [`auditoria-cruzada-realizada.md`](docs/E2/auditoria-cruzada-realizada.md), [`auditoria-cruzada-recibida.md`](docs/E2/auditoria-cruzada-recibida.md) | E2: auditoría cruzada que realizamos y la que recibimos, con su evidencia |
 | [`docs/E2/geoespacial.md`](docs/E2/geoespacial.md), [`docs/etica-datos.md`](docs/etica-datos.md) | E2: fuente geoespacial (DENUE por AGEB), linaje de datos y declaración de ética y legalidad |
@@ -27,13 +32,13 @@ Proyecto integrador **Trusted Data Lab** (Ingeniería de Datos · Análisis Esta
 ```
 .github/workflows/   ci.yml (pruebas, seguridad, dependencias) y captura-diaria.yml (DENUE: programada + manual)
 .github/rulesets/    proteger-main.json (protección de main, activa)
-docs/                E0/, E1/ y E2/ (entregas), fuentes/; E3/ y E4/ reservadas
+docs/                E0/, E1/, E2/ y E3/ (entregas), fuentes/; E4/ reservada
 calidad/             PSP (tiempo y defectos por integrante), auditorías, riesgos, bitácora de capturas
 extractores/         captura ética de DENUE y DataTur
 pipeline/            bronce → plata → oro con cuarentena, verificaciones y respaldo del bronce
 data/                bronce/, plata/, oro/, cuarentena/
-laboratorio/         pronosticos/, exploracion/, experimento/, encuesta_e0/
-notebooks/           pronostico_e1.ipynb (reutiliza los módulos de laboratorio)
+laboratorio/         pronosticos/, exploracion/, experimento/, encuesta_e0/, multivariado/, optimizacion/
+notebooks/           pronostico_e1.ipynb y multivariado_e3.ipynb (reutilizan los módulos de laboratorio)
 tablero/             tablero Streamlit
 tests/               pytest
 ```
@@ -92,5 +97,5 @@ Respeto a `robots.txt`; User-Agent identificable; pausa ≥ 1 s entre peticiones
 ## Datos y licencias
 - `data/bronce/datatur/Base70centros.csv`: SECTUR, **CC BY 4.0**, sin modificaciones ([atribución](data/bronce/datatur/LEEME.md)).
 - DENUE: *Fuente: INEGI, DENUE*, términos de libre uso del INEGI, sin campos personales.
-- Código: licencia por definir por el equipo.
-- Declaración de IA generativa: ver [`docs/relatoria-E1.md`](docs/relatoria-E1.md) y [`docs/E0/ENTREGA.md`](docs/E0/ENTREGA.md).
+- Código: licencia MIT ([`LICENSE`](LICENSE)); datos de `data/oro/`: CC BY 4.0 ([`LICENCIA-DATOS.md`](LICENCIA-DATOS.md)).
+- Declaración de IA generativa: ver [`docs/relatoria-E3.md`](docs/relatoria-E3.md), [`docs/relatoria-E1.md`](docs/relatoria-E1.md) y [`docs/E0/ENTREGA.md`](docs/E0/ENTREGA.md).

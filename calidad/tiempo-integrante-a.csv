@@ -68,10 +68,17 @@ fecha,inicio,fin,interrupcion_min,fase,actividad,minutos_estimados
 2026-11-23,,,,revision,"[E2][ESTIMADO RETROSPECTIVO POR LESLIE] Auditoria interna final de E2 contra la rubrica y el repositorio (AUD)",20
 2026-11-23,,,,documentacion,"[E2][ESTIMADO RETROSPECTIVO POR LESLIE] Correcciones finales de privacidad (RNF-PRI-03), ISO 25010 y 25012, ENTREGA y README (COR)",15
 2026-11-23,,,,revision,"[E2][ESTIMADO RETROSPECTIVO POR LESLIE] Auditoria cruzada de E2: informe realizado sobre el observatorio externo, valoracion del informe recibido y revision conjunta con B; incluye unos 45 min de revision conjunta (tiempo aproximado, no cronometrado) (XAU)",90
-2026-11-30,,,,pruebas,"[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Reparacion de la captura diaria: reproduccion del fallo, correccion, conciliacion de la disponibilidad con GitHub Actions y documentacion del incidente (P0)",
-2026-11-30,,,,diseno,"[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Privacidad RNF-PRI-03 en el pipeline (supresion complementaria), diccionario AGEB, etapa geoespacial en pipeline.ejecutar y cierre de auditoria (P1)",
-2026-11-30,,,,codigo,"[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Analisis multivariado: matriz, Mardia, PCA, MANOVA y mapa PC1-PC2 en el tablero (P2)",
-2026-11-30,,,,documentacion,"[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] MoProSoft, CMMI, comparativa normativa, retrospectiva PSP y tendencia (P3)",
-2026-11-30,,,,pruebas,"[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Optimizacion medida del pipeline antes y despues (P4)",
-2026-11-30,,,,documentacion,"[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Licencias (MIT y CC BY 4.0), datasheet y analisis de disponibilidad para el Sello (P5 y P6)",
-2026-11-30,,,,documentacion,"[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Relatoria E3, ficha ENTREGA, matriz de cumplimiento y verificacion integral (P7)",
+2026-11-30,,,,pruebas,"[E3][ESTIMADO RETROSPECTIVO POR LESLIE] Reparacion de la captura diaria: reproduccion del fallo, correccion, conciliacion de la disponibilidad con GitHub Actions y documentacion del incidente (P0)",75
+2026-11-30,,,,diseno,"[E3][ESTIMADO RETROSPECTIVO POR LESLIE] Privacidad RNF-PRI-03 en el pipeline (supresion complementaria), diccionario AGEB, etapa geoespacial en pipeline.ejecutar y cierre de auditoria (P1)",40
+2026-11-30,,,,codigo,"[E3][ESTIMADO RETROSPECTIVO POR LESLIE] Analisis multivariado: matriz, Mardia, PCA, MANOVA y mapa PC1-PC2 en el tablero (P2)",35
+2026-11-30,,,,documentacion,"[E3][ESTIMADO RETROSPECTIVO POR LESLIE] MoProSoft, CMMI, comparativa normativa, retrospectiva PSP y tendencia (P3)",25
+2026-11-30,,,,pruebas,"[E3][ESTIMADO RETROSPECTIVO POR LESLIE] Optimizacion medida del pipeline antes y despues (P4)",45
+2026-11-30,,,,documentacion,"[E3][ESTIMADO RETROSPECTIVO POR LESLIE] Licencias (MIT y CC BY 4.0), datasheet y analisis de disponibilidad para el Sello (P5 y P6)",45
+2026-11-30,,,,documentacion,"[E3][ESTIMADO RETROSPECTIVO POR LESLIE] Relatoria E3, ficha ENTREGA, matriz de cumplimiento y verificacion integral (P7)",35
+2026-11-30,,,,pruebas,[E3][ESTIMADO RETROSPECTIVO POR LESLIE] Diagnostico de las capturas n.os 31 y 32 (fallo de Pruebas sin red; reproduccion y causa raiz) (PEND-1),20
+2026-11-30,,,,codigo,[E3][ESTIMADO RETROSPECTIVO POR LESLIE] Configuracion de GitHub y permisos (variable de repositorio TDL_CONTACTO y ajustes del repositorio) (PEND-2),10
+2026-11-30,,,,revision,[E3][ESTIMADO RETROSPECTIVO POR LESLIE] Revision del PR #38 (PSP definitivo de B) (PEND-3),15
+2026-11-30,,,,revision,[E3][ESTIMADO RETROSPECTIVO POR LESLIE] Gestion del PR #39 y del CI (PEND-4),20
+2026-11-30,,,,pruebas,[E3][ESTIMADO RETROSPECTIVO POR LESLIE] Validacion de las ejecuciones manuales n.os 33 y 35 (PEND-5),15
+2026-11-30,,,,revision,[E3][ESTIMADO RETROSPECTIVO POR LESLIE] Revision y reinicio del tablero publicado (PEND-6),10
+2026-11-30,,,,revision,[E3][ESTIMADO RETROSPECTIVO POR LESLIE] Auditoria final de la documentacion y de las rubricas posterior a la confirmacion de los 300 min (PEND-7),20

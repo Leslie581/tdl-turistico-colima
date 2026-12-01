@@ -226,6 +226,7 @@ def _d(dataset, col, tipo, unidad, definicion, fuente, regla):
 _M = "manzanillo_ocupacion_mensual"
 _O = "manzanillo_oferta_hospedaje"
 _A = "manzanillo_oferta_ageb"
+_G = "manzanillo_ageb_poligonos"
 DICCIONARIO = [
     _d(_M, "periodo", "texto AAAA-MM", "mes", "Mes de referencia (clave única, ascendente)", "DATATUR Base70", "anio y mes del bronce"),
     _d(_M, "fecha_inicio", "fecha ISO", "día", "Primer día del mes", "derivada", "periodo + '-01'"),
@@ -271,6 +272,13 @@ DICCIONARIO = [
     _d(_A, "sha256_bronce", "texto", "-", "SHA-256 de la respuesta de BuscarAreaAct de la captura de referencia", "procedencia", "hash del bronce de la captura de referencia"),
     _d(_A, "sha256_poligonos", "texto", "-", "SHA-256 del GeoJSON de polígonos usado", "procedencia", "hash de manzanillo_ageb_poligonos.geojson"),
     _d(_A, "ejecucion", "texto", "-", "Identifica la combinación captura + polígonos (no un instante)", "procedencia", "geo-<12 hex bronce>-<12 hex polígonos>-v1"),
+    # Propiedades de cada elemento del GeoJSON de polígonos (data/oro/manzanillo_ageb_poligonos.geojson); mismas claves y significado que en el agregado.
+    _d(_G, "cvegeo", "texto", "-", "Clave geoestadística de la AGEB (municipio 06007 + localidad + AGEB)", "INEGI Marco Geoestadístico 2020", "CVEGEO del polígono"),
+    _d(_G, "cve_loc", "texto 4 dígitos (vacío en AGEB rurales)", "-", "Clave de la localidad urbana", "INEGI Marco Geoestadístico 2020", "CVE_LOC de la capa de AGEB urbanas"),
+    _d(_G, "cve_ageb", "texto 4 caracteres", "-", "Clave de la AGEB dentro del municipio", "INEGI Marco Geoestadístico 2020", "CVE_AGEB del polígono"),
+    _d(_G, "tipo_ageb", "texto", "-", "Tipo de AGEB: urbana o rural", "INEGI Marco Geoestadístico 2020", "capa de origen (06a urbana, 06ar rural)"),
+    _d(_G, "area_km2", "decimal", "km2", "Superficie del polígono de la AGEB", "derivada", "área del polígono en EPSG:6372 / 1e6, 6 decimales"),
+    _d(_G, "geometry", "polígono GeoJSON (EPSG:4326)", "grados", "Contorno de la AGEB reproyectado a EPSG:4326 con precisión de 1e-6 grados (~0.1 m)", "INEGI Marco Geoestadístico 2020", "geometría del polígono reproyectada de EPSG:6372 a EPSG:4326"),
 ]
 
 

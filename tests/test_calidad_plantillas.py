@@ -107,7 +107,9 @@ def test_defectos_a_usan_tipos_psp_y_no_inventan_minutos():
     e1 = [f for f in filas if int(f["numero"]) <= 28]
     assert all(f["minutos_correccion"].isdigit() and "estimacion retrospectiva" in f["descripcion"] for f in e1)
     assert sum(int(f["minutos_correccion"]) for f in e1) == 440
-    assert all(f["minutos_correccion"] == "" for f in filas if int(f["numero"]) > 28)   # E2: observados, sin minutos medidos ("no registrado")
+    assert all(f["minutos_correccion"] == "" for f in filas if 28 < int(f["numero"]) < 37)   # E2: observados, sin minutos medidos ("no registrado")
+    e3 = [f for f in filas if 37 <= int(f["numero"]) <= 43]                                  # E3: estimaciones retrospectivas de Leslie, dentro de los 300 min de E3
+    assert [int(f["minutos_correccion"]) for f in e3] == [45, 15, 10, 10, 15, 5, 10] and all("estimacion retrospectiva" in f["descripcion"] for f in e3)
     assert not any("duplicad" in f["descripcion"].lower() and "fecha" in f["descripcion"].lower() for f in filas)
     assert not any("manova" in f["descripcion"].lower() for f in filas)  # MANOVA es riesgo, no defecto
 
@@ -162,5 +164,32 @@ def test_b_conserva_sus_registros_propios_sin_horarios_inventados():
 
 def test_defectos_de_a_tienen_numeracion_continua_y_sin_duplicados():
     _, filas = _leer("defectos-integrante-a.csv")
-    assert [int(f["numero"]) for f in filas] == list(range(1, len(filas) + 1)) and len(filas) == 43
+    assert [int(f["numero"]) for f in filas] == list(range(1, len(filas) + 1)) and len(filas) == 49
     assert len({f["descripcion"] for f in filas}) == len(filas)
+
+
+def test_e3_de_a_suma_410_min_estimados_retrospectivos_300_mas_110():
+    """300 min confirmados el 2026-11-30 (P0 a P7) y 110 min de siete actividades posteriores, confirmados después: 410 min, sin duplicar."""
+    _, filas = _leer("tiempo-integrante-a.csv")
+    e3 = [f for f in filas if f["actividad"].startswith("[E3]")]
+    assert [int(f["minutos_estimados"]) for f in e3] == [75, 40, 35, 25, 45, 45, 35, 20, 10, 15, 20, 15, 10, 20]
+    assert sum(int(f["minutos_estimados"]) for f in e3[:7]) == 300 and sum(int(f["minutos_estimados"]) for f in e3[7:]) == 110 and sum(int(f["minutos_estimados"]) for f in e3) == 410
+    assert all("ESTIMADO RETROSPECTIVO POR LESLIE" in f["actividad"] and f["inicio"] == f["fin"] == f["interrupcion_min"] == "" for f in e3)
+    assert [f["actividad"].rsplit("(", 1)[1] for f in e3[7:]] == [f"PEND-{i})" for i in range(1, 8)]    # trazabilidad con docs/E3/psp-pendiente-confirmacion.md
+    assert len({f["actividad"] for f in e3}) == len(e3)                                                    # sin filas duplicadas
+
+
+def test_defectos_44_a_49_tienen_minutos_retrospectivos_incluidos_en_los_410():
+    """Minutos de corrección confirmados por A (2026-12-01): 25, 15, 5, 15, 10 y 15 = 85, **incluidos** en los 410 min de E3 (no se suman)."""
+    _, filas = _leer("defectos-integrante-a.csv")
+    nuevos = [f for f in filas if int(f["numero"]) >= 44]
+    assert len(nuevos) == 6 and all(f["fecha"] == "2026-11-30" and f["descripcion"].startswith("[E3]") and "estimacion retrospectiva" in f["descripcion"] for f in nuevos)
+    assert [int(f["minutos_correccion"]) for f in nuevos] == [25, 15, 5, 15, 10, 15]
+    d44, d45 = nuevos[0]["descripcion"], nuevos[1]["descripcion"]
+    assert "test_conciliacion_actions" in d44 and "test_tablero_cargador" in d44 and "test_tablero_app" not in d44    # 44 y 45 corrigen pruebas distintas: sin duplicidad
+    assert "test_tablero_app" in d45 and "test_conciliacion_actions" not in d45
+    total = sum(int(f["minutos_correccion"]) for f in filas if f["minutos_correccion"])
+    e3 = sum(int(f["minutos_correccion"]) for f in filas if int(f["numero"]) >= 37)
+    assert total == 440 + 110 + 85 and e3 == 195
+    _, tiempo = _leer("tiempo-integrante-a.csv")
+    assert e3 <= sum(int(f["minutos_estimados"]) for f in tiempo if f["actividad"].startswith("[E3]")) == 410   # la corrección es parte del tiempo de trabajo

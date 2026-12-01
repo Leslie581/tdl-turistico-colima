@@ -1,4 +1,4 @@
-# Privacidad residual del bronce de DENUE (RNF-PRI-03): análisis y decisión pendiente del equipo
+# Privacidad residual del bronce de DENUE (RNF-PRI-03): análisis y decisión del equipo (2026-11-30)
 
 Corte 2026-11-30. Este documento **no cambia datos ni historial**: analiza qué sigue siendo derivable después de la supresión en el oro (oferta municipal 1.1.0 y agregado por AGEB 1.1.0) y deja redactada una decisión que corresponde al equipo.
 
@@ -30,7 +30,9 @@ Conclusión: la supresión protege el **producto vigente** (oro y tablero). La i
 2. **Decisión del equipo antes de seguir capturando:** elegir entre **D** (minimizar coordenadas y manzana en capturas futuras) y mantener el formato actual. Mi recomendación es **D**, porque el agregado por AGEB no necesita las coordenadas, pero sacrifica la unión espacial punto en polígono, que es la pieza geoespacial de E2: es un intercambio entre privacidad y reproducibilidad del método y por eso no lo apliqué.
 3. **No** reescribir el historial (A) ni modificar el bronce ya publicado (B): rompen hashes, linaje y el CI, y no retiran lo que es público en el INEGI.
 
-Las decisiones A, B y D no se aplicaron. Quien decida debe registrar la fecha y las personas (no consta ninguna decisión sobre este punto en esta fecha).
+Las opciones A, B y D no se aplicaron; la decisión tomada se registra abajo con su fecha y las personas.
 
 ## Decisión del 2026-11-30 (A)
-A decidió **conservar las coordenadas y demás campos del bronce** necesarios para el análisis geoespacial (opción de aceptar el riesgo residual) y **no** dejar de guardar latitud, longitud ni manzana en las capturas nuevas. Riesgo residual aceptado y vigente: el bronce y el historial de Git publican, por establecimiento, CLEE y coordenadas (campos públicos del DENUE del INEGI) y los conteos exactos de celdas pequeñas son deducibles de ellos; la supresión rige solo para los productos vigentes (oro y tablero). **Sin revisión de B.** Se reevaluaría si cambian los términos del INEGI, si se detecta un caso de reidentificación o si B lo objeta en su revisión.
+A decidió **conservar las coordenadas y demás campos del bronce** necesarios para el análisis geoespacial (opción de aceptar el riesgo residual) y **no** dejar de guardar latitud, longitud ni manzana en las capturas nuevas. Riesgo residual aceptado y vigente: el bronce y el historial de Git publican, por establecimiento, CLEE y coordenadas (campos públicos del DENUE del INEGI) y los conteos exactos de celdas pequeñas son deducibles de ellos; la supresión rige solo para los productos vigentes (oro y tablero). Se reevaluaría si cambian los términos del INEGI o si se detecta un caso de reidentificación.
+
+**Revisión de B (2026-11-30):** B (Eimy) revisó esta decisión y está **conforme** con conservar las coordenadas y aceptar el riesgo residual descrito; no registró objeciones. Conformidad registrada por B el 2026-11-30 en una sesión de trabajo con Claude Code e integrada al repositorio mediante su propio pull request; no es una revisión externa.

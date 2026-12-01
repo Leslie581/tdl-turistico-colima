@@ -1,10 +1,10 @@
 {
   "archivo": "manzanillo_ocupacion_mensual.csv",
   "atribucion": "Secretaría de Turismo (SECTUR), DataTur, 'Ocupación hotelera en los 70 destinos principales monitoreados', licencia Creative Commons Attribution 4.0 (CC BY 4.0), https://www.datos.gob.mx/dataset/ocupacion_hotelera_70_destinos_principales_monitoreados_datatur",
-  "corrida": "e1-cd47d45b0104",
+  "corrida": "e1-f543623bd411",
   "definicion_objetivo": "100 x suma(ocupados residentes + no residentes) / suma(disponibles), categorias 2 a 5 estrellas de Manzanillo (cociente de sumas)",
   "ejecucion": "oro-a8ca3f9bf34e-v1.0.0",
-  "fecha_proceso_utc": "2026-11-30T18:04:40+00:00",
+  "fecha_proceso_utc": "2026-12-01T04:34:19+00:00",
   "filas": 108,
   "periodo_max": "2024-12",
   "periodo_min": "2016-01",
