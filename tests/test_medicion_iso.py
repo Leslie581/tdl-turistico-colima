@@ -92,6 +92,7 @@ def test_la_evidencia_de_25010_trae_las_metricas_y_el_documento_cubre_las_ocho_c
     # O1 por ventanas de 7 días: se recalcula desde la bitácora y el dictamen del documento coincide con el del código
     from pipeline.medicion_iso import _duracion_captura, _o1_por_ventanas, _rf01_desde_bitacora
     bit = [json.loads(x) for x in (RAIZ / "calidad" / "bitacora_capturas.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    bit = [f for f in bit if f["inicio_utc"] < "2026-11-23"]   # la evidencia de E2 describe la bitácora al corte del 22-nov; las capturas posteriores no la cambian
     o1 = _o1_por_ventanas(bit)
     assert ev["fiabilidad"]["objetivo_o1_por_ventanas_de_7_dias"] == o1
     assert o1["dictamen"] == "NO CUMPLE" and o1["peor_ventana"]["tasa"] < 0.95 and o1["tasa_global_de_la_bitacora"]["tasa"] < 0.95

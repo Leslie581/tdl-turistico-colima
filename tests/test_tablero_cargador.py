@@ -495,14 +495,19 @@ def test_el_tablero_rechaza_resultados_multivariados_incoherentes(tmp_path):
         cg.cargar_multivariado(tmp_path)
 
 
-def test_la_calidad_de_la_captura_concilia_con_actions_y_no_usa_la_hora_actual():
-    c = cg.cargar_calidad_captura()
-    assert (c["acumulada"]["exitos"], c["acumulada"]["validas"]) == (15, 23) and c["acumulada"]["tasa"] == pytest.approx(0.6522)
-    assert (c["solo_bitacora"]["exitos"], c["solo_bitacora"]["validas"]) == (15, 16) and c["solo_bitacora"]["tasa"] == pytest.approx(0.9375)
-    assert (c["ventana"]["exitos"], c["ventana"]["validas"], c["ventana"]["desde"], c["ventana"]["hasta"]) == (7, 14, "2026-11-16", "2026-11-29")
+def test_la_calidad_de_la_captura_concilia_con_actions_y_no_usa_la_hora_actual(tmp_path):
+    """Sobre una copia congelada de los registros (la bitácora viva crece con cada captura y no debe fijar cifras en las pruebas)."""
+    import shutil
+    (tmp_path / "calidad").mkdir()
+    for nombre in ("bitacora_capturas.jsonl", "ejecuciones_actions.json"):
+        shutil.copy(Path(__file__).resolve().parent / "fixtures" / "captura_corte_2026-11-30" / nombre, tmp_path / "calidad" / nombre)
+    c = cg.cargar_calidad_captura(tmp_path)
+    assert (c["acumulada"]["exitos"], c["acumulada"]["validas"]) == (16, 24) and c["acumulada"]["tasa"] == pytest.approx(0.6667, abs=1e-4)
+    assert (c["solo_bitacora"]["exitos"], c["solo_bitacora"]["validas"]) == (16, 17) and c["solo_bitacora"]["tasa"] == pytest.approx(0.9412, abs=1e-4)
+    assert (c["ventana"]["exitos"], c["ventana"]["validas"], c["ventana"]["desde"], c["ventana"]["hasta"]) == (7, 14, "2026-11-17", "2026-11-30")
     assert c["acumulada"]["cumple"] is False and c["ventana"]["cumple"] is False and c["solo_bitacora"]["cumple"] is False
     assert c["fallos_sin_registro"] == 7 and c["objetivo"] == 0.95
-    assert cg.cargar_calidad_captura() == c                                                        # determinista
+    assert cg.cargar_calidad_captura(tmp_path) == c                                                # determinista
 
 
 def test_la_calidad_de_la_captura_con_registros_sinteticos(tmp_path):
