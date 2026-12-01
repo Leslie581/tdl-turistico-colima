@@ -1,6 +1,6 @@
 # Matriz de cumplimiento de E3
 
-Rúbrica E3 del PDF del Proyecto Integrador («Rúbrica E3 — Mapa multivariado y sello», pp. 27–28; requisitos en pp. 19–21). Corte: **2026-12-01 (UTC)**. Estados del equipo (CUMPLE / PARCIAL / NO CUMPLE); no hay calificación ni revisión independiente del equipo docente. Puntos por materia: cada una suma 100. La simulación de evaluación con puntuación conservadora está en [`auditoria-rubricas.md`](auditoria-rubricas.md).
+Rúbrica E3 del PDF del Proyecto Integrador («Rúbrica E3 — Mapa multivariado y sello», pp. 27–28; requisitos en pp. 19–21). Corte: **2026-12-01 (UTC)**. Estados objetivos del equipo (CUMPLE / PARCIAL / NO CUMPLE) contra cada requisito del PDF; no hay revisión independiente del equipo docente. Los puntos son los máximos de la rúbrica; cada materia suma 100.
 
 ## Análisis Estadístico (100)
 | Criterio | Pts | Evidencia | Estado |

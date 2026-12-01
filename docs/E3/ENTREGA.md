@@ -52,7 +52,7 @@ Repositorio: https://github.com/Leslie581/tdl-turistico-colima · Corte: **2026-
 ## Pendientes y limitaciones
 - **Disponibilidad:** NO CUMPLE; recuperación proyectada al 2026-12-14 solo si hay una captura programada exitosa cada día del 1 al 14-dic. Una ejecución manual fallida eliminada de Actions (n.º 28) y la n.º 34 ausente no están en las cifras (cota optimista).
 - **Tablero público:** el despliegue de la nube no se pudo comprobar desde aquí; instrucciones y diagnóstico en [`tablero-verificacion.md`](tablero-verificacion.md). Una importación que fallaba en Streamlit Cloud (`pipeline.frescura`) se corrigió en el código de esta entrega; **el despliegue lee `main`: hay que integrar la corrección y reiniciar la app**.
-- **PSP de A:** minutos de corrección de los defectos 29 a 36 y 44 a 49 sin registrar (sin tiempo respaldado); todo el tiempo de A es estimación retrospectiva.
+- **PSP de A:** minutos de corrección de los defectos 29 a 36 (E2) sin registrar; todo el tiempo de A, incluidos los 195 min de corrección de E3 (defectos 37 a 49, dentro de los 410), es estimación retrospectiva.
 - **Reproducibilidad por un tercero:** revisión independiente dentro del equipo por B (otra persona, otro equipo de cómputo, Python 3.14.3: 628 pruebas, 87 % de cobertura; [`evidencia`](evidencia/reproducibilidad-clon-limpio-b.md)) y clon de A; **no existe verificación por un tercero ajeno al equipo**.
 - **Conformidad de A y B** sobre la relatoría y sobre el conjunto de E3: no registrada.
 - **Etiqueta `e3`:** se crea tras integrar en `main` y con un CI en verde; no está creada.

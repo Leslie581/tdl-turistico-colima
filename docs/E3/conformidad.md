@@ -10,7 +10,7 @@ Este registro **no está firmado**: cada integrante debe escribir su aprobación
 | Ficha de entrega ([`ENTREGA.md`](ENTREGA.md)) | PENDIENTE | PENDIENTE |
 | Análisis multivariado y mapa ([`multivariado.md`](multivariado.md)) | PENDIENTE | **Conformidad parcial registrada** por B en su rama (commit `a6577ee` y PR #38): análisis multivariado y decisión de privacidad residual; no cubre el resto |
 | Decisión de privacidad residual: conservar coordenadas ([`decision-privacidad-residual.md`](decision-privacidad-residual.md)) | Decidida por A el 2026-11-30 | Conformidad de B consignada en su PR #38 |
-| PSP de A (410 min de E3; 49 defectos) | Tiempos y minutos de corrección confirmados por A (estimaciones retrospectivas); minutos de los defectos 44 a 49: **pendientes** | Revisión no registrada |
+| PSP de A (410 min de E3; 49 defectos) | Tiempos y minutos de corrección confirmados por A (estimaciones retrospectivas); minutos de corrección de los defectos 37 a 49 confirmados por A (195 min, incluidos en los 410) | Revisión no registrada |
 | PSP de B (162 min de E3; 29 defectos) | — | Confirmado por B (40 min medidos y 122 estimados) |
 | Solicitud del Sello TDL ([`solicitud-sello-tdl.md`](solicitud-sello-tdl.md)) | PENDIENTE | PENDIENTE |
 

@@ -179,8 +179,17 @@ def test_e3_de_a_suma_410_min_estimados_retrospectivos_300_mas_110():
     assert len({f["actividad"] for f in e3}) == len(e3)                                                    # sin filas duplicadas
 
 
-def test_defectos_44_en_adelante_no_inventan_minutos_y_no_se_suman_a_los_110():
+def test_defectos_44_a_49_tienen_minutos_retrospectivos_incluidos_en_los_410():
+    """Minutos de corrección confirmados por A (2026-12-01): 25, 15, 5, 15, 10 y 15 = 85, **incluidos** en los 410 min de E3 (no se suman)."""
     _, filas = _leer("defectos-integrante-a.csv")
     nuevos = [f for f in filas if int(f["numero"]) >= 44]
-    assert len(nuevos) == 6 and all(f["minutos_correccion"] == "" and f["fecha"] == "2026-11-30" and f["descripcion"].startswith("[E3]") for f in nuevos)
-    assert sum(int(f["minutos_correccion"]) for f in filas if f["minutos_correccion"]) == 440 + 110
+    assert len(nuevos) == 6 and all(f["fecha"] == "2026-11-30" and f["descripcion"].startswith("[E3]") and "estimacion retrospectiva" in f["descripcion"] for f in nuevos)
+    assert [int(f["minutos_correccion"]) for f in nuevos] == [25, 15, 5, 15, 10, 15]
+    d44, d45 = nuevos[0]["descripcion"], nuevos[1]["descripcion"]
+    assert "test_conciliacion_actions" in d44 and "test_tablero_cargador" in d44 and "test_tablero_app" not in d44    # 44 y 45 corrigen pruebas distintas: sin duplicidad
+    assert "test_tablero_app" in d45 and "test_conciliacion_actions" not in d45
+    total = sum(int(f["minutos_correccion"]) for f in filas if f["minutos_correccion"])
+    e3 = sum(int(f["minutos_correccion"]) for f in filas if int(f["numero"]) >= 37)
+    assert total == 440 + 110 + 85 and e3 == 195
+    _, tiempo = _leer("tiempo-integrante-a.csv")
+    assert e3 <= sum(int(f["minutos_estimados"]) for f in tiempo if f["actividad"].startswith("[E3]")) == 410   # la corrección es parte del tiempo de trabajo

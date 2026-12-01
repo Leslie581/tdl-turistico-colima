@@ -87,7 +87,7 @@ def test_cifras_reales_de_a(datos):
     assert a["tiempo"]["exactitud_de_estimaciones"].startswith("no_calculable")
     d = {e: v["defectos"] for e, v in a["defectos"]["por_etapa"].items()}
     assert (d["E0"], d["E1"], d["E2"]) == (11, 17, 8) and d["E3"] >= 1  # el defecto 37 es de E3
-    assert sum(v["minutos_de_correccion"] for v in a["defectos"]["por_etapa"].values()) == 550   # 440 (defectos 1 a 28) + 110 (37 a 43, estimaciones retrospectivas de Leslie dentro de los 300 min de E3)
+    assert sum(v["minutos_de_correccion"] for v in a["defectos"]["por_etapa"].values()) == 635   # 440 (defectos 1 a 28) + 110 (37 a 43) + 85 (44 a 49), estimaciones retrospectivas de Leslie incluidas en los 410 min de E3
     assert a["defectos"]["por_etapa"]["E2"]["sin_minutos_de_correccion"] == 8
 
 

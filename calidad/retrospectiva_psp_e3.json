@@ -147,7 +147,7 @@
           "sin_minutos_de_correccion": 8
         },
         "E3": {
-          "con_minutos_de_correccion": 7,
+          "con_minutos_de_correccion": 13,
           "defectos": 13,
           "eliminados_en_la_misma_fase": 2,
           "eliminados_en_pruebas": 8,
@@ -165,7 +165,7 @@
             "documentacion": 2,
             "pruebas": 4
           },
-          "minutos_de_correccion": 110,
+          "minutos_de_correccion": 195,
           "numeros": [
             37,
             38,
@@ -190,7 +190,7 @@
             "verificacion": 4
           },
           "proporcion_revision_vs_pruebas": 0.2,
-          "sin_minutos_de_correccion": 6
+          "sin_minutos_de_correccion": 0
         }
       },
       "proporcion_revision_vs_pruebas_total": 0.4773,

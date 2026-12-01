@@ -95,7 +95,7 @@ Cuellos de botella: (a) importaciones (~3 s en frío), (b) la gráfica del mapa 
 `tests/test_tablero_arranque.py` (sin cifras fijas, no dependen de la bitácora viva): arranque en frío y con caché sin excepciones; ocho pestañas no vacías; gráficas dibujadas; mapa de oferta con 3 métricas y aviso de frescura si y solo si el agregado está atrasado (contrastado con su fuente); mapa multivariado con ejes e incertidumbre; bloque de calidad de la captura; ausencia estática de librerías del laboratorio y de importaciones fuera de la biblioteca estándar y de `tablero/requirements.txt`; `requirements` del tablero sin librerías del laboratorio; réplica de la nube (solo `tablero/` en `sys.path`, otro directorio de trabajo) en un intérprete limpio; y la caché de la gráfica del mapa. Junto con `tests/test_tablero_atributos.py` (atributos inexistentes) cubren importaciones faltantes y fallos de arranque.
 
 ## 7. Evidencias visuales que deben obtenerse después del merge y del reinicio
-Hasta que existan, el repositorio **no contiene capturas del tablero público** (se declara en la relatoría y en la auditoría de rúbricas). Tras integrar el PR #40 en `main` y hacer *Reboot app*, tomar capturas de pantalla (navegador a pantalla completa, con la barra de direcciones y la hora visibles) y guardarlas en `docs/E3/evidencia/tablero/` con estos nombres:
+Hasta que existan, el repositorio **no contiene capturas del tablero público** (se declara en la relatoría y en la ficha de entrega). Tras integrar el PR #40 en `main` y hacer *Reboot app*, tomar capturas de pantalla (navegador a pantalla completa, con la barra de direcciones y la hora visibles) y guardarlas en `docs/E3/evidencia/tablero/` con estos nombres:
 
 | Archivo | Qué debe verse |
 |---|---|
