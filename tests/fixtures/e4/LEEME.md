@@ -1,0 +1,1 @@
+Copia congelada (corte 2026-11-30) de la oferta por AGEB, su ficha y la proyeccion de calidad, mas poligonos SINTETICOS (cuadrados; no son limites reales) para probar el exportador web sin depender de capturas nuevas.
