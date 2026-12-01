@@ -12,8 +12,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # los módulos hermano
 
 import streamlit as st  # noqa: E402
 
+import importlib  # noqa: E402
+
 import cargador as cg  # noqa: E402
 import graficas as gr  # noqa: E402
+
+# Streamlit conserva en memoria los módulos hermanos entre ejecuciones: tras un redespliegue puede quedar una versión anterior de `cargador` o
+# `graficas` sin las funciones nuevas (AttributeError en la pestaña del mapa multivariado). Si falta algo que la aplicación usa, se recarga.
+if not hasattr(cg, "cargar_multivariado") or not hasattr(cg, "textos_multivariado"):
+    cg = importlib.reload(cg)
+if not hasattr(gr, "mapa_multivariado") and hasattr(gr, "__file__"):
+    gr = importlib.reload(gr)
 
 TITULO = "Observatorio de Ocupación Hotelera de Colima — Manzanillo"
 
@@ -325,6 +334,10 @@ with tab_fuentes:
             st.success(f"Objetivo de disponibilidad de {objetivo}: CUMPLIDO.")
         else:
             st.warning(f"Objetivo de disponibilidad de {objetivo}: **NO CUMPLIDO** (acumulada conciliada, {100 * ac['tasa']:.2f} %; últimos {ve['dias']} días, {100 * ve['tasa']:.2f} %).")
+        pr = cap["posterior_a_la_reparacion"]
+        st.markdown(
+            f"**Posterior a la reparación** (desde {pr['desde'][:10]}, **medida aparte, no sustituye a la histórica**): "
+            + (f"{pr['exitos']} de {pr['validas']} ejecuciones exitosas. Muestra insuficiente para concluir." if pr["validas"] else "sin ejecuciones todavía."))
         st.caption(
             f"La **bitácora sola** da una cifra más alta porque no registra {cap['fallos_sin_registro']} ejecuciones que fallaron antes de que la captura escribiera su resultado; "
             f"por eso se concilia con la lista real de ejecuciones del servicio de automatización (instantánea consultada el {cap['consultado_el']}). "

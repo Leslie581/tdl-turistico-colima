@@ -9,6 +9,7 @@ Reglas (no se inventa ni se reescribe nada):
     ejecución terminada con ``conclusion = failure`` cuyo ``run_id`` no está en la bitácora (contada como ``fallo``).
   * Una ejecución ``success`` sin línea de bitácora NO se cuenta como éxito (no hay evidencia de captura): se lista en ``exitosas_sin_registro``.
   * ``cancelled``, ``skipped`` y las no terminadas no son ni éxito ni fallo; se listan aparte.
+  * Una ejecución marcada `solo_validar` (validación previa; la anota quien la lanzó, la API no lo expone) no es un intento de captura y se lista aparte.
   * Solo se consideran ejecuciones ``schedule`` y ``workflow_dispatch`` del flujo captura-diaria. Solo biblioteca estándar (corre en la captura diaria).
 """
 from __future__ import annotations
@@ -45,9 +46,12 @@ def conciliar(filas: list[dict], runs: list[dict]) -> tuple[list[dict], dict]:
     en_bitacora = {str(f.get("github_run_id")) for f in filas if f.get("github_run_id") is not None}
     runs = [r for r in runs if r.get("event") in ("schedule", "workflow_dispatch")]
     ids_actions = {str(r["id"]) for r in runs}
-    nuevas, exitosas_sin_registro, otras = [], [], []
+    nuevas, exitosas_sin_registro, otras, validaciones = [], [], [], []
     for r in sorted(runs, key=lambda x: x.get("run_number", 0)):
         if str(r["id"]) in en_bitacora:
+            continue
+        if r.get("solo_validar"):   # validación previa de configuración: no intenta capturar, no es una ejecución de captura (la anota quien la lanzó)
+            validaciones.append({"run_id": r["id"], "run_number": r.get("run_number"), "conclusion": r.get("conclusion")})
             continue
         c = r.get("conclusion")
         if r.get("status") == "completed" and c == "failure":
@@ -58,7 +62,7 @@ def conciliar(filas: list[dict], runs: list[dict]) -> tuple[list[dict], dict]:
             otras.append({"run_id": r["id"], "run_number": r.get("run_number"), "status": r.get("status"), "conclusion": c})
     resumen = {"ejecuciones_actions": len(runs), "lineas_bitacora": len(filas), "fallos_sin_registro": len(nuevas),
                "fallos_sin_registro_run_number": [n["github_run_number"] for n in nuevas],
-               "exitosas_sin_registro": exitosas_sin_registro, "otras_sin_registro": otras,
+               "exitosas_sin_registro": exitosas_sin_registro, "otras_sin_registro": otras, "validaciones_previas_excluidas": validaciones,
                "bitacora_sin_ejecucion_en_actions": sorted(i for i in en_bitacora if i not in ids_actions)}
     return sorted([*filas, *nuevas], key=lambda f: f["inicio_utc"]), resumen
 

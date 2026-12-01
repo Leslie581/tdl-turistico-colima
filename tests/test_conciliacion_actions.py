@@ -63,15 +63,16 @@ def test_instantanea_real_siete_fallos_del_23_al_29_de_noviembre():
     assert {r["conclusion"] for r in fallos} == {"failure"} and {r["head_sha"][:7] for r in fallos} == {"49da2f5"}
     assert min(r["run_started_at"] for r in fallos).startswith("2026-11-24") and max(r["run_started_at"] for r in fallos).startswith("2026-11-29")
     assert [x["fecha_local"] for x in c.conciliar(bit, runs)[0] if x.get("origen") == c.ORIGEN] == [f"2026-11-{d}" for d in range(23, 30)]   # siete días locales consecutivos
-    assert sin["exitosas_sin_registro"] == [] and len(runs) == 24
-    assert (d["ejecuciones"], d["exitosas"]) == (23, 15) and d["tasa_exito"] == 0.6522 and d["objetivo_cumplido"] is False
+    assert sin["exitosas_sin_registro"] == [] and len(runs) == 26
+    assert [x["run_number"] for x in sin["validaciones_previas_excluidas"]] == [29]          # solo_validar: no es un intento de captura
+    assert (d["ejecuciones"], d["exitosas"]) == (24, 16) and d["tasa_exito"] == 0.6667 and d["objetivo_cumplido"] is False   # 17 de la bitácora (16 éxitos) + 7 fallos sin línea
     assert d["ventanas_7_dias"]["peor_ventana"]["tasa"] < 0.95
 
 
 def test_verificador_con_actions_distingue_la_tasa_de_la_bitacora_sola():
     r = v.disponibilidad(RAIZ / "calidad" / "bitacora_capturas.jsonl", actions=c.ACTIONS)
-    assert r["tasa_exito_solo_bitacora"] == 0.9375 and r["tasa_exito"] == 0.6522 and r["ok"] is False
-    assert v.disponibilidad(RAIZ / "calidad" / "bitacora_capturas.jsonl")["tasa_exito"] == 0.9375   # sin actions, sin cambios
+    assert r["tasa_exito_solo_bitacora"] == 0.9412 and r["tasa_exito"] == 0.6667 and r["ok"] is False
+    assert v.disponibilidad(RAIZ / "calidad" / "bitacora_capturas.jsonl")["tasa_exito"] == 0.9412   # sin actions, sin cambios
 
 
 def test_ventanas_coinciden_con_las_de_medicion_iso_sobre_la_bitacora_sola():
@@ -114,3 +115,9 @@ def test_el_flujo_tiene_alerta_automatica_con_permiso_minimo():
     a = wf["jobs"]["alerta"]
     assert a["needs"] == "capturar" and a["permissions"] == {"issues": "write"} and "failure" not in str(wf["permissions"])
     assert "needs.capturar.result != 'success'" in a["if"] and wf["permissions"] == {"contents": "read", "actions": "read"}
+
+
+def test_una_validacion_previa_fallida_no_cuenta_como_intento_de_captura():
+    runs = [_r(1, 1, "success", 1), {**_r(2, 2, "failure", 2), "solo_validar": True}]
+    todas, res = c.conciliar([_b(1, dia=1)], runs)
+    assert len(todas) == 1 and res["fallos_sin_registro"] == 0 and res["validaciones_previas_excluidas"][0]["run_number"] == 2

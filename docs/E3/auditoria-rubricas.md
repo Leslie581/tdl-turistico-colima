@@ -34,7 +34,7 @@ La tabla «Rúbrica E3» sale desordenada al extraer el texto. Las cifras que ap
 ## 4. Sello TDL (seis criterios de la tabla del PDF)
 | Criterio | Umbral | Estado | Verificación |
 |---|---|---|---|
-| Disponibilidad medida de la captura | 95 % en 14 días | **NO CUMPLE** | `calidad/ejecuciones_actions.json`: 24 ejecuciones (17 éxitos, 7 fallos, runs 21 a 27); las 14 programadas más recientes (runs 14 a 27) dan 7 de 14 = 50 %. 65.22 % = 15/23 (aritmética correcta, conciliada con la bitácora). No solucionable hoy |
+| Disponibilidad medida de la captura | 95 % en 14 días | **NO CUMPLE** | `calidad/ejecuciones_actions.json` y bitácora: 24 ejecuciones válidas conciliadas (16 éxitos, 8 fallos); 14 días locales del 17 al 30-nov: 7 de 14 = 50 %; acumulada 16/24 = 66.67 %. Actualizado el 2026-12-01 tras la captura manual n.º 30. No solucionable hoy |
 | Completitud capa oro | 95 % | CUMPLE | `evidencia/iso25012.json` (según el equipo; no regenerado en esta auditoría) |
 | Cobertura de pruebas | 60 % | CUMPLE | 86.85 % declarado en un clon limpio; no re-ejecuté la suite |
 | Secretos expuestos | 0 | CUMPLE (declarado) | gitleaks en el CI; no re-ejecutado |
@@ -67,7 +67,7 @@ Enlaces: se verificó con un script que todos los enlaces relativos de `ENTREGA.
 | 43 defectos de A, 29 de B | 43 y 29 filas | Coincide |
 | 1.505 → 1.444 s, p = 0.68 | `resumen.json`: 1.5053 s, p = 0.6844 | Coincide |
 | 98 de 308 celdas suprimidas | `cierre-auditoria.md`, `datasheet.md` | Coincide entre documentos (no recontado en el CSV) |
-| 50 % (7/14) y 65.22 % | `ejecuciones_actions.json` | Coincide |
+| 50 % (7/14) y 66.67 % | `ejecuciones_actions.json` | Coincide |
 
 Sin contradicciones numéricas. Diferencias menores de conteo: la relatoría y `ENTREGA.md` resumen «4 hallazgos recibidos (1 cerrado, 2 con limitación, 1 abierto)», mientras `cierre-auditoria.md` suma además hallazgos de la auditoría interna y un menor de seguimiento abierto; no se contradicen, pero conviene aclarar que son dos listas.
 

@@ -274,10 +274,31 @@ def test_la_pestana_multivariada_explica_ejes_incertidumbre_y_limitaciones():
 
 
 def test_el_bloque_de_calidad_de_la_captura_muestra_la_disponibilidad_conciliada_y_el_objetivo_no_cumplido():
+    """Contrasta lo MOSTRADO con su fuente (bitácora + lista de Actions), recalculada aquí de forma independiente; no fija cifras que cada captura nueva vuelve obsoletas."""
+    import json
+
+    from pipeline import conciliacion_actions as ca
+
     at = _app().run()
     assert not at.exception and not at.error
     texto = " ".join(x.value for x in [*at.markdown, *at.warning, *at.caption])
-    assert "Calidad de la captura" in texto and "65.22 % (15 de 23 ejecuciones)" in texto and "93.75 % (15 de 16 ejecuciones)" in texto
-    assert "50.00 % (7 de 14 ejecuciones)" in texto and "2026-11-16 a 2026-11-29" in texto
-    assert any("NO CUMPLIDO" in w.value and "95 %" in w.value for w in at.warning)
-    assert "no registra 7 ejecuciones" in texto and "no usa la hora actual" in texto
+    # recálculo independiente desde los archivos fuente
+    filas = [json.loads(x) for x in (cg.RAIZ / cg.RUTA_BITACORA).read_text(encoding="utf-8").splitlines() if x.strip()]
+    runs = ca.cargar_actions(cg.RAIZ / cg.RUTA_ACTIONS)
+    todas, resumen = ca.conciliar(filas, runs)
+    validas = [f for f in todas if f["resultado"] in ("exito", "fallo")]
+    exitos = sum(f["resultado"] == "exito" for f in validas)
+    solo = [f for f in filas if f.get("resultado") in ("exito", "fallo")]
+    solo_ok = sum(f["resultado"] == "exito" for f in solo)
+    fin = max(f["fecha_local"] for f in validas)
+    ventana = [f for f in validas if (pd.Timestamp(fin) - pd.Timestamp(f["fecha_local"])).days < 14]
+    v_ok = sum(f["resultado"] == "exito" for f in ventana)
+    assert "Calidad de la captura" in texto
+    assert f"{100 * exitos / len(validas):.2f} % ({exitos} de {len(validas)} ejecuciones)" in texto
+    assert f"{100 * solo_ok / len(solo):.2f} % ({solo_ok} de {len(solo)} ejecuciones)" in texto
+    assert f"{100 * v_ok / len(ventana):.2f} % ({v_ok} de {len(ventana)} ejecuciones)" in texto and f"a {fin}" in texto
+    assert f"no registra {resumen['fallos_sin_registro']} ejecuciones" in texto and "no usa la hora actual" in texto
+    cumple = exitos / len(validas) >= 0.95 and v_ok / len(ventana) >= 0.95
+    assert cumple == any("CUMPLIDO" in x.value and "NO CUMPLIDO" not in x.value for x in at.success)
+    assert cumple or any("NO CUMPLIDO" in w.value and "95 %" in w.value for w in at.warning)
+    assert "Posterior a la reparación" in texto and "no sustituye a la histórica" in texto

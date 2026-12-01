@@ -37,7 +37,7 @@ Interrupted: 2 errors during collection
 
 ## 3. Impacto
 - **Siete capturas diarias de DENUE no se hicieron** (23 a 29-nov, hora local). No son recuperables: DENUE se consulta al momento. El efecto sobre el análisis es probablemente pequeño (las capturas del 21 y el 22-nov traen los mismos 134 establecimientos), pero no se midió para esos días.
-- **La bitácora no refleja el incidente**: sin línea, la tasa de la bitácora sola sigue en 93.75 % (15 de 16) y la disponibilidad parecía intacta. Es una segunda falla: la medición dependía de que el extractor llegara a escribir.
+- **La bitácora no refleja el incidente**: sin línea, la tasa de la bitácora sola sigue en 94.12 % (16 de 17) y la disponibilidad parecía intacta. Es una segunda falla: la medición dependía de que el extractor llegara a escribir.
 - Sin pérdida ni alteración de datos existentes; el bronce y el oro no se tocaron.
 - Agrava el incumplimiento ya declarado de O1 (sigue en NO CUMPLE).
 
@@ -46,11 +46,11 @@ Se cruzaron las 24 ejecuciones que lista la API (n.º 4 a 27) con los `github_ru
 
 | Medida | Solo bitácora | Conciliada con Actions |
 |---|---|---|
-| Ejecuciones válidas (sin las `omitida_duplicada`) | 16 | **23** (16 + 7 fallos sin línea) |
-| Éxitos | 15 | 15 |
-| Tasa global de éxito | 93.75 % | **65.22 %** (15 de 23) |
-| Peor ventana de 7 días (7 × 24 h desde cada ejecución válida que cabe completa) | 9 de 10 (90 %), desde el 10-nov | **1 de 7 (14.29 %)**, desde el 22-nov 20:21 UTC |
-| Ventanas por debajo del 95 % | 1 de 9 | 7 de 16 |
+| Ejecuciones válidas (sin las `omitida_duplicada`) | 17 | **24** (17 + 7 fallos sin línea) |
+| Éxitos | 16 | 16 |
+| Tasa global de éxito | 94.12 % (16 de 17) | **66.67 %** (16 de 24) |
+| Peor ventana de 7 días (7 × 24 h desde cada ejecución válida que cabe completa) | 9 de 10 (90 %), desde el 10-nov | **0 de 7 (0 %)**, desde el 24-nov 00:48 UTC |
+| Ventanas por debajo del 95 % | 1 de 16 | 8 de 17 |
 
 Reproducible con `python -m pipeline.verificar_e0 --solo disponibilidad --informativo`. Notas:
 - **La bitácora no se modificó** y los resultados históricos no se reescribieron. Los siete fallos se añaden en memoria con `origen = "actions_sin_bitacora"`.
@@ -74,11 +74,14 @@ Reproducible con `python -m pipeline.verificar_e0 --solo disponibilidad --inform
 | **Flujo real en GitHub** | Actions | **PENDIENTE, no verificado.** Tras integrar: lanzar `workflow_dispatch` con `solo_validar` y después una captura normal; confirmar que «Pruebas sin red» pasa, que el paso de Actions funciona con `actions: read` y que aparece la línea en la bitácora |
 
 ## 6.1 Ejecución manual fallida: causa raíz (ejecución 46564378583, `solo_validar`)
-Tras integrar la corrección, A lanzó el flujo a mano con `solo_validar` activado y **la ejecución falló**. Luego A la eliminó de Actions, por lo que ya no aparece en la API, no figura en [`calidad/ejecuciones_actions.json`](../../calidad/ejecuciones_actions.json) ni en la conciliación (65.22 %, 50 %): las cifras son, en ese sentido, una cota **optimista**, y su ausencia no es evidencia de éxito. Antes de eliminarla, A descargó y revisó sus registros (cita de `capturar/6_Captura DENUE.txt`, aportada por A; el archivo no está en el repositorio):
+Tras integrar la corrección, A lanzó el flujo a mano con `solo_validar` activado y **la ejecución falló**: es la n.º 29 (id 46564378583), que **sigue en Actions** y figura en [`calidad/ejecuciones_actions.json`](../../calidad/ejecuciones_actions.json) con la marca `solo_validar` (no es un intento de captura y no cuenta en la conciliación). Aparte, A **eliminó** de Actions una ejecución manual fallida anterior (la n.º 28 no aparece en la API): no se conocen su fecha, su causa ni sus registros, **no está en las cifras** (cota optimista) y su ausencia no es evidencia de éxito. Para la n.º 29, A descargó sus registros (cita de `capturar/6_Captura DENUE.txt`, aportada por A; el archivo no está en el repositorio):
 - `SOLO_VALIDAR: true`, `FORZAR: false`, `INEGI_TOKEN` configurado, **`TDL_CONTACTO` vacío**; `token_configurado: true`, `contacto_configurado: false`.
 - La validación previa (`--validar-configuracion`) terminó con código 1 por «falta TDL_CONTACTO (User-Agent identificable)». No se consultó la API ni se escribió en la bitácora.
 
-**Causa raíz: configuración, no código.** El flujo lee `TDL_CONTACTO` de `${{ vars.TDL_CONTACTO }}` (variable de repositorio, no secreto) y la variable no estaba definida; la validación ética del extractor hizo lo que debía. Los pasos previos del flujo corregido («Pruebas sin red», conciliación) **no** fallaron en esa ejecución según la revisión de A. **Corrección:** definir la variable de repositorio `TDL_CONTACTO` (Settings → Secrets and variables → Actions → pestaña *Variables*), con un correo de contacto del equipo; no se modifica el extractor ni se desactiva la validación. Después se repite `solo_validar` y luego la captura normal; si falla, se conserva la ejecución. Hasta entonces la validación real sigue **pendiente**. Nota: las ejecuciones programadas de noviembre usaban el mismo flujo, así que `TDL_CONTACTO` también debió estar vacío en E0 si se definió como variable: la captura de E0 a E2 funcionaba, lo que sugiere que se definió y luego se perdió o cambió; **no verificado**.
+**Causa raíz: configuración, no código.** El flujo lee `TDL_CONTACTO` de `${{ vars.TDL_CONTACTO }}` (variable de repositorio, no secreto) y la variable no estaba definida; la validación ética del extractor hizo lo que debía. Los pasos previos del flujo corregido («Pruebas sin red», conciliación) **no** fallaron en esa ejecución según la revisión de A. **Corrección:** definir la variable de repositorio `TDL_CONTACTO` (Settings → Secrets and variables → Actions → pestaña *Variables*), con un correo de contacto del equipo; no se modifica el extractor ni se desactiva la validación. Después se repite `solo_validar` y luego la captura normal; si falla, se conserva la ejecución. Hasta entonces la validación real sigue **pendiente**. **Nota no verificada:** las fichas del bronce no registran el User-Agent, así que no se puede comprobar con qué contacto se hicieron las capturas anteriores; en una captura normal la validación solo avisa y, si la variable estuvo vacía, el User-Agent llevó el texto «definir TDL_CONTACTO» (`extractores/base.py`).
+
+## 6.2 Recuperación operativa (2026-11-30, hora local)
+A configuró la variable `TDL_CONTACTO` y repitió el flujo a mano. La ejecución **n.º 30** (id 46565586546, `workflow_dispatch` sobre `main` en `0f38eac`, 2026-12-01 03:02 UTC = 30-nov 21:02 hora local) terminó en verde y fue una **captura efectiva, no `solo_validar`**: su línea en la bitácora (`github_run_id` 46565586546, commit `1c92292` del bot) dice `exito`, 134 de 134 registros frente a `Cuantificar`, `controles_fallidos` vacío y dos archivos de bronce con sus metadatos en `data/bronce/denue/2026-11-30/`. La n.º 29 (id 46564378583, 10 minutos antes) fue la validación fallida del §6.1. **Esto demuestra que el flujo corregido corre de punta a punta en GitHub con una ejecución manual; no demuestra la ejecución programada ni la alerta, y no recupera ningún día perdido**: es la captura del 30-nov, no la de los días 23 al 29. Es una sola ejecución: **la disponibilidad posterior a la reparación es 1 de 1, muestra insuficiente**, y se informa aparte de la histórica (66.67 %), sin sustituirla.
 
 ## 7. Lo que no se resuelve aquí
 - El flujo no avisa por sí solo de un fallo (sin alertas): hay que mirar Actions. Pendiente.
