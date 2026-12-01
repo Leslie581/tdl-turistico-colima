@@ -53,9 +53,14 @@ def test_disponibilidad_conciliada_baja_la_tasa():
     assert d["ejecuciones"] == 12 and d["exitosas"] == 10 and d["tasa_exito"] == round(10 / 12, 4) and d["objetivo_cumplido"] is False
 
 
+# Los datos reales se leen de una COPIA CONGELADA (tests/fixtures/captura_corte_2026-11-30): cada captura diaria agrega una línea a la bitácora viva, y
+# una prueba fijada a ella hacía fallar «Pruebas sin red» y bloqueaba la siguiente captura (ejecuciones 31 y 32 de Actions).
+FIX = RAIZ / "tests" / "fixtures" / "captura_corte_2026-11-30"
+
+
 def test_instantanea_real_siete_fallos_del_23_al_29_de_noviembre():
-    bit = [json.loads(x) for x in (RAIZ / "calidad" / "bitacora_capturas.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
-    runs = c.cargar_actions()
+    bit = [json.loads(x) for x in (FIX / "bitacora_capturas.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    runs = c.cargar_actions(FIX / "ejecuciones_actions.json")
     d = c.disponibilidad_conciliada(bit, runs)
     sin = d["conciliacion"]
     assert sin["fallos_sin_registro_run_number"] == [21, 22, 23, 24, 25, 26, 27]
@@ -70,9 +75,9 @@ def test_instantanea_real_siete_fallos_del_23_al_29_de_noviembre():
 
 
 def test_verificador_con_actions_distingue_la_tasa_de_la_bitacora_sola():
-    r = v.disponibilidad(RAIZ / "calidad" / "bitacora_capturas.jsonl", actions=c.ACTIONS)
+    r = v.disponibilidad(FIX / "bitacora_capturas.jsonl", actions=FIX / "ejecuciones_actions.json")
     assert r["tasa_exito_solo_bitacora"] == 0.9412 and r["tasa_exito"] == 0.6667 and r["ok"] is False
-    assert v.disponibilidad(RAIZ / "calidad" / "bitacora_capturas.jsonl")["tasa_exito"] == 0.9412   # sin actions, sin cambios
+    assert v.disponibilidad(FIX / "bitacora_capturas.jsonl")["tasa_exito"] == 0.9412   # sin actions, sin cambios
 
 
 def test_ventanas_coinciden_con_las_de_medicion_iso_sobre_la_bitacora_sola():

@@ -32,6 +32,8 @@ Corte: 2026-11-30. Datos: [`calidad/bitacora_capturas.jsonl`](../../calidad/bita
 - Para que la medición futura sea honesta, la verificación diaria incluye la conciliación con Actions y una alerta automática ante fallos (`captura-diaria.yml`, trabajo `alerta`).
 - Pendiente de validar en GitHub: que el flujo corregido pase «Pruebas sin red», que el paso de Actions con `actions: read` funcione, y que la alerta abra la incidencia.
 
+> **Actualización (2026-12-01 UTC):** las ejecuciones n.º 31 y 32 fallaron (pruebas fijadas a la bitácora viva, [`incidente-captura-2026-11.md`](incidente-captura-2026-11.md) §6.3). Disponibilidad conciliada vigente: **61.54 %** (16 de 26); últimos 14 días **43.75 %** (7 de 16); posterior a la reparación **1 de 3**. Las cifras de abajo son las del corte previo.
+
 > **Limitación (2026-11-30):** una ejecución manual fallida del flujo corregido fue eliminada por A de Actions y no está en las cifras de arriba; las cifras son una cota optimista. Ver [`incidente-captura-2026-11.md`](incidente-captura-2026-11.md) §6.1.
 
 ## 5. Investigación adicional (2026-11-30)
