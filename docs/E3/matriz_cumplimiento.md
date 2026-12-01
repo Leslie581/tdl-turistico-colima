@@ -1,15 +1,15 @@
 # Matriz de cumplimiento de E3
 
-Rúbrica E3 del PDF del profesor («Mapa multivariado y sello»; puntos en el PDF por materia). **Estado al 2026-11-30**, actualizado al integrar cada rama. Los estados son del equipo; no hay calificación ni revisión independiente. B (Eimy) revisó lo estadístico en el PR #36; lo marcado «sin revisión de B» no tiene revisión suya adicional.
+Rúbrica E3 del PDF del profesor («Mapa multivariado y sello»; puntos en el PDF por materia). **Estado al 2026-11-30**, actualizado al integrar cada rama. Los estados son del equipo; no hay calificación ni revisión independiente. **Nota sobre los puntos:** la tabla de la rúbrica del PDF sale desordenada al extraer el texto; los puntos se reconstruyeron de modo que cada materia sume 90 (más 10 de la relatoría): Estadística 15 + 25 + 25 + 25 y Calidad 35 + 15 + 30 + 10; Ingeniería de Datos 50 + 40. La suma está verificada, **la asignación exacta de cada cifra a su criterio dentro de una materia no es segura** (en versiones previas de esta matriz el mapa figuraba con 10 y los modelos con 25, lo que no sumaba 90). Detalle en [`auditoria-rubricas.md`](auditoria-rubricas.md). B (Eimy) revisó lo estadístico en el PR #36; lo marcado «sin revisión de B» no tiene revisión suya adicional.
 
 | Materia | Criterio (pts) | Entregable | Evidencia | Estado |
 |---|---|---|---|---|
 | Estadística | Matriz y normalidad multivariada (15) | Matriz ≥ 5 variables, covarianzas y correlaciones, Mardia, Q-Q de Mahalanobis | `docs/E3/multivariado.md`, `laboratorio/multivariado/` | CUMPLE (sin revisión de B) |
 | Estadística | Componentes principales (25) | Estandarización, sedimentación, varianza, cargas, biplot, componentes nombrados | ídem | CUMPLE (sin revisión de B) |
 | Estadística | MANOVA (25) | Wilks y Pillai, supuestos, dependencia por centro, diferencia con varios ANOVA | ídem | CUMPLE (sin revisión de B) |
-| Estadística | Mapa en el tablero (10) | PC1–PC2 con interpretación | `tablero/` | CUMPLE |
+| Estadística | Mapa en el tablero (25) | PC1–PC2 con interpretación | `tablero/` | CUMPLE |
 | Calidad | Cierre de auditoría (35) | Hallazgos con acción, evidencia y estado; cero críticos abiertos | `docs/E3/cierre-auditoria.md` | CUMPLE: 0 críticos abiertos; AC-E2-02 (mayor) abierto |
-| Calidad | Modelos de proceso (25) | MoProSoft, CMMI y comparativa | `docs/E3/modelos-proceso.md` | CUMPLE (fuentes de pago no consultadas) |
+| Calidad | Modelos de proceso (15) | MoProSoft, CMMI y comparativa | `docs/E3/modelos-proceso.md` | CUMPLE (fuentes de pago no consultadas) |
 | Calidad | Retrospectiva PSP (30) | Exactitud de estimaciones, defectos por fase, revisiones, E0→E3 | `docs/E3/retrospectiva-psp.md` | CUMPLE con limitaciones (exactitud de estimaciones no calculable) |
 | Calidad | Tendencias (10) | Una página aplicada al observatorio | `docs/E3/tendencias.md` | CUMPLE |
 | Ing. de Datos | Optimización medida (50) | Antes y después en tiempo, errores y calidad | `docs/E3/optimizacion.md` | CUMPLE la medición real; **mejora no demostrada** (segunda optimización sin integrar, CI fallido) |
