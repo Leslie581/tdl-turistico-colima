@@ -10,7 +10,7 @@ Conjunto: **capa oro del Observatorio de Ocupación Hotelera de Colima — Manza
 | Archivo | Contenido | Filas | Origen |
 |---|---|---|---|
 | `manzanillo_ocupacion_mensual.csv` | Ocupación (%), cuartos disponibles y ocupados, llegadas, estadía y más, mensual, hoteles de 2 a 5 estrellas | 108 (2016-01 a 2024-12) | DataTur (SECTUR) |
-| `manzanillo_oferta_hospedaje.csv` | Establecimientos de hospedaje por clase SCIAN y estrato de personal, municipio 06007, 14 capturas (nov-2026). Las celdas con menos de 3 establecimientos se suprimen y se publica `rango_establecimientos` («1-2») | 308 (98 celdas suprimidas) | DENUE (INEGI) |
+| `manzanillo_oferta_hospedaje.csv` | Establecimientos de hospedaje por clase SCIAN y estrato de personal, municipio 06007, 15 capturas (nov-2026, hasta el 30-nov). Las celdas con menos de 3 establecimientos se suprimen y se publica `rango_establecimientos` («1-2») | 330 (105 celdas suprimidas) | DENUE (INEGI) |
 | `manzanillo_oferta_ageb.csv` | Establecimientos por AGEB, con rangos para celdas pequeñas, área y densidad | 154 | DENUE + Marco Geoestadístico |
 | `manzanillo_ageb_poligonos.geojson` | Polígonos AGEB del municipio, EPSG:4326 | 154 | Marco Geoestadístico (INEGI) |
 | `dim_*.csv`, `diccionario_datos.csv` | Dimensiones de tiempo, geografía, ubicación y diccionario de columnas | 108, 1, 49, ver archivo | Derivados |

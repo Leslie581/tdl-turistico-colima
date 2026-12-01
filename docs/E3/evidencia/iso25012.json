@@ -7,16 +7,16 @@
       "valor": 23
     },
     "denue_capturas_distintas_y_hueco_maximo_en_dias": {
-      "cumple": true,
+      "cumple": false,
       "umbral": "hueco máximo de 3 días",
       "valor": {
-        "capturas": 14,
-        "hueco_max_dias": 1
+        "capturas": 15,
+        "hueco_max_dias": 8
       }
     },
     "denue_rezago_en_dias": {
       "cumple": true,
-      "nota": "última captura 2026-11-22",
+      "nota": "última captura 2026-11-30",
       "umbral": 2,
       "valor": 0
     }
@@ -48,7 +48,7 @@
       "cumple": true,
       "umbral": "0.98 a 1.02 (regla R-E02)",
       "valor": {
-        "capturas": 15,
+        "capturas": 16,
         "razon_max": 1.0,
         "razon_min": 1.0
       }
@@ -90,13 +90,13 @@
       "umbral": 0,
       "valor": {
         "celdas": 0,
-        "celdas_suprimidas": 98,
+        "celdas_suprimidas": 105,
         "con_1": 0,
         "con_2": 0,
         "nulos_coherentes_con_el_rango": true,
         "suprimidas_complementarias": 0,
-        "suprimidas_con_rango_1_2": 98,
-        "total_de_celdas": 308
+        "suprimidas_con_rango_1_2": 105,
+        "total_de_celdas": 330
       }
     }
   },
@@ -167,7 +167,7 @@
       ]
     }
   },
-  "corte": "2026-11-22",
+  "corte": "2026-11-30",
   "credibilidad": {
     "datatur_archivo_identico_al_oficial": {
       "cumple": true,
@@ -177,7 +177,7 @@
     },
     "denue_fichas_de_origen_oficial_con_http_200": {
       "cumple": true,
-      "nota": "30 fichas de bronce",
+      "nota": "32 fichas de bronce",
       "umbral": 1.0,
       "valor": 1.0
     }
@@ -212,7 +212,7 @@
     },
     "denue_coordenadas_en_la_caja_de_colima": {
       "cumple": true,
-      "nota": "134 establecimientos de la captura 2026-11-22",
+      "nota": "134 establecimientos de la captura 2026-11-30",
       "umbral": 1.0,
       "valor": 1.0
     }
@@ -220,7 +220,7 @@
   "trazabilidad": {
     "cadenas_verificadas_frente_a_registros": {
       "cumple": true,
-      "nota": "276 cadenas: 108 meses, 14 capturas y 154 AGEB",
+      "nota": "277 cadenas: 108 meses, 15 capturas y 154 AGEB",
       "umbral": 1.0,
       "valor": 1.0
     }

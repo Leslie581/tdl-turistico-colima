@@ -25,4 +25,4 @@ Rúbrica E3 del PDF del profesor («Mapa multivariado y sello»; puntos en el PD
 | Cobertura de pruebas automáticas | 60 % | 86.85 % (clon limpio, 559 pruebas); CI en verde (ejecución n.º 143) | CUMPLE |
 | Secretos expuestos en el repositorio | 0 | gitleaks en el CI y evidencia de E1 ([`seguridad.md`](../E1/seguridad.md)) | CUMPLE (CI); reverificar al final |
 | Hallazgos críticos de auditoría abiertos | 0 | La auditoría recibida no tuvo críticos | CUMPLE |
-| Reproducibilidad | Un tercero clona y obtiene los mismos resultados | Clon limpio + pruebas + pipeline | CUMPLE (clon limpio: datos idénticos byte a byte; solo cambian marcas de tiempo) |
+| Reproducibilidad | Un tercero clona y obtiene los mismos resultados | Clon limpio de A y verificación independiente de B (628 pruebas, 87 %; [evidencia](evidencia/reproducibilidad-clon-limpio-b.md)); oro sincronizado con el bronce el 2026-12-01 | CUMPLE (clon limpio: datos idénticos byte a byte; solo cambian marcas de tiempo) |

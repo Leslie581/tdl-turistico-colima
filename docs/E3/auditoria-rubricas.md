@@ -66,7 +66,7 @@ Enlaces: se verificó con un script que todos los enlaces relativos de `ENTREGA.
 | 110 min en defectos 37 a 43 | 45 + 15 + 10 + 10 + 15 + 5 + 10 = 110; 29 a 36 sin minutos | Coincide |
 | 43 defectos de A, 29 de B | 43 y 29 filas | Coincide |
 | 1.505 → 1.444 s, p = 0.68 | `resumen.json`: 1.5053 s, p = 0.6844 | Coincide |
-| 98 de 308 celdas suprimidas | `cierre-auditoria.md`, `datasheet.md` | Coincide entre documentos (no recontado en el CSV) |
+| 105 de 330 celdas suprimidas | `cierre-auditoria.md`, `datasheet.md` | Coincide entre documentos (no recontado en el CSV) |
 | 50 % (7/14) y 66.67 % | `ejecuciones_actions.json` | Coincide |
 
 Sin contradicciones numéricas. Diferencias menores de conteo: la relatoría y `ENTREGA.md` resumen «4 hallazgos recibidos (1 cerrado, 2 con limitación, 1 abierto)», mientras `cierre-auditoria.md` suma además hallazgos de la auditoría interna y un menor de seguimiento abierto; no se contradicen, pero conviene aclarar que son dos listas.
