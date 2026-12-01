@@ -164,3 +164,10 @@ def test_defectos_de_a_tienen_numeracion_continua_y_sin_duplicados():
     _, filas = _leer("defectos-integrante-a.csv")
     assert [int(f["numero"]) for f in filas] == list(range(1, len(filas) + 1)) and len(filas) == 43
     assert len({f["descripcion"] for f in filas}) == len(filas)
+
+
+def test_e3_de_a_suma_300_min_estimados_retrospectivos_sin_pendientes():
+    _, filas = _leer("tiempo-integrante-a.csv")
+    e3 = [f for f in filas if f["actividad"].startswith("[E3]")]
+    assert [int(f["minutos_estimados"]) for f in e3] == [75, 40, 35, 25, 45, 45, 35] and sum(int(f["minutos_estimados"]) for f in e3) == 300
+    assert all("ESTIMADO RETROSPECTIVO POR LESLIE" in f["actividad"] and f["inicio"] == f["fin"] == "" for f in e3)

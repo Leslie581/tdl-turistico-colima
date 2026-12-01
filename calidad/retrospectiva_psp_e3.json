@@ -206,8 +206,9 @@
         "tipo_de_tiempo": "estimado_retrospectivo"
       },
       "E3": {
-        "defectos_por_hora": null,
-        "motivo": "sin minutos registrados"
+        "defectos_por_hora": 1.4,
+        "minutos": 300,
+        "tipo_de_tiempo": "estimado_retrospectivo"
       }
     },
     "tiempo": {
@@ -270,12 +271,17 @@
           "fecha_max": "2026-11-30",
           "fecha_min": "2026-11-30",
           "filas": 7,
-          "filas_estimadas_retrospectivas": 0,
+          "filas_estimadas_retrospectivas": 7,
           "filas_medidas": 0,
-          "filas_pendientes": 7,
-          "minutos_estimados_retrospectivos": 0,
+          "filas_pendientes": 0,
+          "minutos_estimados_retrospectivos": 300,
           "minutos_medidos": 0,
-          "minutos_por_fase": {}
+          "minutos_por_fase": {
+            "codigo": 35,
+            "diseno": 40,
+            "documentacion": 105,
+            "pruebas": 120
+          }
         }
       }
     }

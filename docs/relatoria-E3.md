@@ -1,7 +1,7 @@
 # Relatoría E3 · Observatorio de Ocupación Hotelera de Colima — Manzanillo
 
 Equipo: Leslie Valadez Macías (A) y Eimy Melissa Urbina Meza (B) · Periodo documentado: 2026-11-24 a 2026-11-30 (entrega: 2026-11-30) · **Estado: revisión final; sin revisión de B ni conformidad registrada de A ni de B.**
-Horas de la Ciudad de México (UTC−6). **Todo el trabajo de E3 que figura aquí lo hizo A con Claude Code; B no ha intervenido ni revisado.** Los tiempos de A son filas pendientes de confirmación en su PSP, sin minutos.
+Horas de la Ciudad de México (UTC−6). **Todo el trabajo de E3 que figura aquí lo hizo A con Claude Code; B no ha intervenido ni revisado.** Los tiempos de A son estimaciones retrospectivas confirmadas por A (300 min el 30-nov), no cronometraje; no incluyen la ejecución autónoma de los agentes.
 
 ## 1. Qué nos propusimos
 Cerrar el ciclo: análisis multivariado de los centros de playa (matriz, normalidad, PCA, MANOVA y mapa en el tablero), cerrar la auditoría cruzada, autoevaluar el proceso (MoProSoft, CMMI, retrospectiva PSP, tendencia), optimizar la obtención de datos con medición, publicar el dataset con licencia y datasheet, y solicitar el Sello TDL.
@@ -19,6 +19,8 @@ Cerrar el ciclo: análisis multivariado de los centros de playa (matriz, normali
 | Optimización | `orjson` opcional medido con 15 repeticiones alternadas, salidas idénticas byte a byte y 0 errores: 1.505 → 1.444 s (p = 0.68), **sin mejora distinguible del ruido**. Una segunda optimización (`r_e05_privacidad`, regla aislada −92.8 %) quedó fuera: su rama falló el CI y está pendiente de diagnóstico | [`optimizacion.md`](E3/optimizacion.md) |
 | Dataset | CC BY 4.0 para los datos y MIT para el código; datasheet | [`LICENCIA-DATOS.md`](../LICENCIA-DATOS.md), [`datasheet.md`](E3/datasheet.md) |
 | Sello TDL | Cinco criterios cumplen; **disponibilidad no (50 % en 14 días)** | [`solicitud-sello-tdl.md`](E3/solicitud-sello-tdl.md) |
+
+Cronología (30-nov, A, estimación retrospectiva): P0 captura 75 min · P1 privacidad y auditoría 40 · P2 multivariado y mapa 35 · P3 modelos, PSP y tendencia 25 · P4 optimización 45 · P5 y P6 datasheet, licencias y Sello 45 · P7 relatoría y ENTREGA 35 = **300 min**. B: sin tiempo registrado en E3.
 
 ## 3. Qué decidimos y por qué
 1. **No manipular la disponibilidad.** Con siete fallos en la ventana, 95 % es imposible hoy; diluirlos con ejecuciones manuales, cambiar la definición o contar cortes del directorio como capturas perdidas habría sido falsear el indicador. Se conserva la evidencia y se reporta NO CUMPLE.

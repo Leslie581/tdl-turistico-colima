@@ -4,12 +4,12 @@ Corte: **2026-11-30** · Datos: los registros individuales de [`calidad/`](../..
 Etapa de cada fila: por su etiqueta (`[PROTOTIPO]` y `[DEFINITIVO]` = E0; `[E1]`, `[MEJORA E1]`, `[E2]`, `[E3]`); sin etiqueta, por fecha (hasta 2026-11-11, E0; después, E1).
 
 ## 0. Lo que estos datos pueden y no pueden decir
-- **El tiempo de A es 100 % estimado retrospectivo** (las 77 filas de A con minutos carecen de inicio y fin reales y dicen `[ESTIMADO RETROSPECTIVO]`): **no son mediciones**. La fila de E3 está `[PENDIENTE DE CONFIRMACION DE TIEMPO]`, sin minutos.
+- **El tiempo de A es 100 % estimado retrospectivo** (las 84 filas de A carecen de inicio y fin reales y dicen `[ESTIMADO RETROSPECTIVO POR LESLIE]`): **no son mediciones**. Los 300 min de E3 (2026-11-30) son una distribución retrospectiva propuesta y confirmada por A; **no incluyen el tiempo de ejecución autónoma de los agentes de Claude Code**.
 - **El tiempo de B es medido** (inicio y fin) en E1 y E2, salvo E0 (633 min estimados) y 45 min de revisión conjunta (aproximados). Casi todas sus filas son sesiones asistidas por Claude Code: no es esfuerzo humano exclusivo ni comparable con el de A.
 - **Exactitud de estimaciones: no calculable.** Ninguna fila tiene a la vez una estimación hecha **antes** y un tiempo medido (el script busca esos pares y encuentra 0). Decir un «error de estimación» sería inventarlo.
 - Muestras pequeñas: 43 defectos de A y 26 de B en todo el proyecto; las proporciones no son estadísticamente concluyentes.
 - No hay fase de compilación ni líneas de código asociadas a cada defecto: **no se calcula el rendimiento (yield) PSP clásico ni la densidad por KLOC**. Se informa la proporción de defectos eliminados en revisión frente a pruebas, y la densidad por hora **solo como indicador** (tiempo estimado en A).
-- A **no registra minutos de corrección desde el defecto 29** (E2 y E3: 9 defectos sin minutos); los 440 min de los defectos 1 a 28 son estimaciones retrospectivas.
+- A **no registra minutos de corrección desde el defecto 29** (E2 y E3: 15 defectos sin minutos; los minutos de los defectos 37 a 43 están pendientes de confirmar); los 440 min de los defectos 1 a 28 son estimaciones retrospectivas.
 
 ## 1. Tiempo por etapa
 | Persona | Etapa | Filas | Fechas de las filas | Minutos | Tipo de tiempo |
@@ -17,7 +17,7 @@ Etapa de cada fila: por su etiqueta (`[PROTOTIPO]` y `[DEFINITIVO]` = E0; `[E1]`
 | A | E0 | 12 | 2026-11-08 a 11-09 | 750 | estimado retrospectivo |
 | A | E1 (con mejoras) | 45 | 11-12 a 11-15 | 960 | estimado retrospectivo |
 | A | E2 | 20 | 11-22 a 11-23 | 533 | estimado retrospectivo |
-| A | E3 | 1 | 11-30 | sin minutos | **pendiente de confirmar** |
+| A | E3 | 7 | 11-30 | 300 | estimado retrospectivo (P0 75, P1 40, P2 35, P3 25, P4 45, P5 y P6 45, P7 35) |
 | B | E0 | 9 | 11-09 | 633 | estimado retrospectivo |
 | B | E1 | 23 | 11-12 a 11-13 | 118 | medido (asistido) |
 | B | E2 | 32 | 11-21 a 11-23 | 73 + 45 | 73 medidos y 45 aproximados |
@@ -54,7 +54,7 @@ Proporción de defectos eliminados en **revisión** frente a la suma de revisió
 | **Total** | **21 de 38 = 0.55** | **10 de 25 = 0.40** |
 
 Lectura: en E1 A pasó de encontrar casi todo en pruebas (E0) a encontrar la mayoría en revisión, pero buena parte de esos defectos de revisión son de **documentación** (cifras desactualizadas) encontradas por las Auditorías 5 y 8 de B, es decir, **revisión independiente de la otra integrante**, no autorrevisión. La caída en E2 coincide con que B registra más errores que atrapan sus propias pruebas.
-**Densidad por hora (solo indicativa):** A: 0.88 (E0), 1.06 (E1), 0.90 (E2) defectos por hora **de tiempo estimado**. B: 7.1 (E1) y 6.1 (E2) por hora de sesión asistida. **No son comparables entre personas** (tiempo estimado frente a minutos de sesión con la herramienta) y B no tiene registro de defectos en E0.
+**Densidad por hora (solo indicativa):** A: 0.88 (E0), 1.06 (E1), 0.90 (E2), 1.40 (E3: 7 defectos en 300 min) defectos por hora **de tiempo estimado**. B: 7.1 (E1) y 6.1 (E2) por hora de sesión asistida. **No son comparables entre personas** (tiempo estimado frente a minutos de sesión con la herramienta) y B no tiene registro de defectos en E0.
 
 ## 5. Tendencia E0 → E3
 | Etapa | A: defectos | A: dónde se eliminaron | A: min de corrección | B: defectos | B: min de corrección |
@@ -76,6 +76,6 @@ Dos notas para leerlo bien: (1) la fase «revisión» del registro significa que
 
 ## 6. Qué haría distinto el equipo (acciones, no promesas)
 1. Registrar la estimación **antes** de cada bloque y el inicio y fin reales; si no, la retrospectiva de E4 volverá a decir «no calculable».
-2. Confirmar el tiempo del defecto 37 y de la fila de E3 con minutos reales de A, o dejarlos pendientes; no completarlos con una cifra supuesta.
+2. Confirmar los minutos de corrección de los defectos 37 a 43; el tiempo de las filas de E3 ya está confirmado por A (300 min).
 3. Agregar al CI una comprobación con solo `requirements.txt` (el defecto 37 es una clase de defecto, «entorno de ejecución distinto del de pruebas», que se repetirá).
 4. Revisión por la otra integrante antes de fusionar, también para los cambios de A en E3; es la práctica que más defectos atrapó en E1.

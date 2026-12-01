@@ -26,7 +26,7 @@ Repositorio: https://github.com/Leslie581/tdl-turistico-colima · Corte: **2026-
 | **Retrospectiva PSP** con sus datos | [`retrospectiva-psp.md`](retrospectiva-psp.md), [`retrospectiva_psp_e3.json`](../../calidad/retrospectiva_psp_e3.json) | Cumple, con limitaciones | La exactitud de estimaciones no es calculable (0 pares estimado/real); los tiempos de A son estimaciones retrospectivas |
 | **Tendencias** | [`tendencias.md`](tendencias.md) | Cumple | DataOps y observabilidad de datos, aplicadas al incidente de captura |
 | **Solicitud del Sello TDL** con evidencia de cada criterio | [`solicitud-sello-tdl.md`](solicitud-sello-tdl.md), [`disponibilidad-y-sello.md`](disponibilidad-y-sello.md) | **Parcial**: 5 de 6 criterios; disponibilidad NO CUMPLE | Se solicita revisión sabiendo que el criterio 1 está abierto |
-| **Registros PSP** de ambas integrantes | [`tiempo-integrante-a.csv`](../../calidad/tiempo-integrante-a.csv), [`defectos-integrante-a.csv`](../../calidad/defectos-integrante-a.csv), [`tiempo-integrante-b.csv`](../../calidad/tiempo-integrante-b.csv), [`defectos-integrante-b.csv`](../../calidad/defectos-integrante-b.csv) | Cumple, con filas pendientes | Seis filas de A de E3 pendientes de confirmación de tiempo (sin minutos); defectos 37 a 43 de A sin minutos de corrección; B sin registros de E3 |
+| **Registros PSP** de ambas integrantes | [`tiempo-integrante-a.csv`](../../calidad/tiempo-integrante-a.csv), [`defectos-integrante-a.csv`](../../calidad/defectos-integrante-a.csv), [`tiempo-integrante-b.csv`](../../calidad/tiempo-integrante-b.csv), [`defectos-integrante-b.csv`](../../calidad/defectos-integrante-b.csv) | Cumple, con filas pendientes | Siete filas de A de E3 (300 min, estimación retrospectiva confirmada por A, sin la ejecución autónoma de los agentes); defectos 37 a 43 de A sin minutos de corrección (pendientes de confirmar); B sin registros de E3 |
 
 ## Ingeniería de Datos
 | Criterio de la rúbrica E3 | Evidencia | Estado | Nota del equipo |
@@ -46,5 +46,5 @@ Nada de lo siguiente se ha ejecutado en GitHub: que «Pruebas sin red» pase con
 - **Revisión de B:** ningún entregable de E3 está revisado por ella; no se simula.
 - **Privacidad residual:** decisión del equipo sobre dejar de guardar coordenadas en capturas nuevas ([`decision-privacidad-residual.md`](decision-privacidad-residual.md)).
 - **Tablero local:** `streamlit` no se instaló bien en el equipo de A; sus pruebas se validaron en el CI de GitHub.
-- **Tiempos de A:** pendientes de confirmación; no se registran minutos de E3.
+- **Minutos de corrección** de los defectos 37 a 43 de A: pendientes de confirmar; el tiempo de las actividades de E3 (300 min) ya está registrado como estimación retrospectiva.
 - **Etiqueta `e3`:** no creada; se publicará solo tras la verificación integral y la integración en `main`.
