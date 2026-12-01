@@ -39,7 +39,8 @@ def test_permisos_minimos_y_escritura_de_incidencias_solo_en_la_alerta(wf):
     assert wf["permissions"] == {"contents": "read"}
     assert "permissions" not in wf["jobs"]["actualizar"]
     assert wf["jobs"]["alerta"]["permissions"] == {"issues": "write"}
-    assert wf["jobs"]["alerta"]["needs"] == "actualizar" and "always()" in wf["jobs"]["alerta"]["if"]
+    assert wf["jobs"]["alerta"]["needs"] == ["actualizar", "agebs"] and "always()" in wf["jobs"]["alerta"]["if"]
+    assert "permissions" not in wf["jobs"]["agebs"]
 
 
 def test_acciones_fijadas_por_sha_y_solo_oficiales():
@@ -54,7 +55,7 @@ def test_acciones_fijadas_por_sha_y_solo_oficiales():
 def test_sin_secretos_en_claro_y_solo_la_llave_de_despliegue():
     texto = RUTA.read_text(encoding="utf-8")
     assert re.findall(r"secrets\.(\w+)", texto) == ["CAPTURA_DEPLOY_KEY"] * texto.count("secrets.")   # ni INEGI_TOKEN: no captura
-    assert texto.count("secrets.CAPTURA_DEPLOY_KEY") == 1
+    assert texto.count("secrets.CAPTURA_DEPLOY_KEY") == 2          # un checkout por trabajo que empuja (actualizar y agebs)
     assert not re.search(r"(ghp_|github_pat_|BEGIN [A-Z ]*PRIVATE KEY)", texto)
 
 
@@ -89,3 +90,24 @@ def test_los_modulos_que_invoca_existen_y_el_resumen_va_a_step_summary():
 def test_la_captura_no_se_modifico_para_encadenar_este_flujo():
     cap = CAPTURA.read_text(encoding="utf-8")
     assert "actualizar-datos" not in cap and "pipeline.publicar" not in cap and "pipeline.ejecutar" not in cap
+
+
+def test_agebs_solo_corre_si_la_puerta_paso_e_instala_solo_lo_geoespacial(wf):
+    j = wf["jobs"]["agebs"]
+    assert j["needs"] == "actualizar" and j["if"].strip("${} ") == "needs.actualizar.result == 'success'"     # nunca tras una puerta fallida
+    cmd = _cmd(j)
+    assert "-r requirements.txt" in cmd and "-r geo-requirements.txt" in cmd
+    assert "requirements-lab.txt > geo-requirements.txt" in cmd and "statsmodels" not in cmd and "pip install -r requirements-lab" not in cmd
+    lab = (RAIZ / "requirements-lab.txt").read_text(encoding="utf-8")
+    for lib in ("geopandas", "shapely", "pyproj", "pyshp", "pyogrio"):
+        assert lib in cmd and re.search(rf"^{lib}==", lab, flags=re.M), lib          # versión exacta que se extrae
+    assert "pipeline.publicar --geoespacial si" in cmd and not any(p.get("continue-on-error") for p in j["steps"])
+
+
+def test_agebs_confirma_solo_el_agregado_con_skip_ci(wf):
+    paso = next(p for p in wf["jobs"]["agebs"]["steps"] if "git commit" in p.get("run", ""))
+    run = paso["run"]
+    assert "hay_cambios == 'true'" in paso["if"]
+    assert "git add -A -- data/oro/manzanillo_oferta_ageb.csv data/oro/manzanillo_oferta_ageb.meta.json" in run
+    assert "[skip ci]" in run and "git diff --cached --quiet" in run and "--force" not in run
+    assert wf["jobs"]["agebs"]["steps"][0]["with"]["ssh-key"] == "${{ secrets.CAPTURA_DEPLOY_KEY }}"

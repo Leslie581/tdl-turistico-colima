@@ -6,7 +6,8 @@ name: actualizar-datos
 # data/oro ni data/cuarentena (se conserva la última publicación válida) y abre una incidencia.
 # Estado: IMPLEMENTADO. No hay ejecución real en GitHub hasta que el equipo la lance (docs/E4/demo-en-vivo.md).
 # Nota: data/plata está en .gitignore (se regenera siempre desde el bronce); lo que se confirma es data/oro y los resúmenes de data/cuarentena.
-# El agregado por AGEB (geopandas, solo requirements-lab.txt) NO se regenera aquí: ver docs/E4/demo-en-vivo.md (decisión y motivo).
+# El agregado por AGEB (geopandas) lo regenera el trabajo aparte `agebs`, que instala SOLO las librerías geoespaciales fijadas de
+# requirements-lab.txt; si falla, no modifica data/oro y se conserva el último agregado válido (docs/E4/demo-en-vivo.md).
 on:
   workflow_run:
     workflows: ["captura-diaria-denue"]
@@ -78,10 +79,66 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
-  # Alerta: si la puerta de calidad (u otro paso) falla, se abre o actualiza una incidencia. Permiso de escritura solo aquí.
-  alerta:
+  # Agregado por AGEB (mapa de oferta). Solo corre si el trabajo anterior terminó bien (publicó o no hubo cambios): nunca tras una puerta fallida.
+  # Aislado: si falla, termina en rojo SIN modificar data/oro (pipeline.publicar revierte) y se conserva el último agregado válido.
+  agebs:
     needs: actualizar
-    if: ${{ always() && needs.actualizar.result != 'success' && needs.actualizar.result != 'skipped' }}
+    if: ${{ needs.actualizar.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          ssh-key: ${{ secrets.CAPTURA_DEPLOY_KEY }}
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      # Solo lo geoespacial, con las versiones exactas de requirements-lab.txt (sin statsmodels ni el resto del laboratorio).
+      - name: Instalar dependencias fijadas y solo las geoespaciales
+        run: |
+          grep -E '^(geopandas|shapely|pyproj|pyshp|pyogrio)==' requirements-lab.txt > geo-requirements.txt
+          test "$(wc -l < geo-requirements.txt)" -eq 5
+          python -m pip install -r requirements.txt -r geo-requirements.txt
+
+      # Referencia: la captura de bronce más reciente (valor por omisión de la etapa). Exigida (`si`): si no puede ejecutarse, falla.
+      - name: Regenerar el agregado por AGEB con privacidad RNF-PRI-03
+        id: agebs
+        run: |
+          mkdir -p logs
+          python -m pipeline.publicar --geoespacial si | tee logs/publicacion-agebs.json
+          python -m pipeline.frescura | tee logs/frescura.json || echo "::warning::El agregado por AGEB sigue desactualizado respecto del bronce"
+
+      - name: Confirmar y publicar el agregado si cambió
+        if: ${{ steps.agebs.outputs.hay_cambios == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- data/oro/manzanillo_oferta_ageb.csv data/oro/manzanillo_oferta_ageb.meta.json
+          if git diff --cached --quiet; then echo "sin cambios en el agregado por AGEB"; exit 0; fi
+          git diff --cached --stat
+          git commit -m "datos: agregado por AGEB regenerado (run ${GITHUB_RUN_ID}) [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: always()
+        with:
+          name: evidencia-agebs-${{ github.run_id }}
+          path: |
+            logs/publicacion-agebs.json
+            logs/frescura.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  # Alerta: si la puerta de calidad o el agregado por AGEB fallan, se abre o actualiza una incidencia. Permiso de escritura solo aquí.
+  alerta:
+    needs: [actualizar, agebs]
+    if: ${{ always() && (needs.actualizar.result == 'failure' || needs.actualizar.result == 'cancelled' || needs.agebs.result == 'failure' || needs.agebs.result == 'cancelled') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -94,7 +151,7 @@ jobs:
           URL_EJECUCION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           titulo="Actualización de datos fallida (puerta de calidad)"
-          cuerpo="La ejecución ${GITHUB_RUN_NUMBER} del flujo actualizar-datos terminó con resultado ${{ needs.actualizar.result }}. Se conserva la última publicación válida de data/oro: ${URL_EJECUCION}"
+          cuerpo="La ejecución ${GITHUB_RUN_NUMBER} del flujo actualizar-datos terminó con resultado: puerta de calidad ${{ needs.actualizar.result }}, agregado por AGEB ${{ needs.agebs.result }}. Se conserva la última publicación válida de data/oro: ${URL_EJECUCION}"
           gh label create publicacion-fallida --color B60205 --description "Alerta automática de la actualización de datos" 2>/dev/null || true
           n=$(gh issue list --label publicacion-fallida --state open --json number --jq '.[0].number // empty')
           if [ -n "$n" ]; then gh issue comment "$n" --body "$cuerpo"
