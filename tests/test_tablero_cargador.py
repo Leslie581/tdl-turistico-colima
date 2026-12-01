@@ -540,3 +540,16 @@ def test_los_archivos_nuevos_que_lee_el_tablero_estan_versionados_y_no_son_bronc
                                                    "manova.json", "mardia.json", "resumen.json", "medias_por_grupo.csv")] + [cg.RUTA_ACTIONS, cg.RUTA_BITACORA]
     assert all((RAIZ / r).is_file() for r in leidos)
     assert all("denue" not in str(r).lower() and "bronce" not in str(r) and "plata" not in str(r) for r in leidos)
+
+
+def test_la_proyeccion_de_recuperacion_se_lee_y_es_tolerante_a_archivo_ausente_o_invalido(tmp_path):
+    assert cg.cargar_proyeccion_recuperacion(tmp_path) is None                                   # ausente
+    (tmp_path / "calidad").mkdir()
+    (tmp_path / cg.RUTA_PROYECCION).write_text("{no es json", encoding="utf-8")
+    assert cg.cargar_proyeccion_recuperacion(tmp_path) is None                                   # inválido
+    (tmp_path / cg.RUTA_PROYECCION).write_text(json.dumps({"tabla": [{"fecha": "2026-11-30"}]}), encoding="utf-8")
+    assert cg.cargar_proyeccion_recuperacion(tmp_path) is None                                   # sin las columnas esperadas
+    doc = {"tabla": [{"fecha": "2026-11-30", "tipo": "REAL", "tasa": 0.5}], "fecha_cumplimiento_escenario": "2026-12-14"}
+    (tmp_path / cg.RUTA_PROYECCION).write_text(json.dumps(doc), encoding="utf-8")
+    assert cg.cargar_proyeccion_recuperacion(tmp_path) == doc
+    assert cg.cargar_proyeccion_recuperacion()["tabla"][0]["tipo"] == "REAL"                     # el archivo versionado del repositorio
