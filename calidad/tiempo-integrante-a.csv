@@ -75,3 +75,10 @@ fecha,inicio,fin,interrupcion_min,fase,actividad,minutos_estimados
 2026-11-30,,,,pruebas,"[E3][ESTIMADO RETROSPECTIVO POR LESLIE] Optimizacion medida del pipeline antes y despues (P4)",45
 2026-11-30,,,,documentacion,"[E3][ESTIMADO RETROSPECTIVO POR LESLIE] Licencias (MIT y CC BY 4.0), datasheet y analisis de disponibilidad para el Sello (P5 y P6)",45
 2026-11-30,,,,documentacion,"[E3][ESTIMADO RETROSPECTIVO POR LESLIE] Relatoria E3, ficha ENTREGA, matriz de cumplimiento y verificacion integral (P7)",35
+2026-11-30,,,,pruebas,[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Diagnostico de las capturas n.os 31 y 32 (fallo de Pruebas sin red; reproduccion y causa raiz) (PEND-1),
+2026-11-30,,,,codigo,[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Configuracion de GitHub y permisos (variable de repositorio TDL_CONTACTO y ajustes del repositorio) (PEND-2),
+2026-11-30,,,,revision,[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Revision del PR #38 (PSP definitivo de B) (PEND-3),
+2026-11-30,,,,revision,[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Gestion del PR #39 y del CI (PEND-4),
+2026-11-30,,,,pruebas,[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Validacion de las ejecuciones manuales n.os 33 y 35 (PEND-5),
+2026-11-30,,,,revision,[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Revision y reinicio del tablero publicado (PEND-6),
+2026-11-30,,,,revision,[E3][PENDIENTE DE CONFIRMACION DE TIEMPO] Auditoria final de la documentacion y de las rubricas posterior a la confirmacion de los 300 min (PEND-7),

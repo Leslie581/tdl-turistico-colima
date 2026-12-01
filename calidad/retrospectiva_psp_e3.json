@@ -148,22 +148,22 @@
         },
         "E3": {
           "con_minutos_de_correccion": 7,
-          "defectos": 7,
-          "eliminados_en_la_misma_fase": 0,
-          "eliminados_en_pruebas": 2,
+          "defectos": 13,
+          "eliminados_en_la_misma_fase": 2,
+          "eliminados_en_pruebas": 8,
           "eliminados_en_revision": 2,
           "eliminados_por_fase": {
             "codigo": 3,
-            "pruebas": 2,
+            "pruebas": 8,
             "revision": 2
           },
           "fecha_max": "2026-11-30",
           "fecha_min": "2026-11-30",
           "inyectados_por_fase": {
-            "codigo": 1,
-            "diseno": 2,
+            "codigo": 4,
+            "diseno": 3,
             "documentacion": 2,
-            "pruebas": 2
+            "pruebas": 4
           },
           "minutos_de_correccion": 110,
           "numeros": [
@@ -173,21 +173,28 @@
             40,
             41,
             42,
-            43
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49
           ],
           "por_tipo": {
             "datos": 1,
             "documentacion": 2,
-            "entorno": 1,
-            "sistema": 1,
-            "verificacion": 2
+            "entorno": 3,
+            "funcion": 1,
+            "sistema": 2,
+            "verificacion": 4
           },
-          "proporcion_revision_vs_pruebas": 0.5,
-          "sin_minutos_de_correccion": 0
+          "proporcion_revision_vs_pruebas": 0.2,
+          "sin_minutos_de_correccion": 6
         }
       },
-      "proporcion_revision_vs_pruebas_total": 0.5526,
-      "total": 43
+      "proporcion_revision_vs_pruebas_total": 0.4773,
+      "total": 49
     },
     "densidad_defectos_por_hora": {
       "E0": {
@@ -206,7 +213,7 @@
         "tipo_de_tiempo": "estimado_retrospectivo"
       },
       "E3": {
-        "defectos_por_hora": 1.4,
+        "defectos_por_hora": 2.6,
         "minutos": 300,
         "tipo_de_tiempo": "estimado_retrospectivo"
       }
@@ -270,10 +277,10 @@
         "E3": {
           "fecha_max": "2026-11-30",
           "fecha_min": "2026-11-30",
-          "filas": 7,
+          "filas": 14,
           "filas_estimadas_retrospectivas": 7,
           "filas_medidas": 0,
-          "filas_pendientes": 0,
+          "filas_pendientes": 7,
           "minutos_estimados_retrospectivos": 300,
           "minutos_medidos": 0,
           "minutos_por_fase": {
@@ -527,10 +534,11 @@
   "limitaciones": [
     "El tiempo de A (E0 a E3) es estimado retrospectivo o pendiente: no hay una sola fila cronometrada; no son mediciones.",
     "El tiempo de B es medido (inicio y fin) en E1 y E2, salvo las 9 filas de E0 (633 min, estimadas) y la revision conjunta de E2 (45 min, aproximada); casi todas las filas medidas se declaran asistidas por Claude Code, asi que son minutos de sesion con la herramienta, no esfuerzo humano exclusivo, y no son comparables con los de A.",
-    "B no tiene defectos registrados en E0 y ninguno en E3 (el registro de defectos de B empieza el 2026-11-12): un cero es ausencia de registro, no evidencia de ausencia de defectos.",
+    "B no tiene defectos registrados en E0 (el registro de defectos de B empieza el 2026-11-12): un cero es ausencia de registro, no evidencia de ausencia de defectos.",
     "Ninguna fila tiene estimacion previa y tiempo real a la vez: la exactitud de las estimaciones no se puede calcular.",
-    "Las muestras son pequenas (14 a 37 defectos por persona) y desiguales entre etapas; las proporciones no son significativas estadisticamente y no se extrapolan.",
-    "A no registra minutos de correccion desde el defecto 29 (E2 y E3): la densidad de tiempo de correccion solo cubre E0 y E1, y los 440 min de los defectos 1 a 28 son estimaciones retrospectivas.",
+    "Las muestras son pequenas (14 a 49 defectos por persona) y desiguales entre etapas; las proporciones no son significativas estadisticamente y no se extrapolan.",
+    "A no registra minutos de correccion en los defectos 29 a 36 (E2) ni 44 a 49 (E3); los defectos 37 a 43 llevan 110 min estimados dentro de los 300 de E3, y los 440 min de los defectos 1 a 28 son estimaciones retrospectivas.",
+    "A tiene 7 filas de E3 pendientes de confirmacion de tiempo (sin minutos): su densidad de E3 usa solo los 300 min confirmados, por lo que esta sobrestimada si esas actividades ocurrieron.",
     "No hay fase de compilacion en el registro: el rendimiento PSP clasico (yield de fase) no se calcula; se informa la proporcion de defectos eliminados en revision frente a pruebas.",
     "No se calcula densidad por KLOC: el registro no asocia defectos a lineas de codigo; contar lineas de Git mezclaria documentacion, datos y codigo.",
     "La asignacion de etapa de las filas sin etiqueta usa la fecha (regla del encabezado); la fecha de E1 de A es la del commit.",
