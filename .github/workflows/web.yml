@@ -1,0 +1,89 @@
+name: web
+
+# Plataforma web estática de E4 (React + Vite, carpeta web/). Independiente de ci.yml, captura-diaria.yml y del tablero Streamlit.
+# - En pull_request y push que toquen web/**: npm ci, lint, pruebas, build, prueba de humo del build y npm audit; sube el artefacto.
+# - El DESPLIEGUE a GitHub Pages es SOLO MANUAL (workflow_dispatch con desplegar = true). Antes de usarlo, el usuario debe habilitar
+#   GitHub Pages en Settings > Pages > Source: «GitHub Actions». Este flujo NO activa Pages por sí mismo (ver docs/E4/web-plataforma.md).
+on:
+  pull_request:
+    paths:
+      - "web/**"
+      - ".github/workflows/web.yml"
+  push:
+    paths:
+      - "web/**"
+      - ".github/workflows/web.yml"
+  workflow_dispatch:
+    inputs:
+      desplegar:
+        description: "Desplegar a GitHub Pages (requiere haber habilitado Pages con la fuente «GitHub Actions»)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read   # mínimo: solo lectura
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: web
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      # npm ci instala exactamente lo fijado en package-lock.json (falla si package.json y el bloqueo no coinciden).
+      - name: Instalar dependencias (npm ci)
+        run: npm ci
+
+      - name: Lint (eslint)
+        run: npm run lint
+
+      - name: Pruebas (vitest)
+        run: npm test
+
+      - name: Build (tsc estricto y vite build)
+        run: npm run build
+
+      - name: Prueba de humo del build
+        run: npm run smoke
+
+      # Informa vulnerabilidades conocidas en las dependencias; falla con severidad alta o crítica.
+      - name: npm audit
+        run: npm audit --audit-level=high
+
+      - name: Subir artefacto del sitio
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3.0.1
+        with:
+          path: web/dist
+
+  # Solo manual: nunca se ejecuta en pull_request ni en push.
+  desplegar:
+    if: github.event_name == 'workflow_dispatch' && inputs.desplegar
+    needs: construir
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - name: Desplegar a GitHub Pages
+        id: despliegue
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4.0.5
