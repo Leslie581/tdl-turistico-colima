@@ -53,6 +53,12 @@ def _proyeccion() -> "dict | None":
     return cg.cargar_proyeccion_recuperacion()
 
 
+@st.cache_data(show_spinner=False)
+def _grafica_mapa_oferta(huella: str):
+    """El GeoJSON de las AGEB (~1,7 MB en la especificación) se convierte en gráfica UNA vez, no en cada interacción; ``huella`` cambia con los datos."""
+    return gr.mapa_oferta_ageb(_cargar().mapa["geojson"])
+
+
 try:
     d = _cargar()
 except cg.ErrorDatos as error:
@@ -290,7 +296,7 @@ with tab_mapa:
     fr = mp.get("frescura") or {}
     if fr.get("vigente") is False:
         st.warning(f"**Mapa desactualizado.** {fr['mensaje']}")
-    st.altair_chart(gr.mapa_oferta_ageb(mp["geojson"]), width="stretch")
+    st.altair_chart(_grafica_mapa_oferta(ficha["sha256_csv"]), width="stretch")
     m1, m2, m3 = st.columns(3)
     m1.metric("Establecimientos ubicados", f"{ficha['establecimientos_con_ageb']} de {ficha['establecimientos_en_plata']}")
     m2.metric("AGEB con establecimientos", f"{ficha['agebs_con_establecimientos']} de {ficha['filas']}")
