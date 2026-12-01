@@ -39,6 +39,6 @@ def test_todo_lo_que_usa_la_app_de_graficas_existe():
     assert not faltan, f"streamlit_app.py usa gr.{sorted(faltan)} y graficas.py no lo define"
 
 
-def test_la_app_recarga_los_modulos_si_streamlit_conserva_una_version_anterior():
+def test_la_app_descarta_los_modulos_hermanos_en_memoria_y_los_importa_del_disco():
     texto = (TABLERO / "streamlit_app.py").read_text(encoding="utf-8")
-    assert 'hasattr(cg, "cargar_multivariado")' in texto and "importlib.reload(cg)" in texto
+    assert 'for _modulo in ("cargador", "graficas")' in texto and "sys.modules.pop(_modulo, None)" in texto
