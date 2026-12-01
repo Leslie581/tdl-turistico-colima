@@ -49,14 +49,14 @@ npm run preview   # sirve dist/ localmente
 
 ## 4. Cómo se actualiza la data
 
-Los datos **no se editan a mano**. Los regenera el pipeline (`python -m pipeline.exportar_web`, rama `feature/e4-datos-web`), que es determinista y escribe `web/public/data/`. Después: `npm run build`. Si el contrato cambia de versión mayor, la interfaz rechaza el archivo con un mensaje claro (versión no compatible) en lugar de mostrar cifras mal interpretadas. No hay actualización automática a Pages: hoy el oro se regenera al cerrar cada entrega.
+Los datos **no se editan a mano**. Los regenera el pipeline (`python -m pipeline.exportar_web`, rama `feature/e4-datos-web`), que es determinista y escribe `web/public/data/`. Después: `npm run build`. Si el contrato cambia de versión mayor, la interfaz rechaza el archivo con un mensaje claro (versión no compatible) en lugar de mostrar cifras mal interpretadas. El trabajo `web-datos` de `actualizar-datos` los regenera y confirma solo tras cada actualización válida (docs/E4/automatizacion-flujos.md).
 
 ## 5. Publicación (GitHub Pages) y CI
 
 `.github/workflows/web.yml`:
 
 - En `pull_request` y `push` que toquen `web/**`: `npm ci`, lint, pruebas, build, prueba de humo, `npm audit --audit-level=high` y subida del artefacto. Permisos mínimos (`contents: read`), acciones fijadas por SHA (las de `ci.yml` más `setup-node` v4.4.0, `upload-pages-artifact` v3.0.1 y `deploy-pages` v4.0.5, cuyas SHA se obtuvieron de las etiquetas oficiales de cada repositorio con `git ls-remote`).
-- **Despliegue solo manual** (`workflow_dispatch` con `desplegar = true`). **Paso que debe hacer el usuario:** en el repositorio, *Settings > Pages > Build and deployment > Source: GitHub Actions*; después, *Actions > web > Run workflow* marcando `desplegar`. No se activó Pages ni se contrató ningún servicio. Mientras no se habilite, el trabajo `desplegar` nunca corre.
+- **Despliegue manual** (`workflow_dispatch` con `desplegar = true`) **o automático** al terminar `actualizar-datos` con éxito, solo si la variable de repositorio `PAGES_AUTO` vale `true`. Pasos del usuario (habilitar Pages, crear `PAGES_AUTO`) en docs/E4/automatizacion-flujos.md. No se activó Pages ni se contrató ningún servicio; es alojamiento de la demostración académica.
 
 ## 6. Pruebas y resultados
 

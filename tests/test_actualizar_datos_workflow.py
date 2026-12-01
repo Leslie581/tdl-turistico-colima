@@ -39,8 +39,8 @@ def test_permisos_minimos_y_escritura_de_incidencias_solo_en_la_alerta(wf):
     assert wf["permissions"] == {"contents": "read"}
     assert "permissions" not in wf["jobs"]["actualizar"]
     assert wf["jobs"]["alerta"]["permissions"] == {"issues": "write"}
-    assert wf["jobs"]["alerta"]["needs"] == ["actualizar", "agebs"] and "always()" in wf["jobs"]["alerta"]["if"]
-    assert "permissions" not in wf["jobs"]["agebs"]
+    assert wf["jobs"]["alerta"]["needs"] == ["actualizar", "agebs", "web-datos"] and "always()" in wf["jobs"]["alerta"]["if"]
+    assert "permissions" not in wf["jobs"]["agebs"] and "permissions" not in wf["jobs"]["web-datos"]
 
 
 def test_acciones_fijadas_por_sha_y_solo_oficiales():
@@ -55,7 +55,7 @@ def test_acciones_fijadas_por_sha_y_solo_oficiales():
 def test_sin_secretos_en_claro_y_solo_la_llave_de_despliegue():
     texto = RUTA.read_text(encoding="utf-8")
     assert re.findall(r"secrets\.(\w+)", texto) == ["CAPTURA_DEPLOY_KEY"] * texto.count("secrets.")   # ni INEGI_TOKEN: no captura
-    assert texto.count("secrets.CAPTURA_DEPLOY_KEY") == 2          # un checkout por trabajo que empuja (actualizar y agebs)
+    assert texto.count("secrets.CAPTURA_DEPLOY_KEY") == 3          # un checkout por trabajo que empuja (actualizar, agebs y web-datos)
     assert not re.search(r"(ghp_|github_pat_|BEGIN [A-Z ]*PRIVATE KEY)", texto)
 
 

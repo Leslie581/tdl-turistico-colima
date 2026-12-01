@@ -2,8 +2,11 @@ name: web
 
 # Plataforma web estática de E4 (React + Vite, carpeta web/). Independiente de ci.yml, captura-diaria.yml y del tablero Streamlit.
 # - En pull_request y push que toquen web/**: npm ci, lint, pruebas, build, prueba de humo del build y npm audit; sube el artefacto.
-# - El DESPLIEGUE a GitHub Pages es SOLO MANUAL (workflow_dispatch con desplegar = true). Antes de usarlo, el usuario debe habilitar
-#   GitHub Pages en Settings > Pages > Source: «GitHub Actions». Este flujo NO activa Pages por sí mismo (ver docs/E4/web-plataforma.md).
+# - El DESPLIEGUE a GitHub Pages ocurre (a) a mano (workflow_dispatch con desplegar = true) o (b) automáticamente cuando «actualizar-datos»
+#   termina con éxito en main, SOLO si la variable de repositorio PAGES_AUTO vale «true». Así el usuario la crea cuando habilita Pages
+#   (Settings > Pages > Source: «GitHub Actions») y el flujo no falla antes. Este flujo NO activa Pages por sí mismo (docs/E4/automatizacion-flujos.md).
+# - El despliegue automático construye SIEMPRE desde la punta actual de main (donde actualizar-datos ya confirmó web/public/data) y no despliega
+#   si fallan lint, pruebas, build, prueba de humo o npm audit. Pages es alojamiento de la demostración académica, no de un servicio comercial.
 on:
   pull_request:
     paths:
@@ -13,6 +16,10 @@ on:
     paths:
       - "web/**"
       - ".github/workflows/web.yml"
+  workflow_run:
+    workflows: ["actualizar-datos"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       desplegar:
@@ -23,12 +30,15 @@ on:
 permissions:
   contents: read   # mínimo: solo lectura
 
+# Los despliegues automáticos comparten un grupo propio y no se cancelan entre sí ni los cancela un push/PR; el resto cancela al anterior.
 concurrency:
-  group: web-${{ github.ref }}
-  cancel-in-progress: true
+  group: web-${{ github.event_name == 'workflow_run' && 'despliegue-auto' || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_run' }}
 
 jobs:
   construir:
+    # Con workflow_run solo se construye si la actualización terminó bien y el despliegue automático está activado (PAGES_AUTO).
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && vars.PAGES_AUTO == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -39,6 +49,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
           persist-credentials: false
+          ref: ${{ github.event_name == 'workflow_run' && github.event.repository.default_branch || github.ref }}   # punta actual de main
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
         with:
@@ -71,9 +82,9 @@ jobs:
         with:
           path: web/dist
 
-  # Solo manual: nunca se ejecuta en pull_request ni en push.
+  # Manual (desplegar = true) o automático tras actualizar-datos con PAGES_AUTO = true. Nunca en pull_request ni en push.
   desplegar:
-    if: github.event_name == 'workflow_dispatch' && inputs.desplegar
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.desplegar) || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && vars.PAGES_AUTO == 'true') }}
     needs: construir
     runs-on: ubuntu-latest
     timeout-minutes: 10
