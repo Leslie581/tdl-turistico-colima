@@ -50,7 +50,7 @@ Corte 2026-12-01 (UTC). Auditoría estricta hecha leyendo el **contenido** de ca
 |---|---|---|---|---|---|
 | Disponibilidad medida de la captura | 95 % en los últimos 14 días | **43.75 %** (7 de 16); **61.54 %** acumulada conciliada (16 de 26); **1 de 3** posterior a la reparación. [`disponibilidad-y-sello.md`](disponibilidad-y-sello.md) (11 secciones) | **Recalculé** con `python -m pipeline.verificar_e0 --solo disponibilidad`: 26 ejecuciones, 16 éxitos, 0.6154 | **NO CUMPLE** | No solucionable hoy; la proyección al 2026-12-14 es un escenario, no un resultado |
 | Completitud de la capa oro (ISO/IEC 25012) | 95 % | 100 % de celdas no nulas, 108 de 108 periodos ([`evidencia/iso25012.json`](evidencia/iso25012.json)) | Leí el JSON | CUMPLE | La actualidad (hueco máximo de 8 días y rezago de DataTur de 23 meses) está marcada como no cumplida en el mismo archivo; el PDF pide completitud |
-| Cobertura de pruebas automáticas | 60 % | 87 % de `pipeline` y `extractores`, 628 pruebas (verificación de B, Python 3.14.3); CI exige 75 % | Ver el resultado de la corrida propia en la sección 7 | CUMPLE | Depende de que las pruebas del tablero corran con Streamlit |
+| Cobertura de pruebas automáticas | 60 % | 87 % de `pipeline` y `extractores`, 628 pruebas (verificación de B, Python 3.14.3); CI exige 75 % | Mi corrida de la suite completa se cortó a los 580 s con el 76 % de las pruebas y 0 fallos (2 omitidas); **no obtuve el porcentaje de cobertura propio**: la cifra es la de B | CUMPLE | Depende de que las pruebas del tablero corran con Streamlit |
 | Secretos expuestos | 0 | `gitleaks` 8.30.1 en el CI sobre todo el historial ([`ci.yml`](../../.github/workflows/ci.yml)) | Verifiqué que el trabajo y su comando existen; **no re-ejecuté `gitleaks`** | CUMPLE (no verificado por mí) | — |
 | Hallazgos críticos de auditoría abiertos | 0 | [`cierre-auditoria.md`](cierre-auditoria.md): 0 críticos | Leí el cierre | CUMPLE | Un mayor abierto no afecta este criterio |
 | Reproducibilidad | «Un tercero clona el repositorio y obtiene los mismos resultados» | Clon limpio de A y revisión independiente **dentro del equipo** de B ([`evidencia/reproducibilidad-clon-limpio-b.md`](evidencia/reproducibilidad-clon-limpio-b.md): 628 pruebas, 87 %, Python 3.14.3) | Leí el informe | PARCIAL | B es parte del equipo; **no existe verificación por un tercero ajeno** y no es solucionable por el equipo |
@@ -63,7 +63,7 @@ Demo Day del 2 de diciembre (pitch de 7 minutos, demo en vivo, reporte de inteli
 ## 7. Verificaciones propias de esta revisión
 - Enlaces relativos de `README.md`, `docs/**/*.md` y `calidad/*.md` contra `git ls-files`, incluidas las anclas: 0 rotos tras las correcciones.
 - Recálculo de Mardia, PCA y MANOVA con numpy desde `matriz_multivariada.csv`; recálculo de minutos y defectos de A y B desde los CSV; recálculo de la disponibilidad con `verificar_e0`.
-- Pruebas: ver el informe de la rama; las cifras de cobertura de la tabla del Sello son las de B salvo que se indique otra.
+- Pruebas: `ruff check .` sin hallazgos; `test_documentos_e1.py`, `test_calidad_plantillas.py`, `test_retrospectiva_psp.py` y `test_requerimientos.py` (38 pruebas) pasan; la suite completa avanzó hasta el 76 % sin fallos antes de cortarse por tiempo. La cobertura citada es la de B.
 - **No verificado:** tablero público, ejecución programada posterior a la reparación, contenido de la incidencia `captura-fallida`, `gitleaks` y PDF de la relatoría.
 
 ## 8. Resumen
