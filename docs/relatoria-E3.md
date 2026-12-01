@@ -16,7 +16,7 @@ Cerrar el ciclo: análisis multivariado de los centros de playa (matriz, normali
 | Modelos de proceso | MoProSoft: capacidad 1 en los seis procesos; CMMI: capacidad 2 solo en CM, VER y parte de MA | [`modelos-proceso.md`](E3/modelos-proceso.md) |
 | Retrospectiva PSP | 43 defectos de A y 26 de B; exactitud de estimaciones no calculable (0 pares estimado/real) | [`retrospectiva-psp.md`](E3/retrospectiva-psp.md) |
 | Tendencia | DataOps y observabilidad de datos, aplicadas al incidente | [`tendencias.md`](E3/tendencias.md) |
-| Optimización | `orjson` opcional medido con 15 repeticiones alternadas, salidas idénticas byte a byte y 0 errores: 1.505 → 1.444 s (p = 0.68), **sin mejora distinguible del ruido**. Una segunda optimización (`r_e05_privacidad`, regla aislada −92.8 %) quedó fuera: su rama falló el CI y está pendiente de diagnóstico | [`optimizacion.md`](E3/optimizacion.md) |
+| Optimización | `orjson` opcional medido con 15 repeticiones alternadas, salidas idénticas byte a byte y 0 errores: 1.505 → 1.444 s (p = 0.68), **sin mejora distinguible del ruido**. Segunda optimización integrada (`r_e05_privacidad`: cada clave se normaliza una vez): regla aislada 0.354 → 0.026 s (92.8 %, p = 0.0001) y pipeline completo 1.270 → 1.243 s (2.2 %, p = 0.0037), salidas idénticas byte a byte; su rama pasó el CI (n.º 164) tras fallos intermitentes previos que no se lograron atribuir | [`optimizacion.md`](E3/optimizacion.md) |
 | Dataset | CC BY 4.0 para los datos y MIT para el código; datasheet | [`LICENCIA-DATOS.md`](../LICENCIA-DATOS.md), [`datasheet.md`](E3/datasheet.md) |
 | Sello TDL | Cinco criterios cumplen; **disponibilidad no (50 % en 14 días)** | [`solicitud-sello-tdl.md`](E3/solicitud-sello-tdl.md) |
 
@@ -34,7 +34,7 @@ Cronología (30-nov, A, estimación retrospectiva): P0 captura 75 min · P1 priv
 - **Pendiente:** O1 histórico y RNF-PRI-03 sobre lo ya publicado siguen sin cumplirse del todo; la revisión de B; la respuesta del equipo auditor (no consta).
 
 ## 5. Qué aprendimos
-**Ingeniería de Datos.** Una prueba que importa una librería opcional puede detener la captura; el entorno del CI debe parecerse al del flujo. La mejora de 36.8 % de E2 no se trasladó al pipeline real (volumen bajo, plata en CSV por contrato): el perfilado encontró un cuello distinto (una regla de calidad que repite un cálculo unas 46 000 veces), que sigue sin aplicarse.
+**Ingeniería de Datos.** Una prueba que importa una librería opcional puede detener la captura; el entorno del CI debe parecerse al del flujo. La mejora de 36.8 % de E2 no se trasladó al pipeline real (volumen bajo, plata en CSV por contrato): el perfilado encontró el cuello real (una regla de calidad que repetía un cálculo unas 46 000 veces), y arreglarlo sí se midió, aunque pesa poco en el total.
 **Análisis Estadístico.** Con 19 centros y siete variables, una prueba de normalidad rechaza casi cualquier cosa y la MANOVA casi no tiene potencia: contar filas no es contar unidades independientes.
 **Calidad.** Medir la disponibilidad solo con lo que el propio sistema registra oculta justo sus peores fallos; hay que cruzarla con una fuente externa. La retrospectiva PSP no pudo medir la exactitud de las estimaciones porque no hay estimación previa y tiempo real.
 
