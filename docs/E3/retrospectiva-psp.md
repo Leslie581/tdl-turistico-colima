@@ -5,7 +5,7 @@ Etapa de cada fila: por su etiqueta (`[PROTOTIPO]` y `[DEFINITIVO]` = E0; `[E1]`
 
 ## 0. Lo que estos datos pueden y no pueden decir
 - **El tiempo de A es 100 % estimado retrospectivo** (las 84 filas de A carecen de inicio y fin reales y dicen `[ESTIMADO RETROSPECTIVO POR LESLIE]`): **no son mediciones**. Los 300 min de E3 (2026-11-30) son una distribución retrospectiva propuesta y confirmada por A; **no incluyen el tiempo de ejecución autónoma de los agentes de Claude Code**.
-- **El tiempo de B es medido** (inicio y fin) en E1 y E2, salvo E0 (633 min estimados) y 45 min de revisión conjunta (aproximados). Casi todas sus filas son sesiones asistidas por Claude Code: no es esfuerzo humano exclusivo ni comparable con el de A.
+- **El tiempo de B es medido** (inicio y fin) en E1 y E2, salvo E0 (633 min estimados), 45 min de revisión conjunta (aproximados) y 122 min de E3 estimados retrospectivamente por Eimy (además de 28 medidos). Casi todas sus filas son sesiones asistidas por Claude Code: no es esfuerzo humano exclusivo ni comparable con el de A.
 - **Exactitud de estimaciones: no calculable.** Ninguna fila tiene a la vez una estimación hecha **antes** y un tiempo medido (el script busca esos pares y encuentra 0). Decir un «error de estimación» sería inventarlo.
 - Muestras pequeñas: 43 defectos de A y 29 de B en todo el proyecto; las proporciones no son estadísticamente concluyentes.
 - No hay fase de compilación ni líneas de código asociadas a cada defecto: **no se calcula el rendimiento (yield) PSP clásico ni la densidad por KLOC**. Se informa la proporción de defectos eliminados en revisión frente a pruebas, y la densidad por hora **solo como indicador** (tiempo estimado en A).
@@ -21,7 +21,7 @@ Etapa de cada fila: por su etiqueta (`[PROTOTIPO]` y `[DEFINITIVO]` = E0; `[E1]`
 | B | E0 | 9 | 11-09 | 633 | estimado retrospectivo |
 | B | E1 | 23 | 11-12 a 11-13 | 118 | medido (asistido) |
 | B | E2 | 32 | 11-21 a 11-23 | 73 + 45 | 73 medidos y 45 aproximados |
-| B | E3 | 3 | 11-30 | 28 | medido (asistido): revisión 23, código 5 |
+| B | E3 | 10 | 11-30 | 28 + 122 = 150 | 28 medidos (asistidos) y 122 estimados retrospectivamente por Eimy (total confirmado: unos 150 min); por fase: revisión 107, código 22, pruebas 18, documentación 3 |
 
 Las cifras de A coinciden con `calidad/README.md` (750, 960, 533). La fecha de cada fila de A en E1 es la del commit, no la de la sesión.
 
@@ -54,7 +54,7 @@ Proporción de defectos eliminados en **revisión** frente a la suma de revisió
 | **Total** | **21 de 38 = 0.55** | **13 de 28 = 0.46** |
 
 Lectura: en E1 A pasó de encontrar casi todo en pruebas (E0) a encontrar la mayoría en revisión, pero buena parte de esos defectos de revisión son de **documentación** (cifras desactualizadas) encontradas por las Auditorías 5 y 8 de B, es decir, **revisión independiente de la otra integrante**, no autorrevisión. La caída en E2 coincide con que B registra más errores que atrapan sus propias pruebas.
-**Densidad por hora (solo indicativa):** A: 0.88 (E0), 1.06 (E1), 0.90 (E2), 1.40 (E3: 7 defectos en 300 min) defectos por hora **de tiempo estimado**. B: 7.1 (E1), 6.1 (E2) y 6.4 (E3: 3 defectos en 28 min) por hora de sesión asistida. **No son comparables entre personas** (tiempo estimado frente a minutos de sesión con la herramienta) y B no tiene registro de defectos en E0.
+**Densidad por hora (solo indicativa):** A: 0.88 (E0), 1.06 (E1), 0.90 (E2), 1.40 (E3: 7 defectos en 300 min) defectos por hora **de tiempo estimado**. B: 7.1 (E1), 6.1 (E2) por hora de sesión asistida, y 1.2 en E3 (3 defectos en 150 min de tiempo mixto: 28 medidos y 122 estimados). **No son comparables entre personas** (tiempo estimado frente a minutos de sesión con la herramienta) y B no tiene registro de defectos en E0.
 
 ## 5. Tendencia E0 → E3
 | Etapa | A: defectos | A: dónde se eliminaron | A: min de corrección | B: defectos | B: min de corrección |

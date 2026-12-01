@@ -444,9 +444,9 @@
         "tipo_de_tiempo": "mixto"
       },
       "E3": {
-        "defectos_por_hora": 6.429,
-        "minutos": 28,
-        "tipo_de_tiempo": "medido"
+        "defectos_por_hora": 1.2,
+        "minutos": 150,
+        "tipo_de_tiempo": "mixto"
       }
     },
     "tiempo": {
@@ -508,15 +508,17 @@
         "E3": {
           "fecha_max": "2026-11-30",
           "fecha_min": "2026-11-30",
-          "filas": 3,
-          "filas_estimadas_retrospectivas": 0,
+          "filas": 10,
+          "filas_estimadas_retrospectivas": 7,
           "filas_medidas": 3,
           "filas_pendientes": 0,
-          "minutos_estimados_retrospectivos": 0,
+          "minutos_estimados_retrospectivos": 122,
           "minutos_medidos": 28,
           "minutos_por_fase": {
-            "codigo": 5,
-            "revision": 23
+            "codigo": 22,
+            "documentacion": 3,
+            "pruebas": 18,
+            "revision": 107
           }
         }
       }
