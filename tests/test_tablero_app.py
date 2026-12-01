@@ -112,6 +112,14 @@ def _app():
     return AppTest.from_file(str(APP), default_timeout=90)
 
 
+def _referencia_del_agregado() -> str:
+    """Fecha de referencia del agregado por AGEB leída del propio archivo (cambia cada vez que se regenera con una captura nueva)."""
+    import csv
+
+    with open(cg.RAIZ / "data" / "oro" / "manzanillo_oferta_ageb.csv", encoding="utf-8", newline="") as f:
+        return next(csv.DictReader(f))["fecha_referencia"]
+
+
 def test_la_app_arranca_sin_errores_desde_otro_directorio_y_muestra_lo_pedido(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)  # lectura de datos desde cualquier directorio
     at = _app().run()
@@ -121,7 +129,7 @@ def test_la_app_arranca_sin_errores_desde_otro_directorio_y_muestra_lo_pedido(tm
     assert dict((m.label.split(" (")[0], m.value) for m in at.metric) == {
         "Ocupación media 2016–2024": "45.9 %", "Ocupación media 2024": "54.7 %", "Mes más bajo": "1.5 %", "Meses de 2024 dentro del intervalo": "12 de 12",
         "Media del periodo seleccionado": "45.9 %", "Mínimo del periodo": "1.5 %", "Máximo del periodo": "66.3 %",
-        "Establecimientos ubicados": "134 de 134", "AGEB con establecimientos": "41 de 154", "Fecha de referencia": "2026-11-21",
+        "Establecimientos ubicados": "134 de 134", "AGEB con establecimientos": "41 de 154", "Fecha de referencia": _referencia_del_agregado(),
         "MAE del SARIMA": "2.38 pp", "RMSE del SARIMA": "2.64 pp", "MAPE del SARIMA": "4.36 %", "Meses dentro del intervalo del 95 %": "12 de 12"}
     texto = " ".join(x.value for x in [*at.markdown, *at.info, *at.warning, *at.caption])
     assert "proyección histórica" in texto and "no es un pronóstico vigente" in texto and "TDL de Ocupación Hotelera de Colima" in texto

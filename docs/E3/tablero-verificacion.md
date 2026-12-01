@@ -38,7 +38,7 @@ Contenido verificado por pestaña (AppTest + navegador):
 | Pronóstico 2024 | Gráfica con intervalo del 95 %, métricas, sección de intervalo sin normalidad |
 | Comparación de modelos | Gráficas por modelo y tabla |
 | Proyección 2025–2027 | Aviso de «proyección histórica», gráfica y tabla |
-| Mapa de oferta | Mapa de AGEB por rangos, 3 métricas, tabla; **aviso «Mapa desactualizado»** (la referencia del agregado es 9 días anterior a la última captura; es lo esperado, no un error) |
+| Mapa de oferta | Mapa de AGEB por rangos, 3 métricas, tabla; aviso «Mapa desactualizado» solo si la referencia del agregado es más de 7 días anterior a la última captura (al verificar, el 2026-11-30, lo estaba 9 días; el agregado se regeneró el 2026-12-01 con referencia 2026-11-30 y el aviso ya no aparece) |
 | Mapa multivariado | Gráfica PC1–PC2, «Cómo leer los ejes», «Qué concluir, y con qué cautela» (MANOVA/Mardia e incertidumbre) |
 | Cómo leerlo | Texto explicativo |
 | Fuentes y datos | Tabla de fuentes, atribución y bloque «Calidad de la captura» (acumulada conciliada, solo bitácora, 14 días, posterior a la reparación, objetivo del 95 %) |
