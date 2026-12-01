@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Corregido en la rama `feature/e3-captura-fiabilidad` (PR abierto, **sin integrar**). La **validación real en GitHub está pendiente**: solo es posible tras integrar la rama y lanzar el flujo (`workflow_dispatch`) o esperar la siguiente ejecución programada |
+| **Estado** | Corregido e integrado en `main` (PR #35 y, tras el segundo incidente del §6.3, PR #39). El flujo corre de punta a punta con ejecuciones manuales (n.º 30 y 35); **falta una ejecución programada real posterior a la corrección** que lo confirme (§6.4). Justificación técnica completa, causas raíz y proyección de recuperación: [`disponibilidad-y-sello.md`](disponibilidad-y-sello.md) |
 | **Detección** | Revisión de la lista de ejecuciones de Actions durante el diagnóstico de E3 (2026-11-30). La bitácora no mostraba el problema: su última línea es del 22-nov |
 | **Elaboración** | A, con asistencia de Claude Code. Sin revisión independiente |
 
@@ -93,6 +93,7 @@ Después de la captura n.º 30 fallaron la n.º 31 (programada, 2026-12-01 03:49
 El PR #39 (pruebas independientes de la bitácora viva) se integró en `main` (`05ce697`). Después: **n.º 33** (id 46579222395, manual, verde): validación con `solo_validar` según A; no dejó línea en la bitácora (consistente) y no cuenta como captura. **n.º 35** (id 46579417733, manual, verde, `solo_validar` desactivado): ejecución normal sobre `main` corregido; **«Pruebas sin red» pasó** y el flujo completo terminó, pero su línea en la bitácora es `omitida_duplicada` (ya existía la captura del 30-nov, no consultó la API), que O1 no cuenta. La n.º 34 no aparece en la API (causa desconocida). **Conclusión honesta:** el flujo corregido corre de punta a punta sobre `main` y las pruebas ya no bloquean las capturas, pero **todavía no hay una ejecución programada ni una captura nueva posterior a la corrección** que lo demuestre en condiciones de operación. Métricas (sin cambios porque la 33 y la 35 no son intentos de captura válidos): conciliada **61.54 %** (16 de 26); 14 días **43.75 %** (7 de 16); posterior a la reparación **1 de 3**. Bronce y oro: la n.º 35 no agregó bronce; el oro regenerado con `pipeline.ejecutar` salió idéntico (solo `fecha_proceso_utc`), y `verificar_oro` pasa.
 
 ## 7. Lo que no se resuelve aquí
-- El flujo no avisa por sí solo de un fallo (sin alertas): hay que mirar Actions. Pendiente.
+- La alerta por incidencia (`alerta`, issue `captura-fallida`) ya existe y operó en las ejecuciones n.º 31 y 32 (§6.3); falta verificar el contenido de la incidencia y que cubra un fallo de la ejecución programada que no llegue a ejecutarse (p. ej. un retraso o una omisión del programador de GitHub).
+- Proyección de recuperación (escenario, **no** un resultado): [`calidad/proyeccion_recuperacion.json`](../../calidad/proyeccion_recuperacion.json), explicada en [`disponibilidad-y-sello.md`](disponibilidad-y-sello.md) §9 y §10.
 - La consulta de la API trae hasta 100 ejecuciones; con una captura diaria alcanza unos tres meses.
 - No se recuperan las siete capturas perdidas.

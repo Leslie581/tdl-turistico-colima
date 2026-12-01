@@ -1,0 +1,320 @@
+{
+ "advertencia": "PROYECCIÓN CONDICIONADA, NO UN RESULTADO. Las filas ESCENARIO no son mediciones: suponen capturas que aún no ocurren. La corrección necesita ejecuciones programadas reales que la confirmen; el criterio sigue NO CUMPLE hasta entonces.",
+ "corte": "2026-11-30",
+ "regla": {
+  "ventana_dias_locales_completos": 14,
+  "objetivo": 0.95,
+  "zona_horaria": "UTC-6 (Colima)",
+  "formula": "éxitos / (éxitos + fallos) de las ejecuciones válidas de los 14 días locales D-13..D, evaluada al terminar el día D; sin omitidas por duplicado ni validaciones solo_validar; fallos de Actions sin línea de bitácora incluidos"
+ },
+ "escenario": "una captura programada exitosa por día, sin fallos, desde el 2026-12-01 (una ejecución válida por día)",
+ "ultimo_fallo_real": "2026-11-30",
+ "fecha_cumplimiento_escenario": "2026-12-14",
+ "tabla": [
+  {
+   "fecha": "2026-11-30",
+   "tipo": "REAL",
+   "ejecuciones_validas": 16,
+   "exitos": 7,
+   "fallos": 9,
+   "tasa": 0.4375,
+   "cumple": false
+  },
+  {
+   "fecha": "2026-12-01",
+   "tipo": "ESCENARIO",
+   "ejecuciones_validas": 16,
+   "exitos": 7,
+   "fallos": 9,
+   "tasa": 0.4375,
+   "cumple": false
+  },
+  {
+   "fecha": "2026-12-02",
+   "tipo": "ESCENARIO",
+   "ejecuciones_validas": 16,
+   "exitos": 7,
+   "fallos": 9,
+   "tasa": 0.4375,
+   "cumple": false
+  },
+  {
+   "fecha": "2026-12-03",
+   "tipo": "ESCENARIO",
+   "ejecuciones_validas": 16,
+   "exitos": 7,
+   "fallos": 9,
+   "tasa": 0.4375,
+   "cumple": false
+  },
+  {
+   "fecha": "2026-12-04",
+   "tipo": "ESCENARIO",
+   "ejecuciones_validas": 16,
+   "exitos": 7,
+   "fallos": 9,
+   "tasa": 0.4375,
+   "cumple": false
+  },
+  {
+   "fecha": "2026-12-05",
+   "tipo": "ESCENARIO",
+   "ejecuciones_validas": 16,
+   "exitos": 7,
+   "fallos": 9,
+   "tasa": 0.4375,
+   "cumple": false
+  },
+  {
+   "fecha": "2026-12-06",
+   "tipo": "ESCENARIO",
+   "ejecuciones_validas": 16,
+   "exitos": 7,
+   "fallos": 9,
+   "tasa": 0.4375,
+   "cumple": false
+  },
+  {
+   "fecha": "2026-12-07",
+   "tipo": "ESCENARIO",
+   "ejecuciones_validas": 16,
+   "exitos": 8,
+   "fallos": 8,
+   "tasa": 0.5,
+   "cumple": false
+  },
+  {
+   "fecha": "2026-12-08",
+   "tipo": "ESCENARIO",
+   "ejecuciones_validas": 16,
+   "exitos": 9,
+   "fallos": 7,
+   "tasa": 0.5625,
+   "cumple": false
+  },
+  {
+   "fecha": "2026-12-09",
+   "tipo": "ESCENARIO",
+   "ejecuciones_validas": 16,
+   "exitos": 10,
+   "fallos": 6,
+   "tasa": 0.625,
+   "cumple": false
+  },
+  {
+   "fecha": "2026-12-10",
+   "tipo": "ESCENARIO",
+   "ejecuciones_validas": 16,
+   "exitos": 11,
+   "fallos": 5,
+   "tasa": 0.6875,
+   "cumple": false
+  },
+  {
+   "fecha": "2026-12-11",
+   "tipo": "ESCENARIO",
+   "ejecuciones_validas": 16,
+   "exitos": 12,
+   "fallos": 4,
+   "tasa": 0.75,
+   "cumple": false
+  },
+  {
+   "fecha": "2026-12-12",
+   "tipo": "ESCENARIO",
+   "ejecuciones_validas": 16,
+   "exitos": 13,
+   "fallos": 3,
+   "tasa": 0.8125,
+   "cumple": false
+  },
+  {
+   "fecha": "2026-12-13",
+   "tipo": "ESCENARIO",
+   "ejecuciones_validas": 16,
+   "exitos": 14,
+   "fallos": 2,
+   "tasa": 0.875,
+   "cumple": false
+  },
+  {
+   "fecha": "2026-12-14",
+   "tipo": "ESCENARIO",
+   "ejecuciones_validas": 14,
+   "exitos": 14,
+   "fallos": 0,
+   "tasa": 1.0,
+   "cumple": true
+  }
+ ],
+ "variantes": {
+  "con_captura_de_respaldo": {
+   "supuesto": "la captura de respaldo se omite si ya hay captura: no suma ejecuciones válidas; la fecha no cambia",
+   "fecha_cumplimiento": "2026-12-14"
+  },
+  "un_fallo_el_primer_dia_del_escenario": {
+   "supuesto": "la única ejecución del 2026-12-01 falla; el resto, exitosas",
+   "fecha_cumplimiento": "2026-12-15",
+   "tabla": [
+    {
+     "fecha": "2026-11-30",
+     "tipo": "REAL",
+     "ejecuciones_validas": 16,
+     "exitos": 7,
+     "fallos": 9,
+     "tasa": 0.4375,
+     "cumple": false
+    },
+    {
+     "fecha": "2026-12-01",
+     "tipo": "ESCENARIO",
+     "ejecuciones_validas": 16,
+     "exitos": 6,
+     "fallos": 10,
+     "tasa": 0.375,
+     "cumple": false
+    },
+    {
+     "fecha": "2026-12-02",
+     "tipo": "ESCENARIO",
+     "ejecuciones_validas": 16,
+     "exitos": 6,
+     "fallos": 10,
+     "tasa": 0.375,
+     "cumple": false
+    },
+    {
+     "fecha": "2026-12-03",
+     "tipo": "ESCENARIO",
+     "ejecuciones_validas": 16,
+     "exitos": 6,
+     "fallos": 10,
+     "tasa": 0.375,
+     "cumple": false
+    },
+    {
+     "fecha": "2026-12-04",
+     "tipo": "ESCENARIO",
+     "ejecuciones_validas": 16,
+     "exitos": 6,
+     "fallos": 10,
+     "tasa": 0.375,
+     "cumple": false
+    },
+    {
+     "fecha": "2026-12-05",
+     "tipo": "ESCENARIO",
+     "ejecuciones_validas": 16,
+     "exitos": 6,
+     "fallos": 10,
+     "tasa": 0.375,
+     "cumple": false
+    },
+    {
+     "fecha": "2026-12-06",
+     "tipo": "ESCENARIO",
+     "ejecuciones_validas": 16,
+     "exitos": 6,
+     "fallos": 10,
+     "tasa": 0.375,
+     "cumple": false
+    },
+    {
+     "fecha": "2026-12-07",
+     "tipo": "ESCENARIO",
+     "ejecuciones_validas": 16,
+     "exitos": 7,
+     "fallos": 9,
+     "tasa": 0.4375,
+     "cumple": false
+    },
+    {
+     "fecha": "2026-12-08",
+     "tipo": "ESCENARIO",
+     "ejecuciones_validas": 16,
+     "exitos": 8,
+     "fallos": 8,
+     "tasa": 0.5,
+     "cumple": false
+    },
+    {
+     "fecha": "2026-12-09",
+     "tipo": "ESCENARIO",
+     "ejecuciones_validas": 16,
+     "exitos": 9,
+     "fallos": 7,
+     "tasa": 0.5625,
+     "cumple": false
+    },
+    {
+     "fecha": "2026-12-10",
+     "tipo": "ESCENARIO",
+     "ejecuciones_validas": 16,
+     "exitos": 10,
+     "fallos": 6,
+     "tasa": 0.625,
+     "cumple": false
+    },
+    {
+     "fecha": "2026-12-11",
+     "tipo": "ESCENARIO",
+     "ejecuciones_validas": 16,
+     "exitos": 11,
+     "fallos": 5,
+     "tasa": 0.6875,
+     "cumple": false
+    },
+    {
+     "fecha": "2026-12-12",
+     "tipo": "ESCENARIO",
+     "ejecuciones_validas": 16,
+     "exitos": 12,
+     "fallos": 4,
+     "tasa": 0.75,
+     "cumple": false
+    },
+    {
+     "fecha": "2026-12-13",
+     "tipo": "ESCENARIO",
+     "ejecuciones_validas": 16,
+     "exitos": 13,
+     "fallos": 3,
+     "tasa": 0.8125,
+     "cumple": false
+    },
+    {
+     "fecha": "2026-12-14",
+     "tipo": "ESCENARIO",
+     "ejecuciones_validas": 14,
+     "exitos": 13,
+     "fallos": 1,
+     "tasa": 0.9286,
+     "cumple": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "tipo": "ESCENARIO",
+     "ejecuciones_validas": 14,
+     "exitos": 14,
+     "fallos": 0,
+     "tasa": 1.0,
+     "cumple": true
+    }
+   ]
+  },
+  "un_fallo_el_primer_dia_recuperado_por_el_respaldo": {
+   "supuesto": "la captura de la mañana del 2026-12-01 falla y el respaldo recupera el día; el fallo sigue contando",
+   "fecha_cumplimiento": "2026-12-15"
+  },
+  "sin_ejecuciones_manuales": {
+   "supuesto": "se excluyen las ejecuciones manuales (workflow_dispatch) de los datos reales",
+   "ventana_real_al_corte": {
+    "validas": 14,
+    "exitos": 6,
+    "fallos": 8,
+    "tasa": 0.4286
+   },
+   "fecha_cumplimiento": "2026-12-14"
+  }
+ }
+}

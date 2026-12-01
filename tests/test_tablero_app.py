@@ -302,3 +302,17 @@ def test_el_bloque_de_calidad_de_la_captura_muestra_la_disponibilidad_conciliada
     assert cumple == any("CUMPLIDO" in x.value and "NO CUMPLIDO" not in x.value for x in at.success)
     assert cumple or any("NO CUMPLIDO" in w.value and "95 %" in w.value for w in at.warning)
     assert "Posterior a la reparación" in texto and "no sustituye a la histórica" in texto
+
+def test_el_bloque_de_proyeccion_rotula_real_vs_escenario_y_dice_que_no_es_un_resultado():
+    """Contrasta lo MOSTRADO con calidad/proyeccion_recuperacion.json (su fuente), sin fijar cifras."""
+    import json
+
+    doc = json.loads((cg.RAIZ / cg.RUTA_PROYECCION).read_text(encoding="utf-8"))
+    at = _app().run()
+    assert not at.exception and not at.error
+    texto = " ".join(x.value for x in [*at.markdown, *at.warning, *at.caption])
+    assert "ESCENARIO, NO un resultado" in texto and "no es un resultado" in texto
+    assert doc["fecha_cumplimiento_escenario"] in texto and "REAL = datos observados" in texto
+    tablas = [t.value for t in at.dataframe if t.value is not None and {"Fecha", "Tipo"} <= set(t.value.columns)]
+    assert len(tablas) == 1 and len(tablas[0]) == len(doc["tabla"])
+    assert list(tablas[0]["Tipo"]) == [f["tipo"] for f in doc["tabla"]] and {"REAL", "ESCENARIO"} == set(tablas[0]["Tipo"])

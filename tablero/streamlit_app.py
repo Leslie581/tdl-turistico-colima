@@ -48,6 +48,11 @@ def _cargar() -> cg.Datos:
     return cg.cargar_todo()
 
 
+@st.cache_data(show_spinner=False)
+def _proyeccion() -> "dict | None":
+    return cg.cargar_proyeccion_recuperacion()
+
+
 try:
     d = _cargar()
 except cg.ErrorDatos as error:
@@ -342,6 +347,21 @@ with tab_fuentes:
             f"La **bitácora sola** da una cifra más alta porque no registra {cap['fallos_sin_registro']} ejecuciones que fallaron antes de que la captura escribiera su resultado; "
             f"por eso se concilia con la lista real de ejecuciones del servicio de automatización (instantánea consultada el {cap['consultado_el']}). "
             "El cálculo no usa la hora actual: la ventana termina en el último día con ejecuciones registradas.")
+        proyeccion = _proyeccion()
+        if proyeccion is None:
+            st.caption("La proyección de recuperación no está disponible (falta `calidad/proyeccion_recuperacion.json`).")
+        else:
+            fecha_p = proyeccion.get("fecha_cumplimiento_escenario")
+            st.markdown("**Proyección de recuperación (ventana de 14 días): ESCENARIO, NO un resultado**")
+            st.warning(
+                f"Esta fecha **no es un resultado**: es aritmética sobre el escenario «{proyeccion.get('escenario', '')}». "
+                + (f"Bajo ese supuesto, la ventana de 14 días llegaría a 95 % el **{fecha_p}**. " if fecha_p else "Bajo ese supuesto no se llega a 95 % en el horizonte calculado. ")
+                + "Un solo fallo nuevo la retrasa 14 días desde ese fallo. El criterio sigue NO CUMPLIDO hasta que ocurran las capturas programadas.")
+            st.dataframe(
+                [{"Fecha": f["fecha"], "Tipo": f["tipo"], "Ejecuciones válidas en la ventana": f["ejecuciones_validas"], "Éxitos": f["exitos"],
+                  "Fallos": f["fallos"], "Tasa": "—" if f["tasa"] is None else f"{100 * f['tasa']:.2f} %"} for f in proyeccion["tabla"]],
+                hide_index=True)
+            st.caption(f"REAL = datos observados hasta {proyeccion.get('corte')}; ESCENARIO = supuesto, aún no ocurrido. Fuente: `calidad/proyeccion_recuperacion.json`.")
 
     with st.expander("Qué archivos lee este tablero"):
         st.markdown(

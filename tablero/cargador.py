@@ -568,3 +568,18 @@ def cargar_calidad_captura(raiz: Path = RAIZ, dias: int = DIAS_VENTANA, objetivo
             "ventana": {**v14, "cumple": cumple(v14), "desde": inicio.date().isoformat(), "hasta": fin.date().isoformat(), "dias": dias},
             "posterior_a_la_reparacion": {**posterior, "desde": REPARACION_UTC},
             "fallos_sin_registro": conc["conciliacion"]["fallos_sin_registro"], "objetivo": objetivo, "consultado_el": instantanea.get("consultado_el")}
+
+
+# ---------------------------------------------------------------- E3: proyeccion de recuperacion de la disponibilidad (ESCENARIO, no resultado)
+RUTA_PROYECCION = Path("calidad") / "proyeccion_recuperacion.json"
+
+
+def cargar_proyeccion_recuperacion(raiz: Path = RAIZ) -> "dict | None":
+    """Lee ``calidad/proyeccion_recuperacion.json`` (lo escribe ``pipeline.proyeccion_recuperacion``). Tolerante: ``None`` si falta o no es valido."""
+    try:
+        d = json.loads(_ruta(raiz, RUTA_PROYECCION).read_text(encoding="utf-8"))
+        if not isinstance(d.get("tabla"), list) or not all({"fecha", "tipo", "tasa"} <= set(f) for f in d["tabla"]):
+            return None
+        return d
+    except (OSError, ValueError, ErrorDatos, AttributeError, TypeError):
+        return None
