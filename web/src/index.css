@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* Tokens de la marca (costa de Colima). Contrastes comprobados contra #F7F9FC / #FFFFFF:
+   texto #253746 = 11:1; azul #103B56 = 11:1; turquesa-texto #066A72 = 6:1; cálido #B4530F = 5.2:1.
+   El turquesa #078B95 puro (4.2:1) se usa solo en elementos gráficos, nunca en texto pequeño. */
+@theme {
+  --color-azul: #103b56;
+  --color-turquesa: #078b95;
+  --color-turquesa-texto: #066a72;
+  --color-arena: #e9dcc6;
+  --color-arena-suave: #f4eee2;
+  --color-fondo: #f7f9fc;
+  --color-texto: #253746;
+  --color-suave: #4a5d6c;
+  --color-linea: #cfd8e0;
+  --color-calido: #b4530f;
+  --color-calido-fondo: #fbeee2;
+  --color-alerta-fondo: #fdf3e7;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+:focus-visible {
+  outline: 3px solid var(--color-calido);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+
+.maplibregl-map { font-family: var(--font-sans); }
+.sr-only-link {
+  position: absolute; left: -9999px; top: 0; background: var(--color-azul); color: #fff; padding: .5rem 1rem; z-index: 50;
+}
+.sr-only-link:focus { left: 0; }

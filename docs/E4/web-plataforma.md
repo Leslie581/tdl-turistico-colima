@@ -1,0 +1,98 @@
+# Plataforma web del observatorio (E4, MVP independiente)
+
+Estado: **MVP validado en desarrollo local y en compilación local; la compilación en Linux (GitHub Actions) se confirma en el primer ciclo de `web.yml` tras el push.** El tablero oficial de la demo sigue siendo el de Streamlit (`tablero/`), que no se toca. Esta plataforma es una línea paralela: no sustituye nada y no declara el Sello TDL (no está obtenido).
+
+## 1. Arquitectura
+
+```
+Python (pipeline)  ──exportar_web──►  web/public/data/*.json, *.geojson  ──(Vite copia)──►  dist/data/
+                                                                                   │
+                         React + TypeScript + Vite + Tailwind + ECharts + MapLibre ◄┘  (solo lectura, sin servidor)
+```
+
+- **Estática**: no hay FastAPI ni servidor. Los datos cambian por lotes (captura diaria, cierre de entrega) y son de solo lectura; un servidor añadiría costo, superficie de ataque y un punto de falla.
+- **Contrato de datos**: `web/CONTRATO.md` (esquema 1.0.0), producido por `pipeline/exportar_web.py` en la rama `feature/e4-datos-web` y fusionado en esta rama. Esta aplicación **no reescribe ni genera** esos archivos; los lee. Los tipos TypeScript (`web/src/lib/types.ts`) están escritos a mano a partir del contrato y cada archivo se valida al cargarlo (`web/src/lib/data.ts`): raíz objeto, campo `archivo` esperado, versión mayor del esquema compatible y presencia/tipo de los campos que la interfaz usa. Un archivo faltante o inválido produce un estado de error con «Reintentar», no una pantalla en blanco.
+- **Enrutado por hash** (`#/demanda`, `#/comparador`…): en GitHub Pages no hay 404 por rutas profundas. `base` de Vite = `/tdl-turistico-colima/` (se cambia con la variable `VITE_BASE`).
+- **Gráficas**: Apache ECharts con importación selectiva (solo los tipos usados) y un tema de marca; cada serie lleva color **y** un segundo canal no cromático (forma de símbolo, estilo de trazo, patrón `aria.decal`).
+- **Mapa**: MapLibre GL **sin mapa base de teselas** (`style` con solo un fondo liso y los polígonos AGEB propios). No hay solicitudes a servidores de mapas. Leyenda en palabras, borde discontinuo para celdas ocultas y descripción textual de cada AGEB.
+- **Componentes de interfaz**: propios, con la convención de shadcn/ui (variantes + `cn` con `clsx` y `tailwind-merge`). No se instaló el CLI de shadcn ni sus paquetes de Radix porque ningún componente interactivo complejo lo exigió (ver dependencias).
+
+## 2. Secciones y estado real
+
+| Sección (ruta) | Contenido | Estado |
+|---|---|---|
+| Panorama (`#/`) | 6 indicadores de Manzanillo (ocupación 2024, lugar entre 63 y entre 19 de playa, cambio 2019-2024 frente a la mediana, crecimiento de cuartos, estacionalidad, pronóstico histórico 2025), gráfica anual, guía de las 27 preguntas agrupadas en 6 módulos | Funciona con datos reales |
+| Demanda histórica (`#/demanda`) | Selector de los 64 destinos; serie mensual con franja COVID, perfil mensual, calendario de calor, llegadas por mes, oferta frente a demanda, % no residentes, estadía | Funciona (7 gráficas por destino) |
+| Comparador (`#/comparador`) | Filtros por tipo, subtipo, año y búsqueda; selección múltiple (máx. 6); ranking con Manzanillo resaltado; evolución; pendiente 2019→2024; tabla ordenable | Funciona |
+| Inteligencia territorial (`#/territorio`) | Mapa MapLibre de 154 AGEB por rango, leyenda, privacidad, HHI y Gini, conteo por rango | Funciona; la AGEB insular (Revillagigedo) queda fuera del encuadre y se avisa |
+| Pronósticos (`#/pronosticos`) | Observado continuo; retrospectiva 2024 y pronóstico 2025-2027 discontinuos con franja de 95 % (gaussiano o bootstrap); errores 2024 por modelo | Funciona |
+| Laboratorio (`#/laboratorio`) | PCA (dispersión, cargas, varianza), MANOVA con supuestos, experimento E2 (2³, 3×2, confirmación) | Funciona; lectura defensiva de estructuras abiertas |
+| Transparencia (`#/transparencia`) | Disponibilidad REAL (43.75 % en 14 días; 61.54 % acumulada), escenario rotulado, fuentes y licencias, límites, frescura, linaje con SHA-256, definiciones; Sello no obtenido | Funciona |
+| Ecosistema (`#/ecosistema`) | Estado vacío honesto: `ecosistema.json` dice `disponible: false` | Funciona (sin datos, a propósito) |
+
+Reglas de honestidad implementadas: el pronóstico se rotula siempre como **pronóstico histórico generado con datos hasta 2024-12, no una predicción hecha en diciembre de 2026**; el escenario de recuperación de la captura se rotula **ESCENARIO (no es medición)** frente a **REAL**; el Sello TDL se declara **no obtenido**; ningún archivo de datos contiene coordenadas, CLEE ni nombres de establecimientos (lo verifica una prueba).
+
+## 3. Cómo correrla
+
+Requisitos: Node 22 o superior y npm (probado con Node 24.20.0 y npm 11.19.0 en Windows 11).
+
+```
+cd web
+npm ci            # instala exactamente lo fijado en package-lock.json
+npm run dev       # http://localhost:5173/tdl-turistico-colima/
+npm run lint      # eslint
+npm test          # vitest
+npm run build     # tsc estricto + vite build -> web/dist
+npm run smoke     # prueba de humo de dist/
+npm run preview   # sirve dist/ localmente
+```
+
+## 4. Cómo se actualiza la data
+
+Los datos **no se editan a mano**. Los regenera el pipeline (`python -m pipeline.exportar_web`, rama `feature/e4-datos-web`), que es determinista y escribe `web/public/data/`. Después: `npm run build`. Si el contrato cambia de versión mayor, la interfaz rechaza el archivo con un mensaje claro (versión no compatible) en lugar de mostrar cifras mal interpretadas. El trabajo `web-datos` de `actualizar-datos` los regenera y confirma solo tras cada actualización válida (docs/E4/automatizacion-flujos.md).
+
+## 5. Publicación (GitHub Pages) y CI
+
+`.github/workflows/web.yml`:
+
+- En `pull_request` y `push` que toquen `web/**`: `npm ci`, lint, pruebas, build, prueba de humo, `npm audit --audit-level=high` y subida del artefacto. Permisos mínimos (`contents: read`), acciones fijadas por SHA (las de `ci.yml` más `setup-node` v4.4.0, `upload-pages-artifact` v3.0.1 y `deploy-pages` v4.0.5, cuyas SHA se obtuvieron de las etiquetas oficiales de cada repositorio con `git ls-remote`).
+- **Despliegue manual** (`workflow_dispatch` con `desplegar = true`) **o automático** al terminar `actualizar-datos` con éxito, solo si la variable de repositorio `PAGES_AUTO` vale `true`. Pasos del usuario (habilitar Pages, crear `PAGES_AUTO`) en docs/E4/automatizacion-flujos.md. No se activó Pages ni se contrató ningún servicio; es alojamiento de la demostración académica.
+
+## 6. Pruebas y resultados
+
+Resultados reales de esta máquina: sección 7.
+
+Qué cubren las pruebas (Vitest, 4 archivos):
+- `format.test.ts`: redondeo, porcentajes, puntos porcentuales con signo, miles, periodos, fechas, rotulado observado/pronóstico/REAL/ESCENARIO y el aviso del pronóstico.
+- `analytics.test.ts`: filtros, ranking (excluye destinos sin 12 meses), agregación **ponderada** (no promedio de porcentajes), alineación observado/pronóstico, separación REAL/ESCENARIO, títulos derivados de los datos.
+- `datos.test.ts`: validación de la envoltura del contrato, URL con la base de Pages y comprobación sobre los **datos reales** (envoltura de cada JSON, sin coordenadas/CLEE/nombres, Sello no obtenido, pronóstico rotulado, 64 destinos alineados con los periodos).
+- `mapa.test.ts`: encuadre del mapa y texto de cada AGEB (celdas ocultas solo con rango).
+- Prueba de humo del build (`scripts/smoke-build.mjs`): `dist/index.html` bajo la base, JS/CSS, archivos de datos clave, JSON válido y < 1 MB cada uno.
+
+## 7. Resultados reales (2026-12-01, Windows 11, Node 24.20.0, npm 11.19.0)
+
+| Paso | Resultado |
+|---|---|
+| `npm install` (primera vez) | 221 paquetes, 3 min 23 s, 0 vulnerabilidades. Sin bloqueo de binarios nativos (rolldown, lightningcss y esbuild cargaron sin problema en esta máquina). |
+| `npm ci` | 221 paquetes, 9 s (con caché), 0 vulnerabilidades |
+| `npm run lint` | sin errores ni avisos |
+| `tsc --noEmit` (estricto, `noUncheckedIndexedAccess`) | sin errores |
+| `npm test` | 4 archivos, **51 pruebas, todas pasan** (≈ 1 s) |
+| `npm run build` | éxito en ≈ 0.5 s; 15 activos |
+| `npm run smoke` | OK (15 activos, 12 archivos de datos, base `/tdl-turistico-colima/`) |
+| `npm run dev` | arranca en < 1 s; las 8 rutas cargan sin errores de consola ni de red; sin desbordamiento horizontal a 375 px ni a 1280 px |
+| `npm run preview` (build de producción) | las 8 rutas cargan; el mapa MapLibre y su worker funcionan |
+| `npm audit` (todas las dependencias) | **0 vulnerabilidades** (también con `--omit=dev`) |
+
+Pendiente de confirmar: la misma cadena en Linux dentro de GitHub Actions (`web.yml`), que corre al hacer push de esta rama.
+
+## 8. Límites y riesgos
+
+- **No hay pruebas automáticas de interfaz en navegador** (sin Playwright; no se añadió esa dependencia). La revisión visual se hizo a mano en el navegador integrado (1280 px y 375 px, sin desbordamiento horizontal ni errores de consola) y debe repetirse antes de cualquier uso público.
+- Contraste AA calculado para los pares de tokens usados; no se pasó un auditor automático (axe/Lighthouse). La navegación por teclado y los `aria` básicos están, pero no se probó con un lector de pantalla.
+- Las gráficas ECharts tienen descripción textual (`aria-label`) pero no una tabla alternativa por gráfica (sí en el comparador, pronósticos, mapa y laboratorio).
+- El mapa necesita WebGL; sin él se muestra un mensaje y las cifras siguen en la gráfica y la leyenda. MapLibre 6 requirió fijar la URL de su worker con Vite (`?worker&url`); es una peculiaridad de esta versión.
+- Pesos del build (sin comprimir): ECharts ≈ 610 kB y MapLibre ≈ 1.07 MB (≈ 204 kB y 296 kB con gzip); MapLibre solo se descarga al entrar a la sección territorial.
+- Versiones fijadas (sin `^`) con `package-lock.json`; TypeScript 6.0.3 porque `typescript-eslint` 8.74 declara compatibilidad con `< 6.1`. Vite 8, Vitest 5 y ECharts 6 son versiones muy recientes: riesgo de cambios menores. `npm audit` se vuelve a ejecutar en el CI; los resultados cambian con el tiempo.
+- Doble mantenimiento mientras convivan Streamlit y esta web. **Si algo no queda validado en el CI de Linux antes del Demo Day, la demo usa Streamlit.**
+- El pronóstico 2025-2027 es histórico (datos hasta 2024-12); su intervalo de 95 % se ensancha de unos 24 pp en el primer mes a unos 62 pp en el último: es información sobre la incertidumbre, no un defecto de la interfaz.

@@ -1,0 +1,81 @@
+# Automatización de flujos (E4): de la captura al tablero y a la plataforma React
+
+Estado: **implementado y probado de forma estructural y local; sin ejecución real en GitHub** (ver sección 6). GitHub Pages es el alojamiento de la **demostración académica**, no definitivo para un servicio comercial. El Sello TDL no está obtenido.
+
+## 1. Cadena automática
+
+```
+captura-diaria-denue (07:17 y 13:17 hora local, o a mano)  ->  bronce DENUE + bitácora
+   └─ al terminar con éxito ─> actualizar-datos
+        1. actualizar : puerta de calidad -> plata -> oro -> commit de data/oro y data/cuarentena [skip ci]
+        2. agebs      : agregado por AGEB (geopandas fijado) -> commit de 2 archivos de data/oro [skip ci]
+        3. web-datos  : pipeline.exportar_web -> web/public/data/ (12 archivos) -> commit [skip ci]
+        4. alerta     : abre/actualiza la incidencia «publicacion-fallida» si 1, 2 o 3 fallan
+   └─ al terminar con éxito en main ─> web (solo si la variable PAGES_AUTO = true)
+        construir (lint, pruebas, build, humo, audit) -> desplegar a GitHub Pages
+Streamlit Cloud: se actualiza solo al cambiar main (lee data/oro y los resúmenes versionados).
+```
+
+Si una etapa falla, las siguientes no corren y **se conserva la última publicación válida**: `pipeline.publicar` revierte plata/oro; `web-datos` escribe primero en un directorio temporal y solo reemplaza `web/public/data/` si el exportador y todos sus validadores pasan (y restaura lo versionado si algo falla después); `web` no despliega si falla el build o la prueba de humo, de modo que Pages sigue mostrando el sitio anterior.
+
+Decisiones de `web-datos`:
+- Instala solo `requirements.txt`: `pipeline.exportar_web` **no importa geopandas** (probado exportando con geopandas, shapely, pyproj, scipy y statsmodels bloqueados: 12 archivos idénticos a los versionados).
+- Es determinista y no depende de la hora actual: `corte` y `generado_utc` salen de `calidad/proyeccion_recuperacion.json`. El trabajo exporta dos veces y exige `diff -r` vacío; sin cambios no hay commit.
+- No consulta la API de Actions: `calidad.json` usa el corte fijo y descarta ejecuciones posteriores a él, y la API solo devuelve las últimas ejecuciones (se perderían las anteriores). La instantánea versionada `calidad/ejecuciones_actions.json` es la fuente correcta; no se añadió `--actions` ni el permiso `actions: read`.
+- Hace checkout de la punta actual de la rama (`ref: github.ref_name`), porque `actualizar` y `agebs` acaban de confirmar `data/oro`.
+
+## 2. Matriz de interacciones
+
+| Flujo | Disparador | Concurrencia | Permisos del token | Escribe en |
+|---|---|---|---|---|
+| `captura-diaria-denue` | cron 13:17 y 19:17 UTC; manual | grupo `captura-denue`, sin cancelar | `contents: read`, `actions: read`; `issues: write` solo en su alerta | `data/bronce/denue/**`, `calidad/bitacora_capturas.jsonl` (por llave de despliegue) |
+| `actualizar-datos` | `workflow_run` de la captura (éxito); manual | **el mismo** `captura-denue`, sin cancelar | `contents: read`; `issues: write` solo en `alerta` | `data/oro/**`, `data/cuarentena/**` (`actualizar`); `data/oro/manzanillo_oferta_ageb.{csv,meta.json}` (`agebs`); `web/public/data/**` (`web-datos`) |
+| `web` | PR y push con `web/**`; `workflow_run` de `actualizar-datos` (éxito, rama main, con `PAGES_AUTO`); manual | `web-<ref>` cancela el anterior; los despliegues automáticos usan `web-despliegue-auto` y no se cancelan | `contents: read`; `pages: write` e `id-token: write` solo en `desplegar` | nada en el repositorio (publica en Pages) |
+| `piloto-denue-ampliado` | solo manual | `piloto-denue-ampliado` | `contents: read` | solo un artefacto (nada en el repositorio) |
+| `ci` | push y PR | `ci-<ref>` | `contents: read` | nada |
+
+Conflictos analizados:
+- **Rutas de escritura disjuntas.** Captura: `data/bronce/denue`, `calidad/`. Actualización: `data/oro`, `data/cuarentena`, `web/public/data`. Nadie más escribe allí; `web` y `piloto` no confirman nada.
+- **Captura y actualización nunca solapan** (mismo grupo, sin cancelar): una captura en curso termina antes; si llegan dos disparos, GitHub mantiene uno en curso y uno pendiente (un tercero reemplaza al pendiente), y como `actualizar-datos` lee el bronce versionado, ejecutar una vez tras la última captura es suficiente.
+- **Dos `actualizar-datos` simultáneos** (disparo manual durante el automático): se serializan por el grupo; el segundo no encuentra cambios y no confirma. Los tres commits usan `git pull --rebase` antes del `push`, nunca `--force`.
+- **Sin bucles:** los commits del bot llevan `[skip ci]` (no disparan `ci` ni `web` por `push`) y `actualizar-datos` no escucha `push`. `web` solo escucha `workflow_run` de `actualizar-datos`, que no se dispara a sí mismo.
+- **`web` y `web-datos`:** el despliegue automático se dispara cuando `actualizar-datos` ya terminó, es decir, después del commit de `web-datos`; construye desde la punta de main. Un push de PR sobre `web/**` no cancela un despliegue automático en curso (grupos distintos), y dos despliegues automáticos consecutivos se encolan.
+- **Piloto ampliado:** manual, solo lectura y con su propio grupo; no interfiere con ningún otro flujo.
+- Caso límite a verificar en la primera ejecución real: si todos los trabajos de `actualizar-datos` quedan omitidos, GitHub puede registrar el flujo como «success» y `web` reconstruiría Pages con el mismo contenido (inocuo).
+- Si `agebs` falla, `web-datos` no corre y React sigue con la última publicación válida mientras Streamlit ya pudo recibir `data/oro` del paso 1; la incidencia lo avisa.
+
+## 3. Secretos, variables, permisos y llaves (solo nombres)
+
+| Nombre | Tipo | Usado por | Estado conocido |
+|---|---|---|---|
+| `INEGI_TOKEN` | secreto | captura-diaria, piloto-denue-ampliado | **Existe**: la captura n.º 30 en verde lo demuestra |
+| `CAPTURA_DEPLOY_KEY` | secreto (llave de despliegue con escritura; excepción del ruleset de main) | captura-diaria; `actualizar`, `agebs` y `web-datos` de actualizar-datos | **Existe**: lo demuestra la captura n.º 30 (empuja a main). Su uso desde `actualizar-datos` no se ha ejecutado aún |
+| `TDL_CONTACTO` | variable de repositorio | captura-diaria, piloto-denue-ampliado | **Existe**: lo demuestra la captura n.º 30 |
+| `PAGES_AUTO` | variable de repositorio (`true` activa el despliegue automático) | web | No se puede comprobar desde fuera; **el usuario debe crearla** |
+| GitHub Pages (fuente «GitHub Actions») y entorno `github-pages` | configuración del repositorio | web (`desplegar`) | No se puede comprobar desde fuera; **el usuario debe habilitarlo** |
+| `GITHUB_TOKEN` | automático | alertas (`issues: write`), despliegue (`pages: write`, `id-token: write`), captura (`actions: read`) | Automático; los permisos se declaran por trabajo |
+
+Si el ruleset de main bloquea el empuje de la llave de despliegue, `web-datos` fallará con el mismo síntoma que ya habría tenido `actualizar`.
+
+## 4. Pasos exactos para el usuario
+
+1. **Habilitar Pages:** repositorio > Settings > Pages > Build and deployment > Source: **GitHub Actions**.
+2. **Crear la variable:** Settings > Secrets and variables > Actions > pestaña *Variables* > New repository variable: nombre `PAGES_AUTO`, valor `true`. (Para pausar el despliegue automático: borrarla o poner otro valor.)
+3. **Ejecutar la cadena:** Actions > `actualizar-datos` > Run workflow (rama main).
+4. **Qué confirma cada trabajo:**
+   - `actualizar` en verde: puerta de calidad superada; en el resumen, `hay_cambios` indica si se confirmó `data/oro`. Rojo: no se modificó nada y se abre la incidencia `publicacion-fallida`.
+   - `agebs` en verde: agregado por AGEB al día (artefacto `evidencia-agebs-<run>` con la frescura).
+   - `web-datos` en verde: los 12 archivos se exportaron, validaron y fueron idénticos en dos exportaciones; si hubo cambio, aparece el commit «datos(web): JSON de la plataforma regenerados … [skip ci]» en main; si no, el paso informa «sin cambios». Artefacto `evidencia-web-datos-<run>`.
+   - `alerta` omitido: nada falló.
+   - Flujo `web` (se lanza solo al terminar): `construir` y `desplegar` en verde; `desplegar` muestra la URL `https://<usuario>.github.io/tdl-turistico-colima/`.
+5. **Comprobar React:** abrir esa URL, ir a «Transparencia» y verificar el corte y la fecha de generación (`meta.json`/`calidad.json`), y que las 8 secciones cargan. Si cambió algún dato, el commit de `web-datos` lo muestra en `web/public/data/`.
+6. **Comprobar Streamlit:** abrir el tablero tras el commit de `data/oro` (Streamlit Cloud redespliega al cambiar main) y comparar la cifra de la oferta/frescura con `data/oro/manzanillo_oferta_ageb.meta.json`.
+7. Despliegue manual sin `PAGES_AUTO`: Actions > `web` > Run workflow > marcar `desplegar`.
+
+## 5. Verificación local realizada
+
+`npm ci`, `npm run lint`, `npm test` (51 pruebas), `npm run build` y `npm run smoke` pasan. Con `vite preview` sirviendo `dist/` bajo la base `/tdl-turistico-colima/`, las 8 secciones cargan sin errores de consola ni solicitudes 4xx, el mapa de MapLibre y su worker funcionan, y recargar en `#/territorio` no da 404 (rutas por hash; todo `fetch` usa `import.meta.env.BASE_URL`). Corrección real: el favicon usaba `./favicon.svg` (relativo) y ahora usa `%BASE_URL%favicon.svg`.
+
+## 6. Lo que no se puede probar sin ejecutar en GitHub
+
+Que `workflow_run` encadene realmente ambos flujos; que `CAPTURA_DEPLOY_KEY` pueda empujar desde `web-datos`; la sintaxis de expresiones (`needs.web-datos.result`, `vars.PAGES_AUTO`) en el evaluador de Actions; el comportamiento de `workflow_run` cuando todos los trabajos se omiten; el entorno `github-pages` y la URL pública; y que Streamlit Cloud redespliegue al llegar el commit.

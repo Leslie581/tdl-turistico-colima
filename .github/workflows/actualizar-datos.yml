@@ -1,0 +1,230 @@
+name: actualizar-datos
+
+# E4: cierra el lazo captura -> validación -> plata -> oro -> publicación -> tablero.
+# Se dispara (a) cuando «captura-diaria-denue» termina con éxito y (b) a mano (Actions > actualizar-datos > Run workflow).
+# NO captura nada: usa el bronce ya versionado. Si la puerta de calidad falla, el flujo termina en ERROR sin tocar data/plata,
+# data/oro ni data/cuarentena (se conserva la última publicación válida) y abre una incidencia.
+# Estado: IMPLEMENTADO. No hay ejecución real en GitHub hasta que el equipo la lance (docs/E4/demo-en-vivo.md).
+# Nota: data/plata está en .gitignore (se regenera siempre desde el bronce); lo que se confirma es data/oro y los resúmenes de data/cuarentena.
+# Los JSON/GeoJSON que lee la plataforma React (web/public/data/) los regenera el trabajo `web-datos` (solo requirements.txt; sin geopandas),
+# que valida con los validadores del exportador y, si fallan, no toca nada. El despliegue a GitHub Pages lo dispara web.yml al terminar este flujo.
+# El agregado por AGEB (geopandas) lo regenera el trabajo aparte `agebs`, que instala SOLO las librerías geoespaciales fijadas de
+# requirements-lab.txt; si falla, no modifica data/oro y se conserva el último agregado válido (docs/E4/demo-en-vivo.md).
+on:
+  workflow_run:
+    workflows: ["captura-diaria-denue"]
+    types: [completed]
+  workflow_dispatch:
+
+# Mismo grupo que la captura: nunca corren a la vez y ninguna cancela a la otra (una captura en curso termina antes).
+# Este flujo solo se dispara por workflow_run/dispatch; su propio commit lleva [skip ci] y no es disparador: no hay bucle.
+concurrency:
+  group: captura-denue
+  cancel-in-progress: false
+
+permissions:
+  contents: read   # el empuje lo hace la llave de despliegue (secreto CAPTURA_DEPLOY_KEY), no GITHUB_TOKEN
+
+defaults:
+  run:
+    shell: bash   # bash -e -o pipefail
+
+jobs:
+  actualizar:
+    # Con workflow_run solo se actúa si la captura terminó bien; el disparo manual siempre se permite.
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          ssh-key: ${{ secrets.CAPTURA_DEPLOY_KEY }}   # misma llave de despliegue que la captura (excepción del ruleset de main)
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Instalar dependencias fijadas
+        run: python -m pip install -r requirements.txt
+
+      # Puerta de calidad: leídos = aceptados + rechazados, cuarentena, privacidad RNF-PRI-03 en la oferta.
+      # Es `python -m pipeline.ejecutar --geoespacial no` envuelto por pipeline.publicar, que revierte todo si la puerta falla
+      # y deja los archivos idénticos si no hay datos nuevos. Escribe el resumen en $GITHUB_STEP_SUMMARY.
+      - name: Regenerar plata y oro con puerta de calidad
+        id: publicar
+        run: |
+          mkdir -p logs
+          python -m pipeline.publicar --geoespacial no | tee logs/publicacion.json
+
+      # Solo si la puerta pasó (un fallo anterior detiene el trabajo) y hay diferencias. Solo data/oro y data/cuarentena
+      # (data/plata es ignorada por git). `git add` respeta .gitignore: los rechazados.csv no versionados no se confirman.
+      - name: Confirmar y publicar los archivos que cambiaron
+        if: ${{ steps.publicar.outputs.hay_cambios == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- data/oro data/cuarentena
+          if git diff --cached --quiet; then echo "sin cambios versionables que guardar"; exit 0; fi
+          git diff --cached --stat
+          git commit -m "datos: plata y oro regenerados tras la captura (run ${GITHUB_RUN_ID}) [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: always()
+        with:
+          name: evidencia-actualizacion-${{ github.run_id }}
+          path: logs/publicacion.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  # Agregado por AGEB (mapa de oferta). Solo corre si el trabajo anterior terminó bien (publicó o no hubo cambios): nunca tras una puerta fallida.
+  # Aislado: si falla, termina en rojo SIN modificar data/oro (pipeline.publicar revierte) y se conserva el último agregado válido.
+  agebs:
+    needs: actualizar
+    if: ${{ needs.actualizar.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          ssh-key: ${{ secrets.CAPTURA_DEPLOY_KEY }}
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      # Solo lo geoespacial, con las versiones exactas de requirements-lab.txt (sin statsmodels ni el resto del laboratorio).
+      - name: Instalar dependencias fijadas y solo las geoespaciales
+        run: |
+          grep -E '^(geopandas|shapely|pyproj|pyshp|pyogrio)==' requirements-lab.txt > geo-requirements.txt
+          test "$(wc -l < geo-requirements.txt)" -eq 5
+          python -m pip install -r requirements.txt -r geo-requirements.txt
+
+      # Referencia: la captura de bronce más reciente (valor por omisión de la etapa). Exigida (`si`): si no puede ejecutarse, falla.
+      - name: Regenerar el agregado por AGEB con privacidad RNF-PRI-03
+        id: agebs
+        run: |
+          mkdir -p logs
+          python -m pipeline.publicar --geoespacial si | tee logs/publicacion-agebs.json
+          python -m pipeline.frescura | tee logs/frescura.json || echo "::warning::El agregado por AGEB sigue desactualizado respecto del bronce"
+
+      - name: Confirmar y publicar el agregado si cambió
+        if: ${{ steps.agebs.outputs.hay_cambios == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- data/oro/manzanillo_oferta_ageb.csv data/oro/manzanillo_oferta_ageb.meta.json
+          if git diff --cached --quiet; then echo "sin cambios en el agregado por AGEB"; exit 0; fi
+          git diff --cached --stat
+          git commit -m "datos: agregado por AGEB regenerado (run ${GITHUB_RUN_ID}) [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: always()
+        with:
+          name: evidencia-agebs-${{ github.run_id }}
+          path: |
+            logs/publicacion-agebs.json
+            logs/frescura.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  # Datos de la plataforma React: web/public/data/*.json y *.geojson. Solo corre si la puerta de calidad Y el agregado por AGEB terminaron bien.
+  # pipeline.exportar_web NO necesita geopandas (lee el GeoJSON de polígonos con json): basta requirements.txt. No depende de la hora actual
+  # (la fecha de corte sale de calidad/proyeccion_recuperacion.json), así que dos exportaciones con las mismas entradas son idénticas.
+  # Escribe primero en un directorio temporal: web/public/data solo se reemplaza si el exportador y sus validadores pasan. Si falla, se conservan
+  # los JSON anteriores y se abre una incidencia. La calidad.json usa la instantánea versionada calidad/ejecuciones_actions.json: no se consulta
+  # la API de Actions porque el corte es fijo (las ejecuciones posteriores se ignoran) y la API solo devuelve las últimas ejecuciones.
+  web-datos:
+    needs: [actualizar, agebs]
+    if: ${{ needs.actualizar.result == 'success' && needs.agebs.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      # Punta ACTUAL de la rama: los trabajos anteriores acaban de confirmar data/oro (el checkout por omisión sería el commit del disparo).
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          ref: ${{ github.ref_name }}
+          ssh-key: ${{ secrets.CAPTURA_DEPLOY_KEY }}
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Instalar dependencias fijadas
+        run: python -m pip install -r requirements.txt
+
+      # Falla (código 2) si cualquier validador del contrato falla; en ese caso web/public/data no se ha tocado.
+      - name: Exportar y validar los datos de la web (directorio temporal)
+        run: |
+          mkdir -p logs
+          python -m pipeline.exportar_web --salida "${RUNNER_TEMP}/web-data" | tee logs/exportar-web.txt
+          test "$(find "${RUNNER_TEMP}/web-data" -maxdepth 1 -type f \( -name '*.json' -o -name '*.geojson' \) | wc -l)" -eq 12
+
+      # Determinismo: la misma entrada produce los mismos bytes (evita confirmar cambios espurios).
+      - name: Comprobar que la exportación es idéntica al repetirla
+        run: |
+          python -m pipeline.exportar_web --salida "${RUNNER_TEMP}/web-data-2" > /dev/null
+          diff -r "${RUNNER_TEMP}/web-data" "${RUNNER_TEMP}/web-data-2"
+
+      - name: Reemplazar web/public/data y confirmar solo si cambió
+        run: |
+          mkdir -p web/public/data
+          cp -f "${RUNNER_TEMP}"/web-data/*.json "${RUNNER_TEMP}"/web-data/*.geojson web/public/data/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- web/public/data
+          if git diff --cached --quiet; then echo "sin cambios en los datos de la web"; exit 0; fi
+          git diff --cached --stat
+          git commit -m "datos(web): JSON de la plataforma regenerados (run ${GITHUB_RUN_ID}) [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      # Red de seguridad: si algo falló después de copiar, se restaura lo versionado.
+      - name: Restaurar los JSON anteriores si el trabajo falló
+        if: ${{ failure() }}
+        run: |
+          git reset -q HEAD -- web/public/data || true
+          git checkout -- web/public/data || true
+          git clean -fdq -- web/public/data || true
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        if: always()
+        with:
+          name: evidencia-web-datos-${{ github.run_id }}
+          path: logs/exportar-web.txt
+          if-no-files-found: ignore
+          retention-days: 30
+
+  # Alerta: si la puerta de calidad o el agregado por AGEB fallan, se abre o actualiza una incidencia. Permiso de escritura solo aquí.
+  alerta:
+    needs: [actualizar, agebs, web-datos]
+    if: ${{ always() && (needs.actualizar.result == 'failure' || needs.actualizar.result == 'cancelled' || needs.agebs.result == 'failure' || needs.agebs.result == 'cancelled' || needs.web-datos.result == 'failure' || needs.web-datos.result == 'cancelled') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Abrir o actualizar la incidencia de publicación fallida
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          URL_EJECUCION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          titulo="Actualización de datos fallida (puerta de calidad)"
+          cuerpo="La ejecución ${GITHUB_RUN_NUMBER} del flujo actualizar-datos terminó con resultado: puerta de calidad ${{ needs.actualizar.result }}, agregado por AGEB ${{ needs.agebs.result }}, datos de la web ${{ needs.web-datos.result }}. Se conserva la última publicación válida de data/oro y de web/public/data: ${URL_EJECUCION}"
+          gh label create publicacion-fallida --color B60205 --description "Alerta automática de la actualización de datos" 2>/dev/null || true
+          n=$(gh issue list --label publicacion-fallida --state open --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$cuerpo"
+          else gh issue create --title "$titulo" --label publicacion-fallida --body "$cuerpo"; fi

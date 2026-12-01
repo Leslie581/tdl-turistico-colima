@@ -1,0 +1,716 @@
+"""Exportación de los archivos de datos del sitio web (E4): ``python -m pipeline.exportar_web``.
+
+Escribe ``web/public/data/*.json`` y ``oferta_ageb.geojson`` según ``web/CONTRATO.md``. Determinista: mismos archivos de entrada
+=> mismos bytes (JSON compacto con llaves ordenadas, redondeo fijo, sin hora actual: ``generado_utc`` es la fecha de corte de los datos).
+Cada archivo pasa por un validador explícito antes de escribirse; si alguno falla no se escribe nada. No modifica oro, plata ni bronce.
+
+    python -m pipeline.exportar_web [--raiz RUTA] [--salida RUTA]
+
+Códigos de salida: 0 correcto; 2 incumplimiento del contrato o de las reglas de privacidad; 1 error inesperado.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import re
+import sys
+import unicodedata
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from . import indicadores as ind
+from .calidad.cuarentena import Cuarentena
+from .config import ATRIBUCION, CENTRO_OBJETIVO, RAIZ, UMBRAL_CELDA
+from .plata_datatur import procesar_base70
+
+ESQUEMA_VERSION = "1.0.0"
+SALIDA_REL = Path("web") / "public" / "data"
+LIMITE_BYTES = 1_000_000
+PALABRAS_PROHIBIDAS = ("latitud", "longitud", "clee")          # RNF-PRI-03: nunca en un archivo publicado
+AVISO_PRONOSTICO = ("Pronóstico histórico generado con datos hasta 2024-12 (modelo elegido en E1). No es una predicción hecha en "
+                    "diciembre de 2026 ni un dato observado: no incorpora nada ocurrido después de 2024.")
+NOMBRES_MES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
+ARCHIVOS = ["meta.json", "destinos.json", "series_destinos.json", "comparador.json", "pronostico_manzanillo.json",
+            "estacionalidad_manzanillo.json", "oferta_ageb.geojson", "oferta_resumen.json", "multivariado.json",
+            "experimento.json", "calidad.json", "ecosistema.json"]
+
+LAB = Path("laboratorio")
+ENTRADAS = {
+    "base70": Path("data/bronce/datatur/Base70centros.csv"),
+    "oro_mensual": Path("data/oro/manzanillo_ocupacion_mensual.csv"),
+    "oferta_ageb": Path("data/oro/manzanillo_oferta_ageb.csv"),
+    "oferta_ageb_meta": Path("data/oro/manzanillo_oferta_ageb.meta.json"),
+    "poligonos": Path("data/oro/manzanillo_ageb_poligonos.geojson"),
+    "pron_resumen": LAB / "pronosticos/resultados/resumen.json",
+    "pron_elegido": LAB / "pronosticos/resultados/pronostico_modelo_elegido.csv",
+    "pron_comparacion": LAB / "pronosticos/resultados/comparacion_modelos_2024.csv",
+    "pron_proyeccion": LAB / "pronosticos/resultados/intervalos/proyeccion_2025_2027.csv",
+    "mv_varianza": LAB / "multivariado/resultados/pca_varianza.csv",
+    "mv_cargas": LAB / "multivariado/resultados/pca_cargas.csv",
+    "mv_puntajes": LAB / "multivariado/resultados/pca_puntajes.csv",
+    "mv_centros": LAB / "multivariado/resultados/pca_centros.csv",
+    "mv_manova": LAB / "multivariado/resultados/manova.json",
+    "mv_mardia": LAB / "multivariado/resultados/mardia.json",
+    "mv_componentes": LAB / "multivariado/resultados/pca_componentes.json",
+    "mv_resumen": LAB / "multivariado/resultados/resumen.json",
+    "exp_anova_resumen": LAB / "experimento/resultados/anova/resumen.json",
+    "exp_anova": LAB / "experimento/resultados/anova/anova.csv",
+    "exp_efectos": LAB / "experimento/resultados/anova/efectos.csv",
+    "exp_2f_resumen": LAB / "experimento/resultados/dos_factores/resumen.json",
+    "exp_2f_anova": LAB / "experimento/resultados/dos_factores/anova.csv",
+    "exp_confirmacion": LAB / "experimento/resultados/confirmacion/resumen.json",
+    "opt_1": LAB / "optimizacion/resultados/resumen.json",
+    "opt_2": LAB / "optimizacion/resultados/segunda_optimizacion/resumen.json",
+    "proyeccion_calidad": Path("calidad/proyeccion_recuperacion.json"),
+    "actions": Path("calidad/ejecuciones_actions.json"),
+}
+OPCIONALES_HASH = {"actions"}
+
+
+class ErrorContrato(Exception):
+    """El archivo exportado incumple ``web/CONTRATO.md`` o las reglas de privacidad."""
+
+
+# ------------------------------------------------------------------ utilidades
+def _n(x, d: int = 2):
+    """Número redondeado; ``None`` para nulos y NaN. Los enteros se conservan."""
+    if x is None:
+        return None
+    if isinstance(x, (bool, np.bool_)):
+        return bool(x)
+    if isinstance(x, (int, np.integer)):
+        return int(x)
+    x = float(x)
+    if math.isnan(x) or math.isinf(x):
+        return None
+    return round(x, d)
+
+
+def _lista(s, d: int = 2) -> list:
+    return [_n(v, d) for v in s]
+
+
+def _limpiar(o, d: int = 4):
+    """Recorre cualquier estructura: floats redondeados a ``d`` decimales (NaN -> None), tipos numpy a nativos."""
+    if isinstance(o, dict):
+        return {str(k): _limpiar(v, d) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_limpiar(v, d) for v in o]
+    if isinstance(o, (np.floating, float)):
+        return _n(o, d)
+    if isinstance(o, (np.integer,)):
+        return int(o)
+    if isinstance(o, (np.bool_,)):
+        return bool(o)
+    return o
+
+
+def serializar(obj) -> bytes:
+    """JSON canónico: compacto, llaves ordenadas, UTF-8, salto de línea final. Falla ante NaN/Infinity."""
+    return (json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
+
+
+def sha256_bytes(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def slug(nombre: str) -> str:
+    t = unicodedata.normalize("NFKD", nombre).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+
+def _json(ruta: Path):
+    return json.loads(Path(ruta).read_text(encoding="utf-8"))
+
+
+def _csv(ruta: Path, **kw) -> pd.DataFrame:
+    return pd.read_csv(ruta, **kw)
+
+
+def _base(archivo: str, **resto) -> dict:
+    return {"archivo": archivo, "esquema_version": ESQUEMA_VERSION, **resto}
+
+
+# ------------------------------------------------------------------ plata en memoria
+def cargar_plata(ruta_base70: Path) -> tuple[pd.DataFrame, str]:
+    """Plata de Base70 construida en memoria con la misma puerta de calidad del pipeline (no escribe nada)."""
+    return procesar_base70(Path(ruta_base70), Cuarentena("2026-01-01T00:00:00+00:00"))
+
+
+# ------------------------------------------------------------------ constructores
+def construir_destinos(cov: pd.DataFrame) -> dict:
+    filas = []
+    for r in cov.itertuples():
+        filas.append({"id": slug(r.centro), "nombre": r.centro, "tipo": r.tipo_centro, "subtipo": r.subtipo_centro,
+                      "meses_cobertura": int(r.meses_cobertura), "periodo_inicio": r.periodo_inicio, "periodo_fin": r.periodo_fin,
+                      "anios_completos": list(r.anios_completos), "es_manzanillo": r.centro == CENTRO_OBJETIVO})
+    filas.sort(key=lambda f: f["nombre"].casefold())
+    ids = [f["id"] for f in filas]
+    if len(set(ids)) != len(ids):
+        raise ErrorContrato("identificadores de destino repetidos")
+    return _base("destinos.json", destinos=filas)
+
+
+def construir_series(mensual: pd.DataFrame, periodos: list[str]) -> dict:
+    series = {}
+    for centro, g in mensual.groupby("centro", sort=True):
+        g = g.set_index("periodo").reindex(periodos)
+        faltante_fila = g.cuartos_disponibles.isna()
+        bandera = np.where(faltante_fila, ind.BANDERA_SIN_REGISTRO, g.bandera.fillna(0).astype(int))
+        series[slug(centro)] = {
+            "ocupacion_pct": _lista(g.ocupacion_pct, 2), "cuartos_disponibles": _lista(g.cuartos_disponibles, 0),
+            "cuartos_ocupados": _lista(g.cuartos_ocupados, 0), "pct_no_residentes": _lista(g.pct_no_residentes, 2),
+            "estadia_promedio": _lista(g.estadia_promedio, 3), "llegadas_turistas": _lista(g.llegadas_turistas, 0),
+            "n_categorias": [None if pd.isna(v) else int(v) for v in g.n_categorias], "bandera": [int(b) for b in bandera]}
+    return _base("series_destinos.json", periodos=periodos,
+                 bandera_codigos={"0": "completo", "1": "sin_registro_del_mes", "2": "turistas_noche_faltante"}, series=series)
+
+
+def construir_comparador(mensual: pd.DataFrame, anual: pd.DataFrame, cov: pd.DataFrame) -> dict:
+    rk = ind.ranking_anual(anual, cov[["centro", "tipo_centro"]])
+    rk_i = rk.set_index(["centro", "anio"]) if len(rk) else rk
+    destinos, cambios, meses_rec, rec_flags = {}, [], [], []
+    for centro in cov.centro:
+        a = anual[anual.centro == centro].set_index("anio")
+        mc = mensual[mensual.centro == centro]
+
+        def por_anio(col, d=2, solo_completo=True):
+            out = []
+            for y in ind.ANIOS:
+                if y not in a.index or (solo_completo and not bool(a.loc[y, "completo"])):
+                    out.append(None)
+                else:
+                    out.append(_n(a.loc[y, col], d))
+            return out
+
+        def del_rk(col, d=2):
+            return [(_n(rk_i.loc[(centro, y), col], d) if (centro, y) in rk_i.index and col in rk_i.columns else None) for y in ind.ANIOS]
+        cam = ind.cambio_pp(anual, centro)
+        rec = ind.meses_a_recuperar(mc, anual, centro)
+        amp, cv = ind.amplitud_y_cv(ind.perfil_estacional(mc))
+        cambios.append(cam)
+        if rec["recuperado"] is not None:
+            rec_flags.append(rec["recuperado"])
+        if rec["meses"] is not None:
+            meses_rec.append(rec["meses"])
+        destinos[slug(centro)] = {
+            "ocupacion_pct": por_anio("ocupacion_pct"),
+            "meses_con_dato": [int(a.loc[y, "meses_con_dato"]) if y in a.index else 0 for y in ind.ANIOS],
+            "ranking": [None if v is None else int(v) for v in del_rk("ranking", 0)],
+            "n_ranking": [None if v is None else int(v) for v in del_rk("n_ranking", 0)],
+            "percentil": del_rk("percentil", 1),
+            "ranking_playa": [None if v is None else int(v) for v in del_rk("ranking_playa", 0)],
+            "n_ranking_playa": [None if v is None else int(v) for v in del_rk("n_ranking_playa", 0)],
+            "cambio_2019_2024_pp": _n(cam, 2), "meses_a_recuperar": rec["meses"], "recuperado": rec["recuperado"],
+            "amplitud_estacional_pp": _n(amp, 2), "cv_estacional_pct": _n(cv, 2),
+            "crecimiento_cuartos_pct_2016_2024": _n(ind.crecimiento_cuartos_pct(anual, centro), 2),
+            "pct_no_residentes_2024": (_n(a.loc[2024, "pct_no_residentes"], 2) if 2024 in a.index and bool(a.loc[2024, "completo"]) else None)}
+    a24 = anual[(anual.anio == 2024) & anual.completo]
+    resumen = {"mediana_cambio_2019_2024_pp": _n(ind.mediana_segura(cambios), 2),
+               "n_destinos_cambio": int(sum(c is not None for c in cambios)),
+               "mediana_ocupacion_2024": _n(a24.ocupacion_pct.median(), 2) if len(a24) else None,
+               "n_destinos_2024": int(len(a24)),
+               "n_recuperados": int(sum(bool(x) for x in rec_flags)), "n_evaluados_recuperacion": len(rec_flags),
+               "mediana_meses_a_recuperar": _n(ind.mediana_segura(meses_rec), 1)}
+    reglas = {
+        "ranking": "Solo entre destinos con los 12 meses del año. Lugar 1 = mayor ocupación; empates comparten lugar.",
+        "percentil": "% de destinos comparables del año con ocupación menor o igual (100 = mejor).",
+        "agregacion": "Ocupación ponderada: 100 x suma(cuartos ocupados) / suma(cuartos disponibles), categorías 2 a 5 estrellas.",
+        "cambio_2019_2024_pp": "Ocupación 2024 menos ocupación 2019, en puntos porcentuales; requiere ambos años completos.",
+        "meses_a_recuperar": "Meses desde 2020-03 hasta que la ocupación móvil de 12 meses recupera el nivel de 2019 tras su mínimo; null si no se recupera hasta 2024-12.",
+        "amplitud_y_cv": "Sobre el perfil mensual ponderado de 2022-2024 (máximo menos mínimo; desviación estándar muestral / media).",
+        "anios_con_cambio_de_marco": [2016, 2017], "anios_covid": list(ind.ANIOS_COVID),
+        "comparabilidad": "Comparar 2016 con años posteriores mezcla el cambio de marco de 2017-06; 2020 y 2021 están afectados por el COVID (2020-03 a 2021-06). "
+                          "Las categorías presentes cambian entre meses y destinos (n_categorias en series_destinos.json)."}
+    return _base("comparador.json", anios=ind.ANIOS, reglas=reglas, destinos=destinos, resumen_nacional=resumen)
+
+
+def construir_pronostico(raiz: Path, oro: pd.DataFrame) -> dict:
+    ent = {k: Path(raiz) / v for k, v in ENTRADAS.items()}
+    res = _json(ent["pron_resumen"])
+    elegido = res["elegido"]["especificacion"]
+    retro = _csv(ent["pron_elegido"])
+    retro = retro[retro.tipo == "proyeccion_retrospectiva"].sort_values("periodo")
+    proy = _csv(ent["pron_proyeccion"]).sort_values("periodo")
+    comp = _csv(ent["pron_comparacion"])
+    errores = [{"familia": r.familia, "especificacion": r.especificacion, "mae": _n(r.MAE, 3), "rmse": _n(r.RMSE, 3), "mape": _n(r.MAPE, 2),
+                "sesgo_medio": _n(r.sesgo_medio, 3), "cobertura_ip95": _n(r.cobertura_IP95_2024, 3), "elegido": r.especificacion == elegido}
+               for r in comp.itertuples()]
+    return _base(
+        "pronostico_manzanillo.json", aviso=AVISO_PRONOSTICO,
+        modelo={"especificacion": elegido, "elegido_por": "E1: " + res["elegido"]["motivo"], "entrenado_con": "2016-01..2023-12 (retrospectiva) y 2016-01..2024-12 (proyección)"},
+        observado={"periodos": oro.periodo.tolist(), "ocupacion_pct": _lista(oro.ocupacion_pct, 2), "tipo": "observado"},
+        retrospectiva_2024={"tipo": "pronostico_historico", "periodos": retro.periodo.tolist(), "observado": _lista(retro.observado, 2),
+                            "media": _lista(retro.media, 2), "li": _lista(retro.li, 2), "ls": _lista(retro.ls, 2), "nivel_intervalo": 0.95},
+        proyeccion_2025_2027={"tipo": "pronostico_historico", "entrenado_con": "2016-01..2024-12", "nivel_intervalo": 0.95,
+                              "periodos": proy.periodo.tolist(), "media": _lista(proy.media_gauss, 2), "li_gauss": _lista(proy.li_gauss, 2),
+                              "ls_gauss": _lista(proy.ls_gauss, 2), "media_bootstrap": _lista(proy.media_bootstrap, 2),
+                              "li_bootstrap": _lista(proy.li_bootstrap, 2), "ls_bootstrap": _lista(proy.ls_bootstrap, 2)},
+        errores_modelos_2024=errores,
+        errores_referencia_ingenuo_estacional={k: _n(v, 3) for k, v in res["referencia_ingenuo_estacional"].items()})
+
+
+def construir_estacionalidad(raiz: Path, oro: pd.DataFrame) -> dict:
+    ent = {k: Path(raiz) / v for k, v in ENTRADAS.items()}
+    d = oro.copy()
+    d["anio"], d["mes"] = d.periodo.str[:4].astype(int), d.periodo.str[5:7].astype(int)
+    sc = d[d.d_covid == 0]
+    g = sc.groupby("mes")[["cuartos_ocupados", "cuartos_disponibles"]].sum()
+    perfil_sc = 100 * g.cuartos_ocupados / g.cuartos_disponibles
+    rec = d[d.anio.isin(ind.PERFIL_ANIOS)].groupby("mes")[["cuartos_ocupados", "cuartos_disponibles"]].sum()
+    perfil_rec = 100 * rec.cuartos_ocupados / rec.cuartos_disponibles
+    stl = _json(ent["pron_resumen"])["descomposicion"]["additive"]["indice_estacional"]
+    media = float(perfil_sc.mean())
+    perfil = [{"mes": m, "nombre": NOMBRES_MES[m - 1], "media_sin_covid_pct": _n(perfil_sc[m], 2), "indice": _n(perfil_sc[m] / media, 4),
+               "media_2022_2024_pct": _n(perfil_rec[m], 2), "indice_aditivo_e1_pp": _n(stl[str(m)], 2)} for m in ind.MESES]
+    matriz = [[_n(d[(d.anio == y) & (d.mes == m)].ocupacion_pct.iloc[0], 2) for m in ind.MESES] for y in ind.ANIOS]
+    return _base("estacionalidad_manzanillo.json", tipo="observado",
+                 perfil_mensual=perfil, matriz_anio_mes={"anios": ind.ANIOS, "valores": matriz},
+                 amplitud_pp_sin_covid=_n(perfil_sc.max() - perfil_sc.min(), 2), amplitud_pp_2022_2024=_n(perfil_rec.max() - perfil_rec.min(), 2),
+                 mes_pico=int(perfil_sc.idxmax()), mes_valle=int(perfil_sc.idxmin()), mes_valle_2022_2024=int(perfil_rec.idxmin()),
+                 periodo_perfil="2016-2024 sin los meses de COVID (2020-03 a 2021-06); perfil reciente 2022-2024",
+                 nota="Medias ponderadas por mes calendario (suma de ocupados / suma de disponibles). El índice aditivo (pp) es la descomposición de E1.")
+
+
+# ---- oferta y privacidad
+def _alcance_cuenta(rango: str) -> tuple[int, int]:
+    if rango == "0":
+        return 0, 0
+    if rango.endswith("o más"):
+        return 11, 10 ** 6
+    a, b = rango.split("-")
+    return int(a), int(b)
+
+
+def valores_factibles(celdas: list[dict], total: "int | None") -> dict:
+    """Comprobación de fuerza bruta de la supresión: ¿qué valores exactos son compatibles con lo PUBLICADO para cada celda suprimida?
+
+    Se usa solo lo publicado: el rango de cada celda suprimida, los conteos visibles y (si se publica) el total. Devuelve
+    ``{cvegeo: [valores posibles]}``. Una celda cuya lista tenga un solo valor estaría revelada.
+    """
+    vis = sum(c["n_establecimientos"] for c in celdas if c["n_establecimientos"] is not None)
+    ocultas = [c for c in celdas if c["n_establecimientos"] is None]
+    lim = {c["cvegeo"]: _alcance_cuenta(c["rango"]) for c in ocultas}
+    lo_tot = sum(a for a, _ in lim.values())
+    hi_tot = sum(min(b, total if total is not None else b) for _, b in lim.values())
+    out = {}
+    for c in ocultas:
+        a, b = lim[c["cvegeo"]]
+        otros_lo, otros_hi = lo_tot - a, hi_tot - min(b, total if total is not None else b)
+        posibles = []
+        for v in range(a, min(b, total if total is not None else b) + 1):
+            if total is None or otros_lo <= total - vis - v <= otros_hi:
+                posibles.append(v)
+        out[c["cvegeo"]] = posibles
+    return out
+
+
+def gini(valores: list) -> float:
+    x = np.sort(np.asarray(valores, dtype=float))
+    n = len(x)
+    if n == 0 or x.sum() == 0:
+        return float("nan")
+    return float((2 * np.sum(np.arange(1, n + 1) * x)) / (n * x.sum()) - (n + 1) / n)
+
+
+def construir_oferta(raiz: Path) -> tuple[dict, dict]:
+    ent = {k: Path(raiz) / v for k, v in ENTRADAS.items()}
+    df = _csv(ent["oferta_ageb"], dtype={"cvegeo": str, "cve_loc": str, "cve_ageb": str, "rango": str})
+    meta = _json(ent["oferta_ageb_meta"])
+    celdas = []
+    for r in df.sort_values("cvegeo").itertuples():
+        n = None if pd.isna(r.n_establecimientos) else int(r.n_establecimientos)
+        supr = n is None or (0 < n < UMBRAL_CELDA)
+        celdas.append({"cvegeo": r.cvegeo, "tipo_ageb": r.tipo_ageb, "area_km2": _n(r.area_km2, 4), "rango": str(r.rango),
+                       "n_establecimientos": None if supr else n,
+                       "establecimientos_por_km2": None if supr or pd.isna(r.establecimientos_por_km2) else _n(r.establecimientos_por_km2, 2),
+                       "suprimida": bool(supr)})
+    visibles = [c["n_establecimientos"] for c in celdas if c["n_establecimientos"] is not None]
+    total_real = int(meta["establecimientos_con_ageb"])
+    # El total solo se publica si no permite recuperar ninguna celda suprimida (fuerza bruta sobre lo publicado)
+    f_con = valores_factibles(celdas, total_real)
+    total_publicable = all(len(v) >= 2 for v in f_con.values())
+    total = total_real if total_publicable else None
+    positivos = [v for v in visibles if v > 0]
+    suma = sum(positivos)
+    hhi = sum((100 * v / suma) ** 2 for v in positivos) if suma else float("nan")
+    ocultos = None if total is None else total - sum(visibles)
+    rangos = df.rango.astype(str).value_counts().to_dict()
+    resumen = _base(
+        "oferta_resumen.json", fecha_referencia=meta["fecha_referencia"], total_establecimientos=total,
+        agebs=len(celdas), agebs_con_establecimientos=int(sum(1 for c in celdas if c["rango"] != "0")),
+        agebs_suprimidas=int(sum(c["suprimida"] for c in celdas)), conteo_por_rango={k: int(v) for k, v in sorted(rangos.items())},
+        concentracion={"hhi": _n(hhi, 1), "gini": _n(gini(positivos), 3), "n_agebs_base": len(positivos), "establecimientos_base": int(suma),
+                       "establecimientos_en_celdas_suprimidas": ocultos,
+                       "aviso": "Calculado solo sobre las AGEB con 3 o más establecimientos (celdas no suprimidas); los establecimientos de celdas con menos de 3 "
+                                "no entran porque su conteo no se publica. Con pocas AGEB en la base, HHI y Gini son orientativos."},
+        limitaciones=["Mide oferta registrada en el DENUE (establecimientos de hospedaje), no cuartos ni ocupación.",
+                      "Las celdas con menos de 3 establecimientos se publican solo como rango (RNF-PRI-03).",
+                      "Si el total municipal permitiera recuperar una celda suprimida, no se publica (total_establecimientos = null).",
+                      "Los límites AGEB son del Marco Geoestadístico 2020 de INEGI (transformación propia)."],
+        atribucion=ATRIBUCION["denue"] + " Límites: INEGI, Marco Geoestadístico 2020 (transformación propia).")
+    geo = json.loads(Path(ent["poligonos"]).read_text(encoding="utf-8"))
+    por_id = {c["cvegeo"]: c for c in celdas}
+    feats = []
+    for f in geo["features"]:
+        cid = f["properties"]["cvegeo"]
+        c = por_id.get(cid)
+        if c is None:
+            raise ErrorContrato(f"AGEB {cid} del polígono sin fila en la oferta")
+        feats.append({"type": "Feature", "properties": dict(c), "geometry": {"type": f["geometry"]["type"],
+                      "coordinates": _redondear_coords(f["geometry"]["coordinates"])}})
+    feats.sort(key=lambda x: x["properties"]["cvegeo"])
+    return {"type": "FeatureCollection", "features": feats}, resumen
+
+
+def _redondear_coords(c):
+    if isinstance(c, (list, tuple)) and c and isinstance(c[0], (int, float)):
+        return [round(float(v), 5) for v in c[:2]]
+    return [_redondear_coords(x) for x in c]
+
+
+# ---- multivariado, experimento, calidad
+def construir_multivariado(raiz: Path) -> dict:
+    ent = {k: Path(raiz) / v for k, v in ENTRADAS.items()}
+    var = _csv(ent["mv_varianza"])
+    cargas = _csv(ent["mv_cargas"])
+    pj = _csv(ent["mv_puntajes"])
+    pc = _csv(ent["mv_centros"])
+    man, mar, comp, res = (_json(ent[k]) for k in ("mv_manova", "mv_mardia", "mv_componentes", "mv_resumen"))
+    return _base(
+        "multivariado.json", tipo="observado_analisis",
+        alcance="19 centros de playa, centro-año 2016-2024 (171 observaciones), 7 variables; análisis exploratorio, no causal.",
+        variables=res["variables"],
+        varianza=[{"componente": r.componente, "valor_propio": _n(r.valor_propio, 4), "varianza_explicada": _n(r.varianza_explicada, 4),
+                   "varianza_acumulada": _n(r.varianza_acumulada, 4), "ic95_inf": _n(r.varianza_ic95_inf, 4), "ic95_sup": _n(r.varianza_ic95_sup, 4),
+                   "retenido_kaiser": bool(r.retenido_kaiser)} for r in var.itertuples()],
+        cargas=[{"variable": r.variable, "PC1": _n(r.PC1, 4), "PC2": _n(r.PC2, 4), "PC1_ic95": [_n(r.PC1_ic95_inf, 4), _n(r.PC1_ic95_sup, 4)],
+                 "PC2_ic95": [_n(r.PC2_ic95_inf, 4), _n(r.PC2_ic95_sup, 4)]} for r in cargas.itertuples()],
+        lectura_componentes={k: {"nombre": v["nombre"], "lectura": v["lectura"]} for k, v in comp["componentes"].items() if k in ("PC1", "PC2")},
+        puntajes_centros=[{"centro": r.centro, "grupo": r.grupo, "PC1": _n(r.PC1, 4), "PC2": _n(r.PC2, 4)} for r in pc.sort_values("centro").itertuples()],
+        puntajes_centro_anio=[{"centro": r.centro, "grupo": r.grupo, "anio": int(r.anio), "PC1": _n(r.PC1, 4), "PC2": _n(r.PC2, 4)}
+                              for r in pj.sort_values(["centro", "anio"]).itertuples()],
+        manova={"principal_medias_por_centro_n19": man["principal_medias_por_centro_n19"],
+                "permutacion_pillai_medias_por_centro": man["permutacion_pillai_medias_por_centro"],
+                "sensibilidad_sin_covid_medias_por_centro_n19": man["sensibilidad_sin_covid_medias_por_centro_n19"],
+                "box_m_medias_por_centro_n19": man["box_m_medias_por_centro_n19"], "tamanos": man["tamanos"], "respuestas": man["respuestas"],
+                "conclusion": "No se detecta diferencia entre los tres grupos de centros (p de Pillai y de permutación mayores que 0.05); con 19 centros la potencia es baja."},
+        supuestos={"mardia": {k: mar[k] for k in ("matriz_7_variables_171_centro_anio", "residuos_medias_por_centro_4_variables_n19") if k in mar},
+                   "nota": "Normalidad multivariada rechazada con las 171 observaciones (no independientes); el análisis válido usa medias por centro (n=19). "
+                           "El MANOVA con 171 observaciones se descarta por pseudo-replicación."},
+        varianza_pc1_pc2=_n(res["varianza_pc1_pc2"], 4), semilla=res["semilla"], bootstrap_centros=res["bootstrap_centros"], permutaciones=res["permutaciones"])
+
+
+def construir_experimento(raiz: Path) -> dict:
+    ent = {k: Path(raiz) / v for k, v in ENTRADAS.items()}
+    a1, a2 = _json(ent["exp_anova_resumen"]), _json(ent["exp_2f_resumen"])
+    conf, o1, o2 = _json(ent["exp_confirmacion"]), _json(ent["opt_1"]), _json(ent["opt_2"])
+    an = _csv(ent["exp_anova"]).rename(columns={"Unnamed: 0": "termino"})
+    an2 = _csv(ent["exp_2f_anova"]).rename(columns={"Unnamed: 0": "termino"})
+    ef = _csv(ent["exp_efectos"])
+
+    def opt(o, nombre):
+        e = o["escenarios"][nombre]
+        return {"mediciones": e["mediciones"], "tiempos": e["tiempos"], "contraste": e["contraste"], "errores": e["errores"]}
+    return _base(
+        "experimento.json", tipo="mediciones_propias",
+        aviso="Mediciones de tiempo de ejecución en un equipo Windows personal (no en el runner de GitHub Actions); resultados de ingeniería, no sobre turismo.",
+        experimento_2x3={"n": a1["n"], "formula": a1["formula"], "r2": a1["r2"], "cme": a1["cme"], "alfa": a1["alfa"], "anova": an.to_dict("records"),
+                         "efectos": ef.to_dict("records"), "supuestos": {"normalidad_shapiro_wilk": a1["supuestos"]["normalidad_shapiro_wilk"],
+                                                                         "homogeneidad_brown_forsythe": a1["supuestos"]["homogeneidad_brown_forsythe"]}},
+        experimento_3x2={"n": a2["n"], "formula": a2["formula"], "medias_carga": a2["medias_carga"], "medias_procesos": a2["medias_procesos"],
+                         "anova": an2.to_dict("records"), "supuestos": {"normalidad_shapiro_residuos": a2["supuestos"]["normalidad_shapiro_residuos"],
+                                                                        "homogeneidad_brown_forsythe_celdas": a2["supuestos"]["homogeneidad_brown_forsythe_celdas"]}},
+        confirmacion={k: conf[k] for k in ("corridas_registradas", "corridas_fallidas", "por_tratamiento", "diferencia_T1_menos_T8_s", "mejora_relativa",
+                                           "ic95_diferencia_s", "welch_unilateral", "criterios", "confirmada")},
+        optimizacion={"repeticiones": o1["repeticiones"], "semilla": o1["semilla"],
+                      "primera": {"pipeline_completo": opt(o1, "pipeline_completo"), "tramo_carga16": opt(o1, "tramo_carga16")},
+                      "segunda": {"regla_r_e05": opt(o2, "regla_r_e05"), "pipeline_completo": opt(o2, "pipeline_completo"),
+                                  "tramo_carga16": opt(o2, "tramo_carga16")}})
+
+
+def construir_calidad(raiz: Path, meta_entradas: dict, bitacora: "Path | None" = None) -> dict:
+    from . import frescura
+    from .conciliacion_actions import cargar_actions
+    from .proyeccion_recuperacion import ejecuciones_validas, ventana
+    ent = {k: Path(raiz) / v for k, v in ENTRADAS.items()}
+    proy = _json(ent["proyeccion_calidad"])
+    corte = date.fromisoformat(proy["corte"])
+    bit = Path(bitacora) if bitacora else Path(raiz) / "calidad" / "bitacora_capturas.jsonl"
+    filas = [json.loads(x) for x in bit.read_text(encoding="utf-8").splitlines() if x.strip()] if bit.is_file() else []
+    runs = cargar_actions(ent["actions"]) if ent["actions"].is_file() else []
+    ejs = ejecuciones_validas(filas, runs, corte)
+    tot = len(ejs)
+    ex = sum(e["resultado"] == "exito" for e in ejs)
+    ult = proy.get("ultimo_fallo_real")
+    post = [e for e in ejs if ult and e["dia"].isoformat() > ult]
+    v14 = ventana(ejs, corte, 14)
+    fre = frescura.frescura_agregado(Path(raiz))
+    return _base(
+        "calidad.json", corte=proy["corte"],
+        disponibilidad={"regla": proy["regla"], "ventana_14_dias": {"fecha_fin": proy["corte"], **v14, "objetivo": proy["regla"]["objetivo"],
+                                                                    "cumple": v14["tasa"] is not None and v14["tasa"] >= proy["regla"]["objetivo"]},
+                        "acumulada": {"validas": tot, "exitos": ex, "tasa": _n(ex / tot, 4) if tot else None},
+                        "posterior_a_la_reparacion": {"desde_despues_de": ult, "validas": len(post), "exitos": sum(e["resultado"] == "exito" for e in post),
+                                                      "nota": "ejecuciones válidas posteriores al último fallo real, hasta la fecha de corte; pueden ser cero"},
+                        "criterio": "NO CUMPLE: la ventana de 14 días no alcanza el objetivo con ejecuciones reales",
+                        "estado": "no_cumple" if not (v14["tasa"] is not None and v14["tasa"] >= proy["regla"]["objetivo"]) else "cumple"},
+        proyeccion={"etiqueta": "ESCENARIO", "advertencia": proy["advertencia"], "escenario": proy["escenario"],
+                    "fecha_cumplimiento_escenario": proy["fecha_cumplimiento_escenario"],
+                    "filas": [{k: r[k] for k in ("fecha", "tipo", "ejecuciones_validas", "exitos", "fallos", "tasa", "cumple")} for r in proy["tabla"]]},
+        frescura={"capas": {"datatur_base70": {"ultimo_periodo": "2024-12", "nota": "histórico autorizado 2016-2024; sin datos posteriores"},
+                            "oferta_ageb": fre}},
+        linaje={"entradas": meta_entradas, "transformaciones": ["Base70 (bronce) -> plata en memoria con la puerta de calidad R-D01..R-D08 -> pipeline.indicadores -> JSON",
+                                                                  "oro y resultados de laboratorio leídos tal cual (sin recalcular modelos)"]},
+        sello_tdl={"obtenido": False, "nota": "El Sello TDL no está obtenido; este archivo no lo declara."})
+
+
+def construir_ecosistema(raiz: Path) -> dict:
+    return _base("ecosistema.json", disponible=False,
+                 motivo="Aún no hay datos reales del piloto de DENUE ampliado (restaurantes, agencias, transporte); no se muestran cifras.")
+
+
+def construir_meta(raiz: Path, plata_sha: str, salidas: dict[str, bytes]) -> dict:
+    ent = {k: Path(raiz) / v for k, v in ENTRADAS.items()}
+    ofe = _json(ent["oferta_ageb_meta"])
+    proy = _json(ent["proyeccion_calidad"])
+    hashes = {}
+    for k, v in ENTRADAS.items():
+        if ent[k].is_file():
+            hashes[v.as_posix()] = sha256_bytes(ent[k].read_bytes())
+        elif k not in OPCIONALES_HASH:
+            raise ErrorContrato(f"falta la entrada {v.as_posix()}")
+    corte = max(ofe["fecha_referencia"], proy["corte"])
+    tam = {n: len(b) for n, b in salidas.items()}
+    return _base(
+        "meta.json", generado_utc=f"{corte}T00:00:00Z",
+        corte={"datatur_hasta": "2024-12", "denue_referencia": ofe["fecha_referencia"], "calidad_corte": proy["corte"]},
+        fuentes=[{"id": "datatur", "nombre": "SECTUR, DataTur: Ocupación hotelera en los 70 destinos principales monitoreados (Base70)", "licencia": "CC BY 4.0",
+                  "url": "https://www.datos.gob.mx/dataset/ocupacion_hotelera_70_destinos_principales_monitoreados_datatur", "atribucion": ATRIBUCION["datatur"]},
+                 {"id": "denue", "nombre": "INEGI, DENUE (API de consulta)", "licencia": "Términos de libre uso del INEGI", "url": "https://www.inegi.org.mx/app/api/denue/",
+                  "atribucion": ATRIBUCION["denue"]},
+                 {"id": "mge", "nombre": "INEGI, Marco Geoestadístico (Censo 2020), AGEB de Manzanillo", "licencia": "Términos de libre uso del INEGI",
+                  "url": "https://www.inegi.org.mx/temas/mg/", "atribucion": "Transformación propia; no es un producto del INEGI ni está avalada por él."}],
+        limites=["Solo hay observaciones de 2016-01 a 2024-12 (histórico autorizado por el profesor); lo posterior es pronóstico histórico, no observación.",
+                 "Residentes y no residentes solo aproximan demanda nacional y extranjera.",
+                 "Cambio de marco de la fuente en 2017-06 y efecto COVID (2020-03 a 2021-06): comparar con cautela.",
+                 "SECTUR puede revisar cifras publicadas; hay 1 valor faltante de turistas-noche (no se imputa) y un destino con 95 meses.",
+                 "Se usan categorías de 2 a 5 estrellas; «1 estrella» (solo 2016-01 a 2017-09) y «sin categoría» se excluyen.",
+                 "El DENUE mide oferta registrada de establecimientos, no ocupación ni cuartos; celdas con menos de 3 establecimientos solo como rango.",
+                 "El Sello TDL no está obtenido."],
+        definiciones={
+            "ocupacion_pct": "100 x suma(cuartos ocupados residentes + no residentes) / suma(cuartos disponibles); cociente de sumas, nunca promedio de porcentajes.",
+            "pct_no_residentes": "100 x cuartos ocupados por no residentes / cuartos ocupados.", "estadia_promedio": "turistas-noche / llegadas de turistas (noches).",
+            "ranking": "Lugar entre destinos con los 12 meses del año; 1 = mayor ocupación.", "percentil": "% de destinos comparables con ocupación menor o igual.",
+            "pronostico_historico": AVISO_PRONOSTICO}, plata_sha256_bronce=plata_sha, entradas=hashes,
+        salidas={n: {"sha256": sha256_bytes(b), "bytes": len(b)} for n, b in sorted(salidas.items())},
+        tamanos={"bytes": dict(sorted(tam.items())), "excede_1mb": sorted(n for n, t in tam.items() if t > LIMITE_BYTES)})
+
+
+# ------------------------------------------------------------------ validadores
+def _exigir(cond: bool, msg: str) -> None:
+    if not cond:
+        raise ErrorContrato(msg)
+
+
+def _sin_nan(o, ruta="$"):
+    if isinstance(o, float):
+        _exigir(math.isfinite(o), f"{ruta}: valor no finito")
+    elif isinstance(o, dict):
+        for k, v in o.items():
+            _sin_nan(v, f"{ruta}.{k}")
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            _sin_nan(v, f"{ruta}[{i}]")
+
+
+def validar_privacidad(b: bytes, nombre: str) -> None:
+    bajo = b.decode("utf-8").lower()
+    for p in PALABRAS_PROHIBIDAS:
+        _exigir(p not in bajo, f"{nombre}: contiene «{p}» (RNF-PRI-03)")
+
+
+def validar_destinos(o: dict) -> None:
+    _exigir(o["archivo"] == "destinos.json" and len(o["destinos"]) == 64, "destinos.json debe traer 64 destinos")
+    _exigir(len({d["id"] for d in o["destinos"]}) == 64, "ids repetidos")
+    for d in o["destinos"]:
+        _exigir(d["tipo"] in ("Ciudades", "Centros de Playa") and 90 <= d["meses_cobertura"] <= 108, f"destino inválido: {d['nombre']}")
+    _exigir(sum(d["es_manzanillo"] for d in o["destinos"]) == 1, "debe haber un solo Manzanillo")
+
+
+def validar_series(o: dict, ids: set) -> None:
+    p = o["periodos"]
+    _exigir(len(p) == 108 and p[0] == "2016-01" and p[-1] == "2024-12", "periodos 2016-01..2024-12")
+    _exigir(set(o["series"]) == ids, "series no coincide con destinos")
+    for i, s in o["series"].items():
+        for k, v in s.items():
+            _exigir(len(v) == 108, f"{i}.{k}: longitud distinta de 108")
+        for j in range(108):
+            if s["bandera"][j] == ind.BANDERA_SIN_REGISTRO:
+                _exigir(all(s[k][j] is None for k in s if k != "bandera"), f"{i}: mes sin registro con valores")
+            else:
+                _exigir(s["cuartos_disponibles"][j] > 0, f"{i}: denominador no positivo en {p[j]}")
+                _exigir(0 <= s["ocupacion_pct"][j] <= 100, f"{i}: ocupación fuera de 0-100 en {p[j]}")
+                if s["bandera"][j] == ind.BANDERA_NOCHES_FALTANTE:
+                    _exigir(s["estadia_promedio"][j] is None, f"{i}: estadía con turistas-noche faltante")
+
+
+def validar_comparador(o: dict, ids: set) -> None:
+    _exigir(set(o["destinos"]) == ids and o["anios"] == ind.ANIOS, "comparador: destinos o años distintos")
+    for i, d in o["destinos"].items():
+        for k in ("ocupacion_pct", "meses_con_dato", "ranking", "n_ranking", "percentil", "ranking_playa", "n_ranking_playa"):
+            _exigir(len(d[k]) == 9, f"{i}.{k}: longitud distinta de 9")
+        for j, y in enumerate(ind.ANIOS):
+            if d["meses_con_dato"][j] != 12:
+                _exigir(d["ocupacion_pct"][j] is None and d["ranking"][j] is None, f"{i}: año {y} incompleto con ranking u ocupación")
+            if d["ranking"][j] is not None:
+                _exigir(1 <= d["ranking"][j] <= d["n_ranking"][j] <= 64, f"{i}: ranking fuera de rango")
+
+
+def validar_pronostico(o: dict) -> None:
+    _exigir("histórico" in o["aviso"] and "2024-12" in o["aviso"], "falta el aviso de pronóstico histórico")
+    _exigir(o["retrospectiva_2024"]["tipo"] == "pronostico_historico" and o["proyeccion_2025_2027"]["tipo"] == "pronostico_historico", "tipo de pronóstico")
+    pr = o["proyeccion_2025_2027"]
+    _exigir(pr["periodos"][0] == "2025-01" and len(pr["periodos"]) == 36, "proyección 2025-2027 de 36 meses")
+    for k in ("media", "li_gauss", "ls_gauss", "media_bootstrap", "li_bootstrap", "ls_bootstrap"):
+        _exigir(len(pr[k]) == 36, f"proyección: {k}")
+    _exigir(all(a <= m <= b for a, m, b in zip(pr["li_gauss"], pr["media"], pr["ls_gauss"])), "intervalo gaussiano incoherente")
+    _exigir(o["observado"]["periodos"][-1] == "2024-12", "observado debe terminar en 2024-12")
+    _exigir(sum(e["elegido"] for e in o["errores_modelos_2024"]) == 1, "debe haber un modelo elegido")
+
+
+def validar_estacionalidad(o: dict) -> None:
+    _exigir(len(o["perfil_mensual"]) == 12 and len(o["matriz_anio_mes"]["valores"]) == 9, "estacionalidad: 12 meses x 9 años")
+    _exigir(abs(np.mean([p["indice"] for p in o["perfil_mensual"]]) - 1) < 1e-3, "el índice estacional debe promediar 1")
+
+
+def validar_oferta(geo: dict, res: dict) -> None:
+    celdas = []
+    for f in geo["features"]:
+        p = f["properties"]
+        _exigir(set(p) == {"cvegeo", "tipo_ageb", "area_km2", "rango", "n_establecimientos", "establecimientos_por_km2", "suprimida"}, "propiedades inesperadas en el GeoJSON")
+        if p["suprimida"]:
+            _exigir(p["n_establecimientos"] is None and p["establecimientos_por_km2"] is None, f"celda suprimida {p['cvegeo']} revela conteo o densidad")
+            _exigir(p["rango"] in ("1-2",) or p["rango"] in ("3-5", "6-10"), f"rango inesperado {p['rango']}")
+        else:
+            _exigir(p["n_establecimientos"] is not None and p["n_establecimientos"] != 1 and p["n_establecimientos"] != 2, "celda visible con 1 o 2 establecimientos")
+        _exigir(f["geometry"]["type"] in ("Polygon", "MultiPolygon"), "geometría de AGEB")
+        celdas.append(p)
+    _exigir(len(celdas) == res["agebs"], "oferta_resumen.agebs distinto del GeoJSON")
+    fact = valores_factibles(celdas, res["total_establecimientos"])
+    for c, v in fact.items():
+        _exigir(len(v) >= 2, f"la celda suprimida {c} es recuperable con lo publicado")
+    _exigir(res["concentracion"]["n_agebs_base"] >= 1, "sin base para la concentración")
+
+
+def validar_multivariado(o: dict) -> None:
+    _exigir(len(o["puntajes_centros"]) == 19 and len(o["puntajes_centro_anio"]) == 171, "multivariado: 19 centros y 171 observaciones")
+    _exigir(len(o["cargas"]) == 7 and o["varianza"][0]["componente"] == "PC1", "multivariado: 7 variables")
+
+
+def validar_experimento(o: dict) -> None:
+    _exigir({"experimento_2x3", "experimento_3x2", "confirmacion", "optimizacion"} <= set(o), "experimento: faltan secciones")
+
+
+def validar_calidad(o: dict) -> None:
+    _exigir(o["sello_tdl"]["obtenido"] is False, "calidad.json no puede declarar el Sello")
+    _exigir(o["proyeccion"]["etiqueta"] == "ESCENARIO" and all(f["tipo"] in ("REAL", "ESCENARIO") for f in o["proyeccion"]["filas"]), "proyección sin REAL/ESCENARIO")
+
+
+def validar_ecosistema(o: dict) -> None:
+    _exigir(o["disponible"] is False and o.get("motivo"), "ecosistema.json: sin datos reales debe declarar disponible=false y su motivo")
+
+
+def validar_meta(o: dict) -> None:
+    _exigir(re.fullmatch(r"\d{4}-\d{2}-\d{2}T00:00:00Z", o["generado_utc"]) is not None, "generado_utc debe ser la fecha de corte (T00:00:00Z)")
+    _exigir(o["esquema_version"] == ESQUEMA_VERSION and o["fuentes"] and o["limites"] and o["entradas"], "meta incompleto")
+
+
+# ------------------------------------------------------------------ orquestación
+def exportar(raiz: Path = RAIZ, salida: "Path | None" = None, escribir: bool = True, bitacora: "Path | None" = None) -> dict[str, bytes]:
+    """Construye, valida y (si ``escribir``) escribe los 12 archivos. Devuelve ``{nombre: bytes}``."""
+    raiz = Path(raiz)
+    salida = Path(salida) if salida else raiz / SALIDA_REL
+    ent = {k: raiz / v for k, v in ENTRADAS.items()}
+    plata, sha = cargar_plata(ent["base70"])
+    mensual = ind.agregar_mensual(plata)
+    cov = ind.cobertura(mensual)
+    anual = ind.agregar_anual(mensual)
+    periodos = pd.period_range("2016-01", "2024-12", freq="M").astype(str).tolist()
+    oro = _csv(ent["oro_mensual"])
+
+    destinos = construir_destinos(cov)
+    series = construir_series(mensual, periodos)
+    comparador = construir_comparador(mensual, anual, cov)
+    pronostico = construir_pronostico(raiz, oro)
+    estac = construir_estacionalidad(raiz, oro)
+    geo, resumen = construir_oferta(raiz)
+    multi = construir_multivariado(raiz)
+    expe = construir_experimento(raiz)
+    eco = construir_ecosistema(raiz)
+
+    ids = {d["id"] for d in destinos["destinos"]}
+    validar_destinos(destinos)
+    validar_series(series, ids)
+    validar_comparador(comparador, ids)
+    validar_pronostico(pronostico)
+    validar_estacionalidad(estac)
+    validar_oferta(geo, resumen)
+    validar_multivariado(multi)
+    validar_experimento(expe)
+    validar_ecosistema(eco)
+
+    objs = {"destinos.json": destinos, "series_destinos.json": series, "comparador.json": comparador, "pronostico_manzanillo.json": pronostico,
+            "estacionalidad_manzanillo.json": estac, "oferta_resumen.json": resumen, "multivariado.json": multi, "experimento.json": expe,
+            "ecosistema.json": eco}
+    salidas = {n: serializar(_limpiar(o, 4)) for n, o in objs.items()}
+    salidas["oferta_ageb.geojson"] = serializar(geo)
+    meta_ent = {v.as_posix(): sha256_bytes(ent[k].read_bytes()) for k, v in ENTRADAS.items() if ent[k].is_file() and k in ("base70", "oro_mensual", "oferta_ageb", "poligonos", "proyeccion_calidad")}
+    cal = construir_calidad(raiz, meta_ent, bitacora)
+    validar_calidad(cal)
+    salidas["calidad.json"] = serializar(_limpiar(cal, 4))
+    meta = construir_meta(raiz, sha, salidas)
+    validar_meta(meta)
+    salidas["meta.json"] = serializar(_limpiar(meta, 4))
+    for n, b in salidas.items():
+        validar_privacidad(b, n)
+        if n.endswith(".json"):
+            _sin_nan(json.loads(b))
+    if set(salidas) != set(ARCHIVOS):
+        raise ErrorContrato(f"archivos exportados distintos del contrato: {sorted(set(salidas) ^ set(ARCHIVOS))}")
+    if escribir:
+        salida.mkdir(parents=True, exist_ok=True)
+        for n in ARCHIVOS:
+            tmp = salida / (n + ".tmp")
+            tmp.write_bytes(salidas[n])
+            tmp.replace(salida / n)
+    return salidas
+
+
+def main(argv=None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--raiz", type=Path, default=RAIZ)
+    ap.add_argument("--salida", type=Path, default=None)
+    a = ap.parse_args(argv)
+    try:
+        s = exportar(a.raiz, a.salida)
+    except ErrorContrato as e:
+        print(f"ERROR de contrato: {e}", file=sys.stderr)
+        return 2
+    for n in ARCHIVOS:
+        print(f"{n}\t{len(s[n])} bytes")
+    exc = [n for n in ARCHIVOS if len(s[n]) > LIMITE_BYTES]
+    if exc:
+        print("AVISO: exceden 1 MB: " + ", ".join(exc), file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

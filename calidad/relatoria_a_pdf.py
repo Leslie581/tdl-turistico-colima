@@ -109,8 +109,9 @@ def main(argv=None) -> int:
     ap.add_argument("--entrada", type=Path, default=RAIZ / "docs" / "relatoria-E3.md")
     ap.add_argument("--salida", type=Path, default=RAIZ / "docs" / "E3" / "evidencia" / "relatoria-E3.pdf")
     a = ap.parse_args(argv)
-    n = renderizar(a.entrada, a.salida)
-    print(f"{a.salida}: {n} página(s)")
+    entrada, salida = a.entrada.resolve(), a.salida.resolve()      # rutas absolutas: el navegador no resuelve las relativas
+    n = renderizar(entrada, salida)
+    print(f"{salida}: {n} página(s)")
     return 0 if n <= 2 else 1
 
 
