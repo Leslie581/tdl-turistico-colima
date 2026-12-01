@@ -15,7 +15,7 @@ Corte: **2026-11-30**. Elegida porque el proyecto ya la practica y porque su inc
 ## Qué falló, con esta lente
 | Pilar | Qué pasó | Estado |
 |---|---|---|
-| **Frescura / fiabilidad** | Las capturas del 23 al 29-nov fallaron antes de la bitácora: 93.75 % según la bitácora, **65.22 %** conciliado con Actions | Corregido en código ([`conciliacion_actions.py`](../../pipeline/conciliacion_actions.py)); sin validar en GitHub |
+| **Frescura / fiabilidad** | Las capturas del 23 al 29-nov fallaron antes de la bitácora: 94.12 % según la bitácora, **66.67 %** conciliado con Actions | Corregido en código ([`conciliacion_actions.py`](../../pipeline/conciliacion_actions.py)); sin validar en GitHub |
 | **Alerta** | Nadie se enteró en siete días | Trabajo `alerta` (abre un *issue*); escrito, **sin probar en GitHub** |
 | **Entorno real** | El CI instala todos los requisitos; la captura solo `requirements.txt` (defecto 37) | Prueba de regresión; **falta un trabajo de CI con entorno mínimo** |
 | **Frescura de datos y volumen** | DataTur con 23 meses de retraso solo se mide puntualmente; no hay alerta si cambia el volumen de una captura | Sin chequeo automático |

@@ -14,8 +14,8 @@ Corte: 2026-11-30. Datos: [`calidad/bitacora_capturas.jsonl`](../../calidad/bita
 ## 2. Las tres medidas, con los datos reales
 | Medida | Definición | Resultado al 30-nov |
 |---|---|---|
-| **Tasa de éxito acumulada** | Éxitos / válidas, toda la serie, conciliada con Actions | **65.22 %** (15 de 23). Solo bitácora: 93.75 % (15 de 16), que ya no es válida porque omite siete fallos |
-| **Tasa de éxito, últimos 14 días** | Mismas ejecuciones, días locales del 16 al 29-nov (los últimos 14 con ejecuciones; la del 30-nov no existía al consultar) | **50 %** (7 de 14; éxitos del 16 al 22, fallos del 23 al 29). Con los 14 días terminados el 30-nov (17 a 30, 13 ejecuciones) serían 6 de 13 = 46 % |
+| **Tasa de éxito acumulada** | Éxitos / válidas, toda la serie, conciliada con Actions | **66.67 %** (16 de 24). Solo bitácora: 94.12 % (16 de 17), que ya no es válida porque omite siete fallos |
+| **Tasa de éxito, últimos 14 días** | Mismas ejecuciones, días locales del 17 al 30-nov (los últimos 14 con ejecuciones; la del 30-nov no existía al consultar) | **50 %** (7 de 14; éxitos del 17 al 22 y el 30-nov, fallos del 23 al 29). Con los 14 días terminados el 30-nov (17 a 30, 13 ejecuciones) serían 6 de 13 = 46 % |
 | **Disponibilidad `A = MTBF/(MTBF+MTTR)`** | Requiere MTBF (≥ 2 incidentes) y MTTR (incidentes cerrados) | **No estimable**: hay 2 incidentes (10-nov y el actual), pero el actual **sigue abierto** (sin éxito posterior), así que no entra en el MTTR. Como cota: el servicio lleva caído al menos 5.97 días de los últimos 14 (desde el 24-nov 00:48 UTC), así que la disponibilidad por tiempo en esa ventana es **a lo sumo 57 %** (8.03/14). La estimación exploratoria de E1 (A = 0.9992) quedó **obsoleta** |
 
 ## 3. ¿Se puede llegar hoy al 95 %?
@@ -56,7 +56,7 @@ El resultado no depende de la lectura, porque el incidente ocupa por sí solo la
 **Pruebas intensivas locales.** Para el criterio no aportan evidencia: la disponibilidad se mide sobre ejecuciones reales en GitHub, no en local. Sí se midió la estabilidad de lo que bloqueó la captura: 15 repeticiones seguidas de las pruebas del flujo de captura, la conciliación y la fiabilidad (118 pruebas cada una): **0 fallos en 15**, y el entorno limpio con solo `requirements.txt` recolecta sin errores. Demuestra que la causa de noviembre no reaparece en local; no sustituye la validación en GitHub.
 
 **Histórico y posterior a la reparación (separados).**
-- *Disponibilidad histórica:* 65.22 % acumulada (15 de 23); 50 % en los últimos 14 días; O1 NO CUMPLE. No se modifica.
-- *Fiabilidad posterior a la reparación:* **sin datos todavía**; la corrección no se ha validado en GitHub. Solo existirá cuando haya ejecuciones programadas posteriores a la integración. Antes de ese momento no se afirma recuperación.
+- *Disponibilidad histórica:* 66.67 % acumulada (16 de 24); 50 % en los últimos 14 días; O1 NO CUMPLE. No se modifica.
+- *Fiabilidad posterior a la reparación (medida aparte):* desde la integración de la corrección (2026-11-30 22:00 UTC) hay **1 ejecución válida, exitosa** (captura manual n.º 30, 134 de 134; ver [`incidente-captura-2026-11.md`](incidente-captura-2026-11.md) §6.2): 1 de 1, **muestra insuficiente**. No hay ejecuciones programadas posteriores ni ventanas completas. No recupera días perdidos ni modifica la métrica histórica.
 
 **Conclusión.** No existe una alternativa válida que alcance 95 % hoy sin cambiar la metodología a posteriori, eliminar evidencia o inventar capturas, y no se implementó ninguna de esas. El criterio queda NO CUMPLE en la solicitud del Sello (apartado 4).

@@ -334,6 +334,10 @@ with tab_fuentes:
             st.success(f"Objetivo de disponibilidad de {objetivo}: CUMPLIDO.")
         else:
             st.warning(f"Objetivo de disponibilidad de {objetivo}: **NO CUMPLIDO** (acumulada conciliada, {100 * ac['tasa']:.2f} %; últimos {ve['dias']} días, {100 * ve['tasa']:.2f} %).")
+        pr = cap["posterior_a_la_reparacion"]
+        st.markdown(
+            f"**Posterior a la reparación** (desde {pr['desde'][:10]}, **medida aparte, no sustituye a la histórica**): "
+            + (f"{pr['exitos']} de {pr['validas']} ejecuciones exitosas. Muestra insuficiente para concluir." if pr["validas"] else "sin ejecuciones todavía."))
         st.caption(
             f"La **bitácora sola** da una cifra más alta porque no registra {cap['fallos_sin_registro']} ejecuciones que fallaron antes de que la captura escribiera su resultado; "
             f"por eso se concilia con la lista real de ejecuciones del servicio de automatización (instantánea consultada el {cap['consultado_el']}). "

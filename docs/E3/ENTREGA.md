@@ -6,7 +6,7 @@ Repositorio: https://github.com/Leslie581/tdl-turistico-colima · Corte: **2026-
 ## Resumen en tres líneas
 1. Análisis multivariado de 19 centros de playa (171 observaciones, 7 variables): Mardia rechaza la normalidad, PCA con PC1 42.7 % y PC2 25.4 %, MANOVA sin diferencia detectable entre los tres tipos (Wilks p = 0.150), y mapa PC1–PC2 en el tablero.
 2. Auditoría cerrada sin críticos abiertos (1 cerrado, 2 con limitación, 1 abierto), privacidad RNF-PRI-03 aplicada a los productos vigentes, modelos de proceso autoevaluados con brechas, retrospectiva PSP con 43 defectos de A y 26 de B, y licencia y datasheet del dataset.
-3. **No se cumple todo:** la disponibilidad de la captura es de 50 % en 14 días (65.22 % acumulada conciliada) tras siete fallos del 23 al 29-nov, por lo que el criterio del Sello no se cumple; la optimización integrada no mostró mejora distinguible del ruido; la corrección de la captura **no está validada en GitHub**.
+3. **No se cumple todo:** la disponibilidad de la captura es de 50 % en 14 días (66.67 % acumulada conciliada) tras siete fallos del 23 al 29-nov, por lo que el criterio del Sello no se cumple; la optimización integrada no mostró mejora distinguible del ruido; la corrección de la captura **no está validada en GitHub**.
 
 > Esta ficha enlaza evidencias que existen en el repositorio. Lo que no se pudo comprobar o no está hecho figura como tal en «Pendientes y limitaciones».
 
@@ -39,11 +39,11 @@ Repositorio: https://github.com/Leslie581/tdl-turistico-colima · Corte: **2026-
 [`docs/relatoria-E3.md`](../relatoria-E3.md) (máximo dos páginas). **Conformidad de A y B: pendiente.**
 
 ## Validación real en GitHub (pendiente)
-Nada de lo siguiente se ha ejecutado en GitHub: que «Pruebas sin red» pase con solo `requirements.txt`; que el paso de consulta a Actions funcione con `actions: read`; que el trabajo `alerta` abra la incidencia ante un fallo; que la captura de respaldo (13:17 hora local) se omita sin duplicar; que `solo_validar` sirva. Instrucciones en [`incidente-captura-2026-11.md`](incidente-captura-2026-11.md) §6. El CI (`ci.yml`) sí corrió en verde sobre la rama de integración (ejecución n.º 143).
+**Validado en GitHub el 30-nov (ejecución manual n.º 30, en verde, captura efectiva de 134 de 134 con línea en la bitácora y bronce con metadatos):** «Pruebas sin red» con solo `requirements.txt` y el flujo completo. **Sin ejecutar todavía:** una ejecución *programada* posterior a la reparación; el trabajo `alerta` ante un fallo real; la captura de respaldo de las 13:17 hora local (omisión sin duplicar); y la lectura de la lista de Actions con `actions: read` (el paso es auxiliar y no se comprobó su salida en esa ejecución). Instrucciones en [`incidente-captura-2026-11.md`](incidente-captura-2026-11.md) §6. El CI (`ci.yml`) sí corrió en verde sobre la rama de integración (ejecución n.º 143).
 
 ## Pendientes y limitaciones
-- **Ejecución manual fallida eliminada:** una ejecución manual del flujo corregido falló y fue eliminada por A en Actions; no hay registros ni causa. No se cuenta en la conciliación (cota optimista) y su ausencia no es evidencia de éxito. Falta repetir la validación real ([`incidente-captura-2026-11.md`](incidente-captura-2026-11.md) §6.1).
-- **Disponibilidad:** NO CUMPLE (50 % en 14 días; 65.22 % acumulada conciliada); el Sello solo podría cumplirse con una ventana de 14 días sin fallos posterior a la reparación.
+- **Ejecución manual eliminada (n.º 28):** A eliminó de Actions una ejecución manual fallida; no hay fecha, causa ni registros. No se cuenta en la conciliación (cota optimista) y su ausencia no es evidencia de éxito. La validación n.º 29 falló por `TDL_CONTACTO` vacío (corregido como variable de repositorio) y la captura manual n.º 30 terminó en verde ([`incidente-captura-2026-11.md`](incidente-captura-2026-11.md) §6.1 y §6.2).
+- **Disponibilidad:** NO CUMPLE (50 % en 14 días; 66.67 % acumulada conciliada); el Sello solo podría cumplirse con una ventana de 14 días sin fallos posterior a la reparación.
 - **Revisión de B:** su revisión registrada es la estadística del PR #36 (MANOVA entre plataformas, M de Box, autorización del profesor). El resto de entregables de E3 no tiene revisión suya; no se simula.
 - **Privacidad residual:** decisión del equipo sobre dejar de guardar coordenadas en capturas nuevas ([`decision-privacidad-residual.md`](decision-privacidad-residual.md)).
 - **Tablero local:** `streamlit` no se instaló bien en el equipo de A; sus pruebas se validaron en el CI de GitHub.

@@ -528,6 +528,10 @@ def _tasa(filas: list) -> dict:
     return {"exitos": ex, "validas": len(validas), "tasa": None if not validas else ex / len(validas)}
 
 
+# Corrección de la captura (PR #35) integrada en main el 2026-11-30 22:00:48 UTC: separa la disponibilidad histórica de la posterior a la reparación.
+REPARACION_UTC = "2026-11-30T22:00:48+00:00"
+
+
 def cargar_calidad_captura(raiz: Path = RAIZ, dias: int = DIAS_VENTANA, objetivo: float = OBJETIVO_DISPONIBILIDAD) -> dict:
     """Disponibilidad de la captura CONCILIADA con las ejecuciones reales de Actions (``pipeline.conciliacion_actions``).
 
@@ -554,6 +558,7 @@ def cargar_calidad_captura(raiz: Path = RAIZ, dias: int = DIAS_VENTANA, objetivo
     inicio = fin - pd.Timedelta(days=dias - 1)
     ventana = [f for f in validas if inicio <= pd.Timestamp(f["fecha_local"]) <= fin]
     sola, v14 = _tasa(filas), _tasa(ventana)
+    posterior = _tasa([f for f in validas if pd.Timestamp(f["inicio_utc"]) >= pd.Timestamp(REPARACION_UTC)])
 
     def cumple(t: dict):
         return None if t["tasa"] is None else t["tasa"] >= objetivo
@@ -561,4 +566,5 @@ def cargar_calidad_captura(raiz: Path = RAIZ, dias: int = DIAS_VENTANA, objetivo
     return {"acumulada": {"exitos": conc["exitosas"], "validas": conc["ejecuciones"], "tasa": conc["tasa_exito"], "cumple": conc["objetivo_cumplido"]},
             "solo_bitacora": {**sola, "cumple": cumple(sola)},
             "ventana": {**v14, "cumple": cumple(v14), "desde": inicio.date().isoformat(), "hasta": fin.date().isoformat(), "dias": dias},
+            "posterior_a_la_reparacion": {**posterior, "desde": REPARACION_UTC},
             "fallos_sin_registro": conc["conciliacion"]["fallos_sin_registro"], "objetivo": objetivo, "consultado_el": instantanea.get("consultado_el")}

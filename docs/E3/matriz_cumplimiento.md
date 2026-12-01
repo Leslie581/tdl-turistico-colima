@@ -20,7 +20,7 @@ Rúbrica E3 del PDF del profesor («Mapa multivariado y sello»; puntos en el PD
 ## Criterios del Sello TDL
 | Criterio | Umbral | Medición | Estado |
 |---|---|---|---|
-| Disponibilidad medida de la captura | 95 % en los últimos 14 días | 50 % (7 de 14, días locales 16 a 29-nov); 65.22 % acumulada conciliada. [Análisis](disponibilidad-y-sello.md) | **NO CUMPLE** (7 fallos del 23 al 29-nov, ver [incidente](incidente-captura-2026-11.md)); corrección en PR, validación en GitHub pendiente |
+| Disponibilidad medida de la captura | 95 % en los últimos 14 días | 50 % (7 de 14, días locales 17 a 30-nov); 66.67 % acumulada conciliada. [Análisis](disponibilidad-y-sello.md) | **NO CUMPLE** (7 fallos del 23 al 29-nov, ver [incidente](incidente-captura-2026-11.md)); corrección en PR, validación en GitHub pendiente |
 | Completitud de la capa oro (ISO/IEC 25012) | 95 % | 100 % de celdas, 108 de 108 periodos (corte 22-nov, [`iso25012.md`](../E2/iso25012.md)) | CUMPLE (evidencia E3 regenerada tras la supresión) |
 | Cobertura de pruebas automáticas | 60 % | 86.85 % (clon limpio, 559 pruebas); CI en verde (ejecución n.º 143) | CUMPLE |
 | Secretos expuestos en el repositorio | 0 | gitleaks en el CI y evidencia de E1 ([`seguridad.md`](../E1/seguridad.md)) | CUMPLE (CI); reverificar al final |
