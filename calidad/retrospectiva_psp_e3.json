@@ -213,8 +213,8 @@
         "tipo_de_tiempo": "estimado_retrospectivo"
       },
       "E3": {
-        "defectos_por_hora": 2.6,
-        "minutos": 300,
+        "defectos_por_hora": 1.902,
+        "minutos": 410,
         "tipo_de_tiempo": "estimado_retrospectivo"
       }
     },
@@ -278,16 +278,17 @@
           "fecha_max": "2026-11-30",
           "fecha_min": "2026-11-30",
           "filas": 14,
-          "filas_estimadas_retrospectivas": 7,
+          "filas_estimadas_retrospectivas": 14,
           "filas_medidas": 0,
-          "filas_pendientes": 7,
-          "minutos_estimados_retrospectivos": 300,
+          "filas_pendientes": 0,
+          "minutos_estimados_retrospectivos": 410,
           "minutos_medidos": 0,
           "minutos_por_fase": {
-            "codigo": 35,
+            "codigo": 45,
             "diseno": 40,
             "documentacion": 105,
-            "pruebas": 120
+            "pruebas": 155,
+            "revision": 65
           }
         }
       }
@@ -538,7 +539,7 @@
     "Ninguna fila tiene estimacion previa y tiempo real a la vez: la exactitud de las estimaciones no se puede calcular.",
     "Las muestras son pequenas (14 a 49 defectos por persona) y desiguales entre etapas; las proporciones no son significativas estadisticamente y no se extrapolan.",
     "A no registra minutos de correccion en los defectos 29 a 36 (E2) ni 44 a 49 (E3); los defectos 37 a 43 llevan 110 min estimados dentro de los 300 de E3, y los 440 min de los defectos 1 a 28 son estimaciones retrospectivas.",
-    "A tiene 7 filas de E3 pendientes de confirmacion de tiempo (sin minutos): su densidad de E3 usa solo los 300 min confirmados, por lo que esta sobrestimada si esas actividades ocurrieron.",
+    "Los 410 min de E3 de A son estimaciones retrospectivas de A (300 min confirmados el 2026-11-30 y 110 min de siete actividades posteriores confirmados despues, sin solape verificable con los primeros mas alla de lo declarado por A); no son cronometraje ni incluyen el tiempo de ejecucion autonoma de los agentes de IA.",
     "No hay fase de compilacion en el registro: el rendimiento PSP clasico (yield de fase) no se calcula; se informa la proporcion de defectos eliminados en revision frente a pruebas.",
     "No se calcula densidad por KLOC: el registro no asocia defectos a lineas de codigo; contar lineas de Git mezclaria documentacion, datos y codigo.",
     "La asignacion de etapa de las filas sin etiqueta usa la fecha (regla del encabezado); la fecha de E1 de A es la del commit.",

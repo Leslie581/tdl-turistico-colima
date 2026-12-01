@@ -100,3 +100,17 @@ Un perfil (`cProfile`) de `procesar_capturas` con 15 capturas (0.63 s) muestra q
 Lectura: la regla aislada mejora de forma enorme y clara (0.325 s menos en 20 rondas sobre 15 capturas, es decir, unos 16 ms menos por ronda de 15 capturas), pero en el pipeline completo el efecto es **pequeño en términos absolutos** (≈ 28 ms, 2.2 %) porque la regla pesaba una fracción pequeña del total. Es distinguible del ruido en esta tanda (p = 0.004; IC95 % de la diferencia de medianas 0.019 a 0.040 s) y en la carga de 16 copias es de 5.0 % (p = 0.018). Las medianas absolutas de esta tanda no son comparables con las de §4 (otra sesión, otra base de código, otra carga del equipo); solo se comparan antes y después dentro de la tanda.
 
 **Defectos hallados.** Ninguno en el código. La medición se preparó primero sobre una base desactualizada (sin una de las mejoras de la rama de integración); se detectó antes de medir y se rehízo sobre `1b5ff13`.
+
+## 9. Recomendaciones de la auditoría aplicadas, medidas antes y después (calidad y errores)
+El PDF pide aplicar «la combinación ganadora de su experimento (o las recomendaciones de la auditoría)» y medir la mejora en tiempo, errores y calidad. Además de la medición de tiempo (§4 y §8), las recomendaciones de la auditoría cruzada recibida ([`cierre-auditoria.md`](cierre-auditoria.md)) se aplicaron y su efecto sobre la **calidad de los datos** se midió con el mismo medidor (`python -m pipeline.medicion_iso 25012`) en el corte de E2 y en el de E3. Fuentes: [`docs/E2/evidencia/iso25012.json`](../E2/evidencia/iso25012.json) (antes) y [`evidencia/iso25012.json`](evidencia/iso25012.json) (después).
+
+| Medida de calidad (ISO/IEC 25012) | Antes (E2, 2026-11-22) | Después (E3, 2026-12-01) | Recomendación aplicada |
+|---|---|---|---|
+| Oferta municipal: celdas publicadas con 1 o 2 establecimientos y conteo exacto | **28 de 88** (31.8 %) | **0 de 330**; 105 celdas suprimidas se publican como rango | AC-E2-01: supresión con complementaria (commit `ca6f0c8`) |
+| Columnas del agregado AGEB documentadas en el diccionario | **0 de 12** | **12 de 12** | AC-E2-03: diccionario ampliado (`ca6f0c8`) |
+| AGEB con 1 o 2 establecimientos y conteo exacto | 0 | 0 (con supresión complementaria nueva en el agregado) | AC-E2-01 (`eef2be0`) |
+| Antigüedad del mapa de oferta frente a la última captura | sin control | aviso automático si pasa de 7 días (`pipeline/frescura.py`) | AC-E2-04 (`eef2be0`) |
+
+**Errores.** En las 150 mediciones de tiempo (60 de la primera tanda y 90 de la segunda) hubo **0 errores** antes y después, y las salidas (plata, oro, cuarentena) tienen SHA-256 idénticos: ninguna optimización cambió resultados. Los fallos de captura de noviembre (7 ejecuciones del 23 al 29-nov y las n.º 31 y 32) no se atribuyen a ninguna optimización; se tratan en [`incidente-captura-2026-11.md`](incidente-captura-2026-11.md).
+
+**Alcance de la afirmación.** Estas mejoras de calidad no son aceleraciones de la captura; son mejoras medidas de los productos que la captura alimenta, y se presentan como la aplicación de las recomendaciones de la auditoría que el PDF admite como alternativa. La magnitud de la mejora de tiempo (§4 y §8) se informa tal como se midió; el PDF no fija un porcentaje mínimo.

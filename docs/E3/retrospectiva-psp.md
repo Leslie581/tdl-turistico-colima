@@ -5,7 +5,7 @@ Etapa de cada fila: por su etiqueta (`[PROTOTIPO]` y `[DEFINITIVO]` = E0; `[E1]`
 
 ## 0. Lo que estos datos pueden y no pueden decir
 - **Tiempo medido frente a estimación retrospectiva.** El tiempo de **B** es en su mayor parte **medido** (inicio y fin; minutos = fin − inicio − interrupción): E1 y E2 más 40 min de E3, aunque casi todas sus filas son sesiones asistidas por Claude Code (minutos de sesión con la herramienta, no esfuerzo humano exclusivo). El resto de B es estimado: E0 (633 min), 45 min aproximados de la revisión conjunta de E2 y 122 min de E3 estimados retrospectivamente por Eimy. El tiempo de **A es 100 % estimado retrospectivo** (ninguna de sus filas tiene inicio y fin reales): **no son mediciones**, por mucho que A los haya confirmado. Los 300 min de E3 (2026-11-30) son una distribución retrospectiva propuesta y confirmada por A; **no incluyen el tiempo de ejecución autónoma de los agentes de Claude Code**. Por eso los tiempos de A y B **no son comparables**.
-- **A tiene 7 filas de E3 pendientes de confirmación** (91 filas en total: 84 estimadas y 7 sin minutos): propuesta de 110 min no confirmada en [`psp-pendiente-confirmacion.md`](psp-pendiente-confirmacion.md). **No se suman**: la cifra vigente de E3 de A es 300 min.
+- **A confirmó 410 min de E3** (91 filas de tiempo, todas con marca de estimación retrospectiva): 300 min (P0 a P7, confirmados el 2026-11-30) más 110 min de siete actividades posteriores (diagnóstico de capturas fallidas 20, configuración de GitHub y permisos 10, revisión del PR #38 15, gestión del PR #39 y CI 20, validación de las ejecuciones 33 y 35 15, revisión y reinicio del tablero 10, auditoría final de documentación 20), confirmadas por A y registradas en [`psp-pendiente-confirmacion.md`](psp-pendiente-confirmacion.md). Los 110 min de corrección de los defectos 37 a 43 están **incluidos** en los 300 y no se suman.
 - **Exactitud de estimaciones: no calculable (0 pares).** Ver §2: ninguna fila tiene a la vez una estimación hecha **antes** del trabajo y un tiempo medido. Decir un «error de estimación» sería inventarlo.
 - Muestras pequeñas: 49 defectos de A y 29 de B en todo el proyecto; las proporciones no son estadísticamente concluyentes.
 - No hay fase de compilación ni líneas de código asociadas a cada defecto: **no se calcula el rendimiento (yield) PSP clásico ni la densidad por KLOC**. Se informa la proporción de defectos eliminados en revisión frente a pruebas, y la densidad por hora **solo como indicador** (tiempo estimado en A).
@@ -17,7 +17,7 @@ Etapa de cada fila: por su etiqueta (`[PROTOTIPO]` y `[DEFINITIVO]` = E0; `[E1]`
 | A | E0 | 12 | 2026-11-08 a 11-09 | 750 | estimado retrospectivo |
 | A | E1 (con mejoras) | 45 | 11-12 a 11-15 | 960 | estimado retrospectivo |
 | A | E2 | 20 | 11-22 a 11-23 | 533 | estimado retrospectivo |
-| A | E3 | 14 (7 con minutos y 7 pendientes) | 11-30 | 300 (7 filas pendientes: 0 min, no suman) | estimado retrospectivo (P0 75, P1 40, P2 35, P3 25, P4 45, P5 y P6 45, P7 35); propuesta de 110 min más, sin confirmar, en [`psp-pendiente-confirmacion.md`](psp-pendiente-confirmacion.md) |
+| A | E3 | 14 | 11-30 | 410 | estimado retrospectivo (P0 75, P1 40, P2 35, P3 25, P4 45, P5 y P6 45, P7 35 = 300; más 20, 10, 15, 20, 15, 10 y 20 = 110, ver [`psp-pendiente-confirmacion.md`](psp-pendiente-confirmacion.md)) |
 | B | E0 | 9 | 11-09 | 633 | estimado retrospectivo |
 | B | E1 | 23 | 11-12 a 11-13 | 118 | medido (asistido) |
 | B | E2 | 32 | 11-21 a 11-23 | 73 + 45 | 73 medidos y 45 aproximados |
@@ -58,7 +58,7 @@ Proporción de defectos eliminados en **revisión** frente a la suma de revisió
 | **Total** | **21 de 44 = 0.48** | **13 de 28 = 0.46** |
 
 Lectura: en E1 A pasó de encontrar casi todo en pruebas (E0) a encontrar la mayoría en revisión, pero buena parte de esos defectos de revisión son de **documentación** (cifras desactualizadas) encontradas por las Auditorías 5 y 8 de B, es decir, **revisión independiente de la otra integrante**, no autorrevisión. La caída en E2 coincide con que B registra más errores que atrapan sus propias pruebas.
-**Densidad por hora (solo indicativa):** A: 0.88 (E0), 1.06 (E1), 0.90 (E2), 2.60 (E3: 13 defectos en 300 min confirmados) defectos por hora **de tiempo estimado**; el valor de E3 está inflado si las actividades pendientes de confirmación ocurrieron (con la propuesta de 110 min no confirmados sería 1.90: es solo una sensibilidad, no una cifra del registro). B: 7.1 (E1), 6.1 (E2) por hora de sesión asistida, y 1.1 en E3 (3 defectos en 162 min de tiempo mixto: 40 medidos y 122 estimados). **No son comparables entre personas** (tiempo estimado frente a minutos de sesión con la herramienta) y B no tiene registro de defectos en E0.
+**Densidad por hora (solo indicativa):** A: 0.88 (E0), 1.06 (E1), 0.90 (E2), 1.90 (E3: 13 defectos en 410 min) defectos por hora **de tiempo estimado**. B: 7.1 (E1), 6.1 (E2) por hora de sesión asistida, y 1.1 en E3 (3 defectos en 162 min de tiempo mixto: 40 medidos y 122 estimados). **No son comparables entre personas** (tiempo estimado frente a minutos de sesión con la herramienta) y B no tiene registro de defectos en E0.
 
 ## 5. Tendencia E0 → E3
 | Etapa | A: defectos | A: dónde se eliminaron | A: min de corrección | B: defectos | B: min de corrección |
@@ -80,6 +80,6 @@ Dos notas para leerlo bien: (1) la fase «revisión» del registro significa que
 
 ## 6. Qué haría distinto el equipo (acciones, no promesas)
 1. Registrar la estimación **antes** de cada bloque y el inicio y fin reales; si no, la retrospectiva de E4 volverá a decir «no calculable».
-2. Los minutos de los defectos 29 a 36 (E2) y 44 a 49 (E3) siguen sin registrarse; los de 37 a 43 (110 min) y el tiempo de las filas de E3 (300 min) ya están confirmados por A como estimaciones retrospectivas, y 7 actividades más esperan su confirmación ([`psp-pendiente-confirmacion.md`](psp-pendiente-confirmacion.md)).
+2. Los minutos de los defectos 29 a 36 (E2) y 44 a 49 (E3) siguen sin registrarse; los de 37 a 43 (110 min) y el tiempo de las filas de E3 (410 min, de los que 300 y 110 se confirmaron en dos momentos) ya están confirmados por A como estimaciones retrospectivas, y 7 actividades más esperan su confirmación ([`psp-pendiente-confirmacion.md`](psp-pendiente-confirmacion.md)).
 3. Agregar al CI una comprobación con solo `requirements.txt` (el defecto 37 es una clase de defecto, «entorno de ejecución distinto del de pruebas», que se repetirá) y una regla de revisión: ninguna prueba fija cifras de archivos que la captura diaria modifica (defectos 41, 44 y 45).
 4. Revisión por la otra integrante antes de fusionar, también para los cambios de A en E3; es la práctica que más defectos atrapó en E1.

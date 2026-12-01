@@ -1,5 +1,5 @@
 # Relatoría E3 · Observatorio de Ocupación Hotelera de Colima — Manzanillo
-Leslie Valadez Macías (A) y Eimy Melissa Urbina Meza (B) · 2026-11-24 a 2026-12-01 (entrega: 2026-11-30) · Hora de la Ciudad de México. Los 300 min de A son una estimación retrospectiva confirmada por A (sin cronometraje ni la ejecución autónoma de los agentes de IA); de los 162 min de B, 40 están cronometrados y 122 los estimó ella. Conformidad de A y B con esta relatoría: pendiente.
+Leslie Valadez Macías (A) y Eimy Melissa Urbina Meza (B) · 2026-11-24 a 2026-12-01 (entrega: 2026-11-30) · Hora de la Ciudad de México. Los 410 min de A (300 más 110) son una estimación retrospectiva confirmada por A (sin cronometraje ni la ejecución autónoma de los agentes de IA); de los 162 min de B, 40 están cronometrados y 122 los estimó ella. Conformidad de A y B con esta relatoría: pendiente.
 
 ## 1. ¿Qué nos propusimos?
 Entregar el análisis multivariado de 19 centros de playa con el mapa PC1–PC2 en el tablero, cerrar la auditoría cruzada con cero críticos abiertos, medir el proceso (MoProSoft, CMMI, PSP), optimizar la captura con medición, publicar el dataset y solicitar el Sello TDL. **Resultado:** de los seis criterios del Sello, cuatro cumplen, la reproducibilidad es parcial (la verificó B, no un tercero ajeno) y la disponibilidad **no cumple**: 43.75 % en 14 días (7 de 16) y 61.54 % acumulada (16 de 26) frente a 95 %. El Sello no está obtenido.
@@ -16,9 +16,9 @@ Entregar el análisis multivariado de 19 centros de playa con el mapa PC1–PC2 
 | 30-nov | Licencias, datasheet y justificación de disponibilidad | A | 45 min |
 | 30-nov | Relatoría, ficha de entrega y verificación | A | 35 min |
 | 30-nov | Revisión estadística (MANOVA, M de Box; PR #36, defectos 27 a 29), PSP y clon limpio | B | 40 medidos + 122 estimados |
-| 30-nov al 1-dic | Ejecuciones 29, 31 y 32 fallidas, reparación en `main` (PR #39), validaciones 33 y 35 | A | 7 actividades **sin confirmar** (propuesta de 110 min, no sumada) |
+| 30-nov al 1-dic | Ejecuciones 29, 31 y 32 fallidas, reparación en `main` (PR #39), validaciones 33 y 35 | A | 110 min en siete actividades (20, 10, 15, 20, 15, 10 y 20) |
 
-Total registrado: A 300 min; B 162 min.
+Total registrado: A 410 min (300 + 110, ambos retrospectivos); B 162 min.
 
 ## 3. ¿Qué decidimos y por qué?
 1. **No forzar la disponibilidad.** Con siete fallos en la ventana, 95 % es imposible hoy (13 de 14 es 92.86 %). Descartamos diluir los fallos con ejecuciones manuales (DENUE omite duplicadas), cambiar la definición tras ver el resultado y contar cortes del directorio como capturas perdidas. Proyección al 2026-12-14: escenario, no resultado.

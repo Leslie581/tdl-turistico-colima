@@ -34,4 +34,3 @@ Corte: **2026-11-30**. Elegida porque el proyecto ya la practica y porque su inc
 **Referencias** (consultadas el 2026-11-30)
 1. DataOps Manifesto, <https://dataopsmanifesto.org/en/> (principios: monitorizar calidad y desempeño, reproducibilidad, orquestación de punta a punta).
 2. Databricks, «Data observability», <https://www.databricks.com/glossary/data-observability> (definición y cinco pilares).
-3. TechTarget, «The 5 pillars of data observability», <https://www.techtarget.com/data-technologies/tip/The-5-pillars-of-data-observability> (lista consultada solo por resultado de búsqueda, no abierta).

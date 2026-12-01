@@ -1,11 +1,11 @@
-# PSP de A: actividades de E3 pendientes de confirmación
+# PSP de A: siete actividades de E3 posteriores a los 300 min (confirmadas)
 
-Corte: **2026-11-30**. Estado: **propuesta de A, NO confirmada**. Las siete filas existen en [`calidad/tiempo-integrante-a.csv`](../../calidad/tiempo-integrante-a.csv) como `[E3][PENDIENTE DE CONFIRMACION DE TIEMPO]` **sin minutos ni horarios**; no suman nada. Los **300 min** de E3 confirmados por A (7 filas P0 a P7) no cambian.
+Corte: **2026-12-01 (UTC)**. Estado: **confirmadas por A como estimación retrospectiva (110 min)**; total de E3 de A: **410 min** (300 + 110). Las siete filas están en [`calidad/tiempo-integrante-a.csv`](../../calidad/tiempo-integrante-a.csv) como `[E3][ESTIMADO RETROSPECTIVO POR LESLIE]`, sin horarios (no se inventan). Los 110 min de corrección de los defectos 37 a 43 siguen **incluidos** en los 300 originales y no se suman otra vez. Los posibles solapes que se señalan abajo los resolvió A al confirmar cada actividad como adicional; el equipo no los puede verificar de forma independiente (no hay cronometraje). Los **300 min** de E3 confirmados por A (7 filas P0 a P7) no cambian.
 
 ## Por qué estas actividades no están en los 300 min
 Los 300 min se confirmaron en el commit `3db7a2f` (2026-11-30 20:44 hora local). Las siete actividades de la tabla ocurrieron o se documentaron **después** de esa hora (commits `f2aeda3` 20:59, `8ef8590` 20:53, `053df88` 21:09, `9b5e49a` 22:17, `d67d040` 22:34, `05ce697` 22:55, ejecuciones de Actions n.º 29 a 35). Además, ninguna de las siete descripciones de las filas P0 a P7 las nombra. Lo que **sí** puede solaparse se indica en la última columna.
 
-## Propuesta retrospectiva de A (minutos sin confirmar)
+## Actividades y minutos confirmados por A
 | Fila | Actividad | Min propuestos | Por qué no se solapa con los 300 min | Posible solape a vigilar |
 |---|---|---|---|---|
 | PEND-1 | Diagnóstico de las capturas n.º 31 y 32 | 20 | P0 (75) trata las siete ejecuciones del 23 al 29-nov (n.º 21 a 27). Las n.º 31 y 32 fallaron el 2026-12-01 03:49 y 03:54 UTC (30-nov hora local, tras la confirmación de los 300 min). Su causa (pruebas fijadas a la bitácora viva, defecto 44) es otra | Ninguno con P0 |
@@ -17,8 +17,8 @@ Los 300 min se confirmaron en el commit `3db7a2f` (2026-11-30 20:44 hora local).
 | PEND-7 | Auditoría final de documentación y rúbricas | 20 | La auditoría de las rúbricas contra el PDF es `8ef8590` (20:53), posterior a la confirmación | **Sí hay solape posible con P7 (35 min: relatoría, ENTREGA, matriz de cumplimiento y «verificación integral») y con P1 («cierre de auditoría»)**: A debe confirmar que estos 20 min son una auditoría adicional posterior y no la «verificación integral» ya contada en P7 |
 | | **Total propuesto** | **110** | Total E3 potencial: 300 + 110 = **410** (solo si A confirma las siete) | |
 
-## Cómo se convierte una fila en confirmada
-1. A confirma, o ajusta, los minutos de cada fila (puede dejar una pendiente o eliminarla si se solapa).
-2. En `calidad/tiempo-integrante-a.csv`, cambiar `[PENDIENTE DE CONFIRMACION DE TIEMPO]` por `[ESTIMADO RETROSPECTIVO POR LESLIE]` y escribir los minutos en `minutos_estimados`. Sin horarios (`inicio`, `fin` e `interrupcion_min` vacíos): son estimaciones, no mediciones.
-3. Actualizar `tests/test_calidad_plantillas.py` (la prueba de E3 fija hoy 300 confirmados y 7 pendientes), regenerar `python calidad/retrospectiva_psp.py --escribir` y las cifras de [`retrospectiva-psp.md`](retrospectiva-psp.md), `calidad/README.md`, la relatoría y la ficha de entrega.
-4. Hasta entonces las cifras oficiales siguen siendo **300 min** de A en E3 y **110 min** de corrección de los defectos 37 a 43 (incluidos en los 300, no se suman). Los defectos 44 a 49 no tienen minutos de corrección porque no hay tiempo respaldado.
+## Cómo se aplicó la confirmación (hecho el 2026-12-01)
+1. A confirmó los minutos de las siete filas (tabla anterior), sin ajustes.
+2. En `calidad/tiempo-integrante-a.csv` se cambió `[PENDIENTE DE CONFIRMACION DE TIEMPO]` por `[ESTIMADO RETROSPECTIVO POR LESLIE]` y se escribieron los minutos en `minutos_estimados`, sin horarios (son estimaciones, no cronometraje).
+3. Se actualizó la prueba de E3 (`tests/test_calidad_plantillas.py`: 300 + 110 = 410 min, sin filas duplicadas), se regeneró `calidad/retrospectiva_psp_e3.json` y se actualizaron la retrospectiva, `calidad/README.md`, la relatoría y la ficha de entrega.
+4. Cifras oficiales vigentes: **410 min** de A en E3 (300 + 110) y **110 min** de corrección de los defectos 37 a 43, **incluidos** en los 300 originales y no sumados otra vez. Los defectos 44 a 49 no tienen minutos de corrección porque no hay tiempo respaldado: sus minutos propuestos esperan la confirmación de A.

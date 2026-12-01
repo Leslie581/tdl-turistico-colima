@@ -39,6 +39,12 @@ manzanillo_oferta_ageb,establecimientos_por_km2,decimal (vacío si el rango es 1
 manzanillo_oferta_ageb,sha256_bronce,texto,-,SHA-256 de la respuesta de BuscarAreaAct de la captura de referencia,procedencia,hash del bronce de la captura de referencia
 manzanillo_oferta_ageb,sha256_poligonos,texto,-,SHA-256 del GeoJSON de polígonos usado,procedencia,hash de manzanillo_ageb_poligonos.geojson
 manzanillo_oferta_ageb,ejecucion,texto,-,Identifica la combinación captura + polígonos (no un instante),procedencia,geo-<12 hex bronce>-<12 hex polígonos>-v1
+manzanillo_ageb_poligonos,cvegeo,texto,-,Clave geoestadística de la AGEB (municipio 06007 + localidad + AGEB),INEGI Marco Geoestadístico 2020,CVEGEO del polígono
+manzanillo_ageb_poligonos,cve_loc,texto 4 dígitos (vacío en AGEB rurales),-,Clave de la localidad urbana,INEGI Marco Geoestadístico 2020,CVE_LOC de la capa de AGEB urbanas
+manzanillo_ageb_poligonos,cve_ageb,texto 4 caracteres,-,Clave de la AGEB dentro del municipio,INEGI Marco Geoestadístico 2020,CVE_AGEB del polígono
+manzanillo_ageb_poligonos,tipo_ageb,texto,-,Tipo de AGEB: urbana o rural,INEGI Marco Geoestadístico 2020,"capa de origen (06a urbana, 06ar rural)"
+manzanillo_ageb_poligonos,area_km2,decimal,km2,Superficie del polígono de la AGEB,derivada,"área del polígono en EPSG:6372 / 1e6, 6 decimales"
+manzanillo_ageb_poligonos,geometry,polígono GeoJSON (EPSG:4326),grados,Contorno de la AGEB reproyectado a EPSG:4326 con precisión de 1e-6 grados (~0.1 m),INEGI Marco Geoestadístico 2020,geometría del polígono reproyectada de EPSG:6372 a EPSG:4326
 dim_tiempo,periodo,texto AAAA-MM,mes,Nivel mes. Clave: enlaza con manzanillo_ocupacion_mensual.periodo,DATATUR Base70,periodo del oro mensual
 dim_tiempo,fecha_inicio,fecha ISO,día,Primer día del mes,derivada,periodo + '-01'
 dim_tiempo,anio,entero,año,Nivel año (el más general de la jerarquía temporal),derivada,año de periodo

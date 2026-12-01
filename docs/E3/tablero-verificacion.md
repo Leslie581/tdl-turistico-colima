@@ -93,3 +93,17 @@ Cuellos de botella: (a) importaciones (~3 s en frío), (b) la gráfica del mapa 
 ## 6. Pruebas de regresión añadidas
 
 `tests/test_tablero_arranque.py` (sin cifras fijas, no dependen de la bitácora viva): arranque en frío y con caché sin excepciones; ocho pestañas no vacías; gráficas dibujadas; mapa de oferta con 3 métricas y aviso de frescura si y solo si el agregado está atrasado (contrastado con su fuente); mapa multivariado con ejes e incertidumbre; bloque de calidad de la captura; ausencia estática de librerías del laboratorio y de importaciones fuera de la biblioteca estándar y de `tablero/requirements.txt`; `requirements` del tablero sin librerías del laboratorio; réplica de la nube (solo `tablero/` en `sys.path`, otro directorio de trabajo) en un intérprete limpio; y la caché de la gráfica del mapa. Junto con `tests/test_tablero_atributos.py` (atributos inexistentes) cubren importaciones faltantes y fallos de arranque.
+
+## 7. Evidencias visuales que deben obtenerse después del merge y del reinicio
+Hasta que existan, el repositorio **no contiene capturas del tablero público** (se declara en la relatoría y en la auditoría de rúbricas). Tras integrar el PR #40 en `main` y hacer *Reboot app*, tomar capturas de pantalla (navegador a pantalla completa, con la barra de direcciones y la hora visibles) y guardarlas en `docs/E3/evidencia/tablero/` con estos nombres:
+
+| Archivo | Qué debe verse |
+|---|---|
+| `01-resumen.png` | Pestaña «Resumen» sin mensajes de error: métricas y gráfica de ocupación |
+| `02-mapa-multivariado.png` | Pestaña «Mapa multivariado»: puntos PC1–PC2 por tipo, «Cómo leer los ejes» y «Qué concluir, y con qué cautela» |
+| `03-mapa-oferta.png` | Pestaña «Mapa de oferta»: mapa de AGEB por rangos, sus 3 métricas y, si aparece, el aviso de frescura |
+| `04-pronostico-y-modelos.png` | Pestañas de pronóstico 2024, comparación de modelos y proyección 2025–2027 (una o varias capturas) |
+| `05-calidad-captura.png` | «Fuentes y datos»: bloque «Calidad de la captura» con el 43.75 % (o la cifra vigente), el aviso «NO CUMPLIDO» y la tabla de recuperación proyectada rotulada REAL / ESCENARIO |
+| `06-sin-errores.png` | Registros (Logs) de la app sin `Traceback`, `ModuleNotFoundError` ni `AttributeError`, o la página `/_stcore/health` respondiendo `ok` |
+
+Después, enlazar las capturas desde [`relatoria-E3.md`](../relatoria-E3.md) §6 y desde [`ENTREGA.md`](ENTREGA.md), y registrar la fecha y hora de la comprobación. **Una captura obtenida antes del reinicio o de la integración no sirve** como evidencia del despliegue corregido.

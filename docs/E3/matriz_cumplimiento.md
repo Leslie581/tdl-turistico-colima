@@ -9,7 +9,7 @@ Rúbrica E3 del PDF del Proyecto Integrador («Rúbrica E3 — Mapa multivariado
 | Componentes principales | 35 | [`multivariado.md`](multivariado.md) §3 | **CUMPLE**: estandarizado, sedimentación, varianza, cargas, tres componentes nombrados, biplot; cargas con IC amplios (declarado) |
 | MANOVA | 25 | [`multivariado.md`](multivariado.md) §4 y §8 | **CUMPLE**: Wilks y Pillai a nivel de centro (n = 19), supuestos, diferencia con varios ANOVA; sin diferencia detectable; potencia baja (declarado) |
 | Mapa en el tablero | 15 | Pestaña «Mapa multivariado», [`tablero-verificacion.md`](tablero-verificacion.md) | **PARCIAL**: verificado con Streamlit real en local; el despliegue público no se pudo comprobar desde aquí |
-| Relatoría de etapa | 10 | [`relatoria-E3.md`](../relatoria-E3.md) | **PARCIAL**: seis preguntas oficiales y ≤ 2 páginas (no medido en PDF); conformidad de A y B pendiente |
+| Relatoría de etapa | 10 | [`relatoria-E3.md`](../relatoria-E3.md) | **CUMPLE con reservas**: seis preguntas oficiales y **2 páginas medidas** ([`evidencia/relatoria-E3.pdf`](evidencia/relatoria-E3.pdf)); faltan capturas del tablero y la conformidad de A y B ([`conformidad.md`](conformidad.md)) |
 
 ## Calidad en los Sistemas de Información (100)
 | Criterio | Pts | Evidencia | Estado |
@@ -18,15 +18,15 @@ Rúbrica E3 del PDF del Proyecto Integrador («Rúbrica E3 — Mapa multivariado
 | Modelos de proceso | 25 | [`modelos-proceso.md`](modelos-proceso.md) | **CUMPLE**: MoProSoft y CMMI con niveles y brechas concretas, tabla comparativa con ISO 9001, SPICE y PSP/TSP, referencias; fuentes de pago no consultadas (declarado) |
 | Retrospectiva PSP | 25 | [`retrospectiva-psp.md`](retrospectiva-psp.md) | **PARCIAL**: defectos por fase, revisiones y evolución E0–E3; exactitud de estimaciones no calculable (0 pares estimado-antes/real) |
 | Tendencias | 10 | [`tendencias.md`](tendencias.md) | **CUMPLE**: una página, DataOps y observabilidad aplicadas al observatorio, con referencias |
-| Relatoría de etapa | 10 | [`relatoria-E3.md`](../relatoria-E3.md) | **PARCIAL** (igual que arriba) |
+| Relatoría de etapa | 10 | [`relatoria-E3.md`](../relatoria-E3.md) | **CUMPLE con reservas** (igual que arriba) |
 | Solicitud del Sello (requisito de E3) | — | [`solicitud-sello-tdl.md`](solicitud-sello-tdl.md) | **CUMPLE como solicitud**; el Sello **no** se obtiene (ver abajo) |
 
 ## Ingeniería de Datos (100)
 | Criterio | Pts | Evidencia | Estado |
 |---|---|---|---|
 | Optimización medida antes y después | 50 | [`optimizacion.md`](optimizacion.md) | **PARCIAL**: medición completa en tiempo, errores y calidad con salidas idénticas; mejora distinguible solo en una regla (−92.8 %) y de 2.2 % en el pipeline completo; `orjson` sin mejora distinguible |
-| Dataset publicado con licencia y datasheet | 40 | [`datasheet.md`](datasheet.md), [`LICENCIA-DATOS.md`](../../LICENCIA-DATOS.md), `data/oro/` | **CUMPLE**: CC BY 4.0 compatible con las fuentes, datasheet completo, cómo obtenerlo y citarlo; brecha declarada (5 propiedades del GeoJSON sin diccionario) |
-| Relatoría de etapa | 10 | [`relatoria-E3.md`](../relatoria-E3.md) | **PARCIAL** (igual que arriba) |
+| Dataset publicado con licencia y datasheet | 40 | [`datasheet.md`](datasheet.md), [`LICENCIA-DATOS.md`](../../LICENCIA-DATOS.md), `data/oro/` | **CUMPLE**: CC BY 4.0 compatible con las fuentes, datasheet completo, cómo obtenerlo y citarlo; diccionario completo, incluidas las propiedades del GeoJSON |
+| Relatoría de etapa | 10 | [`relatoria-E3.md`](../relatoria-E3.md) | **CUMPLE con reservas** (igual que arriba) |
 
 ## Criterios del Sello TDL (PDF p. 20–21)
 | Criterio | Umbral | Medición | Estado |

@@ -168,16 +168,15 @@ def test_defectos_de_a_tienen_numeracion_continua_y_sin_duplicados():
     assert len({f["descripcion"] for f in filas}) == len(filas)
 
 
-def test_e3_de_a_suma_300_min_confirmados_y_siete_filas_pendientes_sin_minutos():
+def test_e3_de_a_suma_410_min_estimados_retrospectivos_300_mas_110():
+    """300 min confirmados el 2026-11-30 (P0 a P7) y 110 min de siete actividades posteriores, confirmados después: 410 min, sin duplicar."""
     _, filas = _leer("tiempo-integrante-a.csv")
     e3 = [f for f in filas if f["actividad"].startswith("[E3]")]
-    conf = [f for f in e3 if "PENDIENTE DE CONFIRMACION" not in f["actividad"]]
-    pend = [f for f in e3 if "PENDIENTE DE CONFIRMACION" in f["actividad"]]
-    assert [int(f["minutos_estimados"]) for f in conf] == [75, 40, 35, 25, 45, 45, 35] and sum(int(f["minutos_estimados"]) for f in conf) == 300
-    assert all("ESTIMADO RETROSPECTIVO POR LESLIE" in f["actividad"] and f["inicio"] == f["fin"] == "" for f in conf)
-    # actividades posteriores a la confirmacion de los 300 min: registradas sin minutos hasta que A las confirme
-    assert len(pend) == 7 and [f["actividad"].rsplit("(", 1)[1] for f in pend] == [f"PEND-{i})" for i in range(1, 8)]
-    assert all(f["fecha"] == "2026-11-30" and f["inicio"] == f["fin"] == f["interrupcion_min"] == f["minutos_estimados"] == "" for f in pend)
+    assert [int(f["minutos_estimados"]) for f in e3] == [75, 40, 35, 25, 45, 45, 35, 20, 10, 15, 20, 15, 10, 20]
+    assert sum(int(f["minutos_estimados"]) for f in e3[:7]) == 300 and sum(int(f["minutos_estimados"]) for f in e3[7:]) == 110 and sum(int(f["minutos_estimados"]) for f in e3) == 410
+    assert all("ESTIMADO RETROSPECTIVO POR LESLIE" in f["actividad"] and f["inicio"] == f["fin"] == f["interrupcion_min"] == "" for f in e3)
+    assert [f["actividad"].rsplit("(", 1)[1] for f in e3[7:]] == [f"PEND-{i})" for i in range(1, 8)]    # trazabilidad con docs/E3/psp-pendiente-confirmacion.md
+    assert len({f["actividad"] for f in e3}) == len(e3)                                                    # sin filas duplicadas
 
 
 def test_defectos_44_en_adelante_no_inventan_minutos_y_no_se_suman_a_los_110():

@@ -65,7 +65,7 @@ Reproducible con `python -m pipeline.verificar_e0 --solo disponibilidad --inform
 1. **Corrección mínima:** `tests/test_geoespacial.py` y `tests/test_medicion_iso.py` se **omiten** si faltan `geopandas`, `shapely`, `pyproj` o `pyshp`. Con `TDL_EXIGIR_PRONOSTICOS=1` (que ya fija el CI) la falta es un **error**, como en el resto de pruebas del laboratorio: el CI no puede dejar de ejecutarlas. No se añadieron dependencias a `requirements.txt` ni se cambió código de producción para esto.
 2. **Medición:** `verificar_e0 --solo disponibilidad` concilia con la lista de Actions. El flujo la baja con `GITHUB_TOKEN` (permiso nuevo `actions: read`, solo lectura); si la consulta falla, usa la instantánea versionada y avisa. Los fallos previos a la captura ya no desaparecen del cálculo.
 3. **Prueba de regresión** (`tests/test_conciliacion_actions.py`): simula la ausencia de `geopandas` y exige que la colección omita y no falle (falla sin la corrección; comprobado). Otras ocho pruebas cubren la conciliación y la instantánea real.
-4. **PSP:** defecto 37 de A y una fila de tiempo `[PENDIENTE DE CONFIRMACION DE TIEMPO]`, sin minutos inventados.
+4. **PSP:** defecto 37 de A y filas de tiempo con estimación retrospectiva confirmada por A (ver [`retrospectiva-psp.md`](retrospectiva-psp.md)).
 
 ## 6. Verificación
 | Qué | Dónde | Resultado |
