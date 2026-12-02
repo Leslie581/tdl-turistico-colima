@@ -1,0 +1,599 @@
+fecha_referencia,municipio_clave,scian_clase,clase_actividad,localidad,cve_ageb,nivel,n_establecimientos,rango
+2026-12-02,06007,487110,Transporte turístico por tierra,,,municipio,,1-2
+2026-12-02,06007,487210,Transporte turístico por agua,,,municipio,3,
+2026-12-02,06007,561510,Agencias de viajes,MANZANILLO,009A,ageb,,1-2
+2026-12-02,06007,561510,Agencias de viajes,MANZANILLO,0314,ageb,,1-2
+2026-12-02,06007,561510,Agencias de viajes,MANZANILLO,0526,ageb,,1-2
+2026-12-02,06007,561510,Agencias de viajes,MANZANILLO,0530,ageb,,1-2
+2026-12-02,06007,561510,Agencias de viajes,MANZANILLO,0545,ageb,,1-2
+2026-12-02,06007,561510,Agencias de viajes,MANZANILLO,0634,ageb,,1-2
+2026-12-02,06007,561510,Agencias de viajes,MANZANILLO,0988,ageb,,1-2
+2026-12-02,06007,561510,Agencias de viajes,MANZANILLO,1539,ageb,,1-2
+2026-12-02,06007,561510,Agencias de viajes,MANZANILLO,1543,ageb,,1-2
+2026-12-02,06007,561520,Organización de excursiones y paquetes turísticos para agencias de viajes (operadores de tours),,,municipio,,1-2
+2026-12-02,06007,713113,Parques acuáticos y balnearios del sector privado,,,municipio,3,
+2026-12-02,06007,713910,Campos de golf,,,municipio,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,EL COLOMO,0916,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,EL COLOMO,0935,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,009A,ageb,9,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0140,ageb,6,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,016A,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0174,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0189,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0314,ageb,5,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0329,ageb,6,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0333,ageb,8,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0348,ageb,3,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0352,ageb,14,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0418,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0437,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0511,ageb,5,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0526,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0530,ageb,6,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0545,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0583,ageb,3,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0672,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0687,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0691,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0761,ageb,5,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,087A,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0901,ageb,8,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0988,ageb,3,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,0992,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1007,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1011,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1026,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1045,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1100,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,112A,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1172,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1191,ageb,3,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1223,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1295,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1308,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1401,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,144A,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1469,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1492,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1505,ageb,4,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,151A,ageb,4,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1539,ageb,8,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1543,ageb,7,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1609,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1613,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1651,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1670,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1717,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1721,ageb,3,
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1774,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1859,ageb,,1-2
+2026-12-02,06007,722511,Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida,MANZANILLO,1897,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,JALIPA,0013,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,JALIPA,0066,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,009A,ageb,6,
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,016A,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0333,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0348,ageb,3,
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0352,ageb,5,
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0418,ageb,5,
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0422,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0437,ageb,3,
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0511,ageb,17,
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0526,ageb,11,
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0530,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0545,ageb,9,
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0564,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0583,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0634,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0649,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0672,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0687,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0761,ageb,5,
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0884,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0899,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0901,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0969,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,0992,ageb,3,
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1007,ageb,3,
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1026,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1045,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,105A,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1098,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1115,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,112A,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1187,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1308,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1327,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1331,ageb,4,
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1401,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,144A,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1469,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1505,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,151A,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1524,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1539,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1558,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1613,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1628,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1651,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1666,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1721,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1793,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1844,ageb,,1-2
+2026-12-02,06007,722512,Restaurantes con servicio de preparación de pescados y mariscos,MANZANILLO,1897,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,EL COLOMO,0827,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,EL COLOMO,0916,ageb,8,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,EL COLOMO,0920,ageb,5,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,EL COLOMO,0935,ageb,4,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,EL COLOMO,094A,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,JALIPA,0013,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,JALIPA,0028,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,JALIPA,0047,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,009A,ageb,17,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0140,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,016A,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0174,ageb,9,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0189,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0193,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0329,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0348,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0352,ageb,5,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0403,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0422,ageb,4,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0437,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0456,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0460,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0475,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0507,ageb,4,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0511,ageb,5,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0545,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0564,ageb,9,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0583,ageb,10,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0615,ageb,4,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0634,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0653,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0672,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0687,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0691,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0742,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0761,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,087A,ageb,4,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0899,ageb,6,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0901,ageb,11,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0969,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0988,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,0992,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1045,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,105A,ageb,6,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1064,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1079,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1098,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1115,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,112A,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1149,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1204,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1219,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1223,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1242,ageb,4,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1257,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1261,ageb,6,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1308,ageb,4,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1327,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1331,ageb,7,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1346,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,137A,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1401,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,144A,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1473,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1488,ageb,6,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1492,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1505,ageb,4,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1524,ageb,8,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1539,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1543,ageb,4,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1558,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1562,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1609,ageb,7,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1613,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1628,ageb,7,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1632,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1647,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1651,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1666,ageb,6,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1670,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1685,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1702,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1717,ageb,6,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1721,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1755,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,176A,ageb,6,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1774,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1789,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1793,ageb,6,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1825,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,183A,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1844,ageb,3,
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1859,ageb,,1-2
+2026-12-02,06007,722513,Restaurantes con servicio de preparación de antojitos,MANZANILLO,1897,ageb,6,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,EL COLOMO,0827,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,EL COLOMO,0916,ageb,7,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,EL COLOMO,0920,ageb,3,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,EL COLOMO,0935,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,EL COLOMO,094A,ageb,9,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,JALIPA,0013,ageb,4,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,JALIPA,0028,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,JALIPA,0047,ageb,3,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,JALIPA,0066,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,009A,ageb,29,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,016A,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0174,ageb,10,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0189,ageb,6,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0193,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0314,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0329,ageb,5,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0333,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0348,ageb,6,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0352,ageb,14,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0390,ageb,5,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0403,ageb,5,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0418,ageb,8,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0422,ageb,6,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0437,ageb,7,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0456,ageb,7,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0460,ageb,4,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0475,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0507,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0511,ageb,10,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0545,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0564,ageb,13,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0583,ageb,6,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0634,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0649,ageb,3,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0672,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0687,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0691,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0738,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0742,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0761,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,087A,ageb,9,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0884,ageb,3,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0899,ageb,9,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0901,ageb,19,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0969,ageb,7,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0973,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0988,ageb,9,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,0992,ageb,5,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1007,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1011,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1026,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1045,ageb,4,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,105A,ageb,4,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1064,ageb,9,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1079,ageb,3,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1100,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1115,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,112A,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1191,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1219,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1223,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1242,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1257,ageb,5,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1261,ageb,10,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1295,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1308,ageb,7,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1327,ageb,6,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1331,ageb,18,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1346,ageb,3,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1350,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1401,ageb,8,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,144A,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1469,ageb,6,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1473,ageb,7,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1488,ageb,14,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1492,ageb,8,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1505,ageb,8,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,151A,ageb,8,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1524,ageb,10,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1539,ageb,4,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1543,ageb,4,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1558,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1562,ageb,6,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1609,ageb,5,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1613,ageb,5,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1628,ageb,7,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1632,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1647,ageb,3,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1651,ageb,3,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1666,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1685,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1702,ageb,4,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1717,ageb,3,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1721,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1755,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,176A,ageb,6,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1789,ageb,5,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1793,ageb,3,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1806,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1810,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1844,ageb,,1-2
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,1897,ageb,3,
+2026-12-02,06007,722514,Restaurantes con servicio de preparación de tacos y tortas,MANZANILLO,190A,ageb,4,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",EL COLOMO,0827,ageb,4,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",EL COLOMO,0916,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",EL COLOMO,0935,ageb,3,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",EL COLOMO,094A,ageb,3,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,009A,ageb,11,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0140,ageb,5,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0174,ageb,10,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0189,ageb,3,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0314,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0329,ageb,4,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0333,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0348,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0352,ageb,6,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0390,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0403,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0418,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0422,ageb,3,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0437,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0456,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0460,ageb,3,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0507,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0511,ageb,4,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0545,ageb,3,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0564,ageb,3,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0583,ageb,5,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0615,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0742,ageb,3,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,087A,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0884,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0899,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0901,ageb,6,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0988,ageb,4,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,0992,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1007,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1045,ageb,3,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1064,ageb,4,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1100,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1115,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1149,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1168,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1219,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1242,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1257,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1261,ageb,5,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1295,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1308,ageb,3,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1327,ageb,5,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1331,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1401,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,144A,ageb,3,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1469,ageb,3,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1488,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1492,ageb,4,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1505,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,151A,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1524,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1539,ageb,9,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1543,ageb,8,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1562,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1596,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1609,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1613,ageb,4,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1632,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1647,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1651,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1666,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1702,ageb,3,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1717,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1740,ageb,4,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1755,ageb,4,
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1793,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,183A,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1859,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,1897,ageb,,1-2
+2026-12-02,06007,722515,"Cafeterías, fuentes de sodas, neverías, refresquerías y similares",MANZANILLO,190A,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,EL COLOMO,0916,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,FRANCISCO VILLA,0117,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,009A,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,0140,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,0314,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,0329,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,0352,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,0422,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,1079,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,1100,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,1115,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,1168,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,1172,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,1327,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,1331,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,1346,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,1492,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,1539,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,1543,ageb,4,
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,1789,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,1825,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,1844,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,1897,ageb,,1-2
+2026-12-02,06007,722516,Restaurantes de autoservicio,MANZANILLO,190A,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",EL COLOMO,0916,ageb,4,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",EL COLOMO,0935,ageb,4,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",EL COLOMO,094A,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",JALIPA,0013,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",JALIPA,0047,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,009A,ageb,4,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0140,ageb,3,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,016A,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0174,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0189,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0193,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0314,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0333,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0348,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0352,ageb,3,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0418,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0422,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0437,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0460,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0511,ageb,3,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0530,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0545,ageb,3,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0564,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0583,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0615,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0672,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0687,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0738,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0742,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,087A,ageb,3,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0884,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0899,ageb,3,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0901,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0969,ageb,4,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,0988,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1007,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1045,ageb,5,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1064,ageb,5,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1257,ageb,3,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1261,ageb,4,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1295,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1308,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1327,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1331,ageb,3,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1350,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1401,ageb,6,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,144A,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1469,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1488,ageb,4,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1505,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,151A,ageb,3,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1524,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1539,ageb,4,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1543,ageb,5,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1558,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1562,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1609,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1613,ageb,3,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1628,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1632,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1666,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1685,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1717,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,176A,ageb,3,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1774,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1793,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1844,ageb,3,
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1859,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,1897,ageb,,1-2
+2026-12-02,06007,722517,"Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",MANZANILLO,190A,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,EL COLOMO,0935,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,JALIPA,0013,ageb,4,
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,JALIPA,0047,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,009A,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0140,ageb,3,
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,016A,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0174,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0189,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0329,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0348,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0352,ageb,5,
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0418,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0437,ageb,3,
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0507,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0511,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0526,ageb,3,
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0564,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0583,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0634,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0649,ageb,3,
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0687,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0691,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0742,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0761,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,087A,ageb,3,
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0884,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0901,ageb,3,
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0969,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,0988,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1007,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1045,ageb,4,
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1079,ageb,3,
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1115,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1223,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1257,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1261,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1295,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1327,ageb,4,
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1331,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,144A,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1488,ageb,3,
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1505,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1524,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1539,ageb,3,
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1562,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1613,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1628,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1632,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1666,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1685,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1789,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1863,ageb,,1-2
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1878,ageb,5,
+2026-12-02,06007,722518,Restaurantes que preparan otro tipo de alimentos para llevar,MANZANILLO,1897,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,EL COLOMO,0916,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,EL COLOMO,094A,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,JALIPA,0066,ageb,4,
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,009A,ageb,3,
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,016A,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0174,ageb,4,
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0189,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0348,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0352,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0403,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0422,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0437,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0456,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0475,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0511,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0545,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0564,ageb,4,
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0583,ageb,3,
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0649,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0742,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,087A,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0884,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0901,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0969,ageb,3,
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0988,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,0992,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1007,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1026,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1030,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1045,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,105A,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1064,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1115,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1149,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1242,ageb,4,
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1327,ageb,4,
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1331,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1401,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1473,ageb,3,
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1492,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1505,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1524,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1539,ageb,6,
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1543,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1562,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1609,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1613,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1628,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1685,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1702,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1717,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1721,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,176A,ageb,5,
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1793,ageb,4,
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,1825,ageb,,1-2
+2026-12-02,06007,722519,Servicios de preparación de otros alimentos para consumo inmediato,MANZANILLO,190A,ageb,,1-2

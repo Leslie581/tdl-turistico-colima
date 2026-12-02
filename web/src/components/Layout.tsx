@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet } from 'react-router-dom'
 import { cn } from '../lib/cn'
 
 export const SECCIONES = [
@@ -21,11 +21,13 @@ export function Layout() {
       <header className="bg-azul text-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true" className="shrink-0">
+            <Link to="/" aria-label="Ir al inicio (Panorama)" title="Ir al inicio" className="shrink-0 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true" className="block">
               <rect width="32" height="32" rx="6" fill="#078B95" />
               <path d="M4 21c4-5 7-5 11 0s7 5 13-1" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
               <path d="M4 14c4-5 7-5 11 0s7 5 13-1" fill="none" stroke="#E9DCC6" strokeWidth="3" strokeLinecap="round" />
             </svg>
+            </Link>
             <div>
               <p className="text-lg font-extrabold leading-tight sm:text-xl">Observatorio Turístico Colima-Manzanillo</p>
               <p className="text-sm text-arena">Inteligencia turística y territorial con datos abiertos</p>

@@ -11,22 +11,22 @@ const MODULOS = [
   {
     ruta: '/demanda',
     titulo: 'Demanda turística histórica',
-    preguntas: 'Estacionalidad, temporada baja, meses con más llegadas, estadía, peso de la demanda extranjera, oferta frente a demanda, ocupación por categoría, anomalías.',
+    preguntas: 'Estacionalidad, temporada baja, meses con más llegadas, estadía, peso de la demanda extranjera, oferta frente a demanda, ocupación por categoría de hotel, estación frente a tendencia, meses atípicos.',
   },
   {
     ruta: '/comparador',
     titulo: 'Comparador de destinos',
-    preguntas: 'Posición de Manzanillo entre 63 destinos y 19 de playa, recuperación tras el COVID, destinos parecidos, playa frente a ciudades.',
+    preguntas: 'Posición de Manzanillo entre 63 destinos y 19 de playa, recuperación tras el COVID, destinos de perfil parecido, peso de la playa frente a las ciudades.',
   },
   {
     ruta: '/territorio',
     titulo: 'Inteligencia territorial',
-    preguntas: 'Dónde se concentra la oferta de hospedaje, qué tan concentrada está y qué tamaño tienen las celdas (siempre con privacidad).',
+    preguntas: 'Dónde se concentra la oferta de hospedaje, qué tan concentrada está, qué tamaño y tipo tienen los establecimientos y cuándo se incorporaron al directorio (siempre con privacidad).',
   },
   {
     ruta: '/pronosticos',
     titulo: 'Pronósticos con intervalos',
-    preguntas: 'Ocupación esperada con su margen, qué tan buenos fueron los pronósticos pasados y qué incertidumbre hay.',
+    preguntas: 'Ocupación esperada con su margen, qué tan buenos fueron los pronósticos pasados, qué incertidumbre hay y un escenario de estrés como el de 2020.',
   },
   {
     ruta: '/laboratorio',
@@ -37,6 +37,11 @@ const MODULOS = [
     ruta: '/transparencia',
     titulo: 'Transparencia, calidad y procedencia',
     preguntas: 'Qué tan confiables son los datos, de dónde salen, cuándo se actualizaron y cuál es la disponibilidad real de la captura.',
+  },
+  {
+    ruta: '/ecosistema',
+    titulo: 'Ecosistema económico',
+    preguntas: 'Agencias de viajes y operadores de tours frente al hospedaje (piloto del DENUE) y qué falta capturar para medir los servicios turísticos.',
   },
 ]
 
@@ -65,6 +70,7 @@ export function Panorama() {
           const c = man ? comp.destinos[man.id] : undefined
           if (!man || !c) return <Aviso>No se encontró Manzanillo en el contrato de datos.</Aviso>
           const i24 = comp.anios.indexOf(2024)
+          const col = comp.destinos['colima']
           const corte = fmtFecha(meta.generado_utc)
           const media25 = pron.proyeccion_2025_2027.media.slice(0, 12)
           const prom25 = media25.every((v) => v != null) ? (media25 as number[]).reduce((a, b) => a + b, 0) / 12 : null
@@ -128,6 +134,41 @@ export function Panorama() {
                 />
               </div>
 
+              {col && (
+                <section aria-labelledby="col-t" className="space-y-3">
+                  <h3 id="col-t" className="text-xl font-bold text-azul">
+                    Colima (ciudad capital) en el mismo periodo
+                  </h3>
+                  <p className="max-w-3xl text-sm text-suave">
+                    DataTur reporta a Colima como destino de ciudad, distinto del centro de playa de Manzanillo; ninguno de los dos representa por sí solo al estado.{' '}
+                    <Link to="/comparador" className="font-semibold text-turquesa-texto underline">
+                      Ver ambos frente a los otros destinos
+                    </Link>
+                    .
+                  </p>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <Indicador
+                      etiqueta="Ocupación hotelera 2024, Colima"
+                      valor={fmtPct(col.ocupacion_pct[i24] ?? null)}
+                      nota={`Lugar ${fmtLugar(col.ranking[i24], col.n_ranking[i24])} destinos`}
+                      tipo="observado"
+                    />
+                    <Indicador
+                      etiqueta="Cambio 2019 a 2024, Colima"
+                      valor={fmtPp(col.cambio_2019_2024_pp)}
+                      nota={`Recuperó el nivel previo al COVID ${col.recuperado ? `en ${col.meses_a_recuperar} meses` : 'no'}.`}
+                      tipo="observado"
+                    />
+                    <Indicador
+                      etiqueta="Crecimiento de cuartos 2016 a 2024, Colima"
+                      valor={fmtPct(col.crecimiento_cuartos_pct_2016_2024, 0)}
+                      nota="Oferta de hoteles de 2 a 5 estrellas."
+                      tipo="observado"
+                    />
+                  </div>
+                </section>
+              )}
+
               <ChartCard
                 titulo={tituloAnual(comp.anios, c.ocupacion_pct)}
                 unidad="Ocupación hotelera anual, % de cuartos disponibles que se ocuparon"
@@ -149,7 +190,7 @@ export function Panorama() {
                   Qué responde cada módulo
                 </h3>
                 <p className="mb-3 max-w-3xl text-suave">
-                  Las 27 preguntas de negocio del observatorio se agrupan en seis módulos. Las que requieren datos que aún no existen (precios, cuartos en DENUE, escenarios de crisis) no se
+                  Las 27 preguntas de negocio del observatorio se agrupan en siete módulos. Las que requieren datos que aún no existen (precios y cuartos por establecimiento) no se
                   responden con cifras inventadas: se declaran en cada módulo.
                 </p>
                 <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">

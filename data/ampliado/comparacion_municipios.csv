@@ -1,0 +1,61 @@
+fecha_referencia,municipio_clave,municipio,grupo,n_establecimientos,rango
+2026-12-02,06001,Armería,hospedaje,27,
+2026-12-02,06001,Armería,restaurantes,349,
+2026-12-02,06001,Armería,recreacion,,1-2
+2026-12-02,06001,Armería,transporte,0,
+2026-12-02,06001,Armería,cultura,,1-2
+2026-12-02,06001,Armería,viajes,0,
+2026-12-02,06002,Colima,hospedaje,53,
+2026-12-02,06002,Colima,restaurantes,1792,
+2026-12-02,06002,Colima,recreacion,,1-2
+2026-12-02,06002,Colima,transporte,0,
+2026-12-02,06002,Colima,cultura,5,
+2026-12-02,06002,Colima,viajes,18,
+2026-12-02,06003,Comala,hospedaje,14,
+2026-12-02,06003,Comala,restaurantes,176,
+2026-12-02,06003,Comala,recreacion,,1-2
+2026-12-02,06003,Comala,transporte,0,
+2026-12-02,06003,Comala,cultura,,1-2
+2026-12-02,06003,Comala,viajes,0,
+2026-12-02,06004,Coquimatlán,hospedaje,,1-2
+2026-12-02,06004,Coquimatlán,restaurantes,165,
+2026-12-02,06004,Coquimatlán,recreacion,0,
+2026-12-02,06004,Coquimatlán,transporte,0,
+2026-12-02,06004,Coquimatlán,cultura,0,
+2026-12-02,06004,Coquimatlán,viajes,0,
+2026-12-02,06005,Cuauhtémoc,hospedaje,8,
+2026-12-02,06005,Cuauhtémoc,restaurantes,266,
+2026-12-02,06005,Cuauhtémoc,recreacion,,1-2
+2026-12-02,06005,Cuauhtémoc,transporte,0,
+2026-12-02,06005,Cuauhtémoc,cultura,0,
+2026-12-02,06005,Cuauhtémoc,viajes,,1-2
+2026-12-02,06006,Ixtlahuacán,hospedaje,,1-2
+2026-12-02,06006,Ixtlahuacán,restaurantes,64,
+2026-12-02,06006,Ixtlahuacán,recreacion,0,
+2026-12-02,06006,Ixtlahuacán,transporte,0,
+2026-12-02,06006,Ixtlahuacán,cultura,0,
+2026-12-02,06006,Ixtlahuacán,viajes,0,
+2026-12-02,06007,Manzanillo,hospedaje,134,
+2026-12-02,06007,Manzanillo,restaurantes,1680,
+2026-12-02,06007,Manzanillo,recreacion,4,
+2026-12-02,06007,Manzanillo,transporte,4,
+2026-12-02,06007,Manzanillo,cultura,0,
+2026-12-02,06007,Manzanillo,viajes,12,
+2026-12-02,06008,Minatitlán,hospedaje,4,
+2026-12-02,06008,Minatitlán,restaurantes,88,
+2026-12-02,06008,Minatitlán,recreacion,0,
+2026-12-02,06008,Minatitlán,transporte,0,
+2026-12-02,06008,Minatitlán,cultura,0,
+2026-12-02,06008,Minatitlán,viajes,0,
+2026-12-02,06009,Tecomán,hospedaje,47,
+2026-12-02,06009,Tecomán,restaurantes,1395,
+2026-12-02,06009,Tecomán,recreacion,,1-2
+2026-12-02,06009,Tecomán,transporte,0,
+2026-12-02,06009,Tecomán,cultura,0,
+2026-12-02,06009,Tecomán,viajes,4,
+2026-12-02,06010,Villa de Álvarez,hospedaje,6,
+2026-12-02,06010,Villa de Álvarez,restaurantes,1291,
+2026-12-02,06010,Villa de Álvarez,recreacion,0,
+2026-12-02,06010,Villa de Álvarez,transporte,0,
+2026-12-02,06010,Villa de Álvarez,cultura,,1-2
+2026-12-02,06010,Villa de Álvarez,viajes,5,

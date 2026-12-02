@@ -2,7 +2,7 @@
 
 Formato del PDF (p. 34): 7 minutos de pitch **y demo**, 5 de preguntas cruzadas, «al minuto 7 se corta». El PDF (p. 22) pide organizarlo en las tres preguntas del cliente y evitar leer diapositivas. Este guion fija contenido, orden y tiempos; el diseño visual lo decide el equipo. **A** = Leslie (Ingeniería de Datos y Calidad); **B** = Eimy (Estadística).
 
-> Los tres hallazgos del reporte de inteligencia **aún no están validados**. Donde el guion los necesita dice «[hallazgo validado: pendiente]»; no se dicen cifras de hallazgos hasta que existan en [`reporte-inteligencia-esquema.md`](reporte-inteligencia-esquema.md) con su evidencia.
+> Los tres hallazgos ya están validados ([`hallazgos.md`](hallazgos.md), [`reporte-inteligencia.md`](reporte-inteligencia.md)): Manzanillo en el lugar 30 de 63 destinos con 54.7 % en 2024; recuperación de +8.3 puntos de los cuales 2.6 vienen de menor oferta; septiembre como mes bajo. Se dicen con su margen y como observaciones hasta 2024; lo posterior es pronóstico histórico.
 
 ## 1. Línea de tiempo (minuto a minuto)
 | Tiempo | Bloque | Quién | Diapositiva | Qué se dice (ideas, no texto para leer) |
@@ -10,7 +10,7 @@ Formato del PDF (p. 34): 7 minutos de pitch **y demo**, 5 de preguntas cruzadas,
 | 0:00–0:30 | Apertura | A | 1 | Quién es el cliente (hotelero, asociación, dependencia de turismo) y qué decisión toma: planear personal, compras y promociones con la ocupación de Manzanillo. Promesa: tres preguntas, con evidencia |
 | 0:30–1:30 | **Pregunta 1: ¿de dónde salen los datos?** | A | 2 y 3 | DataTur (SECTUR, 64 centros, mensual, 2016–2024; el histórico hasta 2024 está autorizado por el profesor) y DENUE (INEGI, 134 establecimientos de hospedaje de Manzanillo, captura diaria desde 2026-11-09). Licencias y bronce intacto con hashes; lo que **no** tenemos (tarifas, cuartos de DENUE) |
 | 1:30–4:30 | **Demo en vivo (3 min)** | A conduce, B comenta | 4 (solo como portada de la demo) | Ver §4: los datos llegan, pasan la puerta de calidad y actualizan el tablero |
-| 4:30–5:40 | **Pregunta 2: ¿cómo sabemos que es cierto?** | B | 5 | El pronóstico se eligió por su error en 2024 y se ve con intervalo; se compara con una referencia ingenua. MANOVA entre tipos de centro: no se detecta diferencia (no es igualdad; 19 centros, potencia baja). Hallazgos: [hallazgo validado: pendiente] |
+| 4:30–5:40 | **Pregunta 2: ¿cómo sabemos que es cierto?** | B | 5 | El pronóstico se eligió por su error en 2024 y se ve con intervalo; se compara con una referencia ingenua. MANOVA entre tipos de centro: no se detecta diferencia (no es igualdad; 19 centros, potencia baja). Hallazgos: los tres del reporte (54.7 % y lugar 30 de 63; +8.3 pp con 2.6 pp por menor oferta; septiembre como mes bajo), con su margen |
 | 5:40–6:40 | **Pregunta 3: ¿por qué se puede confiar en el sistema?** | A | 6 | Puerta de calidad con cuarentena, pruebas y CI, 0 secretos, auditoría cruzada. **Honestidad:** disponibilidad de la captura 43.75 % en 14 días frente a 95 %; el Sello TDL no está obtenido |
 | 6:40–7:00 | Cierre | B y A | 7 | Quién pagaría y qué falta validar (una frase); una frase final de qué se lleva el cliente. **Se corta al minuto 7** |
 
@@ -25,7 +25,7 @@ Máximo una idea por diapositiva; sin párrafos. Cada cifra debe poder ubicarse 
 | 2 | De dónde salen los datos | Dos fuentes con institución, cobertura y licencia; esquema bronce, plata, oro | [`docs/fuentes/README.md`](../fuentes/README.md), [`docs/E3/datasheet.md`](../E3/datasheet.md) |
 | 3 | Lo que no sabemos | Sin tarifas ni cuartos por establecimiento; DataTur termina en 2024 (autorizado); residentes y no residentes solo aproximan nacional y extranjero | [`docs/fuentes/datatur.md`](../fuentes/datatur.md), [`docs/etica-datos.md`](../etica-datos.md) |
 | 4 | Demo | Una línea con los cuatro pasos de la demo (captura, puerta de calidad, bitácora, tablero) | §4 |
-| 5 | Cómo sabemos que es cierto | Gráfica del pronóstico con franja de incertidumbre rotulada «pronóstico histórico generado con datos hasta 2024, no una predicción respecto de hoy»; error del modelo elegido frente a la referencia; MANOVA con su límite; tres hallazgos [pendiente] | [`docs/E1/pronostico.md`](../E1/pronostico.md), [`docs/E3/multivariado.md`](../E3/multivariado.md) |
+| 5 | Cómo sabemos que es cierto | Gráfica del pronóstico con franja de incertidumbre rotulada «pronóstico histórico generado con datos hasta 2024, no una predicción respecto de hoy»; error del modelo elegido frente a la referencia; MANOVA con su límite; los tres hallazgos del reporte de inteligencia | [`docs/E1/pronostico.md`](../E1/pronostico.md), [`docs/E3/multivariado.md`](../E3/multivariado.md) |
 | 6 | Por qué confiar | Puerta de calidad; semáforo de las seis condiciones del Sello con la disponibilidad en rojo; la fecha 2026-12-14 solo como escenario | [`docs/E3/solicitud-sello-tdl.md`](../E3/solicitud-sello-tdl.md), [`docs/E3/disponibilidad-y-sello.md`](../E3/disponibilidad-y-sello.md) |
 | 7 | Quién paga y qué falta | Clientes, servicios, costo de operar y lo que falta validar con clientes reales | [`modelo-negocio.md`](modelo-negocio.md) |
 
@@ -47,7 +47,7 @@ Máximo una idea por diapositiva; sin párrafos. Cada cifra debe poder ubicarse 
 | 3:15 | Tablero: bloque «Calidad de la captura» y pestaña «Proyección 2025–2027» con la fecha de la última captura | Fecha actualizada y franja de incertidumbre |
 | **4:30 señal de salida** (A dice: «Eso es lo que llega; ahora cómo sabemos que es cierto») | Se cambia a la diapositiva 5, **aunque la demo no haya terminado** | — |
 
-Notas sobre el flujo: hoy la captura escribe bronce y bitácora, pero plata y oro se regeneran con `pipeline.ejecutar` (el oro se regenera a mano al cerrar cada entrega, [`ENTREGA.md` de E3](../E3/ENTREGA.md)). El flujo automático `actualizar-datos` está **pendiente** (se creará en otra rama y requiere autorización); si no está en `main` antes del Demo Day, la demo ejecuta el mismo comando en local y el pitch no dice que el tablero se actualiza solo. Una captura puede resultar `omitida_duplicada`: eso no es falla y se explica en una frase.
+Notas sobre el flujo: la captura escribe bronce y bitácora; al terminar con éxito, `actualizar-datos` regenera plata y oro, el agregado por AGEB y los JSON de la plataforma web, y `web` publica React (cadena validada en GitHub el 2026-12-02, ejecución #4; ver [`demo-en-vivo.md`](demo-en-vivo.md) y [`automatizacion-flujos.md`](automatizacion-flujos.md)). Para no esperar el despliegue frente al jurado, la demo lanza `actualizar-datos` y muestra el resultado de una ejecución ya terminada y la plataforma con el corte nuevo. Si Actions falla, se ejecuta el mismo comando en local. Una captura puede resultar `omitida_duplicada`: eso no es falla y se explica en una frase.
 
 ## 5. Plan B si falla la demo
 1. **Criterio de falla:** Actions o el tablero no responden 20 segundos después de la señal de entrada. Se decide al instante, sin depurar frente al jurado.
@@ -74,6 +74,6 @@ Ambas deben poder explicar cualquier parte (defensa individual, PDF p. 23): ver 
 - [ ] Ensayo 3 simulando una falla (desconectar la red) y pasando al plan B sin pausa de más de 20 s.
 - [ ] Cada integrante contesta tres preguntas de la parte de la otra (guía cruzada) sin leer.
 - [ ] Las frases de honestidad (§3) se dicen sin suavizar las cifras.
-- [ ] Ningún hallazgo se menciona si no está validado.
+- [ ] Cada hallazgo se dice con su margen y como observación hasta 2024.
 - [ ] Verificación de los 10 minutos previos: token y `TDL_CONTACTO`, captura disponible, tablero cargando, copia local, video de respaldo abierto, batería y pantalla.
 - [ ] `main` congelado el 2-dic (sin merges salvo emergencia): propuesta pendiente de autorización del usuario.

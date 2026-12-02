@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Chart } from '../charts/Chart'
 import { COLORES } from '../charts/echarts'
+import { EscenarioEstres } from '../components/EscenarioEstres'
 import { Aviso, ChartCard, Estado, SeccionTitulo, Tarjeta } from '../components/ui'
 import { cargarMeta, cargarPronostico } from '../lib/archivos'
 import { alinearSeries, rangoPeriodos } from '../lib/analytics'
@@ -169,6 +170,12 @@ export function Pronosticos() {
     <>
       <SeccionTitulo titulo="Pronósticos con intervalos" lead="Qué esperaría el modelo de E1 para la ocupación de Manzanillo, con qué margen y qué tan bien acertó en el pasado. Rotulado siempre como pronóstico histórico." />
       <Estado s={s}>{([p, m]) => <Contenido p={p} corte={fmtFecha(m.generado_utc)} />}</Estado>
+      <section aria-labelledby="estres-t" className="mt-8 space-y-3">
+        <h3 id="estres-t" className="text-xl font-bold text-azul">
+          ¿Qué pasaría si se repitiera un choque como el de 2020?
+        </h3>
+        <Estado s={s}>{([, m]) => <EscenarioEstres corte={fmtFecha(m.generado_utc)} />}</Estado>
+      </section>
     </>
   )
 }

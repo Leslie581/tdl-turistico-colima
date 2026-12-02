@@ -291,3 +291,61 @@ def test_el_diff_contra_la_rama_base_no_toca_la_captura_hotelera():
     base = git("merge-base", "origin/main", "HEAD").stdout.strip()
     cambiados = git("diff", "--name-only", base, "HEAD").stdout.split()
     assert not [p for p in cambiados if p in PROTEGIDOS or p.startswith("data/bronce/denue") or p == "calidad/bitacora_capturas.jsonl"], cambiados
+
+
+# ------------------------------------------------------------------ ampliación: servicios (paginada) y comparación municipal
+class ExtractorPaginado(ExtractorFalso):
+    def get(self, url):
+        self.urls.append(url)
+        if "/Cuantificar/" in url:
+            cuerpo = self.cuantificar(url) if callable(self.cuantificar) else self.cuantificar
+        else:
+            clase, ini, fin = re.search(r"/(\d{6})/0/(\d+)/(\d+)/0/", url).groups()
+            cuerpo = self.por_clase.get(clase, [])[int(ini) - 1:int(fin)]
+        return Respuesta(url, 200, json.dumps(cuerpo).encode(), "application/json", "sha-" + str(len(self.urls)), 0.0, {})
+
+
+def test_servicios_pagina_las_clases_grandes_y_agrega_por_grupo(tmp_path):
+    clases = ca.CONJUNTOS["servicios"]["clases"]
+    regs = [_reg(i, "722511", ageb=f"{i % 7:04d}") for i in range(1500)]
+    totales = {c: 0 for c in clases} | {"722511": 1500, "561590": 0}
+    ex = ExtractorPaginado(_cuant(**totales), {"722511": regs})
+    fila = ca.ejecutar(salida=tmp_path / "a", bitacora=tmp_path / "b.jsonl", bitacora_http=tmp_path / "h.jsonl", ex=ex, token=TOKEN, conjunto="servicios")
+    assert fila["resultado"] == "exito" and fila["conjunto"] == "servicios"
+    assert len([u for u in ex.urls if "BuscarAreaAct" in u]) == 2                 # 1500 registros = 2 páginas
+    out = pd.read_csv(tmp_path / "a" / ca.ARCHIVO_AGREGADO, dtype=str)
+    assert set(out.scian_clase) == {"722511"}
+    ficha = json.loads((tmp_path / "a" / (ca.ARCHIVO_AGREGADO + ".meta.json")).read_text(encoding="utf-8"))
+    assert ficha["grupos"]["722511"] == "restaurantes" and ficha["conjunto"] == "servicios"
+    texto = (tmp_path / "a" / ca.ARCHIVO_AGREGADO).read_text(encoding="utf-8")
+    assert not any(s in texto for s in SENSIBLES)
+
+
+def test_los_grupos_solo_usan_clases_scian_verificadas():
+    verificadas = {"561510", "561520", "561590", "722511", "722512", "722513", "722514", "722515", "722516", "722517", "722518", "722519",
+                   "713113", "713114", "713910", "713930", "487110", "487210", "487990", "712111", "712112", "712131", "712132", "712190"}
+    assert set(ca.GRUPO_DE_CLASE) <= verificadas
+
+
+def _cuant_municipal(url):
+    acts, area = re.search(r"/Cuantificar/([^/]+)/(\d{5})/0", url).groups()
+    n = int(area[-3:])                                                   # valores sintéticos distintos por municipio
+    return [{"AE": a, "AG": area, "Total": str((n * 3 + i) % 9)} for i, a in enumerate(acts.split(","))]
+
+
+def test_comparacion_municipal_suprime_valores_menores_a_3_y_no_publica_totales(tmp_path):
+    ex = ExtractorPaginado(_cuant_municipal, {})
+    fila = ca.ejecutar_municipios(salida=tmp_path / "a", bitacora=tmp_path / "b.jsonl", bitacora_http=tmp_path / "h.jsonl", ex=ex, token=TOKEN)
+    assert fila["resultado"] == "exito" and len(ex.urls) == len(ca.MUNICIPIOS_COLIMA)
+    df = pd.read_csv(tmp_path / "a" / ca.ARCHIVO_MUNICIPIOS, dtype=str, keep_default_na=False)
+    assert len(df) == len(ca.MUNICIPIOS_COLIMA) * len(ca.ACTIVIDADES_MUNICIPALES)
+    n = pd.to_numeric(df.n_establecimientos[df.n_establecimientos != ""])
+    assert not ((n > 0) & (n < 3)).any() and set(df.rango) <= {"", "1-2"}
+    assert ((df.n_establecimientos == "") == (df.rango == "1-2")).all()
+    assert not {"total", "total_municipio"} & set(df.columns)
+
+
+def test_comparacion_municipal_sin_total_de_una_actividad_no_escribe(tmp_path):
+    ex = ExtractorPaginado(lambda url: [{"AE": "721", "AG": "06001", "Total": "5"}], {})
+    fila = ca.ejecutar_municipios(salida=tmp_path / "a", bitacora=tmp_path / "b.jsonl", bitacora_http=tmp_path / "h.jsonl", ex=ex, token=TOKEN)
+    assert fila["resultado"] == "fallo" and not (tmp_path / "a" / ca.ARCHIVO_MUNICIPIOS).exists()

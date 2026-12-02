@@ -1,13 +1,13 @@
 # Relatoría final del proyecto: estructura
 
-El PDF (p. 22) pide «la historia completa de E0 a E4, integrando las relatorías de etapa y una reflexión de cada integrante sobre las tres materias». La relatoría final (`docs/relatoria-E4.md`) está **pendiente: se creará en una rama aparte**. Este documento solo fija su estructura, el cronograma de decisiones y defectos con sus fuentes y las indicaciones de la reflexión individual. **No contiene texto de reflexión: cada integrante escribe la suya de su puño**, y la declaración de uso de IA generativa debe aparecer (PDF p. 8 y 33). El PDF limita a dos páginas la relatoría de etapa; para la final no se encontró un límite declarado (confirmar con los docentes).
+El PDF (p. 22) pide «la historia completa de E0 a E4, integrando las relatorías de etapa y una reflexión de cada integrante sobre las tres materias». La relatoría final está en [`docs/relatoria-E4.md`](../relatoria-E4.md) (historia redactada; reflexiones y conformidad pendientes). Este documento solo fija su estructura, el cronograma de decisiones y defectos con sus fuentes y las indicaciones de la reflexión individual. **No contiene texto de reflexión: cada integrante escribe la suya de su puño**, y la declaración de uso de IA generativa debe aparecer (PDF p. 8 y 33). El PDF limita a dos páginas la relatoría de etapa; para la final no se encontró un límite declarado (confirmar con los docentes).
 
 ## 1. Estructura propuesta
 | # | Sección | Contenido | Fuente | Quién |
 |---|---|---|---|---|
 | 0 | Encabezado | Equipo, periodo (E0 a E4), horas de la Ciudad de México, conformidad de A y B (solo si queda registrada) | [`relatoria-E3.md`](../relatoria-E3.md) como modelo | A |
 | 1 | Qué nos propusimos (todo el proyecto) | La pregunta central, el cliente y los criterios de éxito (incluido el Sello) | [`docs/E0/propuesta.md`](../E0/propuesta.md) | A |
-| 2 | Qué hicimos: la historia E0 a E4 | Un párrafo por etapa con fechas, quién lo hizo y tiempo registrado; enlace a cada relatoría | [`docs/E0/ENTREGA.md`](../E0/ENTREGA.md), [`relatoria-E1.md`](../relatoria-E1.md), [`relatoria-E2.md`](../relatoria-E2.md), [`relatoria-E3.md`](../relatoria-E3.md); E4: pendiente (se escribirá en la rama de la relatoría) | A y B |
+| 2 | Qué hicimos: la historia E0 a E4 | Un párrafo por etapa con fechas, quién lo hizo y tiempo registrado; enlace a cada relatoría | [`docs/E0/ENTREGA.md`](../E0/ENTREGA.md), [`relatoria-E1.md`](../relatoria-E1.md), [`relatoria-E2.md`](../relatoria-E2.md), [`relatoria-E3.md`](../relatoria-E3.md); E4: [`relatoria-E4.md`](../relatoria-E4.md) §2 | A y B |
 | 3 | Qué decidimos y por qué | Cronograma de decisiones (§2) | §2 | A y B |
 | 4 | Qué salió mal y cómo lo corregimos | Cronograma de defectos (§3), con número de defecto | §3 | A y B |
 | 5 | Qué aprendimos por materia | Un párrafo por materia con un ejemplo del proyecto | Las secciones 5 de las tres relatorías | A (datos y calidad), B (estadística) |
@@ -29,7 +29,7 @@ El PDF (p. 22) pide «la historia completa de E0 a E4, integrando las relatoría
 | E3 | No forzar la disponibilidad ni cambiar su definición | Diluir fallos con ejecuciones manuales | [`relatoria-E3.md`](../relatoria-E3.md) §3, [`docs/E3/disponibilidad-y-sello.md`](../E3/disponibilidad-y-sello.md) |
 | E3 | MANOVA a nivel de centro (n = 19) con permutación | 171 filas (pseudorreplicación); modelo mixto | [`relatoria-E3.md`](../relatoria-E3.md) §3, [`docs/E3/multivariado.md`](../E3/multivariado.md) |
 | E3 | Privacidad: supresión en los productos vigentes; aceptar y documentar el riesgo residual del bronce | Reescribir el historial; quitar coordenadas | [`docs/E3/decision-privacidad-residual.md`](../E3/decision-privacidad-residual.md) |
-| E4 | Tablero oficial de la demo: el de Streamlit; React y el comparador como línea paralela; el Sello no se declara | Migrar a React antes del Demo Day | [`requisitos-oficiales-vs-mejoras.md`](requisitos-oficiales-vs-mejoras.md); confirmación del usuario pendiente |
+| E4 | Tablero oficial de la demo: el de Streamlit; React y el comparador como línea paralela; el Sello no se declara | Migrar a React antes del Demo Day | [`requisitos-oficiales-vs-mejoras.md`](requisitos-oficiales-vs-mejoras.md); la usuaria pidió conservar Streamlit como respaldo estable y desarrollar React como línea propia (aprobación de la propuesta de E4) |
 
 ## 3. Cronograma de defectos y hechos que salieron mal
 Los números de defecto son los de cada registro individual ([A](../../calidad/defectos-integrante-a.csv), [B](../../calidad/defectos-integrante-b.csv)); no se comparan entre registros.
@@ -44,7 +44,7 @@ Los números de defecto son los de cada registro individual ([A](../../calidad/d
 | E3 | `TDL_CONTACTO` sin definir; módulos obsoletos en el tablero público | Defectos 46 y 47 de A | Variable definida; módulos importados desde el disco (PR #41) | [`relatoria-E3.md`](../relatoria-E3.md) §4 |
 | E3 | MANOVA: valores propios nulos, M de Box que sugería validez, falta de la autorización del profesor | Defectos 27 a 29 de B | PR #36 | [`relatoria-E3.md`](../relatoria-E3.md) §4 |
 | E3 | Sello TDL no obtenido (43.75 % en 14 días); exactitud de estimaciones PSP no calculable (0 pares) | Hallazgo AC-E2-02 abierto | Proyección 2026-12-14 solo como escenario | [`docs/E3/solicitud-sello-tdl.md`](../E3/solicitud-sello-tdl.md), [`docs/E3/retrospectiva-psp.md`](../E3/retrospectiva-psp.md) |
-| E4 | Por completar con lo que ocurra del 1 al 4-dic (estado de la captura, demo, hallazgos) | Pendiente | Pendiente | Por redactar |
+| E4 | La captura no actualizaba el oro mensual ni el agregado por AGEB, y la exportación de los JSON de la plataforma web no estaba conectada a la cadena; `relatoria_a_pdf.py` fallaba con rutas relativas | Sin número de defecto asignado (se numera con el PSP de E4, que confirman A y B) | Flujo `actualizar-datos` con el trabajo `web-datos` y despliegue `web`; validado en GitHub con la ejecución #4 (2026-12-02); rutas absolutas en el renderizador. Pendiente de completar: estado de la captura, demo y resultados del 2 al 4-dic | [`automatizacion-flujos.md`](automatizacion-flujos.md), [`demo-en-vivo.md`](demo-en-vivo.md) |
 
 ## 4. Reflexión individual (sin texto escrito)
 Cada integrante escribe de su puño una sección propia, en primera persona; nadie la redacta por la otra ni se reutiliza texto generado. Si se usó una herramienta de IA para revisarla, se declara. Longitud sugerida: una página.

@@ -18,8 +18,10 @@ export const RANGOS = [
   { rango: '11 o más', etiqueta: '11 o más', color: '#103B56' },
 ] as const
 
-export function MapaAgeb({ geo }: { geo: GeoJsonAgeb }) {
+/** `resaltar`: claves cvegeo que se marcan con un contorno grueso (por ejemplo, AGEB con servicios turísticos del piloto). */
+export function MapaAgeb({ geo, resaltar }: { geo: GeoJsonAgeb; resaltar?: string[] }) {
   const cont = useRef<HTMLDivElement>(null)
+  const claveResaltar = (resaltar ?? []).join(',')
   const [fallo, setFallo] = useState<string | null>(null)
   const [detalle, setDetalle] = useState<string>('Pasa el cursor o toca una AGEB para ver su rango.')
 
@@ -42,7 +44,11 @@ export function MapaAgeb({ geo }: { geo: GeoJsonAgeb }) {
     const caja = cajaDe(geo)
     mapa.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right')
     mapa.on('load', () => {
-      mapa.addSource('ageb', { type: 'geojson', data: geo as never })
+      const marcadas = new Set(claveResaltar ? claveResaltar.split(',') : [])
+      const datos = marcadas.size
+        ? { ...geo, features: geo.features.map((f) => ({ ...f, properties: { ...f.properties, resaltada: marcadas.has(f.properties.cvegeo) } })) }
+        : geo
+      mapa.addSource('ageb', { type: 'geojson', data: datos as never })
       const pasos: unknown[] = ['match', ['get', 'rango']]
       for (const r of RANGOS) pasos.push(r.rango, r.color)
       pasos.push('#FFFFFF')
@@ -56,7 +62,19 @@ export function MapaAgeb({ geo }: { geo: GeoJsonAgeb }) {
         filter: ['==', ['get', 'suprimida'], true],
         paint: { 'line-color': '#B4530F', 'line-width': 1.4, 'line-dasharray': [2, 2] },
       })
-      if (caja) mapa.fitBounds([[caja.caja[0], caja.caja[1]], [caja.caja[2], caja.caja[3]]], { padding: 24, duration: 0 })
+      if (marcadas.size > 0) {
+        mapa.addLayer({
+          id: 'ageb-resaltadas',
+          type: 'line',
+          source: 'ageb',
+          filter: ['==', ['get', 'resaltada'], true],
+          paint: { 'line-color': '#7A4E9E', 'line-width': 3.2 },
+        })
+      }
+      // Con AGEB resaltadas, el encuadre inicial se centra en ellas (el resto del municipio sigue visible al alejar).
+      const foco = marcadas.size ? cajaDe({ ...geo, features: geo.features.filter((f) => marcadas.has(f.properties.cvegeo)) }) : null
+      const vista = foco ?? caja
+      if (vista) mapa.fitBounds([[vista.caja[0], vista.caja[1]], [vista.caja[2], vista.caja[3]]], { padding: 40, duration: 0 })
     })
     const mostrar = (e: maplibregl.MapMouseEvent) => {
       const f = mapa.queryRenderedFeatures(e.point, { layers: ['ageb-relleno'] })[0]
@@ -65,8 +83,14 @@ export function MapaAgeb({ geo }: { geo: GeoJsonAgeb }) {
     mapa.on('mousemove', mostrar)
     mapa.on('click', mostrar)
     mapa.on('error', (e: { error?: { message?: string } }) => setFallo(e.error?.message ?? 'Error del mapa'))
-    return () => mapa.remove()
-  }, [geo])
+    // El contenedor puede cambiar de ancho después de crear el mapa (tarjetas, fuentes, barra de desplazamiento): se reajusta el lienzo.
+    const ro = new ResizeObserver(() => mapa.resize())
+    ro.observe(el)
+    return () => {
+      ro.disconnect()
+      mapa.remove()
+    }
+  }, [geo, claveResaltar])
 
   if (fallo) {
     return (
