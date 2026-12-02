@@ -1,6 +1,7 @@
 import { Chart } from '../charts/Chart'
 import { COLORES } from '../charts/echarts'
 import { MapaAgeb, RANGOS } from '../components/MapaAgeb'
+import { MunicipiosColima } from '../components/MunicipiosColima'
 import { PerfilOferta } from '../components/PerfilOferta'
 import { Aviso, ChartCard, Estado, Indicador, SeccionTitulo, Tarjeta } from '../components/ui'
 import { cargarGeoAgeb, cargarMeta, cargarOfertaResumen } from '../lib/archivos'
@@ -95,6 +96,13 @@ export function Territorio() {
                   Perfil de los establecimientos: tamaño, tipo y antigüedad en el directorio
                 </h3>
                 <PerfilOferta />
+              </section>
+
+              <section aria-labelledby="mun-t" className="space-y-3">
+                <h3 id="mun-t" className="text-xl font-bold text-azul">
+                  Manzanillo frente a los demás municipios de Colima
+                </h3>
+                <MunicipiosColima />
               </section>
             </div>
           )

@@ -67,3 +67,14 @@ Por clase: registros **únicos** recibidos / `Total` de `Cuantificar` entre **0.
 | Extractor, agregador, flujo manual | **IMPLEMENTADO**, probado con respuestas sintéticas (`tests/test_ecosistema.py`) |
 | Formato real de `Cuantificar` con clases de 6 dígitos; jerarquía en `BuscarAreaAct` por clase; claves de localidad | **NO VERIFICADO** hasta la primera ejecución real |
 | Cobertura (cuántos establecimientos) | **Desconocida** |
+
+## Ampliación de E4: conjuntos del flujo `piloto-denue-ampliado`
+| Conjunto | Qué captura | Solicitudes | Salida (artefacto) |
+|---|---|---|---|
+| `viajes` | 561510 y 561520 por AGEB; 561590 solo conteo (el piloto original) | 3 | `ecosistema_turistico_ageb.csv` |
+| `servicios` | Viajes más restaurantes (722511 a 722519), recreación (713113, 713114, 713910, 713930), transporte turístico (487110, 487210, 487990) y cultura (712111, 712112, 712131, 712132, 712190) por AGEB, con paginación de 1000 | 1 + una por cada 1000 registros de cada clase (máximo 80) | `ecosistema_turistico_ageb.csv` |
+| `municipios` | `Cuantificar` de hospedaje (721), restaurantes (7225), recreación (las 4 clases), transporte (487), cultura (712) y viajes (5615) en los 10 municipios de Colima | 10 | `comparacion_municipios.csv` |
+
+Las mismas reglas del piloto: el cuerpo de las respuestas se descarta en memoria, puerta frente a `Cuantificar` (0.98 a 1.02 por clase), supresión primaria y complementaria por clase (RNF-PRI-03) y ningún dato por establecimiento en el disco. En `municipios` se publican conteos por municipio y grupo con supresión primaria, sin totales.
+
+**Incorporación al repositorio:** `python -m pipeline.incorporar_ampliado <artefacto descomprimido>`. Rechaza el artefacto si la ejecución no fue exitosa, si alguna solicitud no respondió 200, si la puerta no pasó, si el SHA-256 no coincide con la ficha o si hay conteos exactos menores a 3. Solo versiona los totales por clase que no permiten reconstruir celdas; la ficha y la bitácora completas quedan en el artefacto.

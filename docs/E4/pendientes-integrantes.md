@@ -19,7 +19,7 @@ Todo lo demás de E4 está redactado en el repositorio. Esta lista separa **requ
 ## Mejoras propias (no son requisitos del PDF)
 | # | Qué | Quién |
 |---|---|---|
-| 11 | Ejecutar el piloto DENUE ampliado y compartir la última línea de `calidad/bitacora_ampliado.jsonl` y el CSV del artefacto (sin el token) | A |
+| 11 | Ejecutar `piloto-denue-ampliado` con el conjunto `servicios` y después con `municipios` (cuando la rama esté en `main`), y compartir cada artefacto descomprimido (sin el token) | A |
 | 12 | Revisión visual de la plataforma pública (diseño, navegación, mapas, filtros) | A y B |
 
 ## Candidatos para el PSP de E4 de A (confirmar o descartar; sin tiempos sugeridos)

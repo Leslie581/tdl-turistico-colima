@@ -207,7 +207,7 @@ def test_exportacion_es_determinista_byte_a_byte(raiz_congelada, salidas, tmp_pa
 def test_meta_usa_la_fecha_de_corte_no_la_hora_actual(salidas):
     m = _j(salidas, "meta.json")
     assert m["generado_utc"] == "2026-11-30T00:00:00Z"
-    assert m["esquema_version"] == "1.2.0" and "2024-12" in json.dumps(m["corte"])
+    assert m["esquema_version"] == "1.3.0" and "2024-12" in json.dumps(m["corte"])
 
 
 def test_tamanos_menores_a_1_mb(salidas):
@@ -232,7 +232,9 @@ def test_ecosistema_del_piloto_publica_solo_totales_que_no_revelan_celdas(salida
     assert c["561520"]["establecimientos"] is None and c["561520"]["motivo_sin_total"]          # un total de 1 con una sola celda la revelaría
     assert c["561590"]["establecimientos"] == 0
     x = e["cruce_hospedaje"]
-    assert (x["agebs_con_hospedaje"], x["con_hospedaje_y_agencia"], x["con_agencia_sin_hospedaje"]) == (x["con_hospedaje_y_agencia"] + x["con_hospedaje_sin_agencia"], 9, 0)
+    assert (x["agebs_con_hospedaje"], x["con_hospedaje_y_servicios"], x["con_servicios_sin_hospedaje"]) == (x["con_hospedaje_y_servicios"] + x["con_hospedaje_sin_servicios"], 9, 0)
+    assert e["grupos_capturados"] == ["viajes"] and set(e["grupos_pendientes"]) == {"restaurantes", "recreacion", "transporte", "cultura"}
+    assert e["grupos"][0]["establecimientos"] is None and (e["grupos"][0]["minimo"], e["grupos"][0]["maximo"]) == (12, 13)
     assert "clee" not in json.dumps(e).lower() and "latitud" not in json.dumps(e).lower()
 
 
@@ -509,3 +511,20 @@ def test_escenario_de_estres_es_analogia_rotulada_y_reproducible(salidas, plata_
     esperado = g.loc["2024-04", "ocupacion_pct"] * g.loc["2020-04", "ocupacion_pct"] / g.loc["2019-04", "ocupacion_pct"]
     assert abril["escenario_pct"] == pytest.approx(esperado, abs=0.006)
     assert e["destinos"]["manzanillo"]["minimo_pct"] == min(x["escenario_pct"] for x in t)
+
+
+def test_comparacion_municipal_sin_datos_declara_su_motivo_y_con_datos_no_expone_celdas(salidas, tmp_path, raiz_congelada):
+    assert _j(salidas, "municipios_colima.json")["disponible"] is False
+    r = tmp_path / "r"
+    shutil.copytree(raiz_congelada, r)
+    base = r / "data" / "ampliado"
+    filas = ["fecha_referencia,municipio_clave,municipio,grupo,n_establecimientos,rango"]
+    for i in range(1, 11):
+        filas += [f"2026-12-02,06{i:03d},M{i},hospedaje,{5 + i},", f"2026-12-02,06{i:03d},M{i},viajes,,1-2"]
+    (base / "comparacion_municipios.csv").write_text("\n".join(filas) + "\n", encoding="utf-8", newline="\n")
+    sha = ew.sha256_bytes((base / "comparacion_municipios.csv").read_bytes())
+    (base / "procedencia_municipios.json").write_text(json.dumps({"fecha_referencia": "2026-12-02", "github_run_id": "1", "ejecucion": "x", "sha256_csv": sha}), encoding="utf-8")
+    m = ew.construir_municipios(r)
+    ew.validar_municipios(m)
+    assert m["disponible"] is True and len(m["municipios"]) == 10 and m["municipios"][6]["es_manzanillo"]
+    assert all(v["establecimientos"] is None for x in m["municipios"] for k, v in x["grupos"].items() if k == "viajes")

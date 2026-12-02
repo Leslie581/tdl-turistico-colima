@@ -29,7 +29,7 @@ from .calidad.cuarentena import Cuarentena
 from .config import ATRIBUCION, CENTRO_OBJETIVO, RAIZ, UMBRAL_CELDA
 from .plata_datatur import procesar_base70
 
-ESQUEMA_VERSION = "1.2.0"
+ESQUEMA_VERSION = "1.3.0"
 SALIDA_REL = Path("web") / "public" / "data"
 LIMITE_BYTES = 1_000_000
 PALABRAS_PROHIBIDAS = ("latitud", "longitud", "clee")          # RNF-PRI-03: nunca en un archivo publicado
@@ -39,7 +39,7 @@ NOMBRES_MES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "O
 ARCHIVOS = ["meta.json", "destinos.json", "series_destinos.json", "comparador.json", "pronostico_manzanillo.json",
             "estacionalidad_manzanillo.json", "oferta_ageb.geojson", "oferta_resumen.json", "multivariado.json",
             "experimento.json", "calidad.json", "ecosistema.json", "categorias_hotel.json", "descomposicion.json", "oferta_perfil.json",
-            "playa_ciudades.json", "escenario_estres.json"]
+            "playa_ciudades.json", "escenario_estres.json", "municipios_colima.json"]
 
 LAB = Path("laboratorio")
 ENTRADAS = {
@@ -481,11 +481,16 @@ def construir_calidad(raiz: Path, meta_entradas: dict, bitacora: "Path | None" =
         sello_tdl={"obtenido": False, "nota": "El Sello TDL no está obtenido; este archivo no lo declara."})
 
 
-def construir_ecosistema(raiz: Path) -> dict:
-    """Ecosistema turístico (DENUE ampliado, piloto). Sin datos reales validados: ``disponible = false``.
+NOMBRES_GRUPO = {"hospedaje": "Hospedaje", "viajes": "Agencias y operadores de viajes", "restaurantes": "Restaurantes y preparación de alimentos",
+                 "recreacion": "Recreación (balnearios, golf, marinas)", "transporte": "Transporte turístico", "cultura": "Cultura y patrimonio"}
+GRUPOS_SERVICIOS = ("viajes", "restaurantes", "recreacion", "transporte", "cultura")
 
-    Solo usa el agregado ya protegido del piloto (``data/ampliado``) y su procedencia. Un total por clase se publica solo si, con él, cada celda
-    suprimida de esa clase sigue admitiendo al menos 2 valores (misma fuerza bruta que la oferta de hospedaje).
+
+def construir_ecosistema(raiz: Path) -> dict:
+    """Ecosistema turístico (DENUE ampliado). Sin datos reales validados: ``disponible = false``.
+
+    Solo usa el agregado ya protegido (``data/ampliado``) y su procedencia (escrita por ``pipeline.incorporar_ampliado``). Un total por clase
+    se publica solo si, con él, cada celda suprimida de esa clase sigue admitiendo al menos 2 valores (misma fuerza bruta que el hospedaje).
     """
     ent = {k: Path(raiz) / v for k, v in ENTRADAS.items()}
     if not (ent["ampliado"].is_file() and ent["ampliado_procedencia"].is_file()):
@@ -501,6 +506,7 @@ def construir_ecosistema(raiz: Path) -> dict:
     por_ageb = ofe.set_index("cve_ageb")
     clases, presentes = [], {}
     for scian, info in sorted(proc["clases"].items()):
+        grupo = info.get("grupo", "viajes")
         g = df[df.scian_clase == scian]
         celdas = [{"cvegeo": f"{r.nivel}-{r.cve_ageb or 'municipio'}", "n_establecimientos": int(r.n_establecimientos) if r.n_establecimientos else None,
                    "rango": r.rango or "0"} for r in g.itertuples()]
@@ -510,36 +516,78 @@ def construir_ecosistema(raiz: Path) -> dict:
         if total is not None and celdas:
             if not lo <= total <= hi:
                 raise ErrorContrato(f"{scian}: el total de la procedencia no es compatible con las celdas")
-            if any(len(v) < 2 for v in valores_factibles(celdas, total).values()):
+            if total < UMBRAL_CELDA or any(len(v) < 2 for v in valores_factibles(celdas, total).values()):
                 total = None
         if total is not None and not celdas and total != 0:
             raise ErrorContrato(f"{scian}: total sin celdas")
-        agebs = [r.cve_ageb for r in g.itertuples() if r.nivel == "ageb"]
+        agebs = [r.cve_ageb for r in g.itertuples() if r.nivel == "ageb" and r.cve_ageb != "sin_ageb"]
         for a in agebs:
             if a not in por_ageb.index:
                 raise ErrorContrato(f"AGEB {a} del piloto sin polígono en la oferta")
-            presentes.setdefault(scian, []).append(a)
-        clases.append({"scian": scian, "clase": info["nombre"], "establecimientos": total, "minimo": lo, "maximo": hi,
+            presentes.setdefault(grupo, set()).add(a)
+        clases.append({"scian": scian, "clase": info["nombre"], "grupo": grupo, "establecimientos": total, "minimo": lo, "maximo": hi,
                        "nivel": "ageb" if agebs else ("municipio" if celdas else "sin_establecimientos"), "agebs_con_presencia": len(agebs),
                        "motivo_sin_total": None if total is not None else info.get("motivo_total", "El total revelaría una celda protegida.")})
+    capturados = sorted({c["grupo"] for c in clases}, key=list(NOMBRES_GRUPO).index)
+    grupos = []
+    for gname in capturados:
+        cs = [c for c in clases if c["grupo"] == gname]
+        exacto = all(c["establecimientos"] is not None for c in cs)
+        grupos.append({"grupo": gname, "nombre": NOMBRES_GRUPO[gname], "clases": [c["scian"] for c in cs],
+                       "establecimientos": sum(c["establecimientos"] for c in cs) if exacto else None,
+                       "minimo": sum(c["minimo"] if c["establecimientos"] is None else c["establecimientos"] for c in cs),
+                       "maximo": sum(c["maximo"] if c["establecimientos"] is None else c["establecimientos"] for c in cs), "agebs_con_presencia": len(presentes.get(gname, set()))})
     con_hosp = set(ofe[ofe.rango != "0"].cve_ageb)
-    agencias = set(presentes.get("561510", []))
+    servicios = set().union(*presentes.values()) if presentes else set()
     agebs = [{"cvegeo": por_ageb.loc[a, "cvegeo"], "cve_ageb": a, "rango_hospedaje": str(por_ageb.loc[a, "rango"]),
-              "clases": sorted(k for k, v in presentes.items() if a in v)} for a in sorted(set().union(*presentes.values()) if presentes else [])]
+              "grupos": sorted(k for k, v in presentes.items() if a in v)} for a in sorted(servicios)]
+    pendientes = [g for g in GRUPOS_SERVICIOS if g not in capturados]
     return _base(
-        "ecosistema.json", disponible=True, tipo="observado", piloto=True, municipio="Manzanillo", fecha_referencia=proc["fecha_referencia"],
+        "ecosistema.json", disponible=True, tipo="observado", piloto=bool(pendientes), municipio="Manzanillo", fecha_referencia=proc["fecha_referencia"],
         procedencia={"flujo": proc["flujo"], "github_run_id": proc["github_run_id"], "ejecucion": proc["ejecucion"], "sha256_csv": proc["sha256_csv"],
-                     "controles": proc["controles"]},
-        clases=clases, agebs_con_servicios=agebs,
-        cruce_hospedaje={"agebs_con_hospedaje": len(con_hosp), "con_hospedaje_y_agencia": len(con_hosp & agencias),
-                         "con_hospedaje_sin_agencia": len(con_hosp - agencias), "con_agencia_sin_hospedaje": len(agencias - con_hosp)},
-        limitaciones=["Piloto con tres clases SCIAN de servicios de viaje (561510, 561520 y 561590); no incluye restaurantes, recreación, transporte turístico ni cultura.",
-                      "Las celdas con 1 o 2 establecimientos se publican solo como rango (RNF-PRI-03); un total por clase solo se muestra si no revela ninguna celda.",
-                      "Una agencia de viajes atiende a distancia: su ubicación no mide por sí sola el acceso del turista a servicios.",
-                      "Mide establecimientos registrados en el DENUE, no ventas ni empleo."],
-        pendiente_pregunta_19="Para responder qué zonas con hospedaje carecen de servicios turísticos hacen falta las clases de restaurantes (722511 a 722519), "
-                              "recreación (713xxx), transporte turístico (487xxx) y cultura (712xxx) por AGEB, capturadas con el mismo piloto.",
+                     "conjunto": proc.get("conjunto", "viajes"), "controles": proc["controles"]},
+        clases=clases, grupos=grupos, grupos_capturados=capturados, grupos_pendientes=pendientes, agebs_con_servicios=agebs,
+        cruce_hospedaje={"agebs_con_hospedaje": len(con_hosp), "con_hospedaje_y_servicios": len(con_hosp & servicios),
+                         "con_hospedaje_sin_servicios": len(con_hosp - servicios), "con_servicios_sin_hospedaje": len(servicios - con_hosp),
+                         "por_grupo": {g: {"con_hospedaje": len(con_hosp & presentes.get(g, set())), "sin_hospedaje": len(presentes.get(g, set()) - con_hosp)}
+                                       for g in capturados}},
+        limitaciones=["Solo cuenta establecimientos registrados en el DENUE de las clases SCIAN capturadas; no mide ventas, empleo ni calidad.",
+                      "Las celdas con 1 o 2 establecimientos se publican solo como rango (RNF-PRI-03); un total solo se muestra si no revela ninguna celda.",
+                      "Una AGEB sin un servicio puede estar junto a otra que sí lo tiene: la ausencia en la AGEB no equivale a falta de acceso del turista.",
+                      "Las agencias de viajes atienden también a distancia."],
+        pendiente_pregunta_19=("Faltan por capturar: " + ", ".join(NOMBRES_GRUPO[g].lower() for g in pendientes) + ". Con ellas se completa la pregunta 19.")
+        if pendientes else "Están capturados los cinco grupos de servicios turísticos.",
         atribucion=ATRIBUCION["denue"])
+
+
+def construir_municipios(raiz: Path) -> dict:
+    """Comparación de los 10 municipios de Colima por grupo de actividad (DENUE, Cuantificar). Sin datos: ``disponible = false``."""
+    base = Path(raiz) / "data" / "ampliado"
+    csv, proc_ruta = base / "comparacion_municipios.csv", base / "procedencia_municipios.json"
+    if not (csv.is_file() and proc_ruta.is_file()):
+        return _base("municipios_colima.json", disponible=False,
+                     motivo="Aún no se ejecuta la comparación municipal del DENUE (flujo piloto-denue-ampliado, conjunto «municipios»).")
+    proc = _json(proc_ruta)
+    if sha256_bytes(csv.read_bytes()) != proc["sha256_csv"]:
+        raise ErrorContrato("la comparación municipal no coincide con su procedencia (SHA-256)")
+    df = _csv(csv, dtype=str, keep_default_na=False)
+    grupos = [g for g in NOMBRES_GRUPO if g in set(df.grupo)]
+    municipios = []
+    for (clave, nombre), g in df.groupby(["municipio_clave", "municipio"], sort=True):
+        valores = {}
+        for r in g.itertuples():
+            n = int(r.n_establecimientos) if r.n_establecimientos else None
+            if n is not None and 0 < n < UMBRAL_CELDA:
+                raise ErrorContrato(f"{nombre}: conteo exacto menor a {UMBRAL_CELDA}")
+            valores[r.grupo] = {"establecimientos": n, "rango": r.rango or None}
+        municipios.append({"clave": clave, "nombre": nombre, "es_manzanillo": clave == "06007", "grupos": valores})
+    return _base("municipios_colima.json", disponible=True, tipo="observado", fecha_referencia=proc["fecha_referencia"],
+                 grupos=[{"grupo": g, "nombre": NOMBRES_GRUPO[g]} for g in grupos], municipios=municipios,
+                 procedencia={"github_run_id": proc["github_run_id"], "ejecucion": proc["ejecucion"], "sha256_csv": proc["sha256_csv"]},
+                 limitaciones=["Cuenta establecimientos registrados en el DENUE por municipio; no mide cuartos, ventas ni ocupación.",
+                               "Los valores de 1 o 2 se publican solo como rango y no se publican totales por municipio ni por grupo (RNF-PRI-03).",
+                               "Recreación usa solo balnearios, campos de golf y marinas; restaurantes, la rama 7225 completa."],
+                 atribucion=ATRIBUCION["denue"])
 
 
 # ---- E4: categoría de hotel, descomposición, perfil de la oferta y playa frente a ciudades
@@ -930,12 +978,24 @@ def validar_ecosistema(o: dict) -> None:
     if o["disponible"] is False:
         _exigir(bool(o.get("motivo")), "ecosistema.json: sin datos reales debe declarar disponible=false y su motivo")
         return
-    _exigir(o.get("piloto") is True and o["procedencia"]["controles"]["puerta_cuantificar_ok"] is True, "ecosistema.json: piloto sin controles en verde")
-    for c in o["clases"]:
-        _exigir(c["minimo"] <= c["maximo"], f"{c['scian']}: intervalo invalido")
-        _exigir(c["establecimientos"] is None or c["establecimientos"] == 0 or c["establecimientos"] >= UMBRAL_CELDA, f"{c['scian']}: total con 1 o 2 establecimientos")
+    _exigir(o.get("procedencia", {}).get("controles", {}).get("puerta_cuantificar_ok") is True, "ecosistema.json: piloto sin controles en verde")
+    for c in o["clases"] + o["grupos"]:
+        _exigir(c["minimo"] <= c["maximo"], "ecosistema.json: intervalo invalido")
+        _exigir(c["establecimientos"] is None or c["establecimientos"] == 0 or c["establecimientos"] >= UMBRAL_CELDA, "ecosistema.json: total con 1 o 2 establecimientos")
     x = o["cruce_hospedaje"]
-    _exigir(x["con_hospedaje_y_agencia"] + x["con_hospedaje_sin_agencia"] == x["agebs_con_hospedaje"], "ecosistema.json: cruce incoherente")
+    _exigir(x["con_hospedaje_y_servicios"] + x["con_hospedaje_sin_servicios"] == x["agebs_con_hospedaje"], "ecosistema.json: cruce incoherente")
+
+
+def validar_municipios(o: dict) -> None:
+    if o["disponible"] is False:
+        _exigir(bool(o.get("motivo")), "municipios_colima.json: sin datos debe declarar su motivo")
+        return
+    _exigir(len(o["municipios"]) == 10 and sum(m["es_manzanillo"] for m in o["municipios"]) == 1, "municipios_colima.json: deben ser los 10 municipios")
+    for m in o["municipios"]:
+        for v in m["grupos"].values():
+            n = v["establecimientos"]
+            _exigir((n is None) == (v["rango"] is not None) and (n is None or n == 0 or n >= UMBRAL_CELDA), f"{m['nombre']}: celda expuesta")
+        _exigir("total" not in m, "municipios_colima.json: no se publican totales por municipio")
 
 
 def validar_categorias(o: dict) -> None:
@@ -1028,6 +1088,7 @@ def exportar(raiz: Path = RAIZ, salida: "Path | None" = None, escribir: bool = T
     perfil = construir_oferta_perfil(raiz)
     playa = construir_playa_ciudades(anual, cov)
     estres = construir_escenario_estres(mensual)
+    municipios = construir_municipios(raiz)
     multi["parecidos_a_manzanillo"] = parecidos_a_manzanillo(multi["puntajes_centros"])
 
     ids = {d["id"] for d in destinos["destinos"]}
@@ -1045,11 +1106,12 @@ def exportar(raiz: Path = RAIZ, salida: "Path | None" = None, escribir: bool = T
     validar_oferta_perfil(perfil)
     validar_playa_ciudades(playa)
     validar_escenario_estres(estres)
+    validar_municipios(municipios)
 
     objs = {"destinos.json": destinos, "series_destinos.json": series, "comparador.json": comparador, "pronostico_manzanillo.json": pronostico,
             "estacionalidad_manzanillo.json": estac, "oferta_resumen.json": resumen, "multivariado.json": multi, "experimento.json": expe,
             "ecosistema.json": eco, "categorias_hotel.json": categorias, "descomposicion.json": descomposicion, "oferta_perfil.json": perfil,
-            "playa_ciudades.json": playa, "escenario_estres.json": estres}
+            "playa_ciudades.json": playa, "escenario_estres.json": estres, "municipios_colima.json": municipios}
     salidas = {n: serializar(_limpiar(o, 4)) for n, o in objs.items()}
     salidas["oferta_ageb.geojson"] = serializar(geo)
     meta_ent = {v.as_posix(): sha256_bytes(ent[k].read_bytes()) for k, v in ENTRADAS.items() if ent[k].is_file() and k in ("base70", "oro_mensual", "oferta_ageb", "poligonos", "proyeccion_calidad")}

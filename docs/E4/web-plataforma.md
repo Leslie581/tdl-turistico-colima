@@ -113,3 +113,8 @@ Cada gráfica trae «qué significa, cómo leerla y para qué sirve», su tabla 
 - **Ecosistema económico** con datos reales del piloto (ejecución 46936903729): 11 agencias de viajes en 9 AGEB, operadores de tours solo como rango y 0 de otros servicios de reservaciones; mapa con las AGEB con agencia resaltadas sobre la oferta de hospedaje y cruce por AGEB. El total de operadores (una sola celda) no se publica porque la revelaría. Procedencia en `data/ampliado/procedencia.json`.
 - **Escenario de estrés** en Pronósticos (pregunta 25): analogía con el perfil 2020-2021, rotulado ESCENARIO.
 - El mapa se reajusta con un `ResizeObserver` cuando cambia el ancho de su contenedor.
+
+## 11. Ecosistema por grupos y comparación municipal (esquema 1.3.0)
+- **Ecosistema económico**: indicadores por grupo (viajes, restaurantes, recreación, transporte y cultura, según lo capturado), mapa con filtro «Resaltar en el mapa» por grupo y AGEB con hospedaje sin servicios. Mientras falten grupos se avisa «Captura parcial» y no se muestran cifras de ellos.
+- **Territorio → Manzanillo frente a los demás municipios de Colima**: barras por municipio con selector de actividad; los valores de 1 o 2 se dibujan como rango discontinuo. Sin datos muestra el motivo.
+- Revisión visual: Ecosistema con los datos reales del piloto; la comparación municipal, con un archivo sintético temporal solo en `dist` (no versionado), porque la ejecución real está pendiente.

@@ -112,6 +112,7 @@ export interface Parecido {
 export interface ClaseEcosistema {
   scian: string
   clase: string
+  grupo: string
   establecimientos: number | null
   minimo: number
   maximo: number
@@ -119,16 +120,44 @@ export interface ClaseEcosistema {
   agebs_con_presencia: number
   motivo_sin_total: string | null
 }
+export interface GrupoEcosistema {
+  grupo: string
+  nombre: string
+  clases: string[]
+  establecimientos: number | null
+  minimo: number
+  maximo: number
+  agebs_con_presencia: number
+}
 export interface EcosistemaPiloto {
   disponible: true
   piloto: boolean
   municipio: string
   fecha_referencia: string
-  procedencia: { flujo: string; github_run_id: string; ejecucion: string; sha256_csv: string; controles: Record<string, unknown> }
+  procedencia: { flujo: string; github_run_id: string; ejecucion: string; sha256_csv: string; conjunto: string; controles: Record<string, unknown> }
   clases: ClaseEcosistema[]
-  agebs_con_servicios: { cvegeo: string; cve_ageb: string; rango_hospedaje: string; clases: string[] }[]
-  cruce_hospedaje: { agebs_con_hospedaje: number; con_hospedaje_y_agencia: number; con_hospedaje_sin_agencia: number; con_agencia_sin_hospedaje: number }
+  grupos: GrupoEcosistema[]
+  grupos_capturados: string[]
+  grupos_pendientes: string[]
+  agebs_con_servicios: { cvegeo: string; cve_ageb: string; rango_hospedaje: string; grupos: string[] }[]
+  cruce_hospedaje: {
+    agebs_con_hospedaje: number
+    con_hospedaje_y_servicios: number
+    con_hospedaje_sin_servicios: number
+    con_servicios_sin_hospedaje: number
+    por_grupo: Record<string, { con_hospedaje: number; sin_hospedaje: number }>
+  }
   limitaciones: string[]
   pendiente_pregunta_19: string
   atribucion: string
+}
+export interface MunicipiosColimaFile {
+  disponible: boolean
+  motivo?: string
+  fecha_referencia?: string
+  grupos?: { grupo: string; nombre: string }[]
+  municipios?: { clave: string; nombre: string; es_manzanillo: boolean; grupos: Record<string, { establecimientos: number | null; rango: string | null }> }[]
+  procedencia?: { github_run_id: string; ejecucion: string; sha256_csv: string }
+  limitaciones?: string[]
+  atribucion?: string
 }

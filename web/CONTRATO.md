@@ -1,6 +1,6 @@
 # Contrato de datos del sitio web (`web/public/data/`)
 
-Versión del esquema: **1.2.0** (rama `feature/e4-datos-web`). Productor: `python -m pipeline.exportar_web`
+Versión del esquema: **1.3.0** (rama `feature/e4-datos-web`). Productor: `python -m pipeline.exportar_web`
 (`pipeline/exportar_web.py`, indicadores en `pipeline/indicadores.py`). Consumidor: la aplicación React estática (solo lectura; sin servidor).
 
 ## 0. Reglas generales (valen para todos los archivos)
@@ -160,9 +160,16 @@ Si existen `data/ampliado/ecosistema_turistico_ageb.csv` y `data/ampliado/proced
 `{tipo: "ESCENARIO", ventana_analoga, metodo, destinos{"manzanillo"|"colima": {nombre, trayectoria[16 × {mes_del_choque, mes_calendario, analogo, razon_frente_a_2019, base_2024_pct, escenario_pct, cuartos_noche_ocupados_perdidos}], minimo_pct, meses_bajo_la_mitad_de_la_base, cuartos_noche_ocupados_perdidos_16_meses, pct_de_los_ocupados_de_2024_primeros_12_meses, cuartos_disponibles_2024}}, limitaciones}`.
 - Analogía histórica: razón de la ocupación de cada mes de 2020-03 a 2021-06 frente al mismo mes de 2019, aplicada al mismo mes de 2024. **No es un pronóstico**: no estima si ni cuándo ocurrirá un choque. La interfaz lo rotula siempre «ESCENARIO».
 
+## 18. Ecosistema por grupos y `municipios_colima.json` (añadido en 1.3.0)
+
+`ecosistema.json` agrega `grupos[{grupo, nombre, clases, establecimientos|null, minimo, maximo, agebs_con_presencia}]`, `grupos_capturados`, `grupos_pendientes` y, en `cruce_hospedaje`, `con_hospedaje_y_servicios`, `con_hospedaje_sin_servicios`, `con_servicios_sin_hospedaje` y `por_grupo{grupo: {con_hospedaje, sin_hospedaje}}` (reemplazan a los campos de solo agencias de 1.2.0). Grupos: viajes, restaurantes, recreación, transporte y cultura. Los intervalos de grupo usan el total exacto de una clase cuando es publicable.
+
+`municipios_colima.json`: sin datos, `{disponible: false, motivo}`; con datos (`data/ampliado/comparacion_municipios.csv` y `procedencia_municipios.json`), `{disponible: true, fecha_referencia, grupos[{grupo, nombre}], municipios[10 × {clave, nombre, es_manzanillo, grupos{grupo: {establecimientos|null, rango|null}}}], procedencia, limitaciones}`. Los valores de 1 o 2 salen como rango y **no** se publican totales por municipio ni por grupo.
+
 ---
 Cambios posteriores a este contrato se anotan abajo.
 
 - 1.0.0: versión inicial.
 - 1.1.0 (E4): archivos nuevos `categorias_hotel.json`, `descomposicion.json`, `oferta_perfil.json` y `playa_ciudades.json`; campo nuevo `parecidos_a_manzanillo` en `multivariado.json`. Cambio menor: solo se agregan campos y archivos.
 - 1.2.0 (E4): `ecosistema.json` con los datos reales del piloto DENUE ampliado (ejecución 46936903729) y archivo nuevo `escenario_estres.json`.
+- 1.3.0 (E4): ecosistema por grupos de servicios turísticos y archivo nuevo `municipios_colima.json`.

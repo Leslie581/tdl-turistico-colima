@@ -10,6 +10,11 @@ on:
         description: "Solo validar la configuración (token y contacto): sin red y sin captura"
         type: boolean
         default: false
+      conjunto:
+        description: "viajes = agencias y tours (piloto original); servicios = restaurantes, recreación, transporte, cultura y viajes por AGEB; municipios = conteos de los 10 municipios de Colima"
+        type: choice
+        options: [viajes, servicios, municipios]
+        default: viajes
 
 concurrency:
   group: piloto-denue-ampliado
@@ -25,11 +30,12 @@ defaults:
 jobs:
   piloto:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       PYTHONUNBUFFERED: "1"
       TDL_CONTACTO: ${{ vars.TDL_CONTACTO }}
       SOLO_VALIDAR: ${{ inputs.solo_validar }}
+      CONJUNTO: ${{ inputs.conjunto || 'viajes' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
@@ -55,7 +61,7 @@ jobs:
         run: |
           if [ "$SOLO_VALIDAR" = "true" ]; then python -m extractores.captura_denue_ampliado --validar-configuracion; exit $?; fi
           python -m extractores.captura_denue_ampliado --validar-configuracion
-          python -m extractores.captura_denue_ampliado
+          python -m extractores.captura_denue_ampliado --conjunto "$CONJUNTO"
 
       - name: Resumen
         if: always()
@@ -75,6 +81,8 @@ jobs:
           path: |
             data/ampliado/ecosistema_turistico_ageb.csv
             data/ampliado/ecosistema_turistico_ageb.csv.meta.json
+            data/ampliado/comparacion_municipios.csv
+            data/ampliado/comparacion_municipios.csv.meta.json
             calidad/bitacora_ampliado.jsonl
             logs/pytest-ampliado.txt
           if-no-files-found: ignore
