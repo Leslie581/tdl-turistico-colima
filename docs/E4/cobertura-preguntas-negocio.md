@@ -32,7 +32,7 @@ Revisión al 2026-12-02 de qué responde hoy [la plataforma web](web-plataforma.
 | 26 | Ocupación por categoría de hotel | Responde | Demanda: ocupación y peso en la oferta de 2 a 5 estrellas de Manzanillo y Colima, solo años completos |
 | 27 | Playa frente a ciudades en el tiempo | Responde | Comparador: peso de playa en cuartos y llegadas por año, solo con destinos de año completo |
 
-**Resumen (2026-12-02, esquema web 1.1.0):** 21 responden (13 de la primera revisión más las preguntas 5, 13, 14, 15, 21, 22, 26 y 27), 1 depende del piloto DENUE (18) y 5 requieren otra fuente o el piloto (16, 17, 19, 20, 25). Las preguntas 13, 14 y 15 son del municipio de Manzanillo según el DENUE; 26, 21 y 22 son de DataTur para Manzanillo y Colima (destinos, no el estado completo).
+**Resumen (2026-12-02, esquema web 1.1.0):** 21 responden (13 de la primera revisión más las preguntas 5, 13, 14, 15, 21, 22, 26 y 27), 6 no se responden: **2 dependen del piloto DENUE ampliado** (18, oferta complementaria; 19, zonas con hospedaje y sin servicios, que necesita la 18) y **4 requieren una fuente que no tenemos** (16, cuartos por establecimiento; 17, tarifas; 20, DENUE de otros municipios; 25, modelo de escenarios). Las preguntas 13, 14 y 15 son del municipio de Manzanillo según el DENUE; 26, 21 y 22 son de DataTur para Manzanillo y Colima (destinos, no el estado completo).
 
 ## Indicadores nuevos calculables con las variables reales (sin otra fuente)
 1. Contribución de la oferta a la variación de ocupación (ya calculada para Manzanillo: 2.6 de 8.3 puntos); extenderla a los 64 destinos.
