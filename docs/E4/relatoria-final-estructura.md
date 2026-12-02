@@ -1,13 +1,13 @@
 # Relatoría final del proyecto: estructura
 
-El PDF (p. 22) pide «la historia completa de E0 a E4, integrando las relatorías de etapa y una reflexión de cada integrante sobre las tres materias». La relatoría final (`docs/relatoria-E4.md`) está **pendiente: se creará en una rama aparte**. Este documento solo fija su estructura, el cronograma de decisiones y defectos con sus fuentes y las indicaciones de la reflexión individual. **No contiene texto de reflexión: cada integrante escribe la suya de su puño**, y la declaración de uso de IA generativa debe aparecer (PDF p. 8 y 33). El PDF limita a dos páginas la relatoría de etapa; para la final no se encontró un límite declarado (confirmar con los docentes).
+El PDF (p. 22) pide «la historia completa de E0 a E4, integrando las relatorías de etapa y una reflexión de cada integrante sobre las tres materias». La relatoría final está en [`docs/relatoria-E4.md`](../relatoria-E4.md) (historia redactada; reflexiones y conformidad pendientes). Este documento solo fija su estructura, el cronograma de decisiones y defectos con sus fuentes y las indicaciones de la reflexión individual. **No contiene texto de reflexión: cada integrante escribe la suya de su puño**, y la declaración de uso de IA generativa debe aparecer (PDF p. 8 y 33). El PDF limita a dos páginas la relatoría de etapa; para la final no se encontró un límite declarado (confirmar con los docentes).
 
 ## 1. Estructura propuesta
 | # | Sección | Contenido | Fuente | Quién |
 |---|---|---|---|---|
 | 0 | Encabezado | Equipo, periodo (E0 a E4), horas de la Ciudad de México, conformidad de A y B (solo si queda registrada) | [`relatoria-E3.md`](../relatoria-E3.md) como modelo | A |
 | 1 | Qué nos propusimos (todo el proyecto) | La pregunta central, el cliente y los criterios de éxito (incluido el Sello) | [`docs/E0/propuesta.md`](../E0/propuesta.md) | A |
-| 2 | Qué hicimos: la historia E0 a E4 | Un párrafo por etapa con fechas, quién lo hizo y tiempo registrado; enlace a cada relatoría | [`docs/E0/ENTREGA.md`](../E0/ENTREGA.md), [`relatoria-E1.md`](../relatoria-E1.md), [`relatoria-E2.md`](../relatoria-E2.md), [`relatoria-E3.md`](../relatoria-E3.md); E4: pendiente (se escribirá en la rama de la relatoría) | A y B |
+| 2 | Qué hicimos: la historia E0 a E4 | Un párrafo por etapa con fechas, quién lo hizo y tiempo registrado; enlace a cada relatoría | [`docs/E0/ENTREGA.md`](../E0/ENTREGA.md), [`relatoria-E1.md`](../relatoria-E1.md), [`relatoria-E2.md`](../relatoria-E2.md), [`relatoria-E3.md`](../relatoria-E3.md); E4: [`relatoria-E4.md`](../relatoria-E4.md) §2 | A y B |
 | 3 | Qué decidimos y por qué | Cronograma de decisiones (§2) | §2 | A y B |
 | 4 | Qué salió mal y cómo lo corregimos | Cronograma de defectos (§3), con número de defecto | §3 | A y B |
 | 5 | Qué aprendimos por materia | Un párrafo por materia con un ejemplo del proyecto | Las secciones 5 de las tres relatorías | A (datos y calidad), B (estadística) |
@@ -29,7 +29,7 @@ El PDF (p. 22) pide «la historia completa de E0 a E4, integrando las relatoría
 | E3 | No forzar la disponibilidad ni cambiar su definición | Diluir fallos con ejecuciones manuales | [`relatoria-E3.md`](../relatoria-E3.md) §3, [`docs/E3/disponibilidad-y-sello.md`](../E3/disponibilidad-y-sello.md) |
 | E3 | MANOVA a nivel de centro (n = 19) con permutación | 171 filas (pseudorreplicación); modelo mixto | [`relatoria-E3.md`](../relatoria-E3.md) §3, [`docs/E3/multivariado.md`](../E3/multivariado.md) |
 | E3 | Privacidad: supresión en los productos vigentes; aceptar y documentar el riesgo residual del bronce | Reescribir el historial; quitar coordenadas | [`docs/E3/decision-privacidad-residual.md`](../E3/decision-privacidad-residual.md) |
-| E4 | Tablero oficial de la demo: el de Streamlit; React y el comparador como línea paralela; el Sello no se declara | Migrar a React antes del Demo Day | [`requisitos-oficiales-vs-mejoras.md`](requisitos-oficiales-vs-mejoras.md); confirmación del usuario pendiente |
+| E4 | Tablero oficial de la demo: el de Streamlit; React y el comparador como línea paralela; el Sello no se declara | Migrar a React antes del Demo Day | [`requisitos-oficiales-vs-mejoras.md`](requisitos-oficiales-vs-mejoras.md); la usuaria pidió conservar Streamlit como respaldo estable y desarrollar React como línea propia (aprobación de la propuesta de E4) |
 
 ## 3. Cronograma de defectos y hechos que salieron mal
 Los números de defecto son los de cada registro individual ([A](../../calidad/defectos-integrante-a.csv), [B](../../calidad/defectos-integrante-b.csv)); no se comparan entre registros.

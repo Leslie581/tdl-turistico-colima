@@ -1,7 +1,7 @@
 # Entrega E4 · Observatorio de Ocupación Hotelera de Colima — Manzanillo
 Equipo: Leslie Valadez Macías (integrante A, `Leslie581`) y Eimy Melissa Urbina Meza (integrante B, `eimymuz`) · Etiqueta: `e4` (pendiente: no creada; se crea solo con autorización y con el CI en verde) · Tablero: https://tdl-turistico-colima.streamlit.app
 
-**Estado: BORRADOR al 2026-12-02.** Repositorio: https://github.com/Leslie581/tdl-turistico-colima · Demo Day: 2026-12-02 · Entrega: 2026-12-04 · Plantilla: PDF del Proyecto Integrador (p. 33) y «E4 — Demo Day y reporte final» (pp. 21–22, 28). Esta ficha enlaza solo lo que existe en `main`; lo demás figura como **pendiente**, sin enlace. No contiene calificaciones ni estimaciones de calificación.
+**Estado: BORRADOR al 2026-12-02 (actualizado tras el esquema web 1.1.0).** Repositorio: https://github.com/Leslie581/tdl-turistico-colima · Demo Day: 2026-12-02 · Entrega: 2026-12-04 · Plantilla: PDF del Proyecto Integrador (p. 33) y «E4 — Demo Day y reporte final» (pp. 21–22, 28). Esta ficha enlaza solo lo que existe en `main`; lo demás figura como **pendiente**, sin enlace. No contiene calificaciones ni estimaciones de calificación.
 
 ## Resumen en tres líneas
 1. **Hecho:** flujo automático `actualizar-datos` validado en GitHub (ejecución #4) con publicación de la plataforma web; los tres hallazgos validados y el reporte de inteligencia de 2 páginas ([`hallazgos.md`](hallazgos.md), [`reporte-inteligencia.md`](reporte-inteligencia.md)); reporte técnico consolidado ([`reporte-tecnico.md`](reporte-tecnico.md)); guion del pitch, contenido de las diapositivas, banco de preguntas cruzadas, modelo de negocio con costos y precios como hipótesis, plan de videos y esquema de la relatoría final ([`docs/E4/`](.)).
@@ -30,13 +30,13 @@ Equipo: Leslie Valadez Macías (integrante A, `Leslie581`) y Eimy Melissa Urbina
 | **Pitch** de 7 minutos (con demo) y 5 de preguntas cruzadas (pp. 22, 34) | [`pitch-guion.md`](pitch-guion.md), [`preguntas-cruzadas.md`](preguntas-cruzadas.md) | Guion con tiempos y plan B; contenido en [`diapositivas-contenido.md`](diapositivas-contenido.md); **diseño y ensayo pendientes** |
 | **Por qué se puede confiar** (tercera pregunta): calidad, auditoría, Sello | [`solicitud-sello-tdl.md`](../E3/solicitud-sello-tdl.md), [`disponibilidad-y-sello.md`](../E3/disponibilidad-y-sello.md), [`cierre-auditoria.md`](../E3/cierre-auditoria.md) | **Sello no obtenido.** 4 de 6 criterios cumplen, reproducibilidad parcial (sin tercero ajeno), disponibilidad no cumple. AC-E2-02 abierto |
 | **Modelo de negocio**: quién paga, cuánto y por qué, con costo de operar (p. 22) | [`modelo-negocio.md`](modelo-negocio.md) | Precios como hipótesis con fórmula; sin disposición de pago comprobada (solo 1 de 9 pagaría sin condiciones en la encuesta de E0); falta validar con clientes reales |
-| **Relatoría final** E0 a E4 con una reflexión de cada integrante (p. 22) | [`relatoria-final-estructura.md`](relatoria-final-estructura.md) | Estructura lista; la relatoría y **las reflexiones individuales están pendientes** (las escribe cada integrante de su puño) |
+| **Relatoría final** E0 a E4 con una reflexión de cada integrante (p. 22) | [`relatoria-E4.md`](../relatoria-E4.md), [`relatoria-final-estructura.md`](relatoria-final-estructura.md) | Historia de E0 a E4, decisiones, defectos y resultado final redactados; **pendientes las dos reflexiones individuales y la conformidad** (las escribe cada integrante) |
 | **Bono: cliente real** (carta o video; p. 28) | Plan en [`modelo-negocio.md`](modelo-negocio.md) §6 | **Sin evidencia.** No se fabrica; no se declara |
 | **Registros PSP** (E4 separado) | [`calidad/README.md`](../../calidad/README.md) | **Pendiente:** filas de E4 solo con actividades reales confirmadas por cada integrante |
 | **Requisitos oficiales y mejoras propias** | [`requisitos-oficiales-vs-mejoras.md`](requisitos-oficiales-vs-mejoras.md) | Lista interna de requisitos y evidencia; las mejoras (React, comparador de 64 destinos, DENUE ampliado, flujo automatizado) no sustituyen ningún requisito |
 
 ## Relatoría de etapa
-La relatoría final (`docs/relatoria-E4.md`) está **pendiente**; su estructura está en [`relatoria-final-estructura.md`](relatoria-final-estructura.md). Relatorías de etapa existentes: [`relatoria-E1.md`](../relatoria-E1.md), [`relatoria-E2.md`](../relatoria-E2.md), [`relatoria-E3.md`](../relatoria-E3.md). Conformidad de A y B: pendiente (no registrada).
+La relatoría final está en [`relatoria-E4.md`](../relatoria-E4.md), con las reflexiones individuales pendientes; su estructura y cronogramas, en [`relatoria-final-estructura.md`](relatoria-final-estructura.md). Relatorías de etapa existentes: [`relatoria-E1.md`](../relatoria-E1.md), [`relatoria-E2.md`](../relatoria-E2.md), [`relatoria-E3.md`](../relatoria-E3.md). Conformidad de A y B: pendiente (no registrada).
 
 ## Issues de la entrega anterior
 Consulta a la API pública de GitHub (`/repos/Leslie581/tdl-turistico-colima/issues?state=all`) el 2026-12-01:
@@ -49,7 +49,7 @@ Claude Code (Anthropic), en las cuentas de A y de B, para código, pruebas, aná
 
 ## Pendientes y limitaciones
 - **Disponibilidad:** NO CUMPLE; recuperación proyectada 2026-12-14 solo con una captura programada exitosa cada día del 1 al 14-dic (escenario). Detalle en [`disponibilidad-y-sello.md`](../E3/disponibilidad-y-sello.md).
-- **Piloto de DENUE ampliado y plataforma web:** son mejoras propias, no requisitos del PDF; el piloto aún no se ha ejecutado. Prioridades y estado: [`prioridades-e4.md`](prioridades-e4.md) y [`cobertura-preguntas-negocio.md`](cobertura-preguntas-negocio.md).
+- **Piloto de DENUE ampliado y plataforma web:** son mejoras propias, no requisitos del PDF; la plataforma responde 21 de 27 preguntas de negocio y el piloto aún no se ha ejecutado. Prioridades y estado: [`prioridades-e4.md`](prioridades-e4.md) y [`cobertura-preguntas-negocio.md`](cobertura-preguntas-negocio.md).
 - **Cliente real y precio:** sin validar.
 - **Reproducibilidad por un tercero ajeno al equipo:** no existe; la revisión independiente la hizo B ([evidencia](../E3/evidencia/reproducibilidad-clon-limpio-b.md)).
 - **Etiqueta `e4`:** no creada; requiere autorización y CI en verde en `main`.
