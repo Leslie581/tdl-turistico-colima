@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Chart } from '../charts/Chart'
 import { COLORES } from '../charts/echarts'
 import { ChartCard, Estado, SeccionTitulo } from '../components/ui'
@@ -11,6 +12,8 @@ import type { Destino, SerieDestino, SeriesDestinosFile } from '../lib/types'
 
 const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
 const ANIOS_RECIENTES = [2022, 2023, 2024]
+// Destinos de Colima que reporta DataTur con 108 meses completos (2016-2024); el selector se limita a ellos y el resto vive en el Comparador.
+const DESTINOS_COLIMA = ['manzanillo', 'colima'] as const
 const COVID = [['2020-03', '2021-06']] as const
 
 function indiceMax(v: (number | null)[]): number {
@@ -254,7 +257,8 @@ export function Demanda() {
       />
       <Estado s={s}>
         {([dest, series, meta]) => {
-          const actual = dest.destinos.find((d) => d.id === id) ?? dest.destinos[0]
+          const locales = DESTINOS_COLIMA.map((k) => dest.destinos.find((d) => d.id === k)).filter((d): d is Destino => d != null)
+          const actual = locales.find((d) => d.id === id) ?? locales[0]
           return (
             <div className="space-y-5">
               <div className="flex flex-wrap items-center gap-3 rounded-xl border border-linea bg-white p-4">
@@ -262,14 +266,22 @@ export function Demanda() {
                   Destino
                 </label>
                 <select id="destino" value={actual?.id} onChange={(e) => setId(e.target.value)} className="min-w-0 max-w-full rounded-lg border border-suave bg-white px-3 py-2">
-                  {dest.destinos.map((d) => (
+                  {locales.map((d) => (
                     <option key={d.id} value={d.id}>
-                      {d.nombre} ({d.tipo})
+                      {d.nombre} ({d.tipo === 'Centros de Playa' ? 'centro de playa' : 'ciudad'})
                     </option>
                   ))}
                 </select>
                 <span className="text-sm text-suave">Cobertura: {actual?.periodo_inicio} a {actual?.periodo_fin}</span>
               </div>
+              <p className="rounded-xl border border-linea bg-white p-4 text-sm text-suave">
+                DataTur reporta destinos turísticos, no el estado completo: <strong>Colima</strong> es la ciudad capital (hoteles de 2 a 5 estrellas) y{' '}
+                <strong>Manzanillo</strong> es un centro de playa. Ninguno representa por sí solo a todo el estado de Colima.{' '}
+                <Link to="/comparador" className="font-semibold text-turquesa-texto underline">
+                  Compara ambos con los otros 62 destinos de México en el Comparador
+                </Link>
+                .
+              </p>
               {actual && <Panel destino={actual} datos={series} corte={fmtFecha(meta.generado_utc)} />}
             </div>
           )

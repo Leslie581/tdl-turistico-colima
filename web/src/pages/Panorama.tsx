@@ -65,6 +65,7 @@ export function Panorama() {
           const c = man ? comp.destinos[man.id] : undefined
           if (!man || !c) return <Aviso>No se encontró Manzanillo en el contrato de datos.</Aviso>
           const i24 = comp.anios.indexOf(2024)
+          const col = comp.destinos['colima']
           const corte = fmtFecha(meta.generado_utc)
           const media25 = pron.proyeccion_2025_2027.media.slice(0, 12)
           const prom25 = media25.every((v) => v != null) ? (media25 as number[]).reduce((a, b) => a + b, 0) / 12 : null
@@ -127,6 +128,41 @@ export function Panorama() {
                   tipo="pronostico_historico"
                 />
               </div>
+
+              {col && (
+                <section aria-labelledby="col-t" className="space-y-3">
+                  <h3 id="col-t" className="text-xl font-bold text-azul">
+                    Colima (ciudad capital) en el mismo periodo
+                  </h3>
+                  <p className="max-w-3xl text-sm text-suave">
+                    DataTur reporta a Colima como destino de ciudad, distinto del centro de playa de Manzanillo; ninguno de los dos representa por sí solo al estado.{' '}
+                    <Link to="/comparador" className="font-semibold text-turquesa-texto underline">
+                      Ver ambos frente a los otros destinos
+                    </Link>
+                    .
+                  </p>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <Indicador
+                      etiqueta="Ocupación hotelera 2024, Colima"
+                      valor={fmtPct(col.ocupacion_pct[i24] ?? null)}
+                      nota={`Lugar ${fmtLugar(col.ranking[i24], col.n_ranking[i24])} destinos`}
+                      tipo="observado"
+                    />
+                    <Indicador
+                      etiqueta="Cambio 2019 a 2024, Colima"
+                      valor={fmtPp(col.cambio_2019_2024_pp)}
+                      nota={`Recuperó el nivel previo al COVID ${col.recuperado ? `en ${col.meses_a_recuperar} meses` : 'no'}.`}
+                      tipo="observado"
+                    />
+                    <Indicador
+                      etiqueta="Crecimiento de cuartos 2016 a 2024, Colima"
+                      valor={fmtPct(col.crecimiento_cuartos_pct_2016_2024, 0)}
+                      nota="Oferta de hoteles de 2 a 5 estrellas."
+                      tipo="observado"
+                    />
+                  </div>
+                </section>
+              )}
 
               <ChartCard
                 titulo={tituloAnual(comp.anios, c.ocupacion_pct)}
