@@ -8,7 +8,7 @@ Revisión al 2026-12-02 de qué responde hoy [la plataforma web](web-plataforma.
 | 2 | Temporada baja y su profundidad | Responde | Demanda (perfil mensual, calendario de calor) |
 | 3 | Manzanillo frente a otros destinos de playa | Responde | Panorama y Comparador (ranking y percentil) |
 | 4 | Recuperación tras el COVID frente al resto | Responde | Comparador (recuperación frente a 2019) y Panorama |
-| 5 | Destinos parecidos a Manzanillo | Parcial | Laboratorio (PCA): muestra posiciones, no una lista de comparables |
+| 5 | Destinos parecidos a Manzanillo | Responde (exploratorio) | Comparador: los 5 centros de playa más cercanos en el plano PC1-PC2 del multivariado; con 19 centros es orientativo |
 | 6 | Dependencia de demanda extranjera | Responde | Demanda (% de no residentes) |
 | 7 | Crecimiento de la oferta frente a la demanda | Responde | Demanda (cuartos disponibles y ocupados) y Panorama |
 | 8 | Duración de la estancia | Responde | Demanda |
@@ -16,30 +16,29 @@ Revisión al 2026-12-02 de qué responde hoy [la plataforma web](web-plataforma.
 | 10 | Incertidumbre y calidad de pronósticos pasados | Responde | Pronósticos (MAE y comparación con la referencia) |
 | 11 | Dónde se concentra la oferta de hospedaje | Responde | Territorio (mapa por AGEB, con rangos por privacidad) |
 | 12 | Concentración en pocas AGEB | Responde | Territorio (HHI y Gini) |
-| 13 | Tamaños de establecimiento (estrato) | Falta con datos que ya tenemos | DENUE trae `estrato`; no se exporta aún y exige revisar RNF-PRI-03 |
-| 14 | Tipos de alojamiento (clase de actividad) | Falta con datos que ya tenemos | Igual que la 13 |
-| 15 | Año de apertura de los establecimientos | Falta con datos que ya tenemos | `fecha_alta` existe; sesgo de supervivencia que declarar |
+| 13 | Tamaños de establecimiento (estrato) | Responde | Territorio: distribución por estrato, con intervalos donde hay celdas protegidas (RNF-PRI-03) |
+| 14 | Tipos de alojamiento (clase de actividad) | Responde | Territorio: distribución por clase SCIAN y cruce clase × estrato con rangos |
+| 15 | Cuándo se incorporaron al directorio los establecimientos actuales | Responde, con reserva | Territorio: periodos de `Fecha_Alta`, que es la **incorporación al DENUE** (no la apertura); sesgo de supervivencia declarado |
 | 16 | Cuartos reales en la oferta DENUE | Requiere otra fuente | DENUE no trae cuartos; se declara así |
 | 17 | Precio promedio y relación con la ocupación | Requiere otra fuente | No hay tarifas |
 | 18 | Oferta complementaria (restaurantes, agencias, excursiones) | Requiere el piloto | Ecosistema: `disponible:false` hasta que el piloto DENUE pase sus controles |
 | 19 | Zonas con alojamiento y sin servicios | Requiere el piloto | Depende de la 18 |
 | 20 | Concentración frente a otros destinos (DENUE) | Requiere otra fuente | Exige capturar otros municipios |
-| 21 | Estacionalidad, tendencia y ruido | Falta con datos que ya tenemos | La descomposición de E1 no se muestra en React |
-| 22 | Mes anómalo del año pasado | Falta con datos que ya tenemos | Los atípicos (IQR) no se exportan |
+| 21 | Estacionalidad, tendencia y ruido | Responde | Demanda: descomposición STL con índices de fuerza (0 a 1, no porcentajes de varianza) para Manzanillo y Colima |
+| 22 | Mes anómalo | Responde | Demanda: meses cuyo z robusto del residuo supera 3.5 en valor absoluto; marca de revisión sin causa atribuida |
 | 23 | Subtipos de playa: ¿se distinguen? | Responde | Laboratorio (MANOVA sin diferencia detectable, con su límite) |
 | 24 | Confiabilidad y frescura de los datos | Responde | Transparencia (calidad, disponibilidad real, corte) |
 | 25 | Efecto de un evento como el COVID | Requiere otra fuente | No existe un modelo de escenarios |
-| 26 | Ocupación por categoría de hotel | Falta con datos que ya tenemos | Los agregados usan 2 a 5 estrellas juntas; no hay desglose en el contrato |
-| 27 | Playa frente a ciudades en el tiempo | Parcial | Comparador filtra por tipo; no hay la participación en cuartos y llegadas |
+| 26 | Ocupación por categoría de hotel | Responde | Demanda: ocupación y peso en la oferta de 2 a 5 estrellas de Manzanillo y Colima, solo años completos |
+| 27 | Playa frente a ciudades en el tiempo | Responde | Comparador: peso de playa en cuartos y llegadas por año, solo con destinos de año completo |
 
-**Resumen:** 13 responden, 2 parciales, 6 faltan con datos que ya tenemos (13, 14, 15, 21, 22, 26), 1 depende del piloto (18) y 5 requieren otra fuente o el piloto (16, 17, 19, 20, 25).
+**Resumen (2026-12-02, esquema web 1.1.0):** 21 responden (13 de la primera revisión más las preguntas 5, 13, 14, 15, 21, 22, 26 y 27), 1 depende del piloto DENUE (18) y 5 requieren otra fuente o el piloto (16, 17, 19, 20, 25). Las preguntas 13, 14 y 15 son del municipio de Manzanillo según el DENUE; 26, 21 y 22 son de DataTur para Manzanillo y Colima (destinos, no el estado completo).
 
 ## Indicadores nuevos calculables con las variables reales (sin otra fuente)
-1. **Índice de estacionalidad por destino** (amplitud pico-valle) en el Comparador, para ver cuál es más estacional que Manzanillo.
-2. **Contribución de la oferta a la variación de ocupación** (ya calculada para Manzanillo: 2.6 de 8.3 puntos); extenderla a los 64 destinos.
-3. **Meses anómalos** con marcas diagnósticas (regla IQR de E1), sin eliminar registros.
-4. **Participación de playa frente a ciudades** en cuartos disponibles y llegadas por año.
-5. **Distribución por estrato y clase de actividad** del hospedaje (agregada por AGEB o municipio y con supresión de celdas pequeñas).
+1. Contribución de la oferta a la variación de ocupación (ya calculada para Manzanillo: 2.6 de 8.3 puntos); extenderla a los 64 destinos.
+2. Índice de estacionalidad y descomposición para los 64 destinos del Comparador (hoy solo Manzanillo y Colima).
+3. Ocupación por categoría para los demás destinos, mostrando su cobertura de categorías.
+4. Estrato por AGEB (exige revisar RNF-PRI-03 con celdas más pequeñas).
 
 ## Prioridad por usuario (para elegir qué construir primero)
 - **Empresarios hoteleros:** 2, 6, 8, 9, 21 y 22 (calendario, mercado, anomalías).

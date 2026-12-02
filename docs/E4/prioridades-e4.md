@@ -31,8 +31,8 @@ Separa lo **obligatorio del PDF** (línea A) de las **mejoras propias** (línea 
 | Logo como enlace al inicio, selector de Demanda limitado a Colima y Manzanillo, bloque de Colima en Panorama | Hechos en la rama local; esperan el PR con la aprobación de B |
 | Revisión visual de las 8 secciones y explicaciones más claras en indicadores | Revisión de la usuaria sobre el sitio público |
 | Resultados del piloto DENUE en «Ecosistema económico» | El piloto debe pasar sus controles de calidad y privacidad |
-| Indicadores 1 a 5 de [`cobertura-preguntas-negocio.md`](cobertura-preguntas-negocio.md) | Solo los que no comprometan la demo |
-| Estratos y clases del hospedaje (preguntas 13 y 14) | Revisión de privacidad |
+| Preguntas 26, 21, 22, 13, 14, 15, 27 y 5 | Implementadas en la rama local: esperan el push y la aprobación de Eimy en el PR; ver [`cobertura-preguntas-negocio.md`](cobertura-preguntas-negocio.md) |
+| Siguientes indicadores de [`cobertura-preguntas-negocio.md`](cobertura-preguntas-negocio.md) | Sin comprometer la demo |
 
 ## 4. Evolución futura (después de E4)
 - Ampliación del DENUE a restaurantes, recreación, transporte turístico y cultura, tras el piloto.

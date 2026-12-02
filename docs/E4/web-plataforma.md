@@ -96,3 +96,15 @@ Pendiente de confirmar: la misma cadena en Linux dentro de GitHub Actions (`web.
 - Versiones fijadas (sin `^`) con `package-lock.json`; TypeScript 6.0.3 porque `typescript-eslint` 8.74 declara compatibilidad con `< 6.1`. Vite 8, Vitest 5 y ECharts 6 son versiones muy recientes: riesgo de cambios menores. `npm audit` se vuelve a ejecutar en el CI; los resultados cambian con el tiempo.
 - Doble mantenimiento mientras convivan Streamlit y esta web. **Si algo no queda validado en el CI de Linux antes del Demo Day, la demo usa Streamlit.**
 - El pronóstico 2025-2027 es histórico (datos hasta 2024-12); su intervalo de 95 % se ensancha de unos 24 pp en el primer mes a unos 62 pp en el último: es información sobre la incertidumbre, no un defecto de la interfaz.
+
+## 9. Ampliación del 2026-12-02 (esquema 1.1.0, mejora de la línea B)
+Ocho preguntas de negocio más, con datos reales y cálculos reproducibles en Python ([`cobertura-preguntas-negocio.md`](cobertura-preguntas-negocio.md)). Contrato en [`web/CONTRATO.md`](../../web/CONTRATO.md) §12 a §15.
+
+| Sección | Qué se añadió | Cálculo y control |
+|---|---|---|
+| Demanda | Selector limitado a Colima y Manzanillo; **ocupación por categoría de hotel** (2 a 5 estrellas) | Cociente de sumas; solo años con los 12 meses de la categoría; recomposición validada contra la ocupación total |
+| Demanda | **Descomposición STL** (tendencia, estacionalidad, residuo) y **meses atípicos** | `python -m laboratorio.descomposicion.calcular` (misma llamada que E1); fuerza de 0 a 1 que no es porcentaje de varianza; anomalías = z robusto > 3.5, sin causa atribuida; aviso cuando cambia la composición de categorías de DataTur |
+| Territorio | **Tamaño (estrato)**, **tipo de alojamiento (clase)** e **incorporación al directorio** | Todo sale de la tabla del oro ya protegida (RNF-PRI-03) o de periodos con 3 o más registros; el total solo se usa si cada celda suprimida admite al menos 2 valores (fuerza bruta; si no, la exportación falla); `Fecha_Alta` se presenta como incorporación al DENUE, no apertura |
+| Comparador | **Playa frente a ciudades** y **destinos parecidos** a Manzanillo | Solo destinos con año completo; cercanía en el plano PC1-PC2 (exploratorio) |
+
+Cada gráfica trae «qué significa, cómo leerla y para qué sirve», su tabla de datos y sus límites. Comprobado a 1280 y 375 px (sin desborde horizontal en las 8 secciones).
