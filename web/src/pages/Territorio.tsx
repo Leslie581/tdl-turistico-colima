@@ -1,6 +1,7 @@
 import { Chart } from '../charts/Chart'
 import { COLORES } from '../charts/echarts'
 import { MapaAgeb, RANGOS } from '../components/MapaAgeb'
+import { CapacidadAlojamiento } from '../components/CapacidadAlojamiento'
 import { MunicipiosColima } from '../components/MunicipiosColima'
 import { PerfilOferta } from '../components/PerfilOferta'
 import { Aviso, ChartCard, Estado, Indicador, SeccionTitulo, Tarjeta } from '../components/ui'
@@ -96,6 +97,13 @@ export function Territorio() {
                   Perfil de los establecimientos: tamaño, tipo y antigüedad en el directorio
                 </h3>
                 <PerfilOferta />
+              </section>
+
+              <section aria-labelledby="cap-t" className="space-y-3">
+                <h3 id="cap-t" className="text-xl font-bold text-azul">
+                  Capacidad de alojamiento registrada (2021)
+                </h3>
+                <CapacidadAlojamiento />
               </section>
 
               <section aria-labelledby="mun-t" className="space-y-3">

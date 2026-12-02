@@ -49,7 +49,7 @@ Claude Code (Anthropic), en las cuentas de A y de B, para código, pruebas, aná
 
 ## Pendientes y limitaciones
 - **Disponibilidad:** NO CUMPLE; recuperación proyectada 2026-12-14 solo con una captura programada exitosa cada día del 1 al 14-dic (escenario). Detalle en [`disponibilidad-y-sello.md`](../E3/disponibilidad-y-sello.md).
-- **Piloto de DENUE ampliado y plataforma web:** son mejoras propias, no requisitos del PDF; la plataforma responde 25 de 27 preguntas de negocio con datos reales (16 y 17 no tienen fuente abierta); el DENUE ampliado (ejecuciones 46972414678 y 46972849220) alimenta «Ecosistema económico» y la comparación de los 10 municipios de Colima. Prioridades y estado: [`prioridades-e4.md`](prioridades-e4.md) y [`cobertura-preguntas-negocio.md`](cobertura-preguntas-negocio.md).
+- **Piloto de DENUE ampliado y plataforma web:** son mejoras propias, no requisitos del PDF; la plataforma responde 25 de 27 preguntas de negocio con datos reales, la 16 en parte (Anuario de Colima 2022) y la 17 queda pendiente (sin fuente oficial de tarifas); el DENUE ampliado (ejecuciones 46972414678 y 46972849220) alimenta «Ecosistema económico» y la comparación de los 10 municipios de Colima. Prioridades y estado: [`prioridades-e4.md`](prioridades-e4.md) y [`cobertura-preguntas-negocio.md`](cobertura-preguntas-negocio.md).
 - **Cliente real y precio:** sin validar.
 - **Reproducibilidad por un tercero ajeno al equipo:** no existe; la revisión independiente la hizo B ([evidencia](../E3/evidencia/reproducibilidad-clon-limpio-b.md)).
 - **Etiqueta `e4`:** no creada; requiere autorización y CI en verde en `main`.

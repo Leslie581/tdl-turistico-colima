@@ -2,6 +2,7 @@ import { Chart } from '../charts/Chart'
 import { COLORES } from '../charts/echarts'
 import { Aviso, ChartCard, Estado, Etiqueta, Indicador, SeccionTitulo, Tarjeta } from '../components/ui'
 import { cargarCalidad, cargarMeta } from '../lib/archivos'
+import { SeguimientoSello, type CriterioSello, type Seguimiento } from '../components/SeguimientoSello'
 import { useArchivos } from '../lib/data'
 import { fmtFecha, fmtPct } from '../lib/format'
 import type { CalidadFile, FilaProyeccion, Meta } from '../lib/types'
@@ -121,9 +122,13 @@ export function Transparencia() {
           return (
             <div className="space-y-6">
               <Aviso titulo="Sello TDL: no obtenido" tono="calido">
-                {sello?.nota ?? 'El Sello TDL no está obtenido.'} Este sitio no lo presenta como obtenido; la disponibilidad de la captura todavía no cumple el criterio.
+                {sello?.nota ?? 'El Sello TDL no está obtenido.'} Este sitio no lo presenta como obtenido mientras alguno de sus seis criterios no se cumpla.
               </Aviso>
-              <Disponibilidad c={c} corte={corte} />
+              {c.seguimiento_sello ? (
+                <SeguimientoSello s={c.seguimiento_sello as Seguimiento} criterios={(c.criterios_sello ?? []) as CriterioSello[]} />
+              ) : (
+                <Disponibilidad c={c} corte={corte} />
+              )}
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                 <Fuentes m={m} />
                 <Tarjeta>

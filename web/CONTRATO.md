@@ -1,6 +1,6 @@
 # Contrato de datos del sitio web (`web/public/data/`)
 
-Versión del esquema: **1.3.0** (rama `feature/e4-datos-web`). Productor: `python -m pipeline.exportar_web`
+Versión del esquema: **1.4.0** (rama `feature/e4-datos-web`). Productor: `python -m pipeline.exportar_web`
 (`pipeline/exportar_web.py`, indicadores en `pipeline/indicadores.py`). Consumidor: la aplicación React estática (solo lectura; sin servidor).
 
 ## 0. Reglas generales (valen para todos los archivos)
@@ -166,6 +166,12 @@ Si existen `data/ampliado/ecosistema_turistico_ageb.csv` y `data/ampliado/proced
 
 `municipios_colima.json`: sin datos, `{disponible: false, motivo}`; con datos (`data/ampliado/comparacion_municipios.csv` y `procedencia_municipios.json`), `{disponible: true, fecha_referencia, grupos[{grupo, nombre}], municipios[10 × {clave, nombre, es_manzanillo, grupos{grupo: {establecimientos|null, rango|null}}}], procedencia, limitaciones}`. Los valores de 1 o 2 salen como rango y **no** se publican totales por municipio ni por grupo. **Privacidad entre archivos:** si un grupo del ecosistema de Manzanillo tiene alguna clase solo como rango, el valor de Manzanillo de ese grupo se publica como el mismo intervalo (`rango` "mín a máx"), porque su total exacto permitiría recuperar la clase restando las exactas; el exportador lo valida (`validar_cruce_privacidad`).
 
+## 19. `capacidad_alojamiento.json` y seguimiento del Sello (añadidos en 1.4.0)
+
+`capacidad_alojamiento.json`: Anuario Estadístico y Geográfico de Colima 2022, cuadros 21.1 a 21.4 (corte 2021-12-31), desde `data/referencia/anuario_colima_2022_hospedaje.csv` y su ficha. `{fecha_corte, fecha_consulta, fuente, fuente_primaria, urls, licencia, diccionario, notas, ambitos{Manzanillo|Estado: {establecimientos, cuartos, promedio_cuartos, tipo[], categoria[]}}, participacion_manzanillo_pct, aviso_temporal, promedio_nota}`. Cada fila: `{valor, establecimientos, cuartos, promedio_cuartos|null, participacion_cuartos_pct}`. Las sumas se validan contra los totales publicados; el promedio solo con 3 o más establecimientos. No se mezcla con el DENUE de 2026.
+
+`calidad.json` agrega `seguimiento_sello` y `criterios_sello`. El seguimiento se recalcula en cada exportación con la bitácora real: `corte` = último día local con registro (no la hora actual), `ventana_14_dias`, `posterior_a_la_reparacion`, `historia` (REAL por día), `escenario` (`fecha_estimada_95` y filas ESCENARIO con una captura exitosa por día), `ultima_captura_exitosa_utc`, `metricas_actualizadas_utc`, `horarios_programados_utc` (leídos de `captura-diaria.yml`) y `dias_sin_ejecucion_valida`. La interfaz calcula los días restantes y la próxima captura con la hora del navegador. `criterios_sello`: los seis criterios; el 1 es la medición automática y los demás vienen de `docs/E3/solicitud-sello-tdl.md`.
+
 ---
 Cambios posteriores a este contrato se anotan abajo.
 
@@ -173,3 +179,4 @@ Cambios posteriores a este contrato se anotan abajo.
 - 1.1.0 (E4): archivos nuevos `categorias_hotel.json`, `descomposicion.json`, `oferta_perfil.json` y `playa_ciudades.json`; campo nuevo `parecidos_a_manzanillo` en `multivariado.json`. Cambio menor: solo se agregan campos y archivos.
 - 1.2.0 (E4): `ecosistema.json` con los datos reales del piloto DENUE ampliado (ejecución 46936903729) y archivo nuevo `escenario_estres.json`.
 - 1.3.0 (E4): ecosistema por grupos de servicios turísticos y archivo nuevo `municipios_colima.json`.
+- 1.4.0 (E4): `capacidad_alojamiento.json` (Anuario de Colima 2022) y seguimiento dinámico del Sello en `calidad.json`.

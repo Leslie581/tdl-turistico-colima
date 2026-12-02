@@ -209,7 +209,7 @@ def test_exportacion_es_determinista_byte_a_byte(raiz_congelada, salidas, tmp_pa
 def test_meta_usa_la_fecha_de_corte_no_la_hora_actual(salidas):
     m = _j(salidas, "meta.json")
     assert m["generado_utc"] == "2026-11-30T00:00:00Z"
-    assert m["esquema_version"] == "1.3.0" and "2024-12" in json.dumps(m["corte"])
+    assert m["esquema_version"] == "1.4.0" and "2024-12" in json.dumps(m["corte"])
 
 
 def test_tamanos_menores_a_1_mb(salidas):
@@ -257,7 +257,7 @@ def test_calidad_no_declara_el_sello(salidas):
     assert {f["tipo"] for f in q["proyeccion"]["filas"]} == {"REAL", "ESCENARIO"}
 
 
-def test_resultados_identicos_con_una_captura_extra_en_la_bitacora(raiz_congelada, salidas, tmp_path):
+def test_una_captura_extra_solo_actualiza_el_seguimiento_del_sello(raiz_congelada, salidas, tmp_path):
     """Una captura exitosa posterior al corte no puede cambiar ni romper la exportación."""
     r = tmp_path / "raiz"
     shutil.copytree(raiz_congelada, r)
@@ -265,7 +265,14 @@ def test_resultados_identicos_con_una_captura_extra_en_la_bitacora(raiz_congelad
     extra = {"disparador": "schedule", "ejecucion": "20261202T150000Z", "fuente": "denue", "github_run_id": "99999999999", "inicio_utc": "2026-12-02T15:00:00+00:00",
              "fin_utc": "2026-12-02T15:00:30+00:00", "fecha_local": "2026-12-02", "resultado": "exito"}
     bit.write_text(bit.read_text(encoding="utf-8") + json.dumps(extra) + "\n", encoding="utf-8")
-    assert ew.exportar(r, escribir=False) == salidas
+    otra = ew.exportar(r, escribir=False)
+    # Todo lo histórico queda igual; solo el seguimiento del Sello (y el meta que lo resume) se recalcula con la captura nueva
+    fijos = [n for n in salidas if n not in ("calidad.json", "meta.json")]
+    assert {n: otra[n] for n in fijos} == {n: salidas[n] for n in fijos}
+    viejo, nuevo = json.loads(salidas["calidad.json"]), json.loads(otra["calidad.json"])
+    assert nuevo["disponibilidad"] == viejo["disponibilidad"]
+    assert nuevo["seguimiento_sello"]["corte"] == "2026-12-02" and viejo["seguimiento_sello"]["corte"] == "2026-11-30"
+    assert nuevo["seguimiento_sello"]["ultima_captura_exitosa_utc"] == "2026-12-02T15:00:00+00:00"
 
 
 # ---------------------------------------------------------------- privacidad
@@ -548,3 +555,35 @@ def test_la_comparacion_municipal_no_revela_clases_protegidas_del_ecosistema():
     g = mun["municipios"][0]["grupos"]
     assert g["recreacion"] == {"establecimientos": None, "rango": "4 a 5"} and g["restaurantes"]["establecimientos"] == 1680
     ew.validar_cruce_privacidad(mun, eco)
+
+
+def test_capacidad_del_anuario_suma_los_totales_publicados_y_no_promedia_grupos_pequenos(salidas):
+    c = _j(salidas, "capacidad_alojamiento.json")
+    assert c["fecha_corte"] == "2021-12-31" and c["participacion_manzanillo_pct"] == 58.5
+    m = c["ambitos"]["Manzanillo"]
+    assert (m["cuartos"], m["establecimientos"]) == (5406, 119)
+    for dim in ("tipo", "categoria"):
+        assert sum(x["cuartos"] for x in m[dim]) == 5406 and sum(x["establecimientos"] for x in m[dim]) == 119
+    camp = next(x for x in m["tipo"] if x["valor"].startswith("Campamentos"))
+    assert camp["promedio_cuartos"] is None                     # 0 establecimientos: sin promedio
+    assert "no es contemporáneo" in c["aviso_temporal"]
+
+
+def test_seguimiento_del_sello_se_calcula_con_la_bitacora_y_no_fija_la_fecha(salidas):
+    q = _j(salidas, "calidad.json")
+    s = q["seguimiento_sello"]
+    assert s["corte"] == "2026-11-30" and s["ventana_14_dias"]["tasa"] == pytest.approx(0.4375)
+    assert s["escenario"]["fecha_estimada_95"] == s["escenario"]["filas"][-1]["fecha"] and s["escenario"]["filas"][-1]["cumple"]
+    assert all(f["tipo"] == "ESCENARIO" for f in s["escenario"]["filas"]) and all(h["tipo"] == "REAL" for h in s["historia"])
+    assert s["horarios_programados_utc"] == ["13:17", "19:17"]
+    crit = {c["n"]: c["estado"] for c in q["criterios_sello"]}
+    assert crit[1] == "no_cumple" and crit[6] == "parcial" and q["sello_tdl"]["obtenido"] is False
+
+
+def test_un_dia_mas_de_bitacora_mueve_la_fecha_estimada(tmp_path):
+    from pipeline.proyeccion_recuperacion import proyectar
+    from datetime import date
+    base = [{"dia": date(2026, 11, 30), "resultado": "fallo", "disparador": "schedule"}]
+    a = proyectar(base, date(2026, 11, 30))["fecha_cumplimiento"]
+    b = proyectar(base + [{"dia": date(2026, 12, 1), "resultado": "fallo", "disparador": "schedule"}], date(2026, 12, 1))["fecha_cumplimiento"]
+    assert a == "2026-12-14" and b == "2026-12-15"
