@@ -1,6 +1,7 @@
 import { Chart } from '../charts/Chart'
 import { COLORES } from '../charts/echarts'
 import { MapaAgeb, RANGOS } from '../components/MapaAgeb'
+import { PerfilOferta } from '../components/PerfilOferta'
 import { Aviso, ChartCard, Estado, Indicador, SeccionTitulo, Tarjeta } from '../components/ui'
 import { cargarGeoAgeb, cargarMeta, cargarOfertaResumen } from '../lib/archivos'
 import { useArchivos } from '../lib/data'
@@ -88,6 +89,13 @@ export function Territorio() {
                   </ul>
                 </Tarjeta>
               </div>
+
+              <section aria-labelledby="perfil-t" className="space-y-3">
+                <h3 id="perfil-t" className="text-xl font-bold text-azul">
+                  Perfil de los establecimientos: tamaño, tipo y antigüedad en el directorio
+                </h3>
+                <PerfilOferta />
+              </section>
             </div>
           )
         }}

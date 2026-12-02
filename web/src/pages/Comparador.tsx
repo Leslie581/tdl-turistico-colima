@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Chart } from '../charts/Chart'
 import { COLORES, PALETA, SIMBOLOS, TRAZOS } from '../charts/echarts'
+import { PlayaCiudades, ParecidosManzanillo } from '../components/ContextoNacional'
 import { Aviso, ChartCard, Estado, SeccionTitulo, Tarjeta } from '../components/ui'
 import { cargarComparador, cargarDestinos, cargarMeta } from '../lib/archivos'
 import { construirRanking, filtrarDestinos, ordenarFilas, valoresUnicos, type ClaveOrden } from '../lib/analytics'
@@ -268,6 +269,20 @@ export function Comparador() {
         lead="64 destinos de DataTur: ranking por año, filtros por tipo y subtipo, selección múltiple y recuperación frente a 2019. Todo es observado; ningún valor es pronóstico."
       />
       <Estado s={s}>{([d, c, m]) => <Contenido destinos={d.destinos} comp={c} corte={fmtFecha(m.generado_utc)} />}</Estado>
+      <div className="mt-8 space-y-6">
+        <section aria-labelledby="playa-t" className="space-y-3">
+          <h3 id="playa-t" className="text-xl font-bold text-azul">
+            ¿Cuánto pesan los destinos de playa frente a las ciudades?
+          </h3>
+          <PlayaCiudades />
+        </section>
+        <section aria-labelledby="par-t" className="space-y-3">
+          <h3 id="par-t" className="text-xl font-bold text-azul">
+            ¿Con quién conviene compararse?
+          </h3>
+          <ParecidosManzanillo />
+        </section>
+      </div>
     </>
   )
 }

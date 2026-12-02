@@ -11,17 +11,17 @@ const MODULOS = [
   {
     ruta: '/demanda',
     titulo: 'Demanda turística histórica',
-    preguntas: 'Estacionalidad, temporada baja, meses con más llegadas, estadía, peso de la demanda extranjera, oferta frente a demanda, ocupación por categoría, anomalías.',
+    preguntas: 'Estacionalidad, temporada baja, meses con más llegadas, estadía, peso de la demanda extranjera, oferta frente a demanda, ocupación por categoría de hotel, estación frente a tendencia, meses atípicos.',
   },
   {
     ruta: '/comparador',
     titulo: 'Comparador de destinos',
-    preguntas: 'Posición de Manzanillo entre 63 destinos y 19 de playa, recuperación tras el COVID, destinos parecidos, playa frente a ciudades.',
+    preguntas: 'Posición de Manzanillo entre 63 destinos y 19 de playa, recuperación tras el COVID, destinos de perfil parecido, peso de la playa frente a las ciudades.',
   },
   {
     ruta: '/territorio',
     titulo: 'Inteligencia territorial',
-    preguntas: 'Dónde se concentra la oferta de hospedaje, qué tan concentrada está y qué tamaño tienen las celdas (siempre con privacidad).',
+    preguntas: 'Dónde se concentra la oferta de hospedaje, qué tan concentrada está, qué tamaño y tipo tienen los establecimientos y cuándo se incorporaron al directorio (siempre con privacidad).',
   },
   {
     ruta: '/pronosticos',

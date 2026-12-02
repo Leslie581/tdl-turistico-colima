@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Chart } from '../charts/Chart'
 import { COLORES } from '../charts/echarts'
+import { CategoriasHotel } from '../components/CategoriasHotel'
+import { Descomposicion } from '../components/Descomposicion'
 import { ChartCard, Estado, SeccionTitulo } from '../components/ui'
 import { cargarDestinos, cargarMeta, cargarSeries } from '../lib/archivos'
 import { matrizAnioMes, participacionMensual, perfilMensual, sumaAnual } from '../lib/analytics'
@@ -283,6 +285,22 @@ export function Demanda() {
                 .
               </p>
               {actual && <Panel destino={actual} datos={series} corte={fmtFecha(meta.generado_utc)} />}
+              {actual && (
+                <>
+                  <section aria-labelledby="cat-t" className="space-y-3">
+                    <h3 id="cat-t" className="text-xl font-bold text-azul">
+                      ¿Qué categoría de hotel se llena más?
+                    </h3>
+                    <CategoriasHotel destino={actual.id} corte={fmtFecha(meta.generado_utc)} />
+                  </section>
+                  <section aria-labelledby="des-t" className="space-y-3">
+                    <h3 id="des-t" className="text-xl font-bold text-azul">
+                      ¿Cuánto es estación, cuánto tendencia y qué meses se salieron de lo normal?
+                    </h3>
+                    <Descomposicion destino={actual.id} corte={fmtFecha(meta.generado_utc)} />
+                  </section>
+                </>
+              )}
             </div>
           )
         }}
