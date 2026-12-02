@@ -17,6 +17,7 @@ import math
 import re
 import sys
 import unicodedata
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -28,7 +29,7 @@ from .calidad.cuarentena import Cuarentena
 from .config import ATRIBUCION, CENTRO_OBJETIVO, RAIZ, UMBRAL_CELDA
 from .plata_datatur import procesar_base70
 
-ESQUEMA_VERSION = "1.0.0"
+ESQUEMA_VERSION = "1.1.0"
 SALIDA_REL = Path("web") / "public" / "data"
 LIMITE_BYTES = 1_000_000
 PALABRAS_PROHIBIDAS = ("latitud", "longitud", "clee")          # RNF-PRI-03: nunca en un archivo publicado
@@ -37,7 +38,8 @@ AVISO_PRONOSTICO = ("Pronóstico histórico generado con datos hasta 2024-12 (mo
 NOMBRES_MES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
 ARCHIVOS = ["meta.json", "destinos.json", "series_destinos.json", "comparador.json", "pronostico_manzanillo.json",
             "estacionalidad_manzanillo.json", "oferta_ageb.geojson", "oferta_resumen.json", "multivariado.json",
-            "experimento.json", "calidad.json", "ecosistema.json"]
+            "experimento.json", "calidad.json", "ecosistema.json", "categorias_hotel.json", "descomposicion.json", "oferta_perfil.json",
+            "playa_ciudades.json"]
 
 LAB = Path("laboratorio")
 ENTRADAS = {
@@ -66,10 +68,17 @@ ENTRADAS = {
     "exp_confirmacion": LAB / "experimento/resultados/confirmacion/resumen.json",
     "opt_1": LAB / "optimizacion/resultados/resumen.json",
     "opt_2": LAB / "optimizacion/resultados/segunda_optimizacion/resumen.json",
+    "descomposicion": LAB / "descomposicion/resultados/descomposicion.json",
+    "oferta_hospedaje": Path("data/oro/manzanillo_oferta_hospedaje.csv"),
     "proyeccion_calidad": Path("calidad/proyeccion_recuperacion.json"),
     "actions": Path("calidad/ejecuciones_actions.json"),
 }
 OPCIONALES_HASH = {"actions"}
+BRONCE_DENUE = Path("data/bronce/denue")
+DESTINOS_LOCALES = ("Manzanillo", "Colima")
+ORDEN_ESTRATO = ["0 a 5 personas", "6 a 10 personas", "11 a 30 personas", "31 a 50 personas", "51 a 100 personas", "101 a 250 personas", "251 y más personas"]
+PERIODOS_ALTA = [("hasta 2010", 0, 2010), ("2011 a 2014", 2011, 2014), ("2015 a 2019", 2015, 2019), ("2020 a 2022", 2020, 2022), ("2023 a 2024", 2023, 2024),
+                 ("2025 a 2026", 2025, 2026)]
 
 
 class ErrorContrato(Exception):
@@ -475,6 +484,189 @@ def construir_ecosistema(raiz: Path) -> dict:
                  motivo="Aún no hay datos reales del piloto de DENUE ampliado (restaurantes, agencias, transporte); no se muestran cifras.")
 
 
+# ---- E4: categoría de hotel, descomposición, perfil de la oferta y playa frente a ciudades
+def construir_categorias(plata: pd.DataFrame) -> dict:
+    """Ocupación anual por categoría (2 a 5 estrellas) de Manzanillo y Colima. Cociente de sumas; sin imputar.
+
+    Un año solo se publica para una categoría si tiene los 12 meses de esa categoría (``meses_con_dato``); si no, ``null``.
+    La participación en cuartos disponibles usa como denominador todas las categorías 2 a 5 del destino y año.
+    """
+    d = ind.solo_categorias(plata)
+    d = d[d.centro.isin(DESTINOS_LOCALES)].copy()
+    ind.validar_denominadores(d)
+    d["anio"] = d.periodo.str[:4].astype(int)
+    d["ocupados"] = d.cuartos_ocupados_residentes.astype("float64") + d.cuartos_ocupados_no_residentes.astype("float64")
+    d["disponibles"] = d.cuartos_disponibles.astype("float64")
+    destinos = {}
+    for centro in DESTINOS_LOCALES:
+        g = d[d.centro == centro]
+        tot = g.groupby("anio")[["ocupados", "disponibles"]].sum()
+        meses_tot = g.groupby("anio").periodo.nunique()
+        cats = {}
+        for cat in ind.CATEGORIAS:
+            c = g[g.categoria == cat].groupby("anio").agg(ocupados=("ocupados", "sum"), disponibles=("disponibles", "sum"), meses=("periodo", "nunique"))
+            ocup, part, disp, meses = [], [], [], []
+            for y in ind.ANIOS:
+                m = int(c.meses.get(y, 0))
+                meses.append(m)
+                if m == 12 and meses_tot.get(y, 0) == 12:
+                    ocup.append(100 * c.ocupados[y] / c.disponibles[y])
+                    part.append(100 * c.disponibles[y] / tot.disponibles[y])
+                    disp.append(c.disponibles[y])
+                else:
+                    ocup.append(None)
+                    part.append(None)
+                    disp.append(None)
+            cats[cat] = {"ocupacion_pct": _lista(ocup, 2), "participacion_cuartos_pct": _lista(part, 2), "cuartos_disponibles_anual": _lista(disp, 0),
+                         "meses_con_dato": meses}
+        destinos[slug(centro)] = {
+            "nombre": centro, "categorias": cats, "meses_con_dato_destino": [int(meses_tot.get(y, 0)) for y in ind.ANIOS],
+            "ocupacion_total_pct": _lista([100 * tot.ocupados[y] / tot.disponibles[y] if meses_tot.get(y, 0) == 12 else None for y in ind.ANIOS], 2)}
+    return _base("categorias_hotel.json", tipo="observado", anios=ind.ANIOS, categorias=list(ind.CATEGORIAS), destinos=destinos,
+                 notas=["Ocupación = 100 x suma(cuartos ocupados residentes y no residentes) / suma(cuartos disponibles) de la categoría y el año (cociente de sumas).",
+                        "Solo se publica un año si la categoría tiene los 12 meses; si no, queda vacío (no se imputa ni se promedia).",
+                        "DataTur no reporta todas las categorías en todos los meses: en Colima la oferta de 2 y 5 estrellas aparece solo en los primeros años y la de 3 y 4 estrellas es la que "
+                        "cubre toda la serie; comparar categorías entre años exige mirar su cobertura.",
+                        "Se excluyen «1 estrella» y «sin categoría» (ver el contrato). 2020 y 2021 están afectados por el COVID."])
+
+
+def construir_descomposicion(raiz: Path) -> dict:
+    ent = {k: Path(raiz) / v for k, v in ENTRADAS.items()}
+    r = _json(ent["descomposicion"])
+    return _base("descomposicion.json", tipo="observado_analisis", periodos=r["periodos"], metodo=r["metodo"], umbral_z_robusto=r["umbral_z_robusto"],
+                 ventana_covid={"inicio": ind.COVID_INICIO, "fin": ind.COVID_FIN}, destinos=r["destinos"],
+                 lectura={"fuerza": "Fuerza = max(0, 1 - Var(residuo) / Var(componente + residuo)); va de 0 a 1 y NO es un porcentaje de la varianza (las fuerzas no suman 100 %).",
+                          "anomalia": "Mes cuyo residuo STL tiene |z robusto| mayor que el umbral. Es una marca de revisión, no un error ni un evento confirmado: no se atribuye causa.",
+                          "covid": "«Dentro de la ventana COVID» es solo la fecha del mes frente a la ventana definida por la plataforma; no demuestra causalidad."})
+
+
+def _bronce_denue_vigente(raiz: Path, fecha: "str | None" = None) -> "tuple[Path, str]":
+    """Archivo ``*_BuscarAreaAct.json`` más reciente (de la fecha pedida, si se indica) del bronce del DENUE de hospedaje. Devuelve (ruta, fecha)."""
+    base = Path(raiz) / BRONCE_DENUE
+    dias = sorted(p for p in base.iterdir() if p.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.name)) if base.is_dir() else []
+    for dia in reversed(dias):
+        if fecha is not None and dia.name != fecha:
+            continue
+        arch = sorted(dia.glob("*_BuscarAreaAct.json"))
+        if arch:
+            return arch[-1], dia.name
+    raise ErrorContrato(f"no hay captura de bronce del DENUE{'' if fecha is None else ' del ' + fecha}")
+
+
+def _agrupar_altas(anios: list) -> list:
+    """Cuenta altas por periodos fijos y fusiona con el vecino todo periodo con 1 o 2 registros (RNF-PRI-03). Devuelve [etiqueta, desde, hasta, n]."""
+    filas = [[etq, desde, hasta, sum(1 for a in anios if desde <= a <= hasta)] for etq, desde, hasta in PERIODOS_ALTA]
+    if sum(f[3] for f in filas) != len(anios):
+        raise ErrorContrato("hay fechas de alta fuera de los periodos definidos")
+    while True:
+        i = next((k for k, f in enumerate(filas) if 0 < f[3] < UMBRAL_CELDA), None)
+        if i is None:
+            break
+        j = i + 1 if i + 1 < len(filas) else i - 1
+        if j < 0:
+            break
+        a, b = sorted((i, j))
+        ini = "hasta" if filas[a][1] == 0 else str(filas[a][1])
+        etiqueta = f"{ini} a {filas[b][2]}" if ini != "hasta" else f"hasta {filas[b][2]}"
+        filas[a] = [etiqueta, filas[a][1], filas[b][2], filas[a][3] + filas[b][3]]
+        del filas[b]
+    return filas
+
+
+def construir_oferta_perfil(raiz: Path) -> dict:
+    """Perfil de la oferta de hospedaje de Manzanillo (municipio): estrato, clase de actividad e incorporación al DENUE.
+
+    Todo número sale de la tabla del oro YA protegida (celdas con 1 o 2 establecimientos solo como rango) o de periodos con 3 o más registros.
+    Los totales por estrato o por clase son intervalos derivados de lo publicado: no agregan información sobre celdas suprimidas.
+    """
+    ent = {k: Path(raiz) / v for k, v in ENTRADAS.items()}
+    df = _csv(ent["oferta_hospedaje"], dtype={"scian_clase": str, "rango_establecimientos": str})
+    fecha = str(df.fecha_captura_local.max())
+    df = df[df.fecha_captura_local == fecha]
+    celdas = []
+    for r in df.itertuples():
+        n = None if pd.isna(r.establecimientos) else int(r.establecimientos)
+        rango = None if n is not None else str(r.rango_establecimientos)
+        if n is None and rango in (None, "nan"):
+            raise ErrorContrato("celda sin conteo ni rango en la oferta de hospedaje")
+        celdas.append({"clase": r.clase_actividad, "scian": str(r.scian_clase), "estrato": r.estrato, "n": n, "rango": rango})
+    if {c["estrato"] for c in celdas} - set(ORDEN_ESTRATO):
+        raise ErrorContrato("estrato desconocido en la oferta de hospedaje")
+    estratos = [e for e in ORDEN_ESTRATO if any(c["estrato"] == e for c in celdas)]
+
+    def acotar(sub: list) -> dict:
+        conocido = sum(c["n"] for c in sub if c["n"] is not None)
+        ocultas = [c for c in sub if c["n"] is None]
+        lo = conocido + sum(_alcance_cuenta(c["rango"])[0] for c in ocultas)
+        hi = conocido + sum(_alcance_cuenta(c["rango"])[1] for c in ocultas)
+        return {"minimo": lo, "maximo": hi, "exacto": not ocultas}
+    por_estrato = [{"estrato": e, **acotar([c for c in celdas if c["estrato"] == e])} for e in estratos]
+    clases = sorted({(c["clase"], c["scian"]) for c in celdas}, key=lambda t: t[1])
+    por_clase = [{"clase": cl, "scian": sc, **acotar([c for c in celdas if c["clase"] == cl])} for cl, sc in clases]
+    cruce = [{"clase": c["clase"], "scian": c["scian"], "estrato": c["estrato"], "establecimientos": c["n"], "rango": c["rango"]}
+             for c in sorted(celdas, key=lambda c: (c["scian"], ORDEN_ESTRATO.index(c["estrato"])))]
+    # Incorporación al directorio (bronce de la MISMA fecha); el total solo se usa si no permite recuperar celdas suprimidas
+    ruta, dia = _bronce_denue_vigente(raiz, fecha)
+    filas = _json(ruta)
+    claves = {x["CLEE"] for x in filas}
+    if len(claves) != len(filas):
+        raise ErrorContrato("establecimientos repetidos en la captura de bronce")
+    total_real = len(filas)
+    sonda = [{"cvegeo": str(i), "n_establecimientos": c["n"], "rango": c["rango"]} for i, c in enumerate(celdas)]
+    if any(len(v) < 2 for v in valores_factibles(sonda, total_real).values()):
+        raise ErrorContrato("el total de la captura permitiría recuperar una celda suprimida: no se publica la incorporación")
+    anios = [int(x["Fecha_Alta"][:4]) for x in filas]
+    top = max(Counter(anios).items(), key=lambda kv: (kv[1], -kv[0]))
+    if top[1] < UMBRAL_CELDA:
+        raise ErrorContrato("el año con más altas tiene menos de 3 registros")
+    periodos = [{"periodo": g[0], "desde": g[1], "hasta": g[2], "establecimientos": g[3], "pct": _n(100 * g[3] / total_real, 1)} for g in _agrupar_altas(anios)]
+    return _base(
+        "oferta_perfil.json", tipo="observado", municipio="Manzanillo", fecha_referencia=fecha, fecha_bronce=dia, total_establecimientos=total_real,
+        por_estrato=por_estrato, por_clase=por_clase, cruce_clase_estrato=cruce,
+        incorporacion_al_directorio={"periodos": periodos, "anio_con_mas_altas": {"anio": top[0], "establecimientos": top[1], "pct": _n(100 * top[1] / total_real, 1)},
+                                     "campo": "Fecha_Alta del DENUE",
+                                     "significado": "Fecha de incorporación del establecimiento al DENUE (diccionario de datos del INEGI), no su fecha de apertura.",
+                                     "limitaciones": ["Solo se ven los establecimientos que figuran hoy en el directorio: los que cerraron no aparecen (sesgo de supervivencia).",
+                                                      "Una incorporación tardía no implica apertura tardía: el directorio también incorpora negocios que ya operaban.",
+                                                      "Los periodos con 1 o 2 registros se fusionan con el vecino para proteger la privacidad (RNF-PRI-03)."]},
+        limitaciones=["Mide oferta registrada en el DENUE para el municipio de Manzanillo, no cuartos ni ocupación; no equivale al centro de playa de DataTur.",
+                      "Las celdas con 1 o 2 establecimientos se publican solo como rango (RNF-PRI-03); los totales por estrato o clase son intervalos cuando incluyen alguna.",
+                      "El estrato es el tamaño de personal ocupado declarado en el directorio."],
+        atribucion=ATRIBUCION["denue"])
+
+
+def construir_playa_ciudades(anual: pd.DataFrame, cov: pd.DataFrame) -> dict:
+    """Peso de los destinos de playa frente a las ciudades por año (solo destinos con los 12 meses del año, para no mezclar cambios de cobertura)."""
+    a = anual[anual.completo].merge(cov[["centro", "tipo_centro"]], on="centro")
+    tipos = ["Centros de Playa", "Ciudades"]
+    out = {t: {"n_destinos": [], "cuartos_disponibles": [], "llegadas_turistas": [], "ocupacion_pct": []} for t in tipos}
+    pesos = {"cuartos_disponibles": [], "llegadas_turistas": []}
+    for y in ind.ANIOS:
+        g = a[a.anio == y]
+        suma = {t: g[g.tipo_centro == t] for t in tipos}
+        for t in tipos:
+            s = suma[t]
+            out[t]["n_destinos"].append(int(len(s)))
+            out[t]["cuartos_disponibles"].append(_n(s.cuartos_disponibles.sum(), 0))
+            out[t]["llegadas_turistas"].append(_n(s.llegadas_turistas.sum(), 0))
+            out[t]["ocupacion_pct"].append(_n(100 * s.cuartos_ocupados.sum() / s.cuartos_disponibles.sum(), 2) if len(s) else None)
+        for k in pesos:
+            tot = sum(float(suma[t][k].sum()) for t in tipos)
+            pesos[k].append(_n(100 * float(suma["Centros de Playa"][k].sum()) / tot, 2) if tot > 0 else None)
+    return _base("playa_ciudades.json", tipo="observado", anios=ind.ANIOS, grupos=out, peso_playa_pct=pesos,
+                 notas=["Cada año suma solo los destinos con los 12 meses de ese año (n_destinos): una variación puede deberse a que cambia cuántos destinos reportan.",
+                        "El peso de playa es la participación de los destinos de playa en la suma de playa y ciudades de los destinos monitoreados por DataTur; no es el total del país.",
+                        "Llegadas de turistas son las reportadas por DataTur (residentes y no residentes); 2020 y 2021 están afectados por el COVID."])
+
+
+def parecidos_a_manzanillo(centros: list, k: int = 5) -> list:
+    """Centros de playa más cercanos a Manzanillo en el plano PC1-PC2 del multivariado (exploratorio; no es una prueba de similitud)."""
+    man = next(c for c in centros if c["centro"] == CENTRO_OBJETIVO)
+    d = sorted(({"centro": c["centro"], "grupo": c["grupo"], "distancia": math.hypot(c["PC1"] - man["PC1"], c["PC2"] - man["PC2"])}
+                for c in centros if c["centro"] != CENTRO_OBJETIVO), key=lambda x: (x["distancia"], x["centro"]))
+    return [{"centro": x["centro"], "grupo": x["grupo"], "distancia": _n(x["distancia"], 3)} for x in d[:k]]
+
+
 def construir_meta(raiz: Path, plata_sha: str, salidas: dict[str, bytes]) -> dict:
     ent = {k: Path(raiz) / v for k, v in ENTRADAS.items()}
     ofe = _json(ent["oferta_ageb_meta"])
@@ -485,6 +677,8 @@ def construir_meta(raiz: Path, plata_sha: str, salidas: dict[str, bytes]) -> dic
             hashes[v.as_posix()] = sha256_bytes(ent[k].read_bytes())
         elif k not in OPCIONALES_HASH:
             raise ErrorContrato(f"falta la entrada {v.as_posix()}")
+    ruta_br, _ = _bronce_denue_vigente(raiz, None)
+    hashes[ruta_br.relative_to(Path(raiz)).as_posix()] = sha256_bytes(ruta_br.read_bytes())
     corte = max(ofe["fecha_referencia"], proy["corte"])
     tam = {n: len(b) for n, b in salidas.items()}
     return _base(
@@ -507,7 +701,11 @@ def construir_meta(raiz: Path, plata_sha: str, salidas: dict[str, bytes]) -> dic
             "ocupacion_pct": "100 x suma(cuartos ocupados residentes + no residentes) / suma(cuartos disponibles); cociente de sumas, nunca promedio de porcentajes.",
             "pct_no_residentes": "100 x cuartos ocupados por no residentes / cuartos ocupados.", "estadia_promedio": "turistas-noche / llegadas de turistas (noches).",
             "ranking": "Lugar entre destinos con los 12 meses del año; 1 = mayor ocupación.", "percentil": "% de destinos comparables con ocupación menor o igual.",
-            "pronostico_historico": AVISO_PRONOSTICO}, plata_sha256_bronce=plata_sha, entradas=hashes,
+            "pronostico_historico": AVISO_PRONOSTICO,
+            "ocupacion_por_categoria": "Cociente de sumas por categoria (2 a 5 estrellas), destino y anio; solo anios con los 12 meses de esa categoria.",
+            "fuerza_estacional": "max(0, 1 - Var(residuo) / Var(estacional + residuo)) de la descomposicion STL; entre 0 y 1; no es un porcentaje de la varianza.",
+            "mes_anomalo": "Mes con |z robusto| del residuo STL > 3.5 (mediana y MAD). Marca de revision, no un error ni un evento confirmado.",
+            "incorporacion_al_directorio": "Fecha_Alta del DENUE: fecha de incorporacion del establecimiento al directorio, no de apertura."}, plata_sha256_bronce=plata_sha, entradas=hashes,
         salidas={n: {"sha256": sha256_bytes(b), "bytes": len(b)} for n, b in sorted(salidas.items())},
         tamanos={"bytes": dict(sorted(tam.items())), "excede_1mb": sorted(n for n, t in tam.items() if t > LIMITE_BYTES)})
 
@@ -626,6 +824,64 @@ def validar_ecosistema(o: dict) -> None:
     _exigir(o["disponible"] is False and o.get("motivo"), "ecosistema.json: sin datos reales debe declarar disponible=false y su motivo")
 
 
+def validar_categorias(o: dict) -> None:
+    _exigir(o["archivo"] == "categorias_hotel.json" and o["anios"] == ind.ANIOS, "categorias_hotel.json: anios 2016-2024")
+    _exigir(set(o["destinos"]) == {slug(c) for c in DESTINOS_LOCALES}, "categorias_hotel.json: destinos")
+    for i, d in o["destinos"].items():
+        _exigir(set(d["categorias"]) == set(ind.CATEGORIAS), f"{i}: categorias")
+        for cat, v in d["categorias"].items():
+            for k in ("ocupacion_pct", "participacion_cuartos_pct", "cuartos_disponibles_anual", "meses_con_dato"):
+                _exigir(len(v[k]) == 9, f"{i}.{cat}.{k}: longitud distinta de 9")
+            for y in range(9):
+                if v["ocupacion_pct"][y] is not None:
+                    _exigir(v["meses_con_dato"][y] == 12 and 0 <= v["ocupacion_pct"][y] <= 100, f"{i}.{cat}: ocupacion invalida en {ind.ANIOS[y]}")
+                    _exigir(0 < v["participacion_cuartos_pct"][y] <= 100 and v["cuartos_disponibles_anual"][y] > 0, f"{i}.{cat}: participacion invalida")
+        for y in range(9):
+            vs = [d["categorias"][c] for c in ind.CATEGORIAS]
+            if all(v["ocupacion_pct"][y] is not None for v in vs):
+                _exigir(abs(sum(v["participacion_cuartos_pct"][y] for v in vs) - 100) < 0.05, f"{i}: participaciones no suman 100 en {ind.ANIOS[y]}")
+                pond = sum(v["ocupacion_pct"][y] * v["cuartos_disponibles_anual"][y] for v in vs) / sum(v["cuartos_disponibles_anual"][y] for v in vs)
+                _exigir(abs(pond - d["ocupacion_total_pct"][y]) < 0.05, f"{i}: la ocupacion por categoria no recompone la total en {ind.ANIOS[y]}")
+
+
+def validar_descomposicion(o: dict) -> None:
+    _exigir(o["archivo"] == "descomposicion.json" and len(o["periodos"]) == 108, "descomposicion.json: 108 periodos")
+    _exigir(set(o["destinos"]) == {slug(c) for c in DESTINOS_LOCALES}, "descomposicion.json: destinos")
+    for i, d in o["destinos"].items():
+        for k in ("observado", "tendencia", "estacional", "residuo", "n_categorias"):
+            _exigir(len(d[k]) == 108, f"{i}.{k}: longitud distinta de 108")
+        for j in range(108):
+            _exigir(abs(d["observado"][j] - (d["tendencia"][j] + d["estacional"][j] + d["residuo"][j])) < 0.003, f"{i}: la serie no es la suma de sus componentes en {o['periodos'][j]}")
+        _exigir(all(0 <= d[k] <= 1 for k in ("fuerza_tendencia", "fuerza_estacional", "fuerza_estacional_sin_covid")), f"{i}: fuerza fuera de 0-1")
+        for a in d["anomalias"]:
+            _exigir(abs(a["z_robusto"]) > o["umbral_z_robusto"] and a["periodo"] in o["periodos"], f"{i}: anomalia invalida")
+
+
+def validar_oferta_perfil(o: dict) -> None:
+    _exigir(o["archivo"] == "oferta_perfil.json" and o["total_establecimientos"] > 0, "oferta_perfil.json invalido")
+    total = o["total_establecimientos"]
+    for clave in ("por_estrato", "por_clase"):
+        for f in o[clave]:
+            _exigir(0 <= f["minimo"] <= f["maximo"] and (f["exacto"] == (f["minimo"] == f["maximo"])), f"{clave}: intervalo invalido")
+        _exigir(sum(f["minimo"] for f in o[clave]) <= total <= sum(f["maximo"] for f in o[clave]), f"{clave}: el total queda fuera de los intervalos")
+    for c in o["cruce_clase_estrato"]:
+        n = c["establecimientos"]
+        _exigir((n is not None and n >= UMBRAL_CELDA and c["rango"] is None) or (n is None and c["rango"] is not None), "cruce: celda con 1 o 2 establecimientos expuesta")
+    inc = o["incorporacion_al_directorio"]
+    _exigir(sum(p["establecimientos"] for p in inc["periodos"]) == total, "incorporacion: la suma no coincide con el total")
+    _exigir(all(p["establecimientos"] >= UMBRAL_CELDA for p in inc["periodos"]) and inc["anio_con_mas_altas"]["establecimientos"] >= UMBRAL_CELDA,
+            "incorporacion: periodo con menos de 3 registros")
+
+
+def validar_playa_ciudades(o: dict) -> None:
+    _exigir(o["archivo"] == "playa_ciudades.json" and o["anios"] == ind.ANIOS, "playa_ciudades.json: anios")
+    for k, v in o["peso_playa_pct"].items():
+        _exigir(len(v) == 9 and all(x is None or 0 <= x <= 100 for x in v), f"playa_ciudades.{k} invalido")
+    for t, g in o["grupos"].items():
+        for k, v in g.items():
+            _exigir(len(v) == 9, f"playa_ciudades.{t}.{k}: longitud distinta de 9")
+
+
 def validar_meta(o: dict) -> None:
     _exigir(re.fullmatch(r"\d{4}-\d{2}-\d{2}T00:00:00Z", o["generado_utc"]) is not None, "generado_utc debe ser la fecha de corte (T00:00:00Z)")
     _exigir(o["esquema_version"] == ESQUEMA_VERSION and o["fuentes"] and o["limites"] and o["entradas"], "meta incompleto")
@@ -653,6 +909,11 @@ def exportar(raiz: Path = RAIZ, salida: "Path | None" = None, escribir: bool = T
     multi = construir_multivariado(raiz)
     expe = construir_experimento(raiz)
     eco = construir_ecosistema(raiz)
+    categorias = construir_categorias(plata)
+    descomposicion = construir_descomposicion(raiz)
+    perfil = construir_oferta_perfil(raiz)
+    playa = construir_playa_ciudades(anual, cov)
+    multi["parecidos_a_manzanillo"] = parecidos_a_manzanillo(multi["puntajes_centros"])
 
     ids = {d["id"] for d in destinos["destinos"]}
     validar_destinos(destinos)
@@ -664,10 +925,15 @@ def exportar(raiz: Path = RAIZ, salida: "Path | None" = None, escribir: bool = T
     validar_multivariado(multi)
     validar_experimento(expe)
     validar_ecosistema(eco)
+    validar_categorias(categorias)
+    validar_descomposicion(descomposicion)
+    validar_oferta_perfil(perfil)
+    validar_playa_ciudades(playa)
 
     objs = {"destinos.json": destinos, "series_destinos.json": series, "comparador.json": comparador, "pronostico_manzanillo.json": pronostico,
             "estacionalidad_manzanillo.json": estac, "oferta_resumen.json": resumen, "multivariado.json": multi, "experimento.json": expe,
-            "ecosistema.json": eco}
+            "ecosistema.json": eco, "categorias_hotel.json": categorias, "descomposicion.json": descomposicion, "oferta_perfil.json": perfil,
+            "playa_ciudades.json": playa}
     salidas = {n: serializar(_limpiar(o, 4)) for n, o in objs.items()}
     salidas["oferta_ageb.geojson"] = serializar(geo)
     meta_ent = {v.as_posix(): sha256_bytes(ent[k].read_bytes()) for k, v in ENTRADAS.items() if ent[k].is_file() and k in ("base70", "oro_mensual", "oferta_ageb", "poligonos", "proyeccion_calidad")}

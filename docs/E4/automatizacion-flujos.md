@@ -9,7 +9,7 @@ captura-diaria-denue (07:17 y 13:17 hora local, o a mano)  ->  bronce DENUE + bi
    └─ al terminar con éxito ─> actualizar-datos
         1. actualizar : puerta de calidad -> plata -> oro -> commit de data/oro y data/cuarentena [skip ci]
         2. agebs      : agregado por AGEB (geopandas fijado) -> commit de 2 archivos de data/oro [skip ci]
-        3. web-datos  : pipeline.exportar_web -> web/public/data/ (12 archivos) -> commit [skip ci]
+        3. web-datos  : pipeline.exportar_web -> web/public/data/ (16 archivos) -> commit [skip ci]
         4. alerta     : abre/actualiza la incidencia «publicacion-fallida» si 1, 2 o 3 fallan
    └─ al terminar con éxito en main ─> web (solo si la variable PAGES_AUTO = true)
         construir (lint, pruebas, build, humo, audit) -> desplegar a GitHub Pages
@@ -65,7 +65,7 @@ Si el ruleset de main bloquea el empuje de la llave de despliegue, `web-datos` f
 4. **Qué confirma cada trabajo:**
    - `actualizar` en verde: puerta de calidad superada; en el resumen, `hay_cambios` indica si se confirmó `data/oro`. Rojo: no se modificó nada y se abre la incidencia `publicacion-fallida`.
    - `agebs` en verde: agregado por AGEB al día (artefacto `evidencia-agebs-<run>` con la frescura).
-   - `web-datos` en verde: los 12 archivos se exportaron, validaron y fueron idénticos en dos exportaciones; si hubo cambio, aparece el commit «datos(web): JSON de la plataforma regenerados … [skip ci]» en main; si no, el paso informa «sin cambios». Artefacto `evidencia-web-datos-<run>`.
+   - `web-datos` en verde: los 16 archivos se exportaron, validaron y fueron idénticos en dos exportaciones; si hubo cambio, aparece el commit «datos(web): JSON de la plataforma regenerados … [skip ci]» en main; si no, el paso informa «sin cambios». Artefacto `evidencia-web-datos-<run>`.
    - `alerta` omitido: nada falló.
    - Flujo `web` (se lanza solo al terminar): `construir` y `desplegar` en verde; `desplegar` muestra la URL `https://<usuario>.github.io/tdl-turistico-colima/`.
 5. **Comprobar React:** abrir esa URL, ir a «Transparencia» y verificar el corte y la fecha de generación (`meta.json`/`calidad.json`), y que las 8 secciones cargan. Si cambió algún dato, el commit de `web-datos` lo muestra en `web/public/data/`.

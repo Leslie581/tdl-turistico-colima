@@ -1,6 +1,6 @@
 # Contrato de datos del sitio web (`web/public/data/`)
 
-Versión del esquema: **1.0.0** (rama `feature/e4-datos-web`). Productor: `python -m pipeline.exportar_web`
+Versión del esquema: **1.1.0** (rama `feature/e4-datos-web`). Productor: `python -m pipeline.exportar_web`
 (`pipeline/exportar_web.py`, indicadores en `pipeline/indicadores.py`). Consumidor: la aplicación React estática (solo lectura; sin servidor).
 
 ## 0. Reglas generales (valen para todos los archivos)
@@ -120,9 +120,38 @@ Resumen de E2 (`laboratorio/experimento/resultados/`: ANOVA 2^3 y 3x2, confirmac
 
 ## 11. `ecosistema.json`
 
-Mientras no existan datos reales del piloto DENUE: `{"archivo":"ecosistema.json","esquema_version":"1.0.0","disponible":false,"motivo":"..."}`. La interfaz debe mostrar el motivo, no cifras.
+Mientras no existan datos reales del piloto DENUE: `{"archivo":"ecosistema.json","esquema_version":"1.1.0","disponible":false,"motivo":"..."}`. La interfaz debe mostrar el motivo, no cifras.
+
+## 12. `categorias_hotel.json` (observado; añadido en 1.1.0)
+
+`{anios:[2016..2024], categorias:["2 estrellas".."5 estrellas"], destinos:{"manzanillo"|"colima": {nombre, categorias:{"<cat>": {ocupacion_pct[9], participacion_cuartos_pct[9], cuartos_disponibles_anual[9], meses_con_dato[9]}}, meses_con_dato_destino[9], ocupacion_total_pct[9]}}, notas}`.
+- `ocupacion_pct` = 100 x suma(ocupados residentes + no residentes) / suma(disponibles) de la categoría y el año (cociente de sumas). Solo se publica un año si la categoría tiene los 12 meses (`meses_con_dato = 12`); si no, `null` (no se imputa). `participacion_cuartos_pct` = cuartos disponibles de la categoría / cuartos disponibles del destino en el año (2 a 5 estrellas).
+- Validador: si las cuatro categorías están completas en un año, las participaciones suman 100 y la ocupación ponderada por cuartos recompone `ocupacion_total_pct`.
+- DataTur no reporta todas las categorías todos los años (en Colima, 2 y 5 estrellas solo en los primeros años): la interfaz debe mostrar esa cobertura.
+
+## 13. `descomposicion.json` (observado, análisis; añadido en 1.1.0)
+
+Productor: `python -m laboratorio.descomposicion.calcular` (STL robusta, período 12, la misma llamada que E1). `{periodos[108], metodo, umbral_z_robusto: 3.5, ventana_covid:{inicio, fin}, destinos:{"manzanillo"|"colima": {nombre, observado[108], tendencia[108], estacional[108], residuo[108], fuerza_tendencia, fuerza_estacional, fuerza_estacional_sin_covid, desviacion_residuo_pp, anomalias[{periodo, observado_pct, esperado_pct, residuo_pp, z_robusto, sentido, en_ventana_covid}], n_categorias[108]}}, lectura}`.
+- `observado = tendencia + estacional + residuo` (validado con tolerancia de redondeo). Unidades: puntos porcentuales de ocupación.
+- `fuerza_*` = max(0, 1 - Var(residuo) / Var(componente + residuo)): índice de 0 a 1 que **no** es un porcentaje de la varianza y no suma 100 %. `fuerza_estacional_sin_covid` usa solo los meses fuera de la ventana COVID.
+- `anomalias`: meses con |z robusto| del residuo (mediana y MAD, constante 0.6745) mayor que 3.5. Son marcas de revisión: **no se atribuye causa**; `en_ventana_covid` es solo una comparación de fechas.
+- `n_categorias` permite avisar cuándo cambió la composición de categorías que reportan.
+
+## 14. `oferta_perfil.json` (observado; añadido en 1.1.0)
+
+Municipio de Manzanillo (DENUE), `fecha_referencia`, `total_establecimientos`, `por_estrato[{estrato, minimo, maximo, exacto}]`, `por_clase[{clase, scian, minimo, maximo, exacto}]`, `cruce_clase_estrato[{clase, scian, estrato, establecimientos|null, rango|null}]` e `incorporacion_al_directorio{periodos[{periodo, desde, hasta, establecimientos, pct}], anio_con_mas_altas, campo, significado, limitaciones}`.
+- **Privacidad (RNF-PRI-03):** las celdas con 1 o 2 establecimientos salen solo como `rango`; los totales por estrato o clase son intervalos derivados de la tabla ya protegida del oro (`minimo`/`maximo`, `exacto` si ninguna celda suprimida interviene). El total solo se usa si, con él, cada celda suprimida admite al menos 2 valores (fuerza bruta en el exportador); si no, la exportación falla y se conserva la publicación anterior.
+- `incorporacion_al_directorio`: usa `Fecha_Alta` del DENUE, que es la **fecha de incorporación al directorio** (diccionario de datos del INEGI), no la de apertura. Periodos fijos; todo periodo con 1 o 2 registros se fusiona con el vecino. Declara el sesgo de supervivencia (solo establecimientos vigentes).
+- No contiene claves, nombres, domicilios ni coordenadas.
+
+## 15. `playa_ciudades.json` (observado; añadido en 1.1.0) y `multivariado.json > parecidos_a_manzanillo`
+
+`playa_ciudades.json`: `{anios, grupos:{"Centros de Playa"|"Ciudades": {n_destinos[9], cuartos_disponibles[9], llegadas_turistas[9], ocupacion_pct[9]}}, peso_playa_pct:{cuartos_disponibles[9], llegadas_turistas[9]}, notas}`. Cada año suma solo destinos con los 12 meses (`n_destinos`); el peso es la participación de playa en la suma de playa y ciudades de DataTur, no el total nacional.
+
+`multivariado.json` añade `parecidos_a_manzanillo`: los 5 centros de playa más cercanos a Manzanillo en el plano PC1-PC2 (`{centro, grupo, distancia}`); es exploratorio, no una prueba de similitud.
 
 ---
 Cambios posteriores a este contrato se anotan abajo.
 
 - 1.0.0: versión inicial.
+- 1.1.0 (E4): archivos nuevos `categorias_hotel.json`, `descomposicion.json`, `oferta_perfil.json` y `playa_ciudades.json`; campo nuevo `parecidos_a_manzanillo` en `multivariado.json`. Cambio menor: solo se agregan campos y archivos.

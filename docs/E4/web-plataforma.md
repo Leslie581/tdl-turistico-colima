@@ -79,7 +79,7 @@ Qué cubren las pruebas (Vitest, 4 archivos):
 | `tsc --noEmit` (estricto, `noUncheckedIndexedAccess`) | sin errores |
 | `npm test` | 4 archivos, **51 pruebas, todas pasan** (≈ 1 s) |
 | `npm run build` | éxito en ≈ 0.5 s; 15 activos |
-| `npm run smoke` | OK (15 activos, 12 archivos de datos, base `/tdl-turistico-colima/`) |
+| `npm run smoke` | OK (16 activos, 16 archivos de datos, base `/tdl-turistico-colima/`) |
 | `npm run dev` | arranca en < 1 s; las 8 rutas cargan sin errores de consola ni de red; sin desbordamiento horizontal a 375 px ni a 1280 px |
 | `npm run preview` (build de producción) | las 8 rutas cargan; el mapa MapLibre y su worker funcionan |
 | `npm audit` (todas las dependencias) | **0 vulnerabilidades** (también con `--omit=dev`) |

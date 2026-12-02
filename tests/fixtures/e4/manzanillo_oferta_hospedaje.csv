@@ -1,0 +1,23 @@
+fecha_captura_local,municipio_clave,clase_actividad,scian_clase,estrato,establecimientos,rango_establecimientos,personal_min_total
+2026-12-01,6007,Hoteles con otros servicios integrados,721111,0 a 5 personas,7.0,,0.0
+2026-12-01,6007,Hoteles con otros servicios integrados,721111,101 a 250 personas,,1-2,
+2026-12-01,6007,Hoteles con otros servicios integrados,721111,11 a 30 personas,14.0,,154.0
+2026-12-01,6007,Hoteles con otros servicios integrados,721111,251 y más personas,4.0,,1004.0
+2026-12-01,6007,Hoteles con otros servicios integrados,721111,31 a 50 personas,4.0,,124.0
+2026-12-01,6007,Hoteles con otros servicios integrados,721111,51 a 100 personas,4.0,,204.0
+2026-12-01,6007,Hoteles con otros servicios integrados,721111,6 a 10 personas,8.0,,48.0
+2026-12-01,6007,Hoteles sin otros servicios integrados,721112,0 a 5 personas,26.0,,0.0
+2026-12-01,6007,Hoteles sin otros servicios integrados,721112,11 a 30 personas,5.0,,55.0
+2026-12-01,6007,Hoteles sin otros servicios integrados,721112,6 a 10 personas,12.0,,72.0
+2026-12-01,6007,Moteles,721113,0 a 5 personas,,1-2,
+2026-12-01,6007,Moteles,721113,11 a 30 personas,,1-2,
+2026-12-01,6007,Moteles,721113,6 a 10 personas,,1-2,
+2026-12-01,6007,"Cabañas, villas y similares",721190,0 a 5 personas,7.0,,0.0
+2026-12-01,6007,"Cabañas, villas y similares",721190,11 a 30 personas,,1-2,
+2026-12-01,6007,"Cabañas, villas y similares",721190,6 a 10 personas,3.0,,18.0
+2026-12-01,6007,Pensiones y casas de huéspedes,721311,0 a 5 personas,8.0,,0.0
+2026-12-01,6007,Pensiones y casas de huéspedes,721311,6 a 10 personas,,1-2,
+2026-12-01,6007,Departamentos y casas amueblados con servicios de hotelería,721312,0 a 5 personas,13.0,,0.0
+2026-12-01,6007,Departamentos y casas amueblados con servicios de hotelería,721312,11 a 30 personas,4.0,,44.0
+2026-12-01,6007,Departamentos y casas amueblados con servicios de hotelería,721312,31 a 50 personas,,1-2,
+2026-12-01,6007,Departamentos y casas amueblados con servicios de hotelería,721312,6 a 10 personas,4.0,,24.0

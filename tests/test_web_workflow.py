@@ -1,4 +1,5 @@
 """Estructura de web.yml y del trabajo web-datos (E4), y exportación de datos web. No demuestra el despliegue real: eso exige ejecutar en GitHub."""
+import json
 import re
 import shutil
 import subprocess
@@ -137,6 +138,13 @@ def _copia(destino: Path) -> Path:
         ficha = RAIZ / (str(rel) + ".meta.json")                      # la puerta de integridad exige la ficha junto a la base
         if ficha.is_file():
             shutil.copy2(ficha, destino / (str(rel) + ".meta.json"))
+    # la oferta de hospedaje y el bronce del DENUE se congelan (no dependen de la captura del día)
+    from tests.test_exportar_web import FIX_E4, _bronce_sintetico
+    shutil.copy2(FIX_E4 / "manzanillo_oferta_hospedaje.csv", destino / ew.ENTRADAS["oferta_hospedaje"])
+    filas, _, _ = _bronce_sintetico(FIX_E4 / "manzanillo_oferta_hospedaje.csv")
+    dia = destino / "data" / "bronce" / "denue" / "2026-12-01"
+    dia.mkdir(parents=True, exist_ok=True)
+    (dia / "20261201T000000Z_02_BuscarAreaAct.json").write_text(json.dumps(filas), encoding="utf-8")
     return destino
 
 

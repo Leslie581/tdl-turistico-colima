@@ -29,7 +29,8 @@ def raiz_congelada(tmp_path_factory) -> Path:
     r = tmp_path_factory.mktemp("raiz_e4")
     sobre = {"oferta_ageb": FIX_E4 / "manzanillo_oferta_ageb.csv", "oferta_ageb_meta": FIX_E4 / "manzanillo_oferta_ageb.meta.json",
              "poligonos": FIX_E4 / "poligonos_sinteticos.geojson", "proyeccion_calidad": FIX_E4 / "proyeccion_recuperacion.json",
-             "actions": FIX_CAL / "ejecuciones_actions.json"}
+             "actions": FIX_CAL / "ejecuciones_actions.json",
+             "oferta_hospedaje": FIX_E4 / "manzanillo_oferta_hospedaje.csv"}
     for k, rel in ew.ENTRADAS.items():
         destino = r / rel
         destino.parent.mkdir(parents=True, exist_ok=True)
@@ -38,6 +39,10 @@ def raiz_congelada(tmp_path_factory) -> Path:
     shutil.copy(RAIZ / ficha, r / ficha)
     shutil.copy(FIX_CAL / "bitacora_capturas.jsonl", r / "calidad" / "bitacora_capturas.jsonl")
     (r / "data" / "bronce" / "denue" / "2026-11-30").mkdir(parents=True)
+    dia = r / "data" / "bronce" / "denue" / "2026-12-01"
+    dia.mkdir(parents=True)
+    filas, _, _ = _bronce_sintetico(FIX_E4 / "manzanillo_oferta_hospedaje.csv")
+    (dia / "20261201T000000Z_02_BuscarAreaAct.json").write_text(json.dumps(filas), encoding="utf-8")
     return r
 
 
@@ -202,7 +207,7 @@ def test_exportacion_es_determinista_byte_a_byte(raiz_congelada, salidas, tmp_pa
 def test_meta_usa_la_fecha_de_corte_no_la_hora_actual(salidas):
     m = _j(salidas, "meta.json")
     assert m["generado_utc"] == "2026-11-30T00:00:00Z"
-    assert m["esquema_version"] == "1.0.0" and "2024-12" in json.dumps(m["corte"])
+    assert m["esquema_version"] == "1.1.0" and "2024-12" in json.dumps(m["corte"])
 
 
 def test_tamanos_menores_a_1_mb(salidas):
@@ -352,6 +357,120 @@ def test_los_archivos_versionados_en_web_cumplen_el_contrato():
     ew.validar_pronostico(json.loads((d / "pronostico_manzanillo.json").read_text(encoding="utf-8")))
     ew.validar_oferta(json.loads((d / "oferta_ageb.geojson").read_text(encoding="utf-8")), json.loads((d / "oferta_resumen.json").read_text(encoding="utf-8")))
     ew.validar_calidad(json.loads((d / "calidad.json").read_text(encoding="utf-8")))
+    ew.validar_categorias(json.loads((d / "categorias_hotel.json").read_text(encoding="utf-8")))
+    ew.validar_descomposicion(json.loads((d / "descomposicion.json").read_text(encoding="utf-8")))
+    ew.validar_oferta_perfil(json.loads((d / "oferta_perfil.json").read_text(encoding="utf-8")))
+    ew.validar_playa_ciudades(json.loads((d / "playa_ciudades.json").read_text(encoding="utf-8")))
     for p in d.iterdir():
         ew.validar_privacidad(p.read_bytes(), p.name)
         assert p.stat().st_size < ew.LIMITE_BYTES
+
+
+# ---------------------------------------------------------------- E4: categoría, perfil de oferta, playa frente a ciudades
+def test_categorias_recomponen_la_ocupacion_total_y_dejan_vacios_los_anios_incompletos(salidas, plata_y_mensual):
+    plata, mensual = plata_y_mensual
+    cat = _j(salidas, "categorias_hotel.json")
+    anual = ind.agregar_anual(mensual).set_index(["centro", "anio"])
+    d = ind.solo_categorias(plata)
+    for centro, clave in (("Manzanillo", "manzanillo"), ("Colima", "colima")):
+        dest = cat["destinos"][clave]
+        for i, y in enumerate(ind.ANIOS):
+            if bool(anual.loc[(centro, y), "completo"]):
+                assert dest["ocupacion_total_pct"][i] == pytest.approx(anual.loc[(centro, y), "ocupacion_pct"], abs=0.006)
+            for c in ind.CATEGORIAS:
+                g = d[(d.centro == centro) & (d.categoria == c) & (d.periodo.str[:4] == str(y))]
+                v = dest["categorias"][c]["ocupacion_pct"][i]
+                if g.periodo.nunique() == 12:
+                    esperado = 100 * (g.cuartos_ocupados_residentes + g.cuartos_ocupados_no_residentes).astype(float).sum() / g.cuartos_disponibles.astype(float).sum()
+                    assert v == pytest.approx(esperado, abs=0.006)
+                else:
+                    assert v is None, (centro, c, y)
+    # Colima: 5 estrellas solo reporta los primeros meses; nunca se publica un año incompleto
+    assert cat["destinos"]["colima"]["categorias"]["5 estrellas"]["ocupacion_pct"][1:] == [None] * 8
+
+
+def _bronce_sintetico(csv_oferta: Path) -> tuple:
+    """Bronce DENUE sintético coherente con la tabla del oro congelada: cada celda suprimida toma un valor verdadero (1 o 2)."""
+    df = pd.read_csv(csv_oferta, dtype={"scian_clase": str, "rango_establecimientos": str})
+    verdaderos = iter([2, 2, 2, 2, 1, 1, 1])
+    filas, verdad = [], []
+    for r in df.itertuples():
+        n = int(r.establecimientos) if not pd.isna(r.establecimientos) else next(verdaderos)
+        verdad.append(n)
+        filas += [{"Clase_actividad": r.clase_actividad, "Estrato": r.estrato} for _ in range(n)]
+    anios = [("2010-06", 70), ("2012-03", 13), ("2016-05", 15), ("2021-01", 5), ("2024-02", 29), ("2026-04", 2)]
+    fechas = [f for f, k in anios for _ in range(k)]
+    assert len(fechas) == len(filas) == 134
+    for i, (f, fe) in enumerate(zip(filas, fechas)):
+        f["CLEE"], f["Fecha_Alta"] = f"SINT{i:05d}", fe
+    return filas, verdad, df
+
+
+def test_perfil_de_oferta_no_expone_celdas_de_1_o_2_ni_permite_reconstruirlas(raiz_congelada, salidas):
+    o = _j(salidas, "oferta_perfil.json")
+    filas, verdad, df = _bronce_sintetico(FIX_E4 / "manzanillo_oferta_hospedaje.csv")
+    assert o["total_establecimientos"] == 134
+    cruce = o["cruce_clase_estrato"]
+    assert len(cruce) == len(df)
+    for c in cruce:
+        assert c["establecimientos"] is None or c["establecimientos"] >= ew.UMBRAL_CELDA          # nunca 1 o 2
+        assert (c["establecimientos"] is None) == (c["rango"] is not None)
+    # Fuerza bruta: con el total publicado, cada celda suprimida admite al menos 2 valores
+    sonda = [{"cvegeo": str(i), "n_establecimientos": None if pd.isna(r.establecimientos) else int(r.establecimientos), "rango": str(r.rango_establecimientos)}
+             for i, r in enumerate(df.itertuples())]
+    assert all(len(v) >= 2 for v in ew.valores_factibles(sonda, o["total_establecimientos"]).values())
+    # Los intervalos por estrato y por clase contienen el valor verdadero
+    real_e, real_c = {}, {}
+    for r, v in zip(df.itertuples(), verdad):
+        real_e[r.estrato] = real_e.get(r.estrato, 0) + v
+        real_c[r.clase_actividad] = real_c.get(r.clase_actividad, 0) + v
+    for f in o["por_estrato"]:
+        assert f["minimo"] <= real_e[f["estrato"]] <= f["maximo"]
+    for f in o["por_clase"]:
+        assert f["minimo"] <= real_c[f["clase"]] <= f["maximo"]
+    assert "clee" not in json.dumps(o).lower() and "latitud" not in json.dumps(o).lower()
+
+
+def test_incorporacion_al_directorio_fusiona_periodos_pequenos_y_no_se_llama_apertura(salidas):
+    inc = _j(salidas, "oferta_perfil.json")["incorporacion_al_directorio"]
+    per = {p["periodo"]: p["establecimientos"] for p in inc["periodos"]}
+    assert sum(per.values()) == 134 and all(n >= ew.UMBRAL_CELDA for n in per.values())
+    assert per["hasta 2010"] == 70 and per["2023 a 2026"] == 31          # los 2 registros de 2025-2026 se fusionan con el periodo anterior
+    assert inc["anio_con_mas_altas"] == {"anio": 2010, "establecimientos": 70, "pct": 52.2}
+    assert "no su fecha de apertura" in inc["significado"] and any("supervivencia" in x for x in inc["limitaciones"])
+
+
+def test_agrupar_altas_fusiona_con_el_vecino_y_con_el_anterior_si_es_el_ultimo():
+    g = ew._agrupar_altas([2010] * 5 + [2012] * 4 + [2026] * 2)
+    assert all(x[3] == 0 or x[3] >= ew.UMBRAL_CELDA for x in g) and sum(x[3] for x in g) == 11
+    with pytest.raises(ew.ErrorContrato):
+        ew._agrupar_altas([2010, 2030])
+
+
+def test_bronce_con_total_que_revela_una_celda_se_rechaza(tmp_path, raiz_congelada):
+    r = tmp_path / "r"
+    shutil.copytree(raiz_congelada, r)
+    arch = next((r / "data" / "bronce" / "denue" / "2026-12-01").glob("*_BuscarAreaAct.json"))
+    filas = json.loads(arch.read_text(encoding="utf-8"))
+    arch.write_text(json.dumps(filas[:-4]), encoding="utf-8")         # el total ya no es compatible con 2 valores por celda suprimida
+    with pytest.raises(ew.ErrorContrato):
+        ew.construir_oferta_perfil(r)
+
+
+def test_playa_ciudades_usa_solo_destinos_completos_y_pesa_playa(salidas, plata_y_mensual):
+    _, mensual = plata_y_mensual
+    anual = ind.agregar_anual(mensual)
+    cov = ind.cobertura(mensual)
+    p = _j(salidas, "playa_ciudades.json")
+    a = anual[(anual.anio == 2024) & anual.completo].merge(cov[["centro", "tipo_centro"]], on="centro")
+    playa, ciu = a[a.tipo_centro == "Centros de Playa"], a[a.tipo_centro == "Ciudades"]
+    assert p["grupos"]["Centros de Playa"]["n_destinos"][8] == len(playa) and p["grupos"]["Ciudades"]["n_destinos"][8] == len(ciu)
+    esperado = 100 * playa.cuartos_disponibles.sum() / (playa.cuartos_disponibles.sum() + ciu.cuartos_disponibles.sum())
+    assert p["peso_playa_pct"]["cuartos_disponibles"][8] == pytest.approx(esperado, abs=0.006)
+
+
+def test_parecidos_a_manzanillo_son_deterministas_y_no_incluyen_a_manzanillo(salidas):
+    m = _j(salidas, "multivariado.json")
+    par = m["parecidos_a_manzanillo"]
+    assert len(par) == 5 and all(x["centro"] != "Manzanillo" for x in par)
+    assert [x["distancia"] for x in par] == sorted(x["distancia"] for x in par)
