@@ -19,20 +19,20 @@ Revisión al 2026-12-02 de qué responde hoy [la plataforma web](web-plataforma.
 | 13 | Tamaños de establecimiento (estrato) | Responde | Territorio: distribución por estrato, con intervalos donde hay celdas protegidas (RNF-PRI-03) |
 | 14 | Tipos de alojamiento (clase de actividad) | Responde | Territorio: distribución por clase SCIAN y cruce clase × estrato con rangos |
 | 15 | Cuándo se incorporaron al directorio los establecimientos actuales | Responde, con reserva | Territorio: periodos de `Fecha_Alta`, que es la **incorporación al DENUE** (no la apertura); sesgo de supervivencia declarado |
-| 16 | Cuartos reales en la oferta DENUE | Requiere otra fuente | DENUE no trae cuartos; se declara así |
-| 17 | Precio promedio y relación con la ocupación | Requiere otra fuente | No hay tarifas |
-| 18 | Oferta complementaria (restaurantes, agencias, excursiones) | Requiere el piloto | Ecosistema: `disponible:false` hasta que el piloto DENUE pase sus controles |
-| 19 | Zonas con alojamiento y sin servicios | Requiere el piloto | Depende de la 18 |
-| 20 | Concentración frente a otros destinos (DENUE) | Requiere otra fuente | Exige capturar otros municipios |
+| 16 | Cuartos reales en la oferta DENUE | Requiere otra fuente | El DENUE no registra cuartos. DataTur sí da cuartos disponibles, pero agregados por destino y solo de los hoteles que reportan: no se pueden asignar a establecimientos. Fuente necesaria: un registro estatal de hospedaje o el censo de alojamiento de la Secretaría de Turismo del estado, si se obtiene con licencia de uso |
+| 17 | Precio promedio y relación con la ocupación | Requiere otra fuente | No hay tarifas abiertas por destino en DataTur ni en el DENUE. Candidata por verificar: el índice de precios de «hoteles» del INPC de INEGI (mide variación de precios, no tarifas, y solo en las ciudades de su muestra) |
+| 18 | Oferta complementaria (agencias, excursiones, restaurantes) | Responde en parte (piloto) | Ecosistema: 11 agencias de viajes en 9 AGEB; operadores de tours solo como rango (1 a 2); 0 de otros servicios de reservaciones (ejecución 46936903729). Faltan restaurantes, recreación, transporte y cultura |
+| 19 | Zonas con alojamiento y sin servicios | Responde en parte (piloto) | Ecosistema: 32 de 41 AGEB con hospedaje no tienen agencia de viajes; las 9 con agencia tienen hospedaje. Para hablar de «sin servicios» faltan las clases 722511-722519, 713xxx, 487xxx y 712xxx por AGEB |
+| 20 | Concentración frente a otros destinos (DENUE) | Requiere una captura nueva | Viable con el mismo método (Cuantificar y BuscarAreaAct del DENUE) para municipios de destinos comparables; exige ejecutar el extractor con el token en Actions. No se hizo durante la caída de GitHub |
 | 21 | Estacionalidad, tendencia y ruido | Responde | Demanda: descomposición STL con índices de fuerza (0 a 1, no porcentajes de varianza) para Manzanillo y Colima |
 | 22 | Mes anómalo | Responde | Demanda: meses cuyo z robusto del residuo supera 3.5 en valor absoluto; marca de revisión sin causa atribuida |
 | 23 | Subtipos de playa: ¿se distinguen? | Responde | Laboratorio (MANOVA sin diferencia detectable, con su límite) |
 | 24 | Confiabilidad y frescura de los datos | Responde | Transparencia (calidad, disponibilidad real, corte) |
-| 25 | Efecto de un evento como el COVID | Requiere otra fuente | No existe un modelo de escenarios |
+| 25 | Efecto de un evento como el COVID | Responde como ESCENARIO | Pronósticos: escenario de estrés por analogía histórica (perfil 2020-2021 frente a 2019 aplicado a 2024); rotulado ESCENARIO, no pronóstico |
 | 26 | Ocupación por categoría de hotel | Responde | Demanda: ocupación y peso en la oferta de 2 a 5 estrellas de Manzanillo y Colima, solo años completos |
 | 27 | Playa frente a ciudades en el tiempo | Responde | Comparador: peso de playa en cuartos y llegadas por año, solo con destinos de año completo |
 
-**Resumen (2026-12-02, esquema web 1.1.0):** 21 responden (13 de la primera revisión más las preguntas 5, 13, 14, 15, 21, 22, 26 y 27), 6 no se responden: **2 dependen del piloto DENUE ampliado** (18, oferta complementaria; 19, zonas con hospedaje y sin servicios, que necesita la 18) y **4 requieren una fuente que no tenemos** (16, cuartos por establecimiento; 17, tarifas; 20, DENUE de otros municipios; 25, modelo de escenarios). Las preguntas 13, 14 y 15 son del municipio de Manzanillo según el DENUE; 26, 21 y 22 son de DataTur para Manzanillo y Colima (destinos, no el estado completo).
+**Resumen (2026-12-02, esquema web 1.2.0):** 22 responden (21 más la 25 como escenario), 2 responden en parte con el piloto DENUE (18 y 19) y 3 requieren una fuente o captura que no tenemos (16, 17 y 20). Las preguntas 13, 14, 15, 18 y 19 son del municipio de Manzanillo según el DENUE; 21, 22, 25 y 26 son de DataTur para Manzanillo y Colima (destinos, no el estado completo).
 
 ## Indicadores nuevos calculables con las variables reales (sin otra fuente)
 1. Contribución de la oferta a la variación de ocupación (ya calculada para Manzanillo: 2.6 de 8.3 puntos); extenderla a los 64 destinos.

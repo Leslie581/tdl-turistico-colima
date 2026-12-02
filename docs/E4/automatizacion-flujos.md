@@ -9,7 +9,7 @@ captura-diaria-denue (07:17 y 13:17 hora local, o a mano)  ->  bronce DENUE + bi
    └─ al terminar con éxito ─> actualizar-datos
         1. actualizar : puerta de calidad -> plata -> oro -> commit de data/oro y data/cuarentena [skip ci]
         2. agebs      : agregado por AGEB (geopandas fijado) -> commit de 2 archivos de data/oro [skip ci]
-        3. web-datos  : pipeline.exportar_web -> web/public/data/ (16 archivos) -> commit [skip ci]
+        3. web-datos  : pipeline.exportar_web -> web/public/data/ (17 archivos) -> commit [skip ci]
         4. alerta     : abre/actualiza la incidencia «publicacion-fallida» si 1, 2 o 3 fallan
    └─ al terminar con éxito en main ─> web (solo si la variable PAGES_AUTO = true)
         construir (lint, pruebas, build, humo, audit) -> desplegar a GitHub Pages
@@ -65,7 +65,7 @@ Si el ruleset de main bloquea el empuje de la llave de despliegue, `web-datos` f
 4. **Qué confirma cada trabajo:**
    - `actualizar` en verde: puerta de calidad superada; en el resumen, `hay_cambios` indica si se confirmó `data/oro`. Rojo: no se modificó nada y se abre la incidencia `publicacion-fallida`.
    - `agebs` en verde: agregado por AGEB al día (artefacto `evidencia-agebs-<run>` con la frescura).
-   - `web-datos` en verde: los 16 archivos se exportaron, validaron y fueron idénticos en dos exportaciones; si hubo cambio, aparece el commit «datos(web): JSON de la plataforma regenerados … [skip ci]» en main; si no, el paso informa «sin cambios». Artefacto `evidencia-web-datos-<run>`.
+   - `web-datos` en verde: los 17 archivos se exportaron, validaron y fueron idénticos en dos exportaciones; si hubo cambio, aparece el commit «datos(web): JSON de la plataforma regenerados … [skip ci]» en main; si no, el paso informa «sin cambios». Artefacto `evidencia-web-datos-<run>`.
    - `alerta` omitido: nada falló.
    - Flujo `web` (se lanza solo al terminar): `construir` y `desplegar` en verde; `desplegar` muestra la URL `https://<usuario>.github.io/tdl-turistico-colima/`.
 5. **Comprobar React:** abrir esa URL, ir a «Transparencia» y verificar el corte y la fecha de generación (`meta.json`/`calidad.json`), y que las 8 secciones cargan. Si cambió algún dato, el commit de `web-datos` lo muestra en `web/public/data/`.
@@ -79,3 +79,25 @@ Si el ruleset de main bloquea el empuje de la llave de despliegue, `web-datos` f
 ## 6. Lo que no se puede probar sin ejecutar en GitHub
 
 Que `workflow_run` encadene realmente ambos flujos; que `CAPTURA_DEPLOY_KEY` pueda empujar desde `web-datos`; la sintaxis de expresiones (`needs.web-datos.result`, `vars.PAGES_AUTO`) en el evaluador de Actions; el comportamiento de `workflow_run` cuando todos los trabajos se omiten; el entorno `github-pages` y la URL pública; y que Streamlit Cloud redespliegue al llegar el commit.
+
+## 7. Propuesta (sin implementar): generar los JSON de la web durante el build
+**Problema.** `web/public/data/` (17 archivos) se regenera con cada captura y se versiona en `main`; todo PR que toque esos archivos entra en conflicto con la cadena automática (PR #44, 2026-12-02), y resolverlo exige un commit nuevo que descarta la aprobación.
+
+**Cambio mínimo propuesto (un PR, después de la entrega o con autorización):**
+1. `web.yml`, trabajo `construir`: antes de `npm run build`, `actions/setup-python` (3.13), `pip install -r requirements.txt` y `python -m pipeline.exportar_web --salida web/public/data`. El build y el despliegue usan siempre los datos de la punta de `main`.
+2. `actualizar-datos.yml`: el trabajo `web-datos` deja de confirmar archivos y solo valida la exportación (o se elimina); `web` sigue disparándose por `workflow_run`.
+3. `.gitignore`: `web/public/data/*.json` y `*.geojson`; un script `npm run datos` documenta cómo generarlos en local.
+4. Evidencia: el `meta.json` publicado conserva los SHA-256 de todas las entradas; para la entrega se congela una copia en `docs/E4/evidencia/datos-web/` con la etiqueta.
+
+**Verificación hecha antes de proponerlo:**
+| Condición | Resultado |
+|---|---|
+| Reproducible desde un clon limpio | Sí: todas las entradas del exportador están versionadas (bronce, oro, resultados del laboratorio, piloto) y la descomposición STL se lee ya calculada, así que no hace falta `statsmodels` |
+| Dependencias en el build | Solo `requirements.txt` (pandas, numpy, pandera), las mismas que ya instala `web-datos` |
+| Publicación automática | Se conserva: `workflow_run` de `actualizar-datos` → `web` |
+| Última publicación válida | Si el exportador falla (validadores o privacidad), el build falla y Pages conserva el despliegue anterior |
+| Streamlit | Sin efecto: lee `data/oro`, que sigue versionado |
+| Pruebas | La prueba de «archivos versionados» se omite si la carpeta no existe; las demás usan copias temporales |
+| Requisitos de E4 | Repositorio reproducible y tablero público se mantienen; se documenta el paso en el README |
+
+**Riesgo:** el build tarda más (instalación de Python, alrededor de un minuto). **Recomendación:** implementarlo después de crear la etiqueta `e4`, para no cambiar el flujo publicado durante la entrega.

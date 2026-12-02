@@ -108,3 +108,27 @@ export interface Parecido {
   grupo: string
   distancia: number
 }
+
+export interface ClaseEcosistema {
+  scian: string
+  clase: string
+  establecimientos: number | null
+  minimo: number
+  maximo: number
+  nivel: 'ageb' | 'municipio' | 'sin_establecimientos'
+  agebs_con_presencia: number
+  motivo_sin_total: string | null
+}
+export interface EcosistemaPiloto {
+  disponible: true
+  piloto: boolean
+  municipio: string
+  fecha_referencia: string
+  procedencia: { flujo: string; github_run_id: string; ejecucion: string; sha256_csv: string; controles: Record<string, unknown> }
+  clases: ClaseEcosistema[]
+  agebs_con_servicios: { cvegeo: string; cve_ageb: string; rango_hospedaje: string; clases: string[] }[]
+  cruce_hospedaje: { agebs_con_hospedaje: number; con_hospedaje_y_agencia: number; con_hospedaje_sin_agencia: number; con_agencia_sin_hospedaje: number }
+  limitaciones: string[]
+  pendiente_pregunta_19: string
+  atribucion: string
+}

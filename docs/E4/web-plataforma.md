@@ -79,7 +79,7 @@ Qué cubren las pruebas (Vitest, 4 archivos):
 | `tsc --noEmit` (estricto, `noUncheckedIndexedAccess`) | sin errores |
 | `npm test` | 4 archivos, **51 pruebas, todas pasan** (≈ 1 s) |
 | `npm run build` | éxito en ≈ 0.5 s; 15 activos |
-| `npm run smoke` | OK (16 activos, 16 archivos de datos, base `/tdl-turistico-colima/`) |
+| `npm run smoke` | OK (16 activos, 17 archivos de datos, base `/tdl-turistico-colima/`) |
 | `npm run dev` | arranca en < 1 s; las 8 rutas cargan sin errores de consola ni de red; sin desbordamiento horizontal a 375 px ni a 1280 px |
 | `npm run preview` (build de producción) | las 8 rutas cargan; el mapa MapLibre y su worker funcionan |
 | `npm audit` (todas las dependencias) | **0 vulnerabilidades** (también con `--omit=dev`) |
@@ -108,3 +108,8 @@ Ocho preguntas de negocio más, con datos reales y cálculos reproducibles en Py
 | Comparador | **Playa frente a ciudades** y **destinos parecidos** a Manzanillo | Solo destinos con año completo; cercanía en el plano PC1-PC2 (exploratorio) |
 
 Cada gráfica trae «qué significa, cómo leerla y para qué sirve», su tabla de datos y sus límites. Comprobado a 1280 y 375 px (sin desborde horizontal en las 8 secciones).
+
+## 10. Piloto DENUE y escenario de estrés (esquema 1.2.0)
+- **Ecosistema económico** con datos reales del piloto (ejecución 46936903729): 11 agencias de viajes en 9 AGEB, operadores de tours solo como rango y 0 de otros servicios de reservaciones; mapa con las AGEB con agencia resaltadas sobre la oferta de hospedaje y cruce por AGEB. El total de operadores (una sola celda) no se publica porque la revelaría. Procedencia en `data/ampliado/procedencia.json`.
+- **Escenario de estrés** en Pronósticos (pregunta 25): analogía con el perfil 2020-2021, rotulado ESCENARIO.
+- El mapa se reajusta con un `ResizeObserver` cuando cambia el ancho de su contenedor.

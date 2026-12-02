@@ -49,7 +49,7 @@ Claude Code (Anthropic), en las cuentas de A y de B, para código, pruebas, aná
 
 ## Pendientes y limitaciones
 - **Disponibilidad:** NO CUMPLE; recuperación proyectada 2026-12-14 solo con una captura programada exitosa cada día del 1 al 14-dic (escenario). Detalle en [`disponibilidad-y-sello.md`](../E3/disponibilidad-y-sello.md).
-- **Piloto de DENUE ampliado y plataforma web:** son mejoras propias, no requisitos del PDF; la plataforma responde 21 de 27 preguntas de negocio y el piloto aún no se ha ejecutado. Prioridades y estado: [`prioridades-e4.md`](prioridades-e4.md) y [`cobertura-preguntas-negocio.md`](cobertura-preguntas-negocio.md).
+- **Piloto de DENUE ampliado y plataforma web:** son mejoras propias, no requisitos del PDF; la plataforma responde 22 de 27 preguntas de negocio y 2 en parte; el piloto DENUE ampliado se ejecutó el 2-dic (ejecución 46936903729) y alimenta «Ecosistema económico». Prioridades y estado: [`prioridades-e4.md`](prioridades-e4.md) y [`cobertura-preguntas-negocio.md`](cobertura-preguntas-negocio.md).
 - **Cliente real y precio:** sin validar.
 - **Reproducibilidad por un tercero ajeno al equipo:** no existe; la revisión independiente la hizo B ([evidencia](../E3/evidencia/reproducibilidad-clon-limpio-b.md)).
 - **Etiqueta `e4`:** no creada; requiere autorización y CI en verde en `main`.

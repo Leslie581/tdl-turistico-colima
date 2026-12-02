@@ -26,7 +26,7 @@ const MODULOS = [
   {
     ruta: '/pronosticos',
     titulo: 'Pronósticos con intervalos',
-    preguntas: 'Ocupación esperada con su margen, qué tan buenos fueron los pronósticos pasados y qué incertidumbre hay.',
+    preguntas: 'Ocupación esperada con su margen, qué tan buenos fueron los pronósticos pasados, qué incertidumbre hay y un escenario de estrés como el de 2020.',
   },
   {
     ruta: '/laboratorio',
@@ -37,6 +37,11 @@ const MODULOS = [
     ruta: '/transparencia',
     titulo: 'Transparencia, calidad y procedencia',
     preguntas: 'Qué tan confiables son los datos, de dónde salen, cuándo se actualizaron y cuál es la disponibilidad real de la captura.',
+  },
+  {
+    ruta: '/ecosistema',
+    titulo: 'Ecosistema económico',
+    preguntas: 'Agencias de viajes y operadores de tours frente al hospedaje (piloto del DENUE) y qué falta capturar para medir los servicios turísticos.',
   },
 ]
 
@@ -185,7 +190,7 @@ export function Panorama() {
                   Qué responde cada módulo
                 </h3>
                 <p className="mb-3 max-w-3xl text-suave">
-                  Las 27 preguntas de negocio del observatorio se agrupan en seis módulos. Las que requieren datos que aún no existen (precios, cuartos en DENUE, escenarios de crisis) no se
+                  Las 27 preguntas de negocio del observatorio se agrupan en siete módulos. Las que requieren datos que aún no existen (precios y cuartos por establecimiento) no se
                   responden con cifras inventadas: se declaran en cada módulo.
                 </p>
                 <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
