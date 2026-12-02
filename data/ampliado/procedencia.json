@@ -1,0 +1,25 @@
+{
+  "archivo": "ecosistema_turistico_ageb.csv",
+  "fuente": "INEGI, DENUE (API de consulta); agregado del equipo",
+  "flujo": "piloto-denue-ampliado (GitHub Actions)",
+  "github_run_id": "46936903729",
+  "ejecucion": "20261202T181338Z",
+  "fecha_referencia": "2026-12-02",
+  "municipio": "06007",
+  "sha256_csv": "a9fcbf5d40fc90341d24ef8f6b5157efd753b90237c2704d38fb94e0176bc4b3",
+  "controles": {
+    "solicitudes_http_200": 3,
+    "puerta_cuantificar_ok": true,
+    "duplicados": 0,
+    "clase_inconsistente": 0,
+    "pruebas_del_piloto": "22 passed (tests/test_ecosistema.py)",
+    "resultado": "exito"
+  },
+  "clases": {
+    "561510": {"nombre": "Agencias de viajes", "total": 11},
+    "561520": {"nombre": "Organización de excursiones y paquetes turísticos para agencias de viajes (operadores de tours)", "total": null,
+               "motivo_total": "No se versiona: con una sola celda, el total exacto revelaría el conteo de la celda protegida (RNF-PRI-03)."},
+    "561590": {"nombre": "Otros servicios de reservaciones", "total": 0}
+  },
+  "nota": "Copia del CSV del artefacto de la ejecución 46936903729 (SHA-256 verificado contra su ficha). Los conteos exactos por clase solo se versionan cuando no permiten reconstruir celdas con 1 o 2 establecimientos; la ficha y la bitácora completas quedan en el artefacto de GitHub Actions."
+}

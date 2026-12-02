@@ -1,6 +1,6 @@
 # Contrato de datos del sitio web (`web/public/data/`)
 
-Versión del esquema: **1.1.0** (rama `feature/e4-datos-web`). Productor: `python -m pipeline.exportar_web`
+Versión del esquema: **1.2.0** (rama `feature/e4-datos-web`). Productor: `python -m pipeline.exportar_web`
 (`pipeline/exportar_web.py`, indicadores en `pipeline/indicadores.py`). Consumidor: la aplicación React estática (solo lectura; sin servidor).
 
 ## 0. Reglas generales (valen para todos los archivos)
@@ -150,8 +150,19 @@ Municipio de Manzanillo (DENUE), `fecha_referencia`, `total_establecimientos`, `
 
 `multivariado.json` añade `parecidos_a_manzanillo`: los 5 centros de playa más cercanos a Manzanillo en el plano PC1-PC2 (`{centro, grupo, distancia}`); es exploratorio, no una prueba de similitud.
 
+## 16. `ecosistema.json` con datos del piloto (añadido en 1.2.0)
+
+Si existen `data/ampliado/ecosistema_turistico_ageb.csv` y `data/ampliado/procedencia.json` (SHA-256 verificado): `{disponible: true, piloto: true, municipio, fecha_referencia, procedencia{flujo, github_run_id, ejecucion, sha256_csv, controles}, clases[{scian, clase, establecimientos|null, minimo, maximo, nivel, agebs_con_presencia, motivo_sin_total}], agebs_con_servicios[{cvegeo, cve_ageb, rango_hospedaje, clases}], cruce_hospedaje{agebs_con_hospedaje, con_hospedaje_y_agencia, con_hospedaje_sin_agencia, con_agencia_sin_hospedaje}, limitaciones, pendiente_pregunta_19}`. Sin esos archivos sigue `{disponible: false, motivo}`.
+- Un total por clase se publica solo si, con él, cada celda suprimida de la clase admite al menos 2 valores; si no, `establecimientos = null` y `motivo_sin_total`. Las celdas con 1 o 2 establecimientos solo indican presencia por AGEB.
+
+## 17. `escenario_estres.json` (ESCENARIO; añadido en 1.2.0)
+
+`{tipo: "ESCENARIO", ventana_analoga, metodo, destinos{"manzanillo"|"colima": {nombre, trayectoria[16 × {mes_del_choque, mes_calendario, analogo, razon_frente_a_2019, base_2024_pct, escenario_pct, cuartos_noche_ocupados_perdidos}], minimo_pct, meses_bajo_la_mitad_de_la_base, cuartos_noche_ocupados_perdidos_16_meses, pct_de_los_ocupados_de_2024_primeros_12_meses, cuartos_disponibles_2024}}, limitaciones}`.
+- Analogía histórica: razón de la ocupación de cada mes de 2020-03 a 2021-06 frente al mismo mes de 2019, aplicada al mismo mes de 2024. **No es un pronóstico**: no estima si ni cuándo ocurrirá un choque. La interfaz lo rotula siempre «ESCENARIO».
+
 ---
 Cambios posteriores a este contrato se anotan abajo.
 
 - 1.0.0: versión inicial.
 - 1.1.0 (E4): archivos nuevos `categorias_hotel.json`, `descomposicion.json`, `oferta_perfil.json` y `playa_ciudades.json`; campo nuevo `parecidos_a_manzanillo` en `multivariado.json`. Cambio menor: solo se agregan campos y archivos.
+- 1.2.0 (E4): `ecosistema.json` con los datos reales del piloto DENUE ampliado (ejecución 46936903729) y archivo nuevo `escenario_estres.json`.

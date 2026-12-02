@@ -207,7 +207,7 @@ def test_exportacion_es_determinista_byte_a_byte(raiz_congelada, salidas, tmp_pa
 def test_meta_usa_la_fecha_de_corte_no_la_hora_actual(salidas):
     m = _j(salidas, "meta.json")
     assert m["generado_utc"] == "2026-11-30T00:00:00Z"
-    assert m["esquema_version"] == "1.1.0" and "2024-12" in json.dumps(m["corte"])
+    assert m["esquema_version"] == "1.2.0" and "2024-12" in json.dumps(m["corte"])
 
 
 def test_tamanos_menores_a_1_mb(salidas):
@@ -224,8 +224,29 @@ def test_pronostico_historico_rotulado_y_separado_del_observado(salidas):
     assert [e["especificacion"] for e in p["errores_modelos_2024"] if e["elegido"]] == ["SARIMA(1,1,1)(0,1,1)12 + d_covid"]
 
 
-def test_ecosistema_no_disponible_y_calidad_no_declara_el_sello(salidas):
-    assert _j(salidas, "ecosistema.json")["disponible"] is False
+def test_ecosistema_del_piloto_publica_solo_totales_que_no_revelan_celdas(salidas):
+    e = _j(salidas, "ecosistema.json")
+    assert e["disponible"] is True and e["piloto"] is True and e["procedencia"]["github_run_id"] == "46936903729"
+    c = {x["scian"]: x for x in e["clases"]}
+    assert c["561510"]["establecimientos"] == 11 and (c["561510"]["minimo"], c["561510"]["maximo"]) == (9, 18)
+    assert c["561520"]["establecimientos"] is None and c["561520"]["motivo_sin_total"]          # un total de 1 con una sola celda la revelaría
+    assert c["561590"]["establecimientos"] == 0
+    x = e["cruce_hospedaje"]
+    assert (x["agebs_con_hospedaje"], x["con_hospedaje_y_agencia"], x["con_agencia_sin_hospedaje"]) == (x["con_hospedaje_y_agencia"] + x["con_hospedaje_sin_agencia"], 9, 0)
+    assert "clee" not in json.dumps(e).lower() and "latitud" not in json.dumps(e).lower()
+
+
+def test_ecosistema_sin_piloto_o_con_agregado_alterado(tmp_path, raiz_congelada):
+    r = tmp_path / "r"
+    shutil.copytree(raiz_congelada, r)
+    (r / ew.ENTRADAS["ampliado"]).write_text((r / ew.ENTRADAS["ampliado"]).read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    with pytest.raises(ew.ErrorContrato, match="SHA-256"):
+        ew.construir_ecosistema(r)
+    (r / ew.ENTRADAS["ampliado"]).unlink()
+    assert ew.construir_ecosistema(r)["disponible"] is False
+
+
+def test_calidad_no_declara_el_sello(salidas):
     q = _j(salidas, "calidad.json")
     assert q["sello_tdl"]["obtenido"] is False and q["disponibilidad"]["estado"] == "no_cumple"
     assert q["disponibilidad"]["ventana_14_dias"]["tasa"] == pytest.approx(0.4375)
@@ -288,6 +309,7 @@ def test_el_total_se_retira_si_permitiera_recuperar_una_celda(raiz_congelada, tm
     oculta = df.index[df.n_establecimientos == ""]
     df = df.drop(oculta[1:])                                # queda una sola celda suprimida: el total la delataría
     df.to_csv(csv, index=False)
+    (r / ew.ENTRADAS["ampliado"]).unlink()                  # el piloto se cruza con todas las AGEB; aquí se quitaron AGEB a propósito
     pol = r / ew.ENTRADAS["poligonos"]
     g = json.loads(pol.read_text(encoding="utf-8"))
     g["features"] = [f for f in g["features"] if f["properties"]["cvegeo"] in set(df.cvegeo)]
@@ -474,3 +496,16 @@ def test_parecidos_a_manzanillo_son_deterministas_y_no_incluyen_a_manzanillo(sal
     par = m["parecidos_a_manzanillo"]
     assert len(par) == 5 and all(x["centro"] != "Manzanillo" for x in par)
     assert [x["distancia"] for x in par] == sorted(x["distancia"] for x in par)
+
+
+def test_escenario_de_estres_es_analogia_rotulada_y_reproducible(salidas, plata_y_mensual):
+    _, mensual = plata_y_mensual
+    e = _j(salidas, "escenario_estres.json")
+    assert e["tipo"] == "ESCENARIO"
+    g = mensual[mensual.centro == "Manzanillo"].set_index("periodo")
+    t = e["destinos"]["manzanillo"]["trayectoria"]
+    assert [x["analogo"] for x in t][0] == "2020-03" and len(t) == 16
+    abril = t[1]                                                         # 2020-04 frente a 2019-04, aplicado a 2024-04
+    esperado = g.loc["2024-04", "ocupacion_pct"] * g.loc["2020-04", "ocupacion_pct"] / g.loc["2019-04", "ocupacion_pct"]
+    assert abril["escenario_pct"] == pytest.approx(esperado, abs=0.006)
+    assert e["destinos"]["manzanillo"]["minimo_pct"] == min(x["escenario_pct"] for x in t)

@@ -29,7 +29,7 @@ from .calidad.cuarentena import Cuarentena
 from .config import ATRIBUCION, CENTRO_OBJETIVO, RAIZ, UMBRAL_CELDA
 from .plata_datatur import procesar_base70
 
-ESQUEMA_VERSION = "1.1.0"
+ESQUEMA_VERSION = "1.2.0"
 SALIDA_REL = Path("web") / "public" / "data"
 LIMITE_BYTES = 1_000_000
 PALABRAS_PROHIBIDAS = ("latitud", "longitud", "clee")          # RNF-PRI-03: nunca en un archivo publicado
@@ -39,7 +39,7 @@ NOMBRES_MES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "O
 ARCHIVOS = ["meta.json", "destinos.json", "series_destinos.json", "comparador.json", "pronostico_manzanillo.json",
             "estacionalidad_manzanillo.json", "oferta_ageb.geojson", "oferta_resumen.json", "multivariado.json",
             "experimento.json", "calidad.json", "ecosistema.json", "categorias_hotel.json", "descomposicion.json", "oferta_perfil.json",
-            "playa_ciudades.json"]
+            "playa_ciudades.json", "escenario_estres.json"]
 
 LAB = Path("laboratorio")
 ENTRADAS = {
@@ -70,10 +70,12 @@ ENTRADAS = {
     "opt_2": LAB / "optimizacion/resultados/segunda_optimizacion/resumen.json",
     "descomposicion": LAB / "descomposicion/resultados/descomposicion.json",
     "oferta_hospedaje": Path("data/oro/manzanillo_oferta_hospedaje.csv"),
+    "ampliado": Path("data/ampliado/ecosistema_turistico_ageb.csv"),
+    "ampliado_procedencia": Path("data/ampliado/procedencia.json"),
     "proyeccion_calidad": Path("calidad/proyeccion_recuperacion.json"),
     "actions": Path("calidad/ejecuciones_actions.json"),
 }
-OPCIONALES_HASH = {"actions"}
+OPCIONALES_HASH = {"actions", "ampliado", "ampliado_procedencia"}
 BRONCE_DENUE = Path("data/bronce/denue")
 DESTINOS_LOCALES = ("Manzanillo", "Colima")
 ORDEN_ESTRATO = ["0 a 5 personas", "6 a 10 personas", "11 a 30 personas", "31 a 50 personas", "51 a 100 personas", "101 a 250 personas", "251 y más personas"]
@@ -480,8 +482,64 @@ def construir_calidad(raiz: Path, meta_entradas: dict, bitacora: "Path | None" =
 
 
 def construir_ecosistema(raiz: Path) -> dict:
-    return _base("ecosistema.json", disponible=False,
-                 motivo="Aún no hay datos reales del piloto de DENUE ampliado (restaurantes, agencias, transporte); no se muestran cifras.")
+    """Ecosistema turístico (DENUE ampliado, piloto). Sin datos reales validados: ``disponible = false``.
+
+    Solo usa el agregado ya protegido del piloto (``data/ampliado``) y su procedencia. Un total por clase se publica solo si, con él, cada celda
+    suprimida de esa clase sigue admitiendo al menos 2 valores (misma fuerza bruta que la oferta de hospedaje).
+    """
+    ent = {k: Path(raiz) / v for k, v in ENTRADAS.items()}
+    if not (ent["ampliado"].is_file() and ent["ampliado_procedencia"].is_file()):
+        return _base("ecosistema.json", disponible=False,
+                     motivo="Aún no hay datos reales del piloto de DENUE ampliado (restaurantes, agencias, transporte); no se muestran cifras.")
+    proc = _json(ent["ampliado_procedencia"])
+    if sha256_bytes(ent["ampliado"].read_bytes()) != proc["sha256_csv"]:
+        raise ErrorContrato("el agregado del piloto no coincide con su procedencia (SHA-256)")
+    df = _csv(ent["ampliado"], dtype=str, keep_default_na=False)
+    if (df.n_establecimientos != "").any() and (pd.to_numeric(df.n_establecimientos[df.n_establecimientos != ""]) < UMBRAL_CELDA).any():
+        raise ErrorContrato("el agregado del piloto expone una celda con menos de 3 establecimientos")
+    ofe = _csv(ent["oferta_ageb"], dtype={"cvegeo": str, "cve_loc": str, "cve_ageb": str, "rango": str})
+    por_ageb = ofe.set_index("cve_ageb")
+    clases, presentes = [], {}
+    for scian, info in sorted(proc["clases"].items()):
+        g = df[df.scian_clase == scian]
+        celdas = [{"cvegeo": f"{r.nivel}-{r.cve_ageb or 'municipio'}", "n_establecimientos": int(r.n_establecimientos) if r.n_establecimientos else None,
+                   "rango": r.rango or "0"} for r in g.itertuples()]
+        lo = sum(c["n_establecimientos"] if c["n_establecimientos"] is not None else _alcance_cuenta(c["rango"])[0] for c in celdas)
+        hi = sum(c["n_establecimientos"] if c["n_establecimientos"] is not None else _alcance_cuenta(c["rango"])[1] for c in celdas)
+        total = info.get("total")
+        if total is not None and celdas:
+            if not lo <= total <= hi:
+                raise ErrorContrato(f"{scian}: el total de la procedencia no es compatible con las celdas")
+            if any(len(v) < 2 for v in valores_factibles(celdas, total).values()):
+                total = None
+        if total is not None and not celdas and total != 0:
+            raise ErrorContrato(f"{scian}: total sin celdas")
+        agebs = [r.cve_ageb for r in g.itertuples() if r.nivel == "ageb"]
+        for a in agebs:
+            if a not in por_ageb.index:
+                raise ErrorContrato(f"AGEB {a} del piloto sin polígono en la oferta")
+            presentes.setdefault(scian, []).append(a)
+        clases.append({"scian": scian, "clase": info["nombre"], "establecimientos": total, "minimo": lo, "maximo": hi,
+                       "nivel": "ageb" if agebs else ("municipio" if celdas else "sin_establecimientos"), "agebs_con_presencia": len(agebs),
+                       "motivo_sin_total": None if total is not None else info.get("motivo_total", "El total revelaría una celda protegida.")})
+    con_hosp = set(ofe[ofe.rango != "0"].cve_ageb)
+    agencias = set(presentes.get("561510", []))
+    agebs = [{"cvegeo": por_ageb.loc[a, "cvegeo"], "cve_ageb": a, "rango_hospedaje": str(por_ageb.loc[a, "rango"]),
+              "clases": sorted(k for k, v in presentes.items() if a in v)} for a in sorted(set().union(*presentes.values()) if presentes else [])]
+    return _base(
+        "ecosistema.json", disponible=True, tipo="observado", piloto=True, municipio="Manzanillo", fecha_referencia=proc["fecha_referencia"],
+        procedencia={"flujo": proc["flujo"], "github_run_id": proc["github_run_id"], "ejecucion": proc["ejecucion"], "sha256_csv": proc["sha256_csv"],
+                     "controles": proc["controles"]},
+        clases=clases, agebs_con_servicios=agebs,
+        cruce_hospedaje={"agebs_con_hospedaje": len(con_hosp), "con_hospedaje_y_agencia": len(con_hosp & agencias),
+                         "con_hospedaje_sin_agencia": len(con_hosp - agencias), "con_agencia_sin_hospedaje": len(agencias - con_hosp)},
+        limitaciones=["Piloto con tres clases SCIAN de servicios de viaje (561510, 561520 y 561590); no incluye restaurantes, recreación, transporte turístico ni cultura.",
+                      "Las celdas con 1 o 2 establecimientos se publican solo como rango (RNF-PRI-03); un total por clase solo se muestra si no revela ninguna celda.",
+                      "Una agencia de viajes atiende a distancia: su ubicación no mide por sí sola el acceso del turista a servicios.",
+                      "Mide establecimientos registrados en el DENUE, no ventas ni empleo."],
+        pendiente_pregunta_19="Para responder qué zonas con hospedaje carecen de servicios turísticos hacen falta las clases de restaurantes (722511 a 722519), "
+                              "recreación (713xxx), transporte turístico (487xxx) y cultura (712xxx) por AGEB, capturadas con el mismo piloto.",
+        atribucion=ATRIBUCION["denue"])
 
 
 # ---- E4: categoría de hotel, descomposición, perfil de la oferta y playa frente a ciudades
@@ -667,6 +725,54 @@ def parecidos_a_manzanillo(centros: list, k: int = 5) -> list:
     return [{"centro": x["centro"], "grupo": x["grupo"], "distancia": _n(x["distancia"], 3)} for x in d[:k]]
 
 
+def construir_escenario_estres(mensual: pd.DataFrame) -> dict:
+    """ESCENARIO (no pronóstico): ¿qué pasaría con la ocupación de 2024 si se repitiera una caída con el perfil observado en 2020-2021?
+
+    Analogía histórica: para cada mes de la ventana COVID (2020-03 a 2021-06) se toma la razón entre su ocupación y la del mismo mes de 2019
+    (antes del choque) y se aplica a la ocupación del mismo mes calendario de 2024. Los cuartos-noche ocupados perdidos usan los cuartos
+    disponibles de 2024 de ese mes. No estima la probabilidad del evento ni sus causas.
+    """
+    out = {}
+    ventana = pd.period_range(ind.COVID_INICIO, ind.COVID_FIN, freq="M").astype(str).tolist()
+    for centro in DESTINOS_LOCALES:
+        g = mensual[mensual.centro == centro].set_index("periodo")
+        filas = []
+        for per in ventana:
+            m = int(per[5:7])
+            p19, p24 = f"2019-{m:02d}", f"2024-{m:02d}"
+            if per not in g.index or p19 not in g.index or p24 not in g.index:
+                raise ErrorContrato(f"{centro}: faltan meses para el escenario ({per})")
+            razon = float(g.loc[per, "ocupacion_pct"]) / float(g.loc[p19, "ocupacion_pct"])
+            base = float(g.loc[p24, "ocupacion_pct"])
+            esc = base * razon
+            perdidos = float(g.loc[p24, "cuartos_disponibles"]) * (base - esc) / 100
+            filas.append({"mes_del_choque": len(filas) + 1, "mes_calendario": m, "analogo": per, "razon_frente_a_2019": _n(razon, 4),
+                          "base_2024_pct": _n(base, 2), "escenario_pct": _n(esc, 2), "cuartos_noche_ocupados_perdidos": _n(perdidos, 0)})
+        disp24 = float(g.loc[[f"2024-{m:02d}" for m in ind.MESES], "cuartos_disponibles"].sum())
+        ocu24 = float(g.loc[[f"2024-{m:02d}" for m in ind.MESES], "cuartos_ocupados"].sum())
+        perd = sum(f["cuartos_noche_ocupados_perdidos"] for f in filas)
+        primeros12 = sum(f["cuartos_noche_ocupados_perdidos"] for f in filas[:12])
+        out[slug(centro)] = {
+            "nombre": centro, "trayectoria": filas, "minimo_pct": min(f["escenario_pct"] for f in filas),
+            "meses_bajo_la_mitad_de_la_base": sum(1 for f in filas if f["escenario_pct"] < f["base_2024_pct"] / 2),
+            "cuartos_noche_ocupados_perdidos_16_meses": _n(perd, 0), "pct_de_los_ocupados_de_2024_primeros_12_meses": _n(100 * primeros12 / ocu24, 1),
+            "cuartos_disponibles_2024": _n(disp24, 0)}
+    return _base("escenario_estres.json", tipo="ESCENARIO", ventana_analoga={"inicio": ind.COVID_INICIO, "fin": ind.COVID_FIN}, destinos=out,
+                 metodo="Analogía histórica: razón de la ocupación de cada mes de 2020-03 a 2021-06 frente al mismo mes de 2019, aplicada al mismo mes de 2024.",
+                 limitaciones=["Es un escenario de estrés, no una predicción: no dice si ni cuándo ocurrirá un evento así.",
+                               "Supone que un choque futuro tendría el mismo perfil mensual que el de 2020-2021 y que la oferta de cuartos de 2024 no cambia.",
+                               "No incluye respuestas del negocio (cierres temporales, descuentos) ni efectos en precios, que no se observan en los datos."])
+
+
+def validar_escenario_estres(o: dict) -> None:
+    _exigir(o["archivo"] == "escenario_estres.json" and o["tipo"] == "ESCENARIO", "escenario_estres.json: debe rotularse ESCENARIO")
+    for i, d in o["destinos"].items():
+        _exigir(len(d["trayectoria"]) == 16, f"{i}: la trayectoria debe tener 16 meses")
+        for f in d["trayectoria"]:
+            _exigir(0 <= f["escenario_pct"] <= 100 and f["razon_frente_a_2019"] >= 0, f"{i}: valor de escenario inválido")
+
+
+
 def construir_meta(raiz: Path, plata_sha: str, salidas: dict[str, bytes]) -> dict:
     ent = {k: Path(raiz) / v for k, v in ENTRADAS.items()}
     ofe = _json(ent["oferta_ageb_meta"])
@@ -821,7 +927,15 @@ def validar_calidad(o: dict) -> None:
 
 
 def validar_ecosistema(o: dict) -> None:
-    _exigir(o["disponible"] is False and o.get("motivo"), "ecosistema.json: sin datos reales debe declarar disponible=false y su motivo")
+    if o["disponible"] is False:
+        _exigir(bool(o.get("motivo")), "ecosistema.json: sin datos reales debe declarar disponible=false y su motivo")
+        return
+    _exigir(o.get("piloto") is True and o["procedencia"]["controles"]["puerta_cuantificar_ok"] is True, "ecosistema.json: piloto sin controles en verde")
+    for c in o["clases"]:
+        _exigir(c["minimo"] <= c["maximo"], f"{c['scian']}: intervalo invalido")
+        _exigir(c["establecimientos"] is None or c["establecimientos"] == 0 or c["establecimientos"] >= UMBRAL_CELDA, f"{c['scian']}: total con 1 o 2 establecimientos")
+    x = o["cruce_hospedaje"]
+    _exigir(x["con_hospedaje_y_agencia"] + x["con_hospedaje_sin_agencia"] == x["agebs_con_hospedaje"], "ecosistema.json: cruce incoherente")
 
 
 def validar_categorias(o: dict) -> None:
@@ -913,6 +1027,7 @@ def exportar(raiz: Path = RAIZ, salida: "Path | None" = None, escribir: bool = T
     descomposicion = construir_descomposicion(raiz)
     perfil = construir_oferta_perfil(raiz)
     playa = construir_playa_ciudades(anual, cov)
+    estres = construir_escenario_estres(mensual)
     multi["parecidos_a_manzanillo"] = parecidos_a_manzanillo(multi["puntajes_centros"])
 
     ids = {d["id"] for d in destinos["destinos"]}
@@ -929,11 +1044,12 @@ def exportar(raiz: Path = RAIZ, salida: "Path | None" = None, escribir: bool = T
     validar_descomposicion(descomposicion)
     validar_oferta_perfil(perfil)
     validar_playa_ciudades(playa)
+    validar_escenario_estres(estres)
 
     objs = {"destinos.json": destinos, "series_destinos.json": series, "comparador.json": comparador, "pronostico_manzanillo.json": pronostico,
             "estacionalidad_manzanillo.json": estac, "oferta_resumen.json": resumen, "multivariado.json": multi, "experimento.json": expe,
             "ecosistema.json": eco, "categorias_hotel.json": categorias, "descomposicion.json": descomposicion, "oferta_perfil.json": perfil,
-            "playa_ciudades.json": playa}
+            "playa_ciudades.json": playa, "escenario_estres.json": estres}
     salidas = {n: serializar(_limpiar(o, 4)) for n, o in objs.items()}
     salidas["oferta_ageb.geojson"] = serializar(geo)
     meta_ent = {v.as_posix(): sha256_bytes(ent[k].read_bytes()) for k, v in ENTRADAS.items() if ent[k].is_file() and k in ("base70", "oro_mensual", "oferta_ageb", "poligonos", "proyeccion_calidad")}
