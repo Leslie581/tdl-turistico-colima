@@ -50,14 +50,18 @@ function Contenido({ e, geo }: { e: EcosistemaPiloto; geo: GeoJsonAgeb }) {
             key={g.grupo}
             etiqueta={g.nombre}
             valor={cuenta(g)}
-            nota={`${g.agebs_con_presencia} AGEB con presencia. ${g.establecimientos == null ? 'Rango: algún total revelaría una celda protegida.' : 'Establecimientos registrados en el DENUE.'}`}
+            nota={
+              g.maximo === 0
+                ? 'Ningún establecimiento registrado en el municipio.'
+                : `${g.agebs_con_presencia > 0 ? `Presente en ${g.agebs_con_presencia} AGEB.` : 'Solo total municipal: el desglose por AGEB no se puede proteger.'} ${g.establecimientos == null ? 'Rango: un total exacto revelaría una celda protegida.' : ''}`
+            }
             tipo="observado"
           />
         ))}
         <Indicador
           etiqueta="AGEB con hospedaje y sin servicios capturados"
           valor={`${x.con_hospedaje_sin_servicios} de ${x.agebs_con_hospedaje}`}
-          nota={`Sin ${servicioTxt} registrado en la misma AGEB.`}
+          nota="Sin ningún servicio turístico de los grupos capturados en la misma AGEB."
           tipo="observado"
         />
       </div>

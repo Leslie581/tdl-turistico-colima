@@ -118,3 +118,5 @@ Cada gráfica trae «qué significa, cómo leerla y para qué sirve», su tabla 
 - **Ecosistema económico**: indicadores por grupo (viajes, restaurantes, recreación, transporte y cultura, según lo capturado), mapa con filtro «Resaltar en el mapa» por grupo y AGEB con hospedaje sin servicios. Mientras falten grupos se avisa «Captura parcial» y no se muestran cifras de ellos.
 - **Territorio → Manzanillo frente a los demás municipios de Colima**: barras por municipio con selector de actividad; los valores de 1 o 2 se dibujan como rango discontinuo. Sin datos muestra el motivo.
 - Revisión visual: Ecosistema con los datos reales del piloto; la comparación municipal, con un archivo sintético temporal solo en `dist` (no versionado), porque la ejecución real está pendiente.
+
+**Con datos reales (2-dic):** Ecosistema muestra los cinco grupos, 39 de 41 AGEB con hospedaje con algún servicio y el filtro del mapa por grupo; Territorio compara los 10 municipios. Revisado en el navegador (filtros, mapa, indicadores, sin errores de consola) y a 375 px en las 8 secciones sin desbordes.

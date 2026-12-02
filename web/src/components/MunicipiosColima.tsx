@@ -7,7 +7,10 @@ import { fmtFecha } from '../lib/format'
 import { Lectura, TablaDatos } from './Lectura'
 import { ChartCard, Estado, Vacio } from './ui'
 
-const valor = (v?: { establecimientos: number | null; rango: string | null }) => (v == null ? '—' : v.establecimientos != null ? v.establecimientos.toLocaleString('es-MX') : `${v.rango} (rango)`)
+type Celda = { establecimientos: number | null; rango: string | null }
+/** Valor para dibujar: el conteo exacto o el mínimo del rango (la barra discontinua indica que es rango). */
+const base = (v?: Celda) => (v == null ? 0 : (v.establecimientos ?? Number((v.rango ?? '1').split(/[^0-9]+/)[0] || 1)))
+const valor = (v?: Celda) => (v == null ? '—' : v.establecimientos != null ? v.establecimientos.toLocaleString('es-MX') : `${v.rango} (rango)`)
 
 /** Manzanillo frente a los demás municipios de Colima, por grupo de actividad (DENUE, Cuantificar). */
 export function MunicipiosColima() {
@@ -26,7 +29,7 @@ export function MunicipiosColima() {
         const grupos = m.grupos
         const sel = grupos.some((g) => g.grupo === grupo) ? grupo : (grupos[0]?.grupo ?? 'hospedaje')
         const nombreSel = grupos.find((g) => g.grupo === sel)?.nombre ?? sel
-        const orden = [...m.municipios].sort((a, b) => (b.grupos[sel]?.establecimientos ?? 1.5) - (a.grupos[sel]?.establecimientos ?? 1.5))
+        const orden = [...m.municipios].sort((a, b) => base(b.grupos[sel]) - base(a.grupos[sel]))
         const man = m.municipios.find((x) => x.es_manzanillo)
         const lugar = orden.findIndex((x) => x.es_manzanillo) + 1
         const opcion = {
@@ -41,7 +44,7 @@ export function MunicipiosColima() {
               type: 'bar',
               barMaxWidth: 22,
               data: orden.map((x) => ({
-                value: x.grupos[sel]?.establecimientos ?? 2,
+                value: base(x.grupos[sel]),
                 itemStyle: x.grupos[sel]?.establecimientos == null ? { color: 'rgba(180,83,15,0.25)', borderColor: COLORES.calido, borderType: 'dashed' } : { color: x.es_manzanillo ? COLORES.calido : COLORES.azul },
               })),
               label: { show: true, position: 'right', fontSize: 11, formatter: (p: { dataIndex: number }) => valor(orden[p.dataIndex]?.grupos[sel]) },
@@ -50,7 +53,7 @@ export function MunicipiosColima() {
         }
         return (
           <ChartCard
-            titulo={`En ${nombreSel.toLowerCase()}, Manzanillo ocupa el lugar ${lugar} de ${orden.length} municipios de Colima (${valor(man?.grupos[sel])} establecimientos)`}
+            titulo={`En ${nombreSel.toLowerCase()}, Manzanillo ocupa el lugar ${lugar} de ${orden.length} municipios de Colima (${man?.grupos[sel]?.establecimientos != null ? man.grupos[sel]?.establecimientos?.toLocaleString('es-MX') : `entre ${(man?.grupos[sel]?.rango ?? '').replace(' a ', ' y ').replace('-', ' y ')}`} establecimientos)`}
             unidad="Establecimientos registrados en el DENUE por municipio del estado de Colima"
             fuente="DENUE (INEGI), API de consulta (Cuantificar); agregado propio"
             actualizacion={fmtFecha(m.fecha_referencia)}

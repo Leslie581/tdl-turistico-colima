@@ -78,3 +78,12 @@ Por clase: registros **únicos** recibidos / `Total` de `Cuantificar` entre **0.
 Las mismas reglas del piloto: el cuerpo de las respuestas se descarta en memoria, puerta frente a `Cuantificar` (0.98 a 1.02 por clase), supresión primaria y complementaria por clase (RNF-PRI-03) y ningún dato por establecimiento en el disco. En `municipios` se publican conteos por municipio y grupo con supresión primaria, sin totales.
 
 **Incorporación al repositorio:** `python -m pipeline.incorporar_ampliado <artefacto descomprimido>`. Rechaza el artefacto si la ejecución no fue exitosa, si alguna solicitud no respondió 200, si la puerta no pasó, si el SHA-256 no coincide con la ficha o si hay conteos exactos menores a 3. Solo versiona los totales por clase que no permiten reconstruir celdas; la ficha y la bitácora completas quedan en el artefacto.
+
+## Resultados incorporados (2-dic-2026)
+| Ejecución | Conjunto | Controles | Resultado publicado |
+|---|---|---|---|
+| 46936903729 | `viajes` | 3 solicitudes HTTP 200, puerta en verde | Sustituido por la ejecución de `servicios`, que incluye las mismas clases |
+| 46972414678 | `servicios` | 16 solicitudes HTTP 200, puerta en verde, 0 duplicados, 0 clases inconsistentes, 598 filas | Restaurantes 1,680 (126 AGEB); viajes 12 a 13; recreación 4 a 5 y transporte 4 a 5 solo como total municipal; cultura 0 |
+| 46972849220 | `municipios` | 10 solicitudes HTTP 200, todas las actividades con total | 10 municipios × 6 grupos; valores de 1 o 2 como rango |
+
+**Riesgo detectado y corregido antes de publicar:** los totales municipales exactos de Manzanillo en recreación (4), transporte (4) y viajes (12), junto con los totales exactos de otras clases del ecosistema, permitían recuperar por diferencia tres clases protegidas. El valor de Manzanillo de esos grupos se publica como intervalo y una validación del exportador impide que vuelva a ocurrir.

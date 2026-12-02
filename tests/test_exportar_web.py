@@ -30,7 +30,9 @@ def raiz_congelada(tmp_path_factory) -> Path:
     sobre = {"oferta_ageb": FIX_E4 / "manzanillo_oferta_ageb.csv", "oferta_ageb_meta": FIX_E4 / "manzanillo_oferta_ageb.meta.json",
              "poligonos": FIX_E4 / "poligonos_sinteticos.geojson", "proyeccion_calidad": FIX_E4 / "proyeccion_recuperacion.json",
              "actions": FIX_CAL / "ejecuciones_actions.json",
-             "oferta_hospedaje": FIX_E4 / "manzanillo_oferta_hospedaje.csv"}
+             "oferta_hospedaje": FIX_E4 / "manzanillo_oferta_hospedaje.csv",
+             "ampliado": FIX_E4 / "ampliado_viajes" / "ecosistema_turistico_ageb.csv",
+             "ampliado_procedencia": FIX_E4 / "ampliado_viajes" / "procedencia.json"}
     for k, rel in ew.ENTRADAS.items():
         destino = r / rel
         destino.parent.mkdir(parents=True, exist_ok=True)
@@ -385,6 +387,11 @@ def test_los_archivos_versionados_en_web_cumplen_el_contrato():
     ew.validar_descomposicion(json.loads((d / "descomposicion.json").read_text(encoding="utf-8")))
     ew.validar_oferta_perfil(json.loads((d / "oferta_perfil.json").read_text(encoding="utf-8")))
     ew.validar_playa_ciudades(json.loads((d / "playa_ciudades.json").read_text(encoding="utf-8")))
+    eco = json.loads((d / "ecosistema.json").read_text(encoding="utf-8"))
+    mun = json.loads((d / "municipios_colima.json").read_text(encoding="utf-8"))
+    ew.validar_ecosistema(eco)
+    ew.validar_municipios(mun)
+    ew.validar_cruce_privacidad(mun, eco)
     for p in d.iterdir():
         ew.validar_privacidad(p.read_bytes(), p.name)
         assert p.stat().st_size < ew.LIMITE_BYTES
@@ -528,3 +535,16 @@ def test_comparacion_municipal_sin_datos_declara_su_motivo_y_con_datos_no_expone
     ew.validar_municipios(m)
     assert m["disponible"] is True and len(m["municipios"]) == 10 and m["municipios"][6]["es_manzanillo"]
     assert all(v["establecimientos"] is None for x in m["municipios"] for k, v in x["grupos"].items() if k == "viajes")
+
+
+def test_la_comparacion_municipal_no_revela_clases_protegidas_del_ecosistema():
+    eco = {"disponible": True, "grupos": [{"grupo": "recreacion", "establecimientos": None, "minimo": 4, "maximo": 5},
+                                          {"grupo": "restaurantes", "establecimientos": 1680, "minimo": 1680, "maximo": 1680}]}
+    mun = {"disponible": True, "municipios": [{"nombre": "Manzanillo", "es_manzanillo": True,
+                                               "grupos": {"recreacion": {"establecimientos": 4, "rango": None}, "restaurantes": {"establecimientos": 1680, "rango": None}}}]}
+    with pytest.raises(ew.ErrorContrato):
+        ew.validar_cruce_privacidad(mun, eco)
+    ew.armonizar_municipios(mun, eco)
+    g = mun["municipios"][0]["grupos"]
+    assert g["recreacion"] == {"establecimientos": None, "rango": "4 a 5"} and g["restaurantes"]["establecimientos"] == 1680
+    ew.validar_cruce_privacidad(mun, eco)

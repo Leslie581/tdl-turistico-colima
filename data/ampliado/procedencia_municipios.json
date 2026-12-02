@@ -1,0 +1,37 @@
+{
+  "actividades": {
+    "cultura": [
+      "712"
+    ],
+    "hospedaje": [
+      "721"
+    ],
+    "recreacion": [
+      "713113",
+      "713114",
+      "713910",
+      "713930"
+    ],
+    "restaurantes": [
+      "7225"
+    ],
+    "transporte": [
+      "487"
+    ],
+    "viajes": [
+      "5615"
+    ]
+  },
+  "archivo": "comparacion_municipios.csv",
+  "conjunto": "municipios",
+  "controles": {
+    "resultado": "exito",
+    "solicitudes_http_200": 10
+  },
+  "ejecucion": "20261202T211834Z",
+  "fecha_referencia": "2026-12-02",
+  "flujo": "piloto-denue-ampliado (GitHub Actions)",
+  "fuente": "INEGI, DENUE (API de consulta); agregado del equipo",
+  "github_run_id": "46972849220",
+  "sha256_csv": "5381dbdc0d8bd8c33ea6f3670beae65290c17ace1c379943ef2fa305fedadf8e"
+}

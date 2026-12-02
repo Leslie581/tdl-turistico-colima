@@ -986,6 +986,37 @@ def validar_ecosistema(o: dict) -> None:
     _exigir(x["con_hospedaje_y_servicios"] + x["con_hospedaje_sin_servicios"] == x["agebs_con_hospedaje"], "ecosistema.json: cruce incoherente")
 
 
+def armonizar_municipios(mun: dict, eco: dict) -> dict:
+    """Privacidad ENTRE archivos: si un grupo del ecosistema de Manzanillo tiene alguna clase solo como rango, el total exacto del mismo grupo
+    en la comparación municipal permitiría recuperarla restando las clases exactas. En ese caso el valor de Manzanillo se publica como el
+    mismo intervalo del ecosistema (las actividades municipales cubren exactamente las mismas clases que los grupos del ecosistema)."""
+    if not (mun.get("disponible") and eco.get("disponible")):
+        return mun
+    grupos_eco = {g["grupo"]: g for g in eco["grupos"]}
+    for m in mun["municipios"]:
+        if not m["es_manzanillo"]:
+            continue
+        for gname, v in m["grupos"].items():
+            g = grupos_eco.get(gname)
+            if g is None or g["establecimientos"] is not None:
+                continue
+            if v["establecimientos"] is not None and not g["minimo"] <= v["establecimientos"] <= g["maximo"]:
+                raise ErrorContrato(f"{gname}: la comparación municipal no coincide con el ecosistema de Manzanillo")
+            v["establecimientos"], v["rango"] = None, f"{g['minimo']} a {g['maximo']}"
+    mun["nota_privacidad"] = ("Los valores de Manzanillo de los grupos con alguna clase protegida en el ecosistema se publican como intervalo, "
+                              "para que no se puedan recuperar esas clases por diferencia.")
+    return mun
+
+
+def validar_cruce_privacidad(mun: dict, eco: dict) -> None:
+    if not (mun.get("disponible") and eco.get("disponible")):
+        return
+    protegidos = {g["grupo"] for g in eco["grupos"] if g["establecimientos"] is None}
+    man = next(m for m in mun["municipios"] if m["es_manzanillo"])
+    for gname in protegidos & set(man["grupos"]):
+        _exigir(man["grupos"][gname]["establecimientos"] is None, f"{gname}: el total municipal exacto revelaría una clase protegida del ecosistema")
+
+
 def validar_municipios(o: dict) -> None:
     if o["disponible"] is False:
         _exigir(bool(o.get("motivo")), "municipios_colima.json: sin datos debe declarar su motivo")
@@ -1088,7 +1119,7 @@ def exportar(raiz: Path = RAIZ, salida: "Path | None" = None, escribir: bool = T
     perfil = construir_oferta_perfil(raiz)
     playa = construir_playa_ciudades(anual, cov)
     estres = construir_escenario_estres(mensual)
-    municipios = construir_municipios(raiz)
+    municipios = armonizar_municipios(construir_municipios(raiz), eco)
     multi["parecidos_a_manzanillo"] = parecidos_a_manzanillo(multi["puntajes_centros"])
 
     ids = {d["id"] for d in destinos["destinos"]}
@@ -1107,6 +1138,7 @@ def exportar(raiz: Path = RAIZ, salida: "Path | None" = None, escribir: bool = T
     validar_playa_ciudades(playa)
     validar_escenario_estres(estres)
     validar_municipios(municipios)
+    validar_cruce_privacidad(municipios, eco)
 
     objs = {"destinos.json": destinos, "series_destinos.json": series, "comparador.json": comparador, "pronostico_manzanillo.json": pronostico,
             "estacionalidad_manzanillo.json": estac, "oferta_resumen.json": resumen, "multivariado.json": multi, "experimento.json": expe,

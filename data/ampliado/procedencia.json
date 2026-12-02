@@ -1,6 +1,22 @@
 {
   "archivo": "ecosistema_turistico_ageb.csv",
   "clases": {
+    "487110": {
+      "grupo": "transporte",
+      "motivo_total": "No se versiona: el total exacto permitiría recuperar una celda protegida (RNF-PRI-03).",
+      "nombre": "Transporte turístico por tierra",
+      "total": null
+    },
+    "487210": {
+      "grupo": "transporte",
+      "nombre": "Transporte turístico por agua",
+      "total": 3
+    },
+    "487990": {
+      "grupo": "transporte",
+      "nombre": "Otro transporte turístico",
+      "total": 0
+    },
     "561510": {
       "grupo": "viajes",
       "nombre": "Agencias de viajes",
@@ -16,22 +32,113 @@
       "grupo": "viajes",
       "nombre": "Otros servicios de reservaciones",
       "total": 0
+    },
+    "712111": {
+      "grupo": "cultura",
+      "nombre": "Museos del sector privado",
+      "total": 0
+    },
+    "712112": {
+      "grupo": "cultura",
+      "nombre": "Museos del sector público",
+      "total": 0
+    },
+    "712131": {
+      "grupo": "cultura",
+      "nombre": "Jardines botánicos y zoológicos del sector privado",
+      "total": 0
+    },
+    "712132": {
+      "grupo": "cultura",
+      "nombre": "Jardines botánicos y zoológicos del sector público",
+      "total": 0
+    },
+    "712190": {
+      "grupo": "cultura",
+      "nombre": "Grutas, parques naturales y otros sitios del patrimonio cultural de la nación",
+      "total": 0
+    },
+    "713113": {
+      "grupo": "recreacion",
+      "nombre": "Parques acuáticos y balnearios del sector privado",
+      "total": 3
+    },
+    "713114": {
+      "grupo": "recreacion",
+      "nombre": "Parques acuáticos y balnearios del sector público",
+      "total": 0
+    },
+    "713910": {
+      "grupo": "recreacion",
+      "motivo_total": "No se versiona: el total exacto permitiría recuperar una celda protegida (RNF-PRI-03).",
+      "nombre": "Campos de golf",
+      "total": null
+    },
+    "713930": {
+      "grupo": "recreacion",
+      "nombre": "Marinas turísticas",
+      "total": 0
+    },
+    "722511": {
+      "grupo": "restaurantes",
+      "nombre": "Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida",
+      "total": 158
+    },
+    "722512": {
+      "grupo": "restaurantes",
+      "nombre": "Restaurantes con servicio de preparación de pescados y mariscos",
+      "total": 127
+    },
+    "722513": {
+      "grupo": "restaurantes",
+      "nombre": "Restaurantes con servicio de preparación de antojitos",
+      "total": 315
+    },
+    "722514": {
+      "grupo": "restaurantes",
+      "nombre": "Restaurantes con servicio de preparación de tacos y tortas",
+      "total": 490
+    },
+    "722515": {
+      "grupo": "restaurantes",
+      "nombre": "Cafeterías, fuentes de sodas, neverías, refresquerías y similares",
+      "total": 203
+    },
+    "722516": {
+      "grupo": "restaurantes",
+      "nombre": "Restaurantes de autoservicio",
+      "total": 32
+    },
+    "722517": {
+      "grupo": "restaurantes",
+      "nombre": "Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",
+      "total": 147
+    },
+    "722518": {
+      "grupo": "restaurantes",
+      "nombre": "Restaurantes que preparan otro tipo de alimentos para llevar",
+      "total": 100
+    },
+    "722519": {
+      "grupo": "restaurantes",
+      "nombre": "Servicios de preparación de otros alimentos para consumo inmediato",
+      "total": 108
     }
   },
-  "conjunto": "viajes",
+  "conjunto": "servicios",
   "controles": {
     "clase_inconsistente": 0,
     "duplicados": 0,
     "puerta_cuantificar_ok": true,
     "resultado": "exito",
-    "solicitudes_http_200": 3
+    "solicitudes_http_200": 16
   },
-  "ejecucion": "20261202T181338Z",
+  "ejecucion": "20261202T211629Z",
   "fecha_referencia": "2026-12-02",
   "flujo": "piloto-denue-ampliado (GitHub Actions)",
   "fuente": "INEGI, DENUE (API de consulta); agregado del equipo",
-  "github_run_id": "46936903729",
+  "github_run_id": "46972414678",
   "municipio": "06007",
   "nota": "Los conteos exactos por clase solo se versionan cuando no permiten reconstruir celdas con 1 o 2 establecimientos; la ficha y la bitácora completas quedan en el artefacto de GitHub Actions.",
-  "sha256_csv": "a9fcbf5d40fc90341d24ef8f6b5157efd753b90237c2704d38fb94e0176bc4b3"
+  "sha256_csv": "7da22a9daa98acae1c523b27b537c196c93f64870be17d4d5111a81a55e6f2fa"
 }
