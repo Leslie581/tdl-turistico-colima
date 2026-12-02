@@ -34,7 +34,7 @@ Elegir **una** herramienta y probarla hoy con una grabación de 10 segundos (ima
 - [ ] El flujo grabado coincide con la demo en vivo (mismos pasos).
 - [ ] Archivo guardado en el equipo del Demo Day y en un segundo medio (USB o nube).
 - [ ] Nombre y fecha en el archivo; no se sube al repositorio si pesa mucho (un enlace en la ficha basta).
-- [ ] Si el flujo automático captura a tablero no está en `main`, el video muestra el comando local y **no dice** que el tablero se actualiza solo.
+- [ ] Se graba sobre el flujo real `actualizar-datos` y `web` (ya en `main`); si una ejecución falla durante la grabación, se muestra el fallo y la restauración, no se esconde.
 
 ## 3. Video de 2 minutos para el portafolio
 - **Objetivo:** que una persona sin formación estadística entienda qué descubrió el equipo, por qué es cierto y por qué puede confiar (criterio «terminado cuando» del PDF, p. 22).
@@ -44,13 +44,13 @@ Elegir **una** herramienta y probarla hoy con una grabación de 10 segundos (ima
 |---|---|---|
 | 0:00–0:15 | El problema: quién necesita la ocupación de Manzanillo y para qué | Portada y una frase |
 | 0:15–0:40 | De dónde salen los datos (DataTur, DENUE) y su licencia | Esquema bronce, plata, oro |
-| 0:40–1:10 | Un hallazgo y su incertidumbre | [pendiente de hallazgos validados]; mientras tanto, la gráfica del pronóstico con franja |
+| 0:40–1:10 | Un hallazgo y su incertidumbre | Uno de los tres hallazgos validados ([`reporte-inteligencia.md`](reporte-inteligencia.md)), por ejemplo «+8.3 puntos desde 2019, pero 2.6 por menor oferta», con su margen |
 | 1:10–1:35 | Cómo sabemos que es cierto: puerta de calidad, pruebas, error del pronóstico | Resumen de la puerta de calidad |
 | 1:35–1:55 | Lo que no cumplimos y lo que aprendimos: disponibilidad 43.75 %, MANOVA sin diferencia detectable | Semáforo de las seis condiciones del Sello |
 | 1:55–2:00 | Cierre y enlace al repositorio | URL |
 
 **Lista de verificación**
-- [ ] Sin cifras que no estén en el repositorio; el hallazgo se graba solo cuando esté validado.
+- [ ] Sin cifras que no estén en el repositorio; el hallazgo se dice con su margen.
 - [ ] Rótulo visible: «pronóstico histórico generado con datos hasta 2024».
 - [ ] No se dice «Sello obtenido» ni se muestran logos de organismos que no lo respaldan.
 - [ ] No se incluyen testimonios ni citas de terceros.
@@ -62,3 +62,22 @@ Elegir **una** herramienta y probarla hoy con una grabación de 10 segundos (ima
 1. Hoy: probar la herramienta y ensayar las tomas 1 a 3 del respaldo.
 2. Antes del Demo Day: grabar el respaldo completo y copiarlo.
 3. 3 y 4-dic: grabar el video de 2 minutos con los hallazgos validados y enlazarlo en [`ENTREGA.md`](ENTREGA.md).
+
+## 5. Secuencia exacta de grabación
+Cada paso se graba en una sola toma; si hay espera, se dice. Nada de tokens, correos ni configuraciones a la vista.
+
+**Video de respaldo del flujo (3:00) · grabar antes del Demo Day**
+1. Preparar: cerrar notificaciones, navegador al 125 %, pestañas abiertas en este orden: Actions (`actualizar-datos`), la última ejecución terminada, la plataforma React, el tablero de Streamlit.
+2. Toma 1 (0:20): Actions → `captura-diaria-denue`, historial y última captura exitosa.
+3. Toma 2 (0:40): ejecución de `actualizar-datos`: trabajos `actualizar`, `agebs` y `web-datos` en verde; abrir el registro de la puerta de calidad (leídos, aceptados, rechazados).
+4. Toma 3 (0:30): el flujo `web` disparado por `actualizar-datos` y su despliegue; la nueva línea de la bitácora de capturas.
+5. Toma 4 (0:50): la plataforma React: «Transparencia» (corte y fecha de generación), «Territorio» (mapa por AGEB) y «Pronósticos» con su rótulo de pronóstico histórico; después, el tablero de Streamlit con el mismo corte.
+6. Toma 5 (0:40): «Transparencia»: disponibilidad 43.75 % y Sello no obtenido.
+7. Guardar en dos medios; revisar que se oiga y se lea; no subir al repositorio si pesa mucho.
+
+**Video de portafolio (2:00) · grabar el 3 o el 4-dic**
+1. Escribir el texto (máximo 280 palabras) con las cifras del reporte de inteligencia y confirmarlo contra el repositorio.
+2. Grabar primero la pantalla: portada, esquema de capas, un hallazgo con su gráfica, resumen de la puerta de calidad, semáforo del Sello.
+3. Grabar después la locución de quien firma y montar con subtítulos de las cifras.
+4. Revisar la lista de verificación del §3 y declarar el uso de IA generativa en la ficha.
+5. Enlazar el video en [`ENTREGA.md`](ENTREGA.md).

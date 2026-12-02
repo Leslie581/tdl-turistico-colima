@@ -1,0 +1,50 @@
+# Cobertura de las 27 preguntas de negocio en la plataforma React
+
+Revisión al 2026-12-02 de qué responde hoy [la plataforma web](web-plataforma.md) (8 secciones) frente a las 27 preguntas definidas en [`propuesta-evolucion-e4.md`](propuesta-evolucion-e4.md). Es una mejora de la línea B: no sustituye ningún requisito del PDF. Criterio: **Responde** = hay una visualización o cifra rotulada que contesta la pregunta; **Parcial** = contesta una parte; **Falta con datos que ya tenemos** = se puede calcular sin otra fuente; **Requiere otra fuente o el piloto** = hoy no se puede contestar sin inventar. Verificado contra los títulos y el código de las páginas; el detalle de cada gráfica se confirma en la revisión visual.
+
+| # | Pregunta (resumen) | Estado | Dónde / qué falta |
+|---|---|---|---|
+| 1 | Ocupación de los próximos 12 meses y su margen | Responde | Pronósticos (rotulado «pronóstico histórico generado con datos hasta 2024») |
+| 2 | Temporada baja y su profundidad | Responde | Demanda (perfil mensual, calendario de calor) |
+| 3 | Manzanillo frente a otros destinos de playa | Responde | Panorama y Comparador (ranking y percentil) |
+| 4 | Recuperación tras el COVID frente al resto | Responde | Comparador (recuperación frente a 2019) y Panorama |
+| 5 | Destinos parecidos a Manzanillo | Parcial | Laboratorio (PCA): muestra posiciones, no una lista de comparables |
+| 6 | Dependencia de demanda extranjera | Responde | Demanda (% de no residentes) |
+| 7 | Crecimiento de la oferta frente a la demanda | Responde | Demanda (cuartos disponibles y ocupados) y Panorama |
+| 8 | Duración de la estancia | Responde | Demanda |
+| 9 | Meses que concentran las llegadas | Responde | Demanda |
+| 10 | Incertidumbre y calidad de pronósticos pasados | Responde | Pronósticos (MAE y comparación con la referencia) |
+| 11 | Dónde se concentra la oferta de hospedaje | Responde | Territorio (mapa por AGEB, con rangos por privacidad) |
+| 12 | Concentración en pocas AGEB | Responde | Territorio (HHI y Gini) |
+| 13 | Tamaños de establecimiento (estrato) | Falta con datos que ya tenemos | DENUE trae `estrato`; no se exporta aún y exige revisar RNF-PRI-03 |
+| 14 | Tipos de alojamiento (clase de actividad) | Falta con datos que ya tenemos | Igual que la 13 |
+| 15 | Año de apertura de los establecimientos | Falta con datos que ya tenemos | `fecha_alta` existe; sesgo de supervivencia que declarar |
+| 16 | Cuartos reales en la oferta DENUE | Requiere otra fuente | DENUE no trae cuartos; se declara así |
+| 17 | Precio promedio y relación con la ocupación | Requiere otra fuente | No hay tarifas |
+| 18 | Oferta complementaria (restaurantes, agencias, excursiones) | Requiere el piloto | Ecosistema: `disponible:false` hasta que el piloto DENUE pase sus controles |
+| 19 | Zonas con alojamiento y sin servicios | Requiere el piloto | Depende de la 18 |
+| 20 | Concentración frente a otros destinos (DENUE) | Requiere otra fuente | Exige capturar otros municipios |
+| 21 | Estacionalidad, tendencia y ruido | Falta con datos que ya tenemos | La descomposición de E1 no se muestra en React |
+| 22 | Mes anómalo del año pasado | Falta con datos que ya tenemos | Los atípicos (IQR) no se exportan |
+| 23 | Subtipos de playa: ¿se distinguen? | Responde | Laboratorio (MANOVA sin diferencia detectable, con su límite) |
+| 24 | Confiabilidad y frescura de los datos | Responde | Transparencia (calidad, disponibilidad real, corte) |
+| 25 | Efecto de un evento como el COVID | Requiere otra fuente | No existe un modelo de escenarios |
+| 26 | Ocupación por categoría de hotel | Falta con datos que ya tenemos | Los agregados usan 2 a 5 estrellas juntas; no hay desglose en el contrato |
+| 27 | Playa frente a ciudades en el tiempo | Parcial | Comparador filtra por tipo; no hay la participación en cuartos y llegadas |
+
+**Resumen:** 13 responden, 2 parciales, 6 faltan con datos que ya tenemos (13, 14, 15, 21, 22, 26), 1 depende del piloto (18) y 5 requieren otra fuente o el piloto (16, 17, 19, 20, 25).
+
+## Indicadores nuevos calculables con las variables reales (sin otra fuente)
+1. **Índice de estacionalidad por destino** (amplitud pico-valle) en el Comparador, para ver cuál es más estacional que Manzanillo.
+2. **Contribución de la oferta a la variación de ocupación** (ya calculada para Manzanillo: 2.6 de 8.3 puntos); extenderla a los 64 destinos.
+3. **Meses anómalos** con marcas diagnósticas (regla IQR de E1), sin eliminar registros.
+4. **Participación de playa frente a ciudades** en cuartos disponibles y llegadas por año.
+5. **Distribución por estrato y clase de actividad** del hospedaje (agregada por AGEB o municipio y con supresión de celdas pequeñas).
+
+## Prioridad por usuario (para elegir qué construir primero)
+- **Empresarios hoteleros:** 2, 6, 8, 9, 21 y 22 (calendario, mercado, anomalías).
+- **Autoridades de turismo:** 3, 4, 11, 12, 27 (posición, recuperación, territorio).
+- **Inversionistas:** 3, 5, 7, 14, 26 (comparables, saturación, tipos y categorías).
+- **Asociaciones del sector:** 1, 2, 13, 24 (planeación, tamaño de empresas, confianza).
+
+Cada observación, pronóstico, estimación y escenario conserva su rótulo (observado, pronóstico histórico, estimación, escenario) y ninguna de estas ampliaciones elimina registros ni cambia resultados estadísticos válidos.
