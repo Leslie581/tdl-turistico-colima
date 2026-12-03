@@ -171,3 +171,26 @@ def test_un_fallo_no_modifica_la_salida_existente(tmp_path):
     assert r.returncode != 0
     assert {n: (salida / n).read_bytes() for n in ew.ARCHIVOS} == antes
     assert not list(salida.glob("*.tmp"))
+
+
+def test_web_datos_valida_el_conjunto_exacto_del_contrato_sin_un_numero_fijo(act):
+    """La ejecución #7 falló porque el paso exigía 12 archivos escritos a mano cuando el contrato ya tenía 19."""
+    paso = next(p for p in act["jobs"]["web-datos"]["steps"] if p.get("name", "").startswith("Exportar y validar"))
+    assert "ARCHIVOS" in paso["run"] and "wc -l" not in paso["run"] and "-eq 12" not in paso["run"]
+
+
+def test_la_comprobacion_del_paso_acepta_la_exportacion_real(tmp_path, monkeypatch):
+    """Ejecuta el mismo script del paso contra una exportación real (no solo lee el YAML)."""
+    from pipeline import exportar_web as ew
+    act = yaml.safe_load((RAIZ / ".github" / "workflows" / "actualizar-datos.yml").read_text(encoding="utf-8"))
+    paso = next(p for p in act["jobs"]["web-datos"]["steps"] if p.get("name", "").startswith("Exportar y validar"))
+    script = re.search(r"python - <<'PY'\n(.*?)\n\s*PY\n", paso["run"], re.S).group(1)
+    script = "\n".join(line[0:] for line in script.splitlines())
+    salida = tmp_path / "web-data"
+    ew.exportar(_copia(tmp_path / "r"), salida)
+    r = subprocess.run([sys.executable, "-c", script], cwd=RAIZ, env={**__import__("os").environ, "RUNNER_TEMP": str(tmp_path)}, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    (salida / "sobrante.json").write_text("{}", encoding="utf-8")
+    r = subprocess.run([sys.executable, "-c", script], cwd=RAIZ, env={**__import__("os").environ, "RUNNER_TEMP": str(tmp_path)}, capture_output=True, text=True)
+    assert r.returncode != 0 and "sobrante.json" in r.stderr
+

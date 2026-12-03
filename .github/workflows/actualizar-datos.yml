@@ -170,7 +170,16 @@ jobs:
         run: |
           mkdir -p logs
           python -m pipeline.exportar_web --salida "${RUNNER_TEMP}/web-data" | tee logs/exportar-web.txt
-          test "$(find "${RUNNER_TEMP}/web-data" -maxdepth 1 -type f \( -name '*.json' -o -name '*.geojson' \) | wc -l)" -eq 12
+          # El conjunto exportado debe ser EXACTAMENTE el del contrato (pipeline.exportar_web.ARCHIVOS): ni faltantes ni sobrantes.
+          python - <<'PY'
+          import os, sys
+          from pipeline.exportar_web import ARCHIVOS
+          d = os.path.join(os.environ["RUNNER_TEMP"], "web-data")
+          hechos = sorted(f for f in os.listdir(d) if f.endswith((".json", ".geojson")))
+          if hechos != sorted(ARCHIVOS):
+              sys.exit(f"archivos exportados distintos del contrato: faltan {sorted(set(ARCHIVOS) - set(hechos))}, sobran {sorted(set(hechos) - set(ARCHIVOS))}")
+          print(f"{len(hechos)} archivos, iguales al contrato")
+          PY
 
       # Determinismo: la misma entrada produce los mismos bytes (evita confirmar cambios espurios).
       - name: Comprobar que la exportación es idéntica al repetirla
