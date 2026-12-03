@@ -6,6 +6,7 @@ import { MapaAgeb, RANGOS } from '../components/MapaAgeb'
 import { Aviso, ChartCard, Estado, Indicador, SeccionTitulo, Tarjeta, Vacio } from '../components/ui'
 import { cargarEcosistema, cargarGeoAgeb } from '../lib/archivos'
 import { useArchivos } from '../lib/data'
+import { avisoSinDesglose } from '../lib/ecosistema'
 import { fmtFecha } from '../lib/format'
 import type { EcosistemaPiloto } from '../lib/tiposE4'
 import type { GeoJsonAgeb } from '../lib/types'
@@ -82,12 +83,20 @@ function Contenido({ e, geo }: { e: EcosistemaPiloto; geo: GeoJsonAgeb }) {
               {e.grupos.map((g) => (
                 <option key={g.grupo} value={g.grupo}>
                   {g.nombre}
+                  {g.agebs_con_presencia === 0 ? ' (sin desglose por AGEB)' : ''}
                 </option>
               ))}
             </select>
           </label>
         }
       >
+        {avisoSinDesglose(e.grupos.find((g) => g.grupo === grupo)) && (
+          <div className="mb-3">
+            <Aviso titulo="Sin desglose por AGEB para este grupo" tono="azul">
+              {avisoSinDesglose(e.grupos.find((g) => g.grupo === grupo))}
+            </Aviso>
+          </div>
+        )}
         <MapaAgeb geo={geo} resaltar={resaltar} />
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label="Leyenda del mapa">
           {RANGOS.map((r) => (

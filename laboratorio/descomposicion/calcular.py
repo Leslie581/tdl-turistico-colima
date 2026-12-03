@@ -85,7 +85,7 @@ def main(argv=None) -> int:
         sys.stdout.reconfigure(encoding="utf-8")
     r = calcular()
     SALIDA.parent.mkdir(parents=True, exist_ok=True)
-    SALIDA.write_text(json.dumps(r, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    SALIDA.write_text(json.dumps(r, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print(f"escrito {SALIDA}")
     return 0
 

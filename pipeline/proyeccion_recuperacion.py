@@ -149,7 +149,7 @@ def main(argv: list[str] | None = None) -> int:
     a = p.parse_args(argv)
     doc = construir(a.bitacora, a.actions, a.corte)
     a.salida.parent.mkdir(parents=True, exist_ok=True)
-    a.salida.write_text(json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=False) + "\n", encoding="utf-8")
+    a.salida.write_text(json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=False) + "\n", encoding="utf-8", newline="\n")
     print(f"Proyección escrita en {a.salida}: cumplimiento en el escenario el {doc['fecha_cumplimiento_escenario']}")
     return 0
 

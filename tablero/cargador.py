@@ -519,6 +519,28 @@ def textos_multivariado(mv: dict) -> dict:
     }
 
 
+# ---------------------------------------------------------------- huella de los datos (invalida la caché del tablero)
+CARPETAS_HUELLA = (Path("data") / "oro", Path("calidad"), Path("laboratorio"))
+EXTENSIONES_HUELLA = (".csv", ".json", ".jsonl", ".geojson")
+
+
+def huella_datos(raiz: Path = RAIZ) -> str:
+    """SHA-256 del contenido de los archivos que lee el tablero. Cambia en cuanto cambia cualquiera de ellos (p. ej., tras una captura),
+    así la caché de Streamlit se renueva sin reiniciar la aplicación. Normaliza CRLF a LF para dar lo mismo en Windows y en Linux."""
+    import hashlib
+
+    h = hashlib.sha256()
+    for carpeta in CARPETAS_HUELLA:
+        base = Path(raiz) / carpeta
+        if not base.is_dir():
+            continue
+        for f in sorted(base.rglob("*")):
+            if f.is_file() and f.suffix.lower() in EXTENSIONES_HUELLA and "__pycache__" not in f.parts:
+                h.update(f.relative_to(raiz).as_posix().encode())
+                h.update(f.read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()
+
+
 # ---------------------------------------------------------------- E3: calidad de la captura (conciliada con las ejecuciones reales del servicio de automatización)
 RUTA_ACTIONS = Path("calidad") / "ejecuciones_actions.json"
 RUTA_BITACORA = Path("calidad") / "bitacora_capturas.jsonl"
@@ -526,25 +548,16 @@ OBJETIVO_DISPONIBILIDAD = 0.95
 DIAS_VENTANA = 14
 
 
-def _tasa(filas: list) -> dict:
-    validas = [f for f in filas if f.get("resultado") in ("exito", "fallo")]
-    ex = sum(f["resultado"] == "exito" for f in validas)
-    return {"exitos": ex, "validas": len(validas), "tasa": None if not validas else ex / len(validas)}
-
-
-# Corrección de la captura (PR #35) integrada en main el 2026-11-30 22:00:48 UTC: separa la disponibilidad histórica de la posterior a la reparación.
+# Fecha de la reparación: la misma constante que usa la plataforma web (pipeline.sello), para que ambas plataformas den las mismas cifras.
 REPARACION_UTC = "2026-11-30T22:00:48+00:00"
 
 
-def cargar_calidad_captura(raiz: Path = RAIZ, dias: int = DIAS_VENTANA, objetivo: float = OBJETIVO_DISPONIBILIDAD) -> dict:
-    """Disponibilidad de la captura CONCILIADA con las ejecuciones reales de Actions (``pipeline.conciliacion_actions``).
-
-    Determinista: no usa la hora actual. La ventana de ``dias`` días locales termina en el último día con ejecuciones válidas. Entrega la tasa
-    acumulada conciliada, la de la bitácora sola (que omite los fallos anteriores al extractor) y la de la ventana, con su cumplimiento del objetivo.
-    """
+def _indicadores_sello(raiz: Path, objetivo: float = OBJETIVO_DISPONIBILIDAD, dias: int = DIAS_VENTANA) -> "dict | None":
+    """Indicadores de disponibilidad con ``pipeline.sello.indicadores``: el MISMO cálculo que exporta la plataforma web."""
     if str(raiz) not in sys.path:
         sys.path.insert(0, str(raiz))
     from pipeline import conciliacion_actions as ca
+    from pipeline import sello
 
     ruta_a, ruta_b = _ruta(raiz, RUTA_ACTIONS), _ruta(raiz, RUTA_BITACORA)
     try:
@@ -553,25 +566,32 @@ def cargar_calidad_captura(raiz: Path = RAIZ, dias: int = DIAS_VENTANA, objetivo
         runs = ca.cargar_actions(ruta_a)
     except (json.JSONDecodeError, KeyError) as e:
         raise ErrorDatos(f"Los registros de la captura no se pueden leer: {e}") from e
-    todas, _ = ca.conciliar(filas, runs)
-    conc = ca.disponibilidad_conciliada(filas, runs, objetivo)
-    validas = [f for f in todas if f.get("resultado") in ("exito", "fallo")]
-    if not validas:
+    if sello.REPARACION_UTC != REPARACION_UTC:
+        raise ErrorDatos("La fecha de reparación del tablero no coincide con la de pipeline.sello.")
+    ind = sello.indicadores(filas, runs, objetivo, dias)
+    if ind is not None:
+        ind["consultado_el"] = instantanea.get("consultado_el")
+    return ind
+
+
+def cargar_calidad_captura(raiz: Path = RAIZ, dias: int = DIAS_VENTANA, objetivo: float = OBJETIVO_DISPONIBILIDAD) -> dict:
+    """Disponibilidad de la captura CONCILIADA con Actions, calculada con ``pipeline.sello`` (la misma metodología que la plataforma web).
+
+    Determinista: no usa la hora actual. La ventana de ``dias`` días locales termina en el último día con registro.
+    """
+    ind = _indicadores_sello(raiz, objetivo, dias)
+    if ind is None:
         raise ErrorDatos("No hay ejecuciones válidas de la captura.")
-    fin = max(pd.Timestamp(f["fecha_local"]) for f in validas)
-    inicio = fin - pd.Timedelta(days=dias - 1)
-    ventana = [f for f in validas if inicio <= pd.Timestamp(f["fecha_local"]) <= fin]
-    sola, v14 = _tasa(filas), _tasa(ventana)
-    posterior = _tasa([f for f in validas if pd.Timestamp(f["inicio_utc"]) >= pd.Timestamp(REPARACION_UTC)])
 
     def cumple(t: dict):
         return None if t["tasa"] is None else t["tasa"] >= objetivo
 
-    return {"acumulada": {"exitos": conc["exitosas"], "validas": conc["ejecuciones"], "tasa": conc["tasa_exito"], "cumple": conc["objetivo_cumplido"]},
-            "solo_bitacora": {**sola, "cumple": cumple(sola)},
-            "ventana": {**v14, "cumple": cumple(v14), "desde": inicio.date().isoformat(), "hasta": fin.date().isoformat(), "dias": dias},
-            "posterior_a_la_reparacion": {**posterior, "desde": REPARACION_UTC},
-            "fallos_sin_registro": conc["conciliacion"]["fallos_sin_registro"], "objetivo": objetivo, "consultado_el": instantanea.get("consultado_el")}
+    so, v, post = ind["solo_bitacora"], ind["ventana"], ind["posterior_a_la_reparacion"]
+    return {"acumulada": {**ind["acumulada"]},
+            "solo_bitacora": {"exitos": so["exitos"], "validas": so["validas"], "tasa": so["tasa"], "cumple": cumple(so)},
+            "ventana": {"exitos": v["exitos"], "validas": v["validas"], "tasa": v["tasa"], "cumple": v["cumple"], "desde": v["desde"], "hasta": v["hasta"], "dias": dias},
+            "posterior_a_la_reparacion": {"exitos": post["exitos"], "validas": post["validas"], "fallos": post["fallos"], "tasa": post["tasa"], "desde": post["desde"]},
+            "fallos_sin_registro": ind["fallos_sin_registro"], "objetivo": objetivo, "consultado_el": ind["consultado_el"]}
 
 
 # ---------------------------------------------------------------- E3: proyeccion de recuperacion de la disponibilidad (ESCENARIO, no resultado)
@@ -579,11 +599,18 @@ RUTA_PROYECCION = Path("calidad") / "proyeccion_recuperacion.json"
 
 
 def cargar_proyeccion_recuperacion(raiz: Path = RAIZ) -> "dict | None":
-    """Lee ``calidad/proyeccion_recuperacion.json`` (lo escribe ``pipeline.proyeccion_recuperacion``). Tolerante: ``None`` si falta o no es valido."""
+    """Proyección de recuperación calculada en cada carga con la bitácora real (``pipeline.sello``), igual que la plataforma web.
+
+    Tolerante: ``None`` si faltan los registros o no se pueden leer. Tabla = último día REAL más los días del ESCENARIO.
+    """
     try:
-        d = json.loads(_ruta(raiz, RUTA_PROYECCION).read_text(encoding="utf-8"))
-        if not isinstance(d.get("tabla"), list) or not all({"fecha", "tipo", "tasa"} <= set(f) for f in d["tabla"]):
-            return None
-        return d
-    except (OSError, ValueError, ErrorDatos, AttributeError, TypeError):
+        ind = _indicadores_sello(raiz)
+    except (OSError, ErrorDatos):
         return None
+    if ind is None:
+        return None
+    ultimo = ind["historia"][-1]
+    real = {"fecha": ultimo["fecha"], "tipo": "REAL", "ejecuciones_validas": ultimo["validas"], "exitos": ultimo["exitos"], "fallos": ultimo["fallos"],
+            "tasa": ultimo["tasa"], "cumple": ind["ventana"]["cumple"]}
+    return {"corte": ind["corte"], "escenario": ind["escenario"]["supuesto"], "advertencia": ind["escenario"]["advertencia"],
+            "fecha_cumplimiento_escenario": ind["escenario"]["fecha_estimada_95"], "tabla": [real, *ind["escenario"]["filas"]]}
