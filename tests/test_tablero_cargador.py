@@ -542,14 +542,14 @@ def test_los_archivos_nuevos_que_lee_el_tablero_estan_versionados_y_no_son_bronc
     assert all("denue" not in str(r).lower() and "bronce" not in str(r) and "plata" not in str(r) for r in leidos)
 
 
-def test_la_proyeccion_de_recuperacion_se_lee_y_es_tolerante_a_archivo_ausente_o_invalido(tmp_path):
-    assert cg.cargar_proyeccion_recuperacion(tmp_path) is None                                   # ausente
+def test_la_proyeccion_de_recuperacion_se_calcula_con_la_bitacora_y_es_tolerante(tmp_path):
+    """La proyección ya no se lee de un archivo con fecha fija: se calcula con la bitácora real (pipeline.sello), igual que la web."""
+    assert cg.cargar_proyeccion_recuperacion(tmp_path) is None                                   # sin registros
     (tmp_path / "calidad").mkdir()
-    (tmp_path / cg.RUTA_PROYECCION).write_text("{no es json", encoding="utf-8")
-    assert cg.cargar_proyeccion_recuperacion(tmp_path) is None                                   # inválido
-    (tmp_path / cg.RUTA_PROYECCION).write_text(json.dumps({"tabla": [{"fecha": "2026-11-30"}]}), encoding="utf-8")
-    assert cg.cargar_proyeccion_recuperacion(tmp_path) is None                                   # sin las columnas esperadas
-    doc = {"tabla": [{"fecha": "2026-11-30", "tipo": "REAL", "tasa": 0.5}], "fecha_cumplimiento_escenario": "2026-12-14"}
-    (tmp_path / cg.RUTA_PROYECCION).write_text(json.dumps(doc), encoding="utf-8")
-    assert cg.cargar_proyeccion_recuperacion(tmp_path) == doc
-    assert cg.cargar_proyeccion_recuperacion()["tabla"][0]["tipo"] == "REAL"                     # el archivo versionado del repositorio
+    for nombre in ("bitacora_capturas.jsonl", "ejecuciones_actions.json"):
+        shutil.copy(Path(__file__).resolve().parent / "fixtures" / "captura_corte_2026-11-30" / nombre, tmp_path / "calidad" / nombre)
+    p = cg.cargar_proyeccion_recuperacion(tmp_path)
+    assert p["corte"] == "2026-11-30" and p["tabla"][0]["tipo"] == "REAL" and all(f["tipo"] == "ESCENARIO" for f in p["tabla"][1:])
+    assert p["fecha_cumplimiento_escenario"] == p["tabla"][-1]["fecha"] and p["tabla"][-1]["cumple"]
+    (tmp_path / cg.RUTA_BITACORA).write_text("{no es json\n", encoding="utf-8")
+    assert cg.cargar_proyeccion_recuperacion(tmp_path) is None                                   # ilegible

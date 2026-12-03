@@ -27,7 +27,7 @@ export interface Seguimiento {
   horarios_programados_utc: string[]
   regla: { objetivo: number; ventana_dias: number; formula: string }
   ventana_14_dias: Ventana
-  posterior_a_la_reparacion: { ultimo_fallo_real: string | null; validas: number; exitos: number; fallos: number; tasa: number | null }
+  posterior_a_la_reparacion: { desde: string; validas: number; exitos: number; fallos: number; tasa: number | null }
   dias_sin_ejecucion_valida: string[]
   historia: FilaDia[]
   escenario: { supuesto: string; advertencia: string; fecha_estimada_95: string | null; filas: FilaDia[] }
@@ -116,7 +116,7 @@ export function SeguimientoSello({ s, criterios }: { s: Seguimiento; criterios: 
         <Indicador
           etiqueta="Desde la reparación"
           valor={post.tasa == null ? 'sin ejecuciones' : fmtPct(post.tasa * 100, 1)}
-          nota={`${post.exitos} exitosas y ${post.fallos} fallidas después del último fallo real (${post.ultimo_fallo_real ? fmtFecha(post.ultimo_fallo_real) : 'ninguno'}).`}
+          nota={`${post.exitos} exitosas y ${post.fallos} fallidas desde que se integró la reparación de la captura (${fechaHora(post.desde)}). Incluye los fallos posteriores.`}
           tipo="REAL"
         />
         <Indicador

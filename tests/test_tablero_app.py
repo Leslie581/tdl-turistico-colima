@@ -320,10 +320,8 @@ def test_el_bloque_de_calidad_de_la_captura_muestra_la_disponibilidad_conciliada
     assert "Posterior a la reparación" in texto and "no sustituye a la histórica" in texto
 
 def test_el_bloque_de_proyeccion_rotula_real_vs_escenario_y_dice_que_no_es_un_resultado():
-    """Contrasta lo MOSTRADO con calidad/proyeccion_recuperacion.json (su fuente), sin fijar cifras."""
-    import json
-
-    doc = json.loads((cg.RAIZ / cg.RUTA_PROYECCION).read_text(encoding="utf-8"))
+    """Contrasta lo MOSTRADO con la proyección calculada con la bitácora real (pipeline.sello, la misma que la web), sin fijar cifras."""
+    doc = cg.cargar_proyeccion_recuperacion()
     at = _app().run()
     assert not at.exception and not at.error
     texto = " ".join(x.value for x in [*at.markdown, *at.warning, *at.caption])

@@ -18,7 +18,7 @@ import re
 import sys
 import unicodedata
 from collections import Counter
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -131,6 +131,17 @@ def serializar(obj) -> bytes:
 
 def sha256_bytes(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
+
+
+TEXTO_NORMALIZADO = (".json", ".jsonl", ".geojson", ".csv", ".yml", ".yaml", ".md", ".txt")
+
+
+def huella_entrada(ruta: Path) -> str:
+    """SHA-256 de un archivo de entrada. En los de texto se normaliza CRLF a LF: la misma revisión da la misma huella en Windows y en Linux."""
+    b = Path(ruta).read_bytes()
+    if Path(ruta).suffix.lower() in TEXTO_NORMALIZADO:
+        b = b.replace(b"\r\n", b"\n")
+    return sha256_bytes(b)
 
 
 def slug(nombre: str) -> str:
@@ -491,48 +502,22 @@ def horarios_programados(raiz: Path) -> list[str]:
 
 
 def construir_seguimiento(raiz: Path, filas: list, runs: list) -> "dict | None":
-    """Seguimiento dinámico del criterio de disponibilidad del Sello TDL, recalculado en cada exportación con la bitácora real.
-
-    El corte es el último día local con registro en la bitácora (no la hora actual): la exportación sigue siendo determinista.
-    REAL = días hasta el corte; ESCENARIO = días posteriores con una captura programada exitosa por día (``pipeline.proyeccion_recuperacion``).
-    """
-    from .proyeccion_recuperacion import ADVERTENCIA, DIAS, ESCENARIO, OBJETIVO, dia_local, ejecuciones_validas, proyectar, ventana
-    con_hora = [f for f in filas if f.get("inicio_utc")]
-    if not con_hora:
+    """Seguimiento del criterio de disponibilidad del Sello TDL con ``pipeline.sello`` (el MISMO cálculo que usa el tablero de Streamlit)."""
+    from .sello import indicadores
+    ind_ = indicadores(filas, runs)
+    if ind_ is None:
         return None
-    corte = max(dia_local(f["inicio_utc"]) for f in con_hora)
-    reales = ejecuciones_validas(filas, runs, corte)
-    if not reales:
-        return None
-    primero = min(e["dia"] for e in reales)
-    historia, d = [], primero
-    while d <= corte:
-        w = ventana(reales, d)
-        historia.append({"fecha": d.isoformat(), "tipo": "REAL", "tasa": w["tasa"], "validas": w["validas"], "exitos": w["exitos"], "fallos": w["fallos"],
-                         "ejecuciones_del_dia": sum(e["dia"] == d for e in reales)})
-        d += timedelta(days=1)
-    pr = proyectar(reales, corte)
-    fallos = sorted(e["dia"] for e in reales if e["resultado"] == "fallo")
-    ult = fallos[-1] if fallos else None
-    post = [e for e in reales if ult is None or e["dia"] > ult]
-    exitos_post = sum(e["resultado"] == "exito" for e in post)
-    v14 = ventana(reales, corte)
-    cumple = v14["tasa"] is not None and v14["tasa"] >= OBJETIVO
-    ultima_ok = max((f["inicio_utc"] for f in con_hora if f.get("resultado") == "exito"), default=None)
-    dias_sin = [h["fecha"] for h in historia if h["ejecuciones_del_dia"] == 0]
-    return {"corte": corte.isoformat(), "metricas_actualizadas_utc": max(f["inicio_utc"] for f in con_hora),
-            "ultima_captura_exitosa_utc": ultima_ok, "ultimo_intento_utc": max(f["inicio_utc"] for f in con_hora),
-            "horarios_programados_utc": horarios_programados(raiz), "zona_horaria_local": "UTC-6 (Colima)",
-            "regla": {"objetivo": OBJETIVO, "ventana_dias": DIAS, "formula": "éxitos / ejecuciones válidas de los 14 días locales completos D-13..D"},
-            "ventana_14_dias": {**v14, "cumple": cumple, "fecha_fin": corte.isoformat()},
-            "posterior_a_la_reparacion": {"ultimo_fallo_real": ult.isoformat() if ult else None, "validas": len(post), "exitos": exitos_post,
-                                          "fallos": len(post) - exitos_post, "tasa": _n(exitos_post / len(post), 4) if post else None},
-            "dias_sin_ejecucion_valida": dias_sin,
-            "historia": historia,
-            "escenario": {"etiqueta": "ESCENARIO", "supuesto": ESCENARIO.replace("desde el 2026-12-01", f"desde el {(corte + timedelta(days=1)).isoformat()}"),
-                          "advertencia": ADVERTENCIA, "fecha_estimada_95": None if cumple else pr["fecha_cumplimiento"],
-                          "filas": [r for r in pr["tabla"] if r["tipo"] == "ESCENARIO"]},
-            "estado": "cumple" if cumple else "no_cumple",
+    v = ind_["ventana"]
+    return {"corte": ind_["corte"], "metricas_actualizadas_utc": ind_["ultimo_registro_utc"], "ultima_captura_exitosa_utc": ind_["ultima_captura_exitosa_utc"],
+            "ultimo_intento_utc": ind_["ultimo_registro_utc"], "horarios_programados_utc": horarios_programados(raiz), "zona_horaria_local": "UTC-6 (Colima)",
+            "regla": {"objetivo": ind_["regla"]["objetivo"], "ventana_dias": ind_["regla"]["ventana_dias"], "formula": ind_["regla"]["formula"]},
+            "ventana_14_dias": {"validas": v["validas"], "exitos": v["exitos"], "fallos": v["fallos"], "tasa": v["tasa"], "cumple": v["cumple"], "fecha_fin": v["hasta"]},
+            "acumulada": {**ind_["acumulada"]},
+            "posterior_a_la_reparacion": {"desde": ind_["posterior_a_la_reparacion"]["desde"], "validas": ind_["posterior_a_la_reparacion"]["validas"],
+                                          "exitos": ind_["posterior_a_la_reparacion"]["exitos"], "fallos": ind_["posterior_a_la_reparacion"]["fallos"],
+                                          "tasa": _n(ind_["posterior_a_la_reparacion"]["tasa"], 4)},
+            "dias_sin_ejecucion_valida": ind_["dias_sin_ejecucion_valida"], "historia": ind_["historia"], "escenario": ind_["escenario"], "estado": ind_["estado"],
+            "metodologia": "pipeline.sello: el mismo cálculo que el tablero de Streamlit",
             "limitacion": "Los fallos sin línea de bitácora se concilian con la instantánea de Actions versionada (calidad/ejecuciones_actions.json); "
                           "un día sin ninguna ejecución válida se lista en dias_sin_ejecucion_valida y no se cuenta como éxito."}
 
@@ -950,11 +935,11 @@ def construir_meta(raiz: Path, plata_sha: str, salidas: dict[str, bytes]) -> dic
     hashes = {}
     for k, v in ENTRADAS.items():
         if ent[k].is_file():
-            hashes[v.as_posix()] = sha256_bytes(ent[k].read_bytes())
+            hashes[v.as_posix()] = huella_entrada(ent[k])
         elif k not in OPCIONALES_HASH:
             raise ErrorContrato(f"falta la entrada {v.as_posix()}")
     ruta_br, _ = _bronce_denue_vigente(raiz, None)
-    hashes[ruta_br.relative_to(Path(raiz)).as_posix()] = sha256_bytes(ruta_br.read_bytes())
+    hashes[ruta_br.relative_to(Path(raiz)).as_posix()] = huella_entrada(ruta_br)
     corte = max(ofe["fecha_referencia"], proy["corte"])
     tam = {n: len(b) for n, b in salidas.items()}
     return _base(
@@ -1270,7 +1255,7 @@ def exportar(raiz: Path = RAIZ, salida: "Path | None" = None, escribir: bool = T
             "playa_ciudades.json": playa, "escenario_estres.json": estres, "municipios_colima.json": municipios, "capacidad_alojamiento.json": capacidad}
     salidas = {n: serializar(_limpiar(o, 4)) for n, o in objs.items()}
     salidas["oferta_ageb.geojson"] = serializar(geo)
-    meta_ent = {v.as_posix(): sha256_bytes(ent[k].read_bytes()) for k, v in ENTRADAS.items() if ent[k].is_file() and k in ("base70", "oro_mensual", "oferta_ageb", "poligonos", "proyeccion_calidad")}
+    meta_ent = {v.as_posix(): huella_entrada(ent[k]) for k, v in ENTRADAS.items() if ent[k].is_file() and k in ("base70", "oro_mensual", "oferta_ageb", "poligonos", "proyeccion_calidad")}
     cal = construir_calidad(raiz, meta_ent, bitacora)
     validar_calidad(cal)
     salidas["calidad.json"] = serializar(_limpiar(cal, 4))

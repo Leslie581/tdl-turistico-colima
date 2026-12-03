@@ -40,24 +40,28 @@ st.markdown(
 )
 
 
+# Toda función en caché recibe la huella de los datos: si un archivo cambia (p. ej., tras una captura), la caché se renueva sola.
+HUELLA = cg.huella_datos()
+
+
 @st.cache_data(show_spinner="Cargando datos…")
-def _cargar() -> cg.Datos:
+def _cargar(huella: str) -> cg.Datos:
     return cg.cargar_todo()
 
 
 @st.cache_data(show_spinner=False)
-def _proyeccion() -> "dict | None":
+def _proyeccion(huella: str) -> "dict | None":
     return cg.cargar_proyeccion_recuperacion()
 
 
 @st.cache_data(show_spinner=False)
 def _grafica_mapa_oferta(huella: str):
     """El GeoJSON de las AGEB (~1,7 MB en la especificación) se convierte en gráfica UNA vez, no en cada interacción; ``huella`` cambia con los datos."""
-    return gr.mapa_oferta_ageb(_cargar().mapa["geojson"])
+    return gr.mapa_oferta_ageb(_cargar(HUELLA).mapa["geojson"])
 
 
 try:
-    d = _cargar()
+    d = _cargar(HUELLA)
 except cg.ErrorDatos as error:
     st.title(TITULO)
     st.error(f"No se pueden mostrar los resultados: {error}")
@@ -350,9 +354,9 @@ with tab_fuentes:
             f"La **bitácora sola** da una cifra más alta porque no registra {cap['fallos_sin_registro']} ejecuciones que fallaron antes de que la captura escribiera su resultado; "
             f"por eso se concilia con la lista real de ejecuciones del servicio de automatización (instantánea consultada el {cap['consultado_el']}). "
             "El cálculo no usa la hora actual: la ventana termina en el último día con ejecuciones registradas.")
-        proyeccion = _proyeccion()
+        proyeccion = _proyeccion(HUELLA)
         if proyeccion is None:
-            st.caption("La proyección de recuperación no está disponible (falta `calidad/proyeccion_recuperacion.json`).")
+            st.caption("La proyección de recuperación no está disponible (faltan los registros de la captura).")
         else:
             fecha_p = proyeccion.get("fecha_cumplimiento_escenario")
             st.markdown("**Proyección de recuperación (ventana de 14 días): ESCENARIO, NO un resultado**")
@@ -364,7 +368,7 @@ with tab_fuentes:
                 [{"Fecha": f["fecha"], "Tipo": f["tipo"], "Ejecuciones válidas en la ventana": f["ejecuciones_validas"], "Éxitos": f["exitos"],
                   "Fallos": f["fallos"], "Tasa": "—" if f["tasa"] is None else f"{100 * f['tasa']:.2f} %"} for f in proyeccion["tabla"]],
                 hide_index=True)
-            st.caption(f"REAL = datos observados hasta {proyeccion.get('corte')}; ESCENARIO = supuesto, aún no ocurrido. Fuente: `calidad/proyeccion_recuperacion.json`.")
+            st.caption(f"REAL = datos observados hasta {proyeccion.get('corte')}; ESCENARIO = supuesto, aún no ocurrido. Calculada con la bitácora real en cada carga (`pipeline.sello`, el mismo cálculo que la plataforma web).")
 
     with st.expander("Qué archivos lee este tablero"):
         st.markdown(
