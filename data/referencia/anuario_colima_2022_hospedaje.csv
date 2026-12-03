@@ -1,0 +1,25 @@
+ambito,dimension,valor,establecimientos,cuartos
+Estado,tipo,Hoteles,180,7569
+Estado,tipo,Moteles,31,866
+Estado,tipo,"Cabañas, villas y similares",44,397
+Estado,tipo,Campamentos y albergues recreativos,0,0
+Estado,tipo,Pensiones y casas de huéspedes,24,180
+Estado,tipo,Departamentos y casas amuebladas con servicio de hotelería,11,228
+Estado,categoria,Cinco estrellas,10,1214
+Estado,categoria,Cuatro estrellas,49,2980
+Estado,categoria,Tres estrellas,53,1567
+Estado,categoria,Dos estrellas,29,830
+Estado,categoria,Una estrella,24,462
+Estado,categoria,Sin categoría,125,2187
+Manzanillo,tipo,Hoteles,84,4735
+Manzanillo,tipo,Moteles,6,199
+Manzanillo,tipo,"Cabañas, villas y similares",14,198
+Manzanillo,tipo,Campamentos y albergues recreativos,0,0
+Manzanillo,tipo,Pensiones y casas de huéspedes,5,49
+Manzanillo,tipo,Departamentos y casas amuebladas con servicio de hotelería,10,225
+Manzanillo,categoria,Cinco estrellas,8,1186
+Manzanillo,categoria,Cuatro estrellas,30,2035
+Manzanillo,categoria,Tres estrellas,40,1046
+Manzanillo,categoria,Dos estrellas,13,352
+Manzanillo,categoria,Una estrella,5,61
+Manzanillo,categoria,Sin categoría,23,726

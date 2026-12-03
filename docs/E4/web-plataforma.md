@@ -120,3 +120,12 @@ Cada gráfica trae «qué significa, cómo leerla y para qué sirve», su tabla 
 - Revisión visual: Ecosistema con los datos reales del piloto; la comparación municipal, con un archivo sintético temporal solo en `dist` (no versionado), porque la ejecución real está pendiente.
 
 **Con datos reales (2-dic):** Ecosistema muestra los cinco grupos, 39 de 41 AGEB con hospedaje con algún servicio y el filtro del mapa por grupo; Territorio compara los 10 municipios. Revisado en el navegador (filtros, mapa, indicadores, sin errores de consola) y a 375 px en las 8 secciones sin desbordes.
+
+## 12. Cierre funcional (esquema 1.4.0)
+- **Navegación:** menú lateral izquierdo con iconos, sección activa resaltada y botón para contraerlo en escritorio (la preferencia se recuerda en el navegador); en móvil, barra superior con menú desplegable. El logo sigue llevando al inicio y las rutas no cambian. Ecosistema económico pasa al quinto lugar.
+- **Portada de Panorama:** fotografía real de la bahía de Santiago, Manzanillo (Ale Ramos M, Wikimedia Commons, CC BY-SA 4.0; recortada y convertida a WebP en `web/public/img/`, atribución en `web/public/img/ATRIBUCION.md`), con capa azul semitransparente. Las páginas analíticas conservan fondos limpios.
+- **Pie de página:** descripción profesional del observatorio, atribuciones y licencias; se retiran «MVP» y «demo».
+- **Territorio → Capacidad de alojamiento registrada (2021):** Anuario de Colima 2022, con filtros por tipo/categoría y cuartos/promedio, tabla, fuente, licencia y diccionario.
+- **Transparencia → seguimiento del Sello:** disponibilidad de 14 días, desde la reparación, fecha estimada al 95 % (escenario recalculado en cada publicación), días restantes y próxima captura (calculados en el navegador), última captura, evolución diaria y los seis criterios.
+- Verificado: 8 secciones en escritorio y a 375 px sin desbordes ni errores de consola; menú contraíble y desplegable probados.
+- **Diagnóstico «Sin datos todavía» en Ecosistema público:** el sitio publicado sigue en el esquema 1.0.0 porque el PR #44 aún no está fusionado; no es un error de exportación ni de carga.

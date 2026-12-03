@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom'
 import { Chart } from '../charts/Chart'
 import { COLORES } from '../charts/echarts'
-import { ChartCard, Estado, Indicador, SeccionTitulo, Tarjeta, Aviso } from '../components/ui'
+import { ChartCard, Estado, Indicador, Tarjeta, Aviso } from '../components/ui'
 import { cargarComparador, cargarDestinos, cargarEstacionalidad, cargarMeta, cargarPronostico } from '../lib/archivos'
 import { useArchivos } from '../lib/data'
 import { AVISO_PRONOSTICO, fmtLugar, fmtPct, fmtPp, nombreMes, fmtFecha } from '../lib/format'
 import { FUENTE_DATATUR } from '../lib/useCorte'
+
+// Bahía de Santiago, Manzanillo (Ale Ramos M, Wikimedia Commons, CC BY-SA 4.0; ver public/img/ATRIBUCION.md)
+const FOTO = `${import.meta.env.BASE_URL}img/manzanillo-bahia-santiago`
 
 const MODULOS = [
   {
@@ -60,10 +63,29 @@ export function Panorama() {
   const s = useArchivos([cargarDestinos, cargarComparador, cargarEstacionalidad, cargarPronostico, cargarMeta])
   return (
     <>
-      <SeccionTitulo
-        titulo="Panorama turístico de Manzanillo"
-        lead="Indicadores principales de ocupación hotelera de Manzanillo (hoteles de 2 a 5 estrellas), comparados con 63 destinos de México. Observado hasta diciembre de 2024; lo que sigue es pronóstico histórico, rotulado como tal."
-      />
+      <section
+        aria-labelledby="portada-t"
+        className="relative mb-6 overflow-hidden rounded-2xl bg-azul bg-cover bg-center text-white shadow-sm"
+        style={{ backgroundImage: `image-set(url("${FOTO}-800.webp") 1x, url("${FOTO}.webp") 2x)` }}
+      >
+        <div className="bg-azul/75 px-5 py-10 sm:px-8 sm:py-14">
+          <p className="text-sm font-semibold uppercase tracking-wide text-arena">Observatorio Turístico Colima-Manzanillo</p>
+          <h2 id="portada-t" className="mt-2 max-w-3xl text-2xl font-extrabold leading-tight sm:text-4xl">
+            Panorama turístico de Manzanillo
+          </h2>
+          <p className="mt-3 max-w-3xl text-base text-white/90 sm:text-lg">
+            Ocupación hotelera de Manzanillo (hoteles de 2 a 5 estrellas) comparada con 63 destinos de México, oferta y servicios turísticos del municipio y calidad de los datos. Observado
+            hasta diciembre de 2024; lo posterior es pronóstico histórico, rotulado como tal.
+          </p>
+        </div>
+        <p className="absolute bottom-1 right-2 text-[11px] text-white/80">
+          Foto: Ale Ramos M,{' '}
+          <a className="underline" href="https://commons.wikimedia.org/wiki/File:Bah%C3%ADa_De_Santiago_en_Manzanillo,_Colima,_M%C3%A9xico.jpg">
+            Wikimedia Commons
+          </a>
+          , CC BY-SA 4.0 (recortada)
+        </p>
+      </section>
       <Estado s={s}>
         {([dest, comp, est, pron, meta]) => {
           const man = dest.destinos.find((d) => d.es_manzanillo)

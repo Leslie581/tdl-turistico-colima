@@ -213,4 +213,6 @@ export interface CalidadFile extends Abierto {
   frescura?: { capas?: Record<string, { nota?: string; ultimo_periodo?: string; dias_de_atraso?: number; fecha_referencia?: string; vigente?: boolean; limite_dias?: number }> }
   linaje?: { entradas?: Record<string, string>; transformaciones?: string[] }
   sello_tdl?: { obtenido: boolean; nota?: string }
+  seguimiento_sello?: unknown
+  criterios_sello?: unknown[]
 }

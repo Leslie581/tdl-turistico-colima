@@ -18,7 +18,7 @@ import re
 import sys
 import unicodedata
 from collections import Counter
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -29,7 +29,7 @@ from .calidad.cuarentena import Cuarentena
 from .config import ATRIBUCION, CENTRO_OBJETIVO, RAIZ, UMBRAL_CELDA
 from .plata_datatur import procesar_base70
 
-ESQUEMA_VERSION = "1.3.0"
+ESQUEMA_VERSION = "1.4.0"
 SALIDA_REL = Path("web") / "public" / "data"
 LIMITE_BYTES = 1_000_000
 PALABRAS_PROHIBIDAS = ("latitud", "longitud", "clee")          # RNF-PRI-03: nunca en un archivo publicado
@@ -39,7 +39,7 @@ NOMBRES_MES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "O
 ARCHIVOS = ["meta.json", "destinos.json", "series_destinos.json", "comparador.json", "pronostico_manzanillo.json",
             "estacionalidad_manzanillo.json", "oferta_ageb.geojson", "oferta_resumen.json", "multivariado.json",
             "experimento.json", "calidad.json", "ecosistema.json", "categorias_hotel.json", "descomposicion.json", "oferta_perfil.json",
-            "playa_ciudades.json", "escenario_estres.json", "municipios_colima.json"]
+            "playa_ciudades.json", "escenario_estres.json", "municipios_colima.json", "capacidad_alojamiento.json"]
 
 LAB = Path("laboratorio")
 ENTRADAS = {
@@ -72,6 +72,9 @@ ENTRADAS = {
     "oferta_hospedaje": Path("data/oro/manzanillo_oferta_hospedaje.csv"),
     "ampliado": Path("data/ampliado/ecosistema_turistico_ageb.csv"),
     "ampliado_procedencia": Path("data/ampliado/procedencia.json"),
+    "anuario_hospedaje": Path("data/referencia/anuario_colima_2022_hospedaje.csv"),
+    "anuario_hospedaje_meta": Path("data/referencia/anuario_colima_2022_hospedaje.meta.json"),
+    "flujo_captura": Path(".github/workflows/captura-diaria.yml"),
     "proyeccion_calidad": Path("calidad/proyeccion_recuperacion.json"),
     "actions": Path("calidad/ejecuciones_actions.json"),
 }
@@ -445,6 +448,123 @@ def construir_experimento(raiz: Path) -> dict:
                                   "tramo_carga16": opt(o2, "tramo_carga16")}})
 
 
+def construir_capacidad(raiz: Path) -> dict:
+    """Capacidad de alojamiento registrada (Anuario Estadístico de Colima 2022, corte 2021-12-31). Agregados oficiales por municipio."""
+    ent = {k: Path(raiz) / v for k, v in ENTRADAS.items()}
+    df = _csv(ent["anuario_hospedaje"])
+    meta = _json(ent["anuario_hospedaje_meta"])
+    ambitos = {}
+    for amb, g in df.groupby("ambito", sort=False):
+        tot = meta["totales_publicados"][amb]
+        dims = {}
+        for dim, h in g.groupby("dimension", sort=False):
+            if int(h.establecimientos.sum()) != tot["establecimientos"] or int(h.cuartos.sum()) != tot["cuartos"]:
+                raise ErrorContrato(f"anuario: la suma de {amb}/{dim} no coincide con el total publicado")
+            dims[dim] = [{"valor": r.valor, "establecimientos": int(r.establecimientos), "cuartos": int(r.cuartos),
+                          "promedio_cuartos": _n(r.cuartos / r.establecimientos, 1) if r.establecimientos >= UMBRAL_CELDA else None,
+                          "participacion_cuartos_pct": _n(100 * r.cuartos / tot["cuartos"], 1)} for r in h.itertuples()]
+        ambitos[amb] = {"establecimientos": tot["establecimientos"], "cuartos": tot["cuartos"],
+                        "promedio_cuartos": _n(tot["cuartos"] / tot["establecimientos"], 1), **dims}
+    man, est = ambitos["Manzanillo"], ambitos["Estado"]
+    return _base("capacidad_alojamiento.json", tipo="observado", fecha_corte=meta["fecha_corte"], fecha_consulta=meta["fecha_consulta"],
+                 fuente=meta["fuente"], fuente_primaria=meta["fuente_primaria_del_cuadro"], urls=meta["urls"], licencia=meta["licencia"],
+                 diccionario=meta["diccionario"], notas=meta["notas"], ambitos=ambitos,
+                 participacion_manzanillo_pct=_n(100 * man["cuartos"] / est["cuartos"], 1),
+                 aviso_temporal="Registro al 31 de diciembre de 2021: no es contemporáneo del DENUE capturado por el observatorio (2026) y no se suma ni se compara con él como si lo fuera.",
+                 promedio_nota="Promedio agregado = cuartos ÷ establecimientos del tipo o categoría; no es el tamaño de ningún establecimiento. Solo se calcula con 3 o más establecimientos.")
+
+
+def validar_capacidad(o: dict) -> None:
+    _exigir(o["archivo"] == "capacidad_alojamiento.json" and o["fecha_corte"] == "2021-12-31", "capacidad_alojamiento.json: corte 2021-12-31")
+    for amb, a in o["ambitos"].items():
+        for dim in ("tipo", "categoria"):
+            _exigir(sum(x["cuartos"] for x in a[dim]) == a["cuartos"], f"{amb}/{dim}: los cuartos no suman el total")
+            _exigir(all(x["promedio_cuartos"] is None or x["establecimientos"] >= UMBRAL_CELDA for x in a[dim]), f"{amb}/{dim}: promedio con menos de 3 establecimientos")
+
+
+def horarios_programados(raiz: Path) -> list[str]:
+    """Horarios UTC (HH:MM) de la captura programada, leídos del propio flujo (no escritos a mano)."""
+    flujo = Path(raiz) / ENTRADAS["flujo_captura"]
+    if not flujo.is_file():
+        return []
+    return sorted(f"{int(h):02d}:{int(m):02d}" for m, h in re.findall(r'cron:\s*"(\d+) (\d+) \* \* \*"', flujo.read_text(encoding="utf-8")))
+
+
+def construir_seguimiento(raiz: Path, filas: list, runs: list) -> "dict | None":
+    """Seguimiento dinámico del criterio de disponibilidad del Sello TDL, recalculado en cada exportación con la bitácora real.
+
+    El corte es el último día local con registro en la bitácora (no la hora actual): la exportación sigue siendo determinista.
+    REAL = días hasta el corte; ESCENARIO = días posteriores con una captura programada exitosa por día (``pipeline.proyeccion_recuperacion``).
+    """
+    from .proyeccion_recuperacion import ADVERTENCIA, DIAS, ESCENARIO, OBJETIVO, dia_local, ejecuciones_validas, proyectar, ventana
+    con_hora = [f for f in filas if f.get("inicio_utc")]
+    if not con_hora:
+        return None
+    corte = max(dia_local(f["inicio_utc"]) for f in con_hora)
+    reales = ejecuciones_validas(filas, runs, corte)
+    if not reales:
+        return None
+    primero = min(e["dia"] for e in reales)
+    historia, d = [], primero
+    while d <= corte:
+        w = ventana(reales, d)
+        historia.append({"fecha": d.isoformat(), "tipo": "REAL", "tasa": w["tasa"], "validas": w["validas"], "exitos": w["exitos"], "fallos": w["fallos"],
+                         "ejecuciones_del_dia": sum(e["dia"] == d for e in reales)})
+        d += timedelta(days=1)
+    pr = proyectar(reales, corte)
+    fallos = sorted(e["dia"] for e in reales if e["resultado"] == "fallo")
+    ult = fallos[-1] if fallos else None
+    post = [e for e in reales if ult is None or e["dia"] > ult]
+    exitos_post = sum(e["resultado"] == "exito" for e in post)
+    v14 = ventana(reales, corte)
+    cumple = v14["tasa"] is not None and v14["tasa"] >= OBJETIVO
+    ultima_ok = max((f["inicio_utc"] for f in con_hora if f.get("resultado") == "exito"), default=None)
+    dias_sin = [h["fecha"] for h in historia if h["ejecuciones_del_dia"] == 0]
+    return {"corte": corte.isoformat(), "metricas_actualizadas_utc": max(f["inicio_utc"] for f in con_hora),
+            "ultima_captura_exitosa_utc": ultima_ok, "ultimo_intento_utc": max(f["inicio_utc"] for f in con_hora),
+            "horarios_programados_utc": horarios_programados(raiz), "zona_horaria_local": "UTC-6 (Colima)",
+            "regla": {"objetivo": OBJETIVO, "ventana_dias": DIAS, "formula": "éxitos / ejecuciones válidas de los 14 días locales completos D-13..D"},
+            "ventana_14_dias": {**v14, "cumple": cumple, "fecha_fin": corte.isoformat()},
+            "posterior_a_la_reparacion": {"ultimo_fallo_real": ult.isoformat() if ult else None, "validas": len(post), "exitos": exitos_post,
+                                          "fallos": len(post) - exitos_post, "tasa": _n(exitos_post / len(post), 4) if post else None},
+            "dias_sin_ejecucion_valida": dias_sin,
+            "historia": historia,
+            "escenario": {"etiqueta": "ESCENARIO", "supuesto": ESCENARIO.replace("desde el 2026-12-01", f"desde el {(corte + timedelta(days=1)).isoformat()}"),
+                          "advertencia": ADVERTENCIA, "fecha_estimada_95": None if cumple else pr["fecha_cumplimiento"],
+                          "filas": [r for r in pr["tabla"] if r["tipo"] == "ESCENARIO"]},
+            "estado": "cumple" if cumple else "no_cumple",
+            "limitacion": "Los fallos sin línea de bitácora se concilian con la instantánea de Actions versionada (calidad/ejecuciones_actions.json); "
+                          "un día sin ninguna ejecución válida se lista en dias_sin_ejecucion_valida y no se cuenta como éxito."}
+
+
+CRITERIOS_SELLO = [
+    ("Disponibilidad medida de la captura", "95 % en los últimos 14 días"),
+    ("Completitud de la capa oro (ISO/IEC 25012)", "95 %"),
+    ("Cobertura de pruebas automáticas", "60 %"),
+    ("Secretos expuestos", "0"),
+    ("Hallazgos críticos de auditoría abiertos", "0"),
+    ("Reproducibilidad", "Un tercero clona y obtiene los mismos resultados"),
+]
+ESTADOS_FIJOS_SELLO = {2: ("cumple", "100 % de celdas no nulas en oro"), 3: ("cumple", "87 % en el clon limpio de B; el CI exige 75 %"),
+                       4: ("cumple", "0 hallazgos de gitleaks en el CI"), 5: ("cumple", "0 críticos; un hallazgo mayor (AC-E2-02) abierto"),
+                       6: ("parcial", "verificada por B, no por un tercero ajeno al equipo")}
+
+
+def criterios_sello(seg: "dict | None") -> list:
+    out = []
+    for i, (c, umbral) in enumerate(CRITERIOS_SELLO, start=1):
+        if i == 1:
+            v = (seg or {}).get("ventana_14_dias", {})
+            estado = "cumple" if v.get("cumple") else "no_cumple"
+            med = "sin datos" if v.get("tasa") is None else f"{100 * v['tasa']:.2f} % ({v['exitos']} de {v['validas']})"
+        else:
+            estado, med = ESTADOS_FIJOS_SELLO[i]
+        out.append({"n": i, "criterio": c, "umbral": umbral, "estado": estado, "medicion": med,
+                    "fuente": "medición automática de esta exportación" if i == 1 else "docs/E3/solicitud-sello-tdl.md"})
+    return out
+
+
+
 def construir_calidad(raiz: Path, meta_entradas: dict, bitacora: "Path | None" = None) -> dict:
     from . import frescura
     from .conciliacion_actions import cargar_actions
@@ -462,8 +582,10 @@ def construir_calidad(raiz: Path, meta_entradas: dict, bitacora: "Path | None" =
     post = [e for e in ejs if ult and e["dia"].isoformat() > ult]
     v14 = ventana(ejs, corte, 14)
     fre = frescura.frescura_agregado(Path(raiz))
+    seg = construir_seguimiento(Path(raiz), filas, runs)
+    crit = criterios_sello(seg)
     return _base(
-        "calidad.json", corte=proy["corte"],
+        "calidad.json", corte=proy["corte"], seguimiento_sello=seg, criterios_sello=crit,
         disponibilidad={"regla": proy["regla"], "ventana_14_dias": {"fecha_fin": proy["corte"], **v14, "objetivo": proy["regla"]["objetivo"],
                                                                     "cumple": v14["tasa"] is not None and v14["tasa"] >= proy["regla"]["objetivo"]},
                         "acumulada": {"validas": tot, "exitos": ex, "tasa": _n(ex / tot, 4) if tot else None},
@@ -1120,6 +1242,7 @@ def exportar(raiz: Path = RAIZ, salida: "Path | None" = None, escribir: bool = T
     playa = construir_playa_ciudades(anual, cov)
     estres = construir_escenario_estres(mensual)
     municipios = armonizar_municipios(construir_municipios(raiz), eco)
+    capacidad = construir_capacidad(raiz)
     multi["parecidos_a_manzanillo"] = parecidos_a_manzanillo(multi["puntajes_centros"])
 
     ids = {d["id"] for d in destinos["destinos"]}
@@ -1139,11 +1262,12 @@ def exportar(raiz: Path = RAIZ, salida: "Path | None" = None, escribir: bool = T
     validar_escenario_estres(estres)
     validar_municipios(municipios)
     validar_cruce_privacidad(municipios, eco)
+    validar_capacidad(capacidad)
 
     objs = {"destinos.json": destinos, "series_destinos.json": series, "comparador.json": comparador, "pronostico_manzanillo.json": pronostico,
             "estacionalidad_manzanillo.json": estac, "oferta_resumen.json": resumen, "multivariado.json": multi, "experimento.json": expe,
             "ecosistema.json": eco, "categorias_hotel.json": categorias, "descomposicion.json": descomposicion, "oferta_perfil.json": perfil,
-            "playa_ciudades.json": playa, "escenario_estres.json": estres, "municipios_colima.json": municipios}
+            "playa_ciudades.json": playa, "escenario_estres.json": estres, "municipios_colima.json": municipios, "capacidad_alojamiento.json": capacidad}
     salidas = {n: serializar(_limpiar(o, 4)) for n, o in objs.items()}
     salidas["oferta_ageb.geojson"] = serializar(geo)
     meta_ent = {v.as_posix(): sha256_bytes(ent[k].read_bytes()) for k, v in ENTRADAS.items() if ent[k].is_file() and k in ("base70", "oro_mensual", "oferta_ageb", "poligonos", "proyeccion_calidad")}
