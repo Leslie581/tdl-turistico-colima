@@ -68,9 +68,9 @@ export function diasRestantes(fechaIso: string, ahora: Date): number {
 }
 
 const ESTADO: Record<CriterioSello['estado'], { txt: string; cls: string }> = {
-  cumple: { txt: 'Cumple', cls: 'bg-azul text-white' },
-  parcial: { txt: 'Parcial', cls: 'bg-arena text-azul' },
-  no_cumple: { txt: 'No cumple', cls: 'bg-calido text-white' },
+  cumple: { txt: 'Cumple', cls: 'bg-marca text-white' },
+  parcial: { txt: 'Parcial', cls: 'bg-arena text-marca' },
+  no_cumple: { txt: 'No cumple', cls: 'bg-calido-solido text-white' },
 }
 
 /** Seguimiento dinámico del criterio de disponibilidad y estado de los seis criterios del Sello TDL. */
@@ -83,7 +83,7 @@ export function SeguimientoSello({ s, criterios }: { s: Seguimiento; criterios: 
   const post = s.posterior_a_la_reparacion
   const fechas = [...s.historia, ...s.escenario.filas].map((f) => f.fecha)
   const opcion = {
-    aria: { enabled: true, decal: { show: true } },
+    aria: { enabled: true },
     legend: { top: 0 },
     grid: { left: 44, right: 16, top: 40, bottom: 36 },
     tooltip: { trigger: 'axis', valueFormatter: (x: unknown) => (x == null ? 'sin ejecuciones' : fmtPct((x as number) * 100, 1)) },
@@ -186,7 +186,7 @@ export function SeguimientoSello({ s, criterios }: { s: Seguimiento; criterios: 
                   <td className="px-2 py-1">{c.umbral}</td>
                   <td className="px-2 py-1">{c.medicion}</td>
                   <td className="px-2 py-1">
-                    <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${ESTADO[c.estado].cls}`}>{ESTADO[c.estado].txt}</span>
+                    <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold ${ESTADO[c.estado].cls}`}>{ESTADO[c.estado].txt}</span>
                   </td>
                 </tr>
               ))}

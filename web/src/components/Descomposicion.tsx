@@ -39,7 +39,7 @@ export function Descomposicion({ destino, corte }: { destino: string; corte: str
         })
         const ejeY = (i: number, nombre: string) => ({ type: 'value' as const, gridIndex: i, name: nombre, nameGap: 8, axisLabel: { formatter: '{value}' } })
         const opcion = {
-          aria: { enabled: true, decal: { show: true } },
+          aria: { enabled: true },
           legend: { top: 0, type: 'scroll' },
           axisPointer: { link: [{ xAxisIndex: 'all' }] },
           tooltip: { trigger: 'axis', valueFormatter: (v: unknown) => (v == null ? 'sin dato' : num(v as number, 1)) },

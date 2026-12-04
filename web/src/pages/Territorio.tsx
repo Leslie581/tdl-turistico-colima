@@ -4,7 +4,8 @@ import { MapaAgeb, RANGOS } from '../components/MapaAgeb'
 import { CapacidadAlojamiento } from '../components/CapacidadAlojamiento'
 import { MunicipiosColima } from '../components/MunicipiosColima'
 import { PerfilOferta } from '../components/PerfilOferta'
-import { Aviso, ChartCard, Estado, Indicador, SeccionTitulo, Tarjeta } from '../components/ui'
+import { Aviso, ChartCard, Estado, Indicador, MasEnAnalitico, SeccionTitulo, SoloAnalitico, Tarjeta } from '../components/ui'
+import { usePanel } from '../lib/preferencias'
 import { cargarGeoAgeb, cargarMeta, cargarOfertaResumen } from '../lib/archivos'
 import { useArchivos } from '../lib/data'
 import { fmtEntero, fmtFecha } from '../lib/format'
@@ -13,10 +14,11 @@ const FUENTE = 'DENUE (INEGI), establecimientos de hospedaje en Manzanillo; lím
 
 export function Territorio() {
   const s = useArchivos([cargarGeoAgeb, cargarOfertaResumen, cargarMeta])
+  const comercial = usePanel() === 'comercial'
   return (
     <>
       <SeccionTitulo
-        titulo="Inteligencia territorial"
+        titulo={comercial ? 'Oferta de alojamiento' : 'Inteligencia territorial'}
         lead="Dónde se concentra la oferta de hospedaje registrada en el DENUE, por AGEB (área geoestadística básica). No hay puntos de establecimientos ni mapa base: solo polígonos con rangos."
       />
       <Estado s={s}>
@@ -24,7 +26,7 @@ export function Territorio() {
           const corte = fmtFecha(res.fecha_referencia || meta.generado_utc)
           const con = res.concentracion
           const opt = {
-            aria: { enabled: true, decal: { show: true } },
+            aria: { enabled: true },
             grid: { left: 140, right: 40, top: 8, bottom: 24 },
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (v: unknown) => `${v} AGEB` },
             xAxis: { type: 'value', minInterval: 1 },
@@ -34,11 +36,13 @@ export function Territorio() {
           const conEstab = res.agebs_con_establecimientos
           return (
             <div className="space-y-5">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div className={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${comercial ? '' : 'lg:grid-cols-4'}`}>
                 <Indicador etiqueta="Establecimientos de hospedaje" valor={fmtEntero(res.total_establecimientos)} nota={`Referencia DENUE: ${fmtFecha(res.fecha_referencia)}`} tipo="observado" />
                 <Indicador etiqueta="AGEB analizadas" valor={fmtEntero(res.agebs)} nota={`${conEstab} con al menos un establecimiento`} tipo="observado" />
+                <SoloAnalitico>
                 <Indicador etiqueta="Concentración (índice HHI)" valor={con.hhi == null ? 'sin dato' : con.hhi.toLocaleString('es-MX', { maximumFractionDigits: 0 })} nota="0 a 10 000; más alto = más concentrada. Orientativo." tipo="observado" />
                 <Indicador etiqueta="Desigualdad entre AGEB (Gini)" valor={con.gini == null ? 'sin dato' : con.gini.toFixed(2)} nota="0 = reparto parejo; 1 = todo en una AGEB." tipo="observado" />
+                </SoloAnalitico>
               </div>
 
               <Aviso titulo="Privacidad (RNF-PRI-03)" tono="azul">
@@ -92,24 +96,26 @@ export function Territorio() {
                 </Tarjeta>
               </div>
 
+              <MasEnAnalitico temas="los índices de concentración de la oferta entre AGEB (HHI y Gini)" />
+
               <section aria-labelledby="perfil-t" className="space-y-3">
-                <h3 id="perfil-t" className="text-xl font-bold text-azul">
+                <h2 id="perfil-t" className="text-xl font-bold text-azul">
                   Perfil de los establecimientos: tamaño, tipo y antigüedad en el directorio
-                </h3>
+                </h2>
                 <PerfilOferta />
               </section>
 
               <section aria-labelledby="cap-t" className="space-y-3">
-                <h3 id="cap-t" className="text-xl font-bold text-azul">
+                <h2 id="cap-t" className="text-xl font-bold text-azul">
                   Capacidad de alojamiento registrada (2021)
-                </h3>
+                </h2>
                 <CapacidadAlojamiento />
               </section>
 
               <section aria-labelledby="mun-t" className="space-y-3">
-                <h3 id="mun-t" className="text-xl font-bold text-azul">
+                <h2 id="mun-t" className="text-xl font-bold text-azul">
                   Manzanillo frente a los demás municipios de Colima
-                </h3>
+                </h2>
                 <MunicipiosColima />
               </section>
             </div>

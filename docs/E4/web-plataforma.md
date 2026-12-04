@@ -13,7 +13,7 @@ Python (pipeline)  ──exportar_web──►  web/public/data/*.json, *.geojso
 - **Estática**: no hay FastAPI ni servidor. Los datos cambian por lotes (captura diaria, cierre de entrega) y son de solo lectura; un servidor añadiría costo, superficie de ataque y un punto de falla.
 - **Contrato de datos**: `web/CONTRATO.md` (esquema 1.0.0), producido por `pipeline/exportar_web.py` en la rama `feature/e4-datos-web` y fusionado en esta rama. Esta aplicación **no reescribe ni genera** esos archivos; los lee. Los tipos TypeScript (`web/src/lib/types.ts`) están escritos a mano a partir del contrato y cada archivo se valida al cargarlo (`web/src/lib/data.ts`): raíz objeto, campo `archivo` esperado, versión mayor del esquema compatible y presencia/tipo de los campos que la interfaz usa. Un archivo faltante o inválido produce un estado de error con «Reintentar», no una pantalla en blanco.
 - **Enrutado por hash** (`#/demanda`, `#/comparador`…): en GitHub Pages no hay 404 por rutas profundas. `base` de Vite = `/tdl-turistico-colima/` (se cambia con la variable `VITE_BASE`).
-- **Gráficas**: Apache ECharts con importación selectiva (solo los tipos usados) y un tema de marca; cada serie lleva color **y** un segundo canal no cromático (forma de símbolo, estilo de trazo, patrón `aria.decal`).
+- **Gráficas**: Apache ECharts con importación selectiva (solo los tipos usados) y un tema de marca; cada serie lleva color **y** un segundo canal no cromático (forma de símbolo, estilo de trazo, leyenda y rótulos). Desde la sección 13 no se usan tramas `aria.decal`: los colores son lisos.
 - **Mapa**: MapLibre GL **sin mapa base de teselas** (`style` con solo un fondo liso y los polígonos AGEB propios). No hay solicitudes a servidores de mapas. Leyenda en palabras, borde discontinuo para celdas ocultas y descripción textual de cada AGEB.
 - **Componentes de interfaz**: propios, con la convención de shadcn/ui (variantes + `cn` con `clsx` y `tailwind-merge`). No se instaló el CLI de shadcn ni sus paquetes de Radix porque ningún componente interactivo complejo lo exigió (ver dependencias).
 
@@ -129,3 +129,32 @@ Cada gráfica trae «qué significa, cómo leerla y para qué sirve», su tabla 
 - **Transparencia → seguimiento del Sello:** disponibilidad de 14 días, desde la reparación, fecha estimada al 95 % (escenario recalculado en cada publicación), días restantes y próxima captura (calculados en el navegador), última captura, evolución diaria y los seis criterios.
 - Verificado: 8 secciones en escritorio y a 375 px sin desbordes ni errores de consola; menú contraíble y desplegable probados.
 - **Diagnóstico «Sin datos todavía» en Ecosistema público:** el sitio publicado sigue en el esquema 1.0.0 porque el PR #44 aún no está fusionado; no es un error de exportación ni de carga.
+
+## 13. Revisión de diseño y experiencia de usuario (B, 2026-12-03)
+Cambios de interfaz solamente: no cambian los datos, los cálculos, las fuentes, las métricas ni los rótulos observado, pronóstico histórico, REAL y ESCENARIO. Streamlit y el pipeline no se tocan.
+
+- **Dos paneles con un selector visible** (menú lateral y barra del celular; la preferencia se recuerda en el navegador). Comparten componentes, datos y rutas: no son dos aplicaciones.
+  - **Comercial** (predeterminado): resumen ejecutivo con indicadores que explican qué significan, por qué importan y para qué sirven; «Oportunidades que sugieren los datos», cada una con su dato observado y una lectura rotulada **Interpretación** (no certeza ni recomendación de inversión); la metodología de cada gráfica a un clic.
+  - **Analítico**: todo el contenido, con la metodología abierta.
+  - En el comercial se ocultan el Laboratorio (del menú), la tabla completa del ranking, los destinos parecidos, la descomposición STL y los meses atípicos, los índices HHI y Gini, el error de los modelos, el método del intervalo y el escenario de estrés. Cada sección lo avisa con un botón «Cambiar al panel analítico». La clasificación de las 27 preguntas no cambia ([`cobertura-preguntas-negocio.md`](cobertura-preguntas-negocio.md)): 25 respondidas, 1 respondida en parte (16) y 1 pendiente (17). De las respondidas, las 5, 10, 12, 21, 22, 23 y 25 se consultan en el panel analítico.
+  - Transparencia y fuentes están en el menú de ambos paneles y enlazadas en el pie de página.
+- **Modo claro y oscuro**: el claro es el predeterminado y la preferencia se recuerda. Los colores son tokens de CSS; las gráficas y el mapa se traducen en un solo lugar (`web/src/lib/tema.ts`, con prueba). La escala del calendario de calor conserva sus colores para que «más oscuro = más ocupación» siga siendo cierto.
+- **Observación de B sobre el calendario de calor**: sin rayas, color liso por celda, borde entre celdas y la celda señalada se resalta. Se retiraron las tramas de todas las gráficas.
+- **Correcciones de la revisión del manual:**
+  - la etiqueta «No cumple» ya no se parte;
+  - la tarjeta «11 de 19» aclara que el percentil es nacional;
+  - las gráficas de DataTur dicen «Datos observados hasta diciembre de 2024» y aparte la fecha de actualización de la plataforma;
+  - el indicador de estacionalidad separa el perfil sin COVID (pico en julio) del de 2022-2024 (pico en diciembre), que es el de la amplitud de 16.5 pp.
+- **Accesibilidad y uso:**
+  - un `h1` por sección y título de pestaña propio;
+  - el menú del celular se cierra con Escape o al tocar fuera;
+  - burbuja con el nombre en el menú contraído;
+  - mensaje de error para el público, con el detalle técnico en un desplegable.
+- **Uso en el celular:**
+  - el ranking del Comparador muestra los 15 primeros, Manzanillo y los seleccionados, con «Ver los 63 destinos»;
+  - el selector de Demanda queda fijo al desplazarse;
+  - el selector de Ecosistema ya no desborda a 390 px.
+- **Verificado** (Windows 11, Node 24.13.0, Chrome sin interfaz):
+  - `tsc` y `eslint` sin hallazgos; 6 archivos y 66 pruebas pasan; build y prueba de humo correctos.
+  - 64 capturas (2 paneles × 2 temas × 1366 y 390 px × 8 secciones): sin errores de consola, sin desborde horizontal, un `h1` por página, tema correcto y mapa dibujado en Territorio y Ecosistema en todas.
+  - El mapa ausente de la figura 18 del manual fue de la captura (navegación antes de que cargara), no de la plataforma.

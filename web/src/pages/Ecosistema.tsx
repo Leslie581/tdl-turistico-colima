@@ -27,7 +27,7 @@ function Contenido({ e, geo }: { e: EcosistemaPiloto; geo: GeoJsonAgeb }) {
   )
   const servicioTxt = e.grupos_capturados.length === 1 ? nombre(e.grupos_capturados[0] ?? '').toLowerCase() : 'algún servicio turístico capturado'
   const opcion = {
-    aria: { enabled: true, decal: { show: true } },
+    aria: { enabled: true },
     legend: { top: 0 },
     grid: { left: 200, right: 40, top: 36, bottom: 24 },
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (v: unknown) => `${v} AGEB` },
@@ -78,7 +78,7 @@ function Contenido({ e, geo }: { e: EcosistemaPiloto; geo: GeoJsonAgeb }) {
         acciones={
           <label className="flex flex-wrap items-center gap-2 text-sm">
             <span className="font-semibold text-azul">Resaltar en el mapa</span>
-            <select value={grupo} onChange={(ev) => setGrupo(ev.target.value)} className="rounded-lg border border-suave bg-white px-3 py-1.5">
+            <select value={grupo} onChange={(ev) => setGrupo(ev.target.value)} className="w-full min-w-0 max-w-full rounded-lg border border-suave bg-superficie px-3 py-1.5 sm:w-auto">
               <option value="todos">Todos los servicios capturados</option>
               {e.grupos.map((g) => (
                 <option key={g.grupo} value={g.grupo}>

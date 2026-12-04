@@ -25,7 +25,7 @@ function Disponibilidad({ c, corte }: { c: CalidadFile; corte: string }) {
   const { fechas, real, escenario } = separarProyeccion(filas)
   const obj = (d.ventana_14_dias.objetivo ?? 0.95) * 100
   const opt = {
-    aria: { enabled: true, decal: { show: true } },
+    aria: { enabled: true },
     grid: { left: 48, right: 14, top: 44, bottom: 56 },
     legend: { top: 0 },
     tooltip: {

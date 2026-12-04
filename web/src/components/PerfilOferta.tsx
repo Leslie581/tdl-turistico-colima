@@ -14,7 +14,7 @@ const cuenta = (i: Intervalo) => (i.exacto ? String(i.minimo) : `${i.minimo} a $
 /** Barras horizontales con el conteo publicado y, apilado, lo que pueden añadir las celdas protegidas (1 o 2 establecimientos). */
 function opcionBarras(nombres: string[], filas: Intervalo[], ancho: number) {
   return {
-    aria: { enabled: true, decal: { show: true } },
+    aria: { enabled: true },
     grid: { left: ancho, right: 44, top: 8, bottom: 24 },
     tooltip: {
       trigger: 'axis',
@@ -81,7 +81,7 @@ export function PerfilOferta() {
         const anchoE = esAnchoPequeno() ? 112 : 150
         const anchoC = esAnchoPequeno() ? 150 : 250
         const optAlta = {
-          aria: { enabled: true, decal: { show: true } },
+          aria: { enabled: true },
           grid: { left: 48, right: 12, top: 28, bottom: 36 },
           tooltip: { trigger: 'axis', valueFormatter: (v: unknown) => `${v} establecimientos` },
           xAxis: { type: 'category', data: inc.periodos.map((p) => p.periodo), axisLabel: { interval: 0, width: 70, overflow: 'break' } },

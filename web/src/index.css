@@ -2,21 +2,45 @@
 
 /* Tokens de la marca (costa de Colima). Contrastes comprobados contra #F7F9FC / #FFFFFF:
    texto #253746 = 11:1; azul #103B56 = 11:1; turquesa-texto #066A72 = 6:1; cálido #B4530F = 5.2:1.
-   El turquesa #078B95 puro (4.2:1) se usa solo en elementos gráficos, nunca en texto pequeño. */
+   El turquesa #078B95 puro (4.2:1) se usa solo en elementos gráficos, nunca en texto pequeño.
+   «azul» es el color de títulos y acentos de texto; «marca» es el fondo azul marino de menús,
+   botones y etiquetas con texto blanco, que se conserva oscuro en ambos temas. */
 @theme {
   --color-azul: #103b56;
+  --color-marca: #103b56;
   --color-turquesa: #078b95;
   --color-turquesa-texto: #066a72;
   --color-arena: #e9dcc6;
   --color-arena-suave: #f4eee2;
   --color-fondo: #f7f9fc;
+  --color-superficie: #ffffff;
   --color-texto: #253746;
   --color-suave: #4a5d6c;
   --color-linea: #cfd8e0;
   --color-calido: #b4530f;
+  --color-calido-solido: #b4530f;
   --color-calido-fondo: #fbeee2;
   --color-alerta-fondo: #fdf3e7;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Modo oscuro (se activa con el selector de tema; el claro es el predeterminado).
+   Contrastes sobre la superficie #15232F: texto #E3EAF0 = 13:1; suave #A9B8C4 = 8:1;
+   azul de títulos #BFE0F2 = 11:1; turquesa-texto #5FD0D6 = 8.6:1; cálido #F0A060 = 7.3:1. */
+:root[data-theme="dark"] {
+  --color-azul: #bfe0f2;
+  --color-marca: #0b2a3d;
+  --color-turquesa: #2bb3bc;
+  --color-turquesa-texto: #5fd0d6;
+  --color-arena-suave: #1c2c39;
+  --color-fondo: #0e1a24;
+  --color-superficie: #15232f;
+  --color-texto: #e3eaf0;
+  --color-suave: #a9b8c4;
+  --color-linea: #2f4252;
+  --color-calido: #f0a060;
+  --color-calido-fondo: #3a2414;
+  --color-alerta-fondo: #33240f;
 }
 
 html {
@@ -41,7 +65,13 @@ body {
 }
 
 .maplibregl-map { font-family: var(--font-sans); }
+:root[data-theme="dark"] .maplibregl-ctrl-group { background: var(--color-superficie); }
+:root[data-theme="dark"] .maplibregl-ctrl-group button + button { border-top-color: var(--color-linea); }
+:root[data-theme="dark"] .maplibregl-ctrl button .maplibregl-ctrl-icon { filter: invert(1); }
+:root[data-theme="dark"] .maplibregl-ctrl-attrib { background: rgb(21 35 47 / 0.85); color: var(--color-suave); }
+:root[data-theme="dark"] .maplibregl-ctrl-attrib a { color: var(--color-suave); }
+
 .sr-only-link {
-  position: absolute; left: -9999px; top: 0; background: var(--color-azul); color: #fff; padding: .5rem 1rem; z-index: 50;
+  position: absolute; left: -9999px; top: 0; background: var(--color-marca); color: #fff; padding: .5rem 1rem; z-index: 50;
 }
 .sr-only-link:focus { left: 0; }

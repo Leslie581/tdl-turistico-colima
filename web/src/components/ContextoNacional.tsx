@@ -20,7 +20,7 @@ export function PlayaCiudades() {
         const llegadas = p.peso_playa_pct.llegadas_turistas
         const nDest = (g: string, i: number) => p.grupos[g]?.n_destinos[i] ?? 0
         const opcion = {
-          aria: { enabled: true, decal: { show: true } },
+          aria: { enabled: true },
           legend: { top: 0 },
           grid: { left: 48, right: 16, top: 40, bottom: 28 },
           tooltip: { trigger: 'axis', valueFormatter: (v: unknown) => fmtPct(v as number | null) },

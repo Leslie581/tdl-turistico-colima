@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Observatorio de Ocupación Hotelera de Colima-Manzanillo: inteligencia turística y territorial con datos abiertos (DataTur, DENUE)." />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <script>
+      // Aplica el tema guardado antes del primer pintado (evita un destello claro en modo oscuro). El claro es el predeterminado.
+      try { if (localStorage.getItem('tdl-tema') === 'oscuro') { document.documentElement.dataset.theme = 'dark'; document.documentElement.style.colorScheme = 'dark' } } catch (e) {}
+    </script>
     <title>Observatorio Turístico Colima-Manzanillo</title>
   </head>
   <body>

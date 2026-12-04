@@ -62,7 +62,7 @@ export function Laboratorio() {
           const v2 = num(varianza[1]?.varianza_explicada)
 
           const optPca = {
-            aria: { enabled: true, decal: { show: true } },
+            aria: { enabled: true },
             grid: { left: 48, right: 14, top: 40, bottom: 44 },
             legend: { top: 0 },
             tooltip: { formatter: (p: { data: { value: [number, number]; centro: string }; seriesName: string }) => `<b>${p.data.centro}</b><br/>${p.seriesName}<br/>PC1 ${p.data.value[0].toFixed(2)} · PC2 ${p.data.value[1].toFixed(2)}` },
@@ -79,7 +79,7 @@ export function Laboratorio() {
             })),
           }
           const optCargas = {
-            aria: { enabled: true, decal: { show: true } },
+            aria: { enabled: true },
             grid: { left: 200, right: 20, top: 30, bottom: 24 },
             legend: { top: 0 },
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
@@ -99,7 +99,7 @@ export function Laboratorio() {
           return (
             <div className="space-y-6">
               {mv.aviso && <Aviso tono="azul">{txt(mv.aviso)}</Aviso>}
-              <h3 className="text-xl font-bold text-azul">Perfil multivariado de los destinos de playa (PCA)</h3>
+              <h2 className="text-xl font-bold text-azul">Perfil multivariado de los destinos de playa (PCA)</h2>
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                 <ChartCard
                   titulo={`Dos componentes resumen ${v1 != null && v2 != null ? `${((v1 + v2) * 100).toFixed(0)} %` : 'buena parte'} de la variación entre destinos de playa`}
@@ -155,7 +155,7 @@ export function Laboratorio() {
                 </ul>
               </Tarjeta>
 
-              <h3 className="text-xl font-bold text-azul">Experimento E2: ingeniería del pipeline (no es turismo)</h3>
+              <h2 className="text-xl font-bold text-azul">Experimento E2: ingeniería del pipeline (no es turismo)</h2>
               {ex.aviso && <Aviso tono="azul">{txt(ex.aviso)}</Aviso>}
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                 <Tarjeta>
