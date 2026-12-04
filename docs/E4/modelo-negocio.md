@@ -1,6 +1,6 @@
 # Modelo de negocio: quién paga, cuánto y por qué, con el costo de operar
 
-Corte: 2026-12-01. El PDF (p. 22) pide «quién paga, cuánto y por qué, con el costo de operar el observatorio» y propone cinco modelos de ingreso (reporte por suscripción, datos como servicio, consultoría de calidad de datos, contenido patrocinado y convenio institucional; p. 34). **Este documento no contiene precios validados, clientes ni disposición de pago comprobada.** Las cifras de precio son hipótesis con su fórmula visible; lo que falta validar se lista en §7.
+Corte: 2026-12-03 (verificación de servicios gratuitos: 2026-12-01). Versión publicada del observatorio: código del PR #47, desplegado el 2026-12-03. El PDF (p. 22) pide «quién paga, cuánto y por qué, con el costo de operar el observatorio» y propone cinco modelos de ingreso (reporte por suscripción, datos como servicio, consultoría de calidad de datos, contenido patrocinado y convenio institucional; p. 34). **Este documento no contiene precios validados, clientes ni disposición de pago comprobada.** Las cifras de precio son hipótesis con su fórmula visible; lo que falta validar se lista en §7.
 
 ## 1. Evidencia de demanda que existe (sin extrapolar)
 | Fuente | Qué dice | Límite |
@@ -17,55 +17,75 @@ Conclusión permitida: hay interés exploratorio en pronósticos y referencias d
 | **Principales** | Asociaciones hoteleras | Una referencia común de ocupación y pronóstico para sus afiliados | Si compran información agregada y quién decide |
 | | Dependencias de turismo (estatales o municipales) | Seguimiento del destino y comparación con otros destinos de playa | Si contratan convenios o servicios de datos y con qué procedimiento |
 | | Organismos de desarrollo económico | Inteligencia territorial de la oferta de hospedaje (AGEB) | Uso real de datos agregados y límites de privacidad |
-| **Secundarios** | Hoteles individuales | Ocupación del destino, estacionalidad y pronóstico para planear personal y compras | Pago individual: la encuesta indica que es el segmento con más dudas de costo |
-
-## 3. Servicios, alcance y entregables
-| Servicio | Alcance | Entregable | Dependencia técnica (estado) |
+| **Secundarios** | Hoteles individuales | Ocupación del destino, estacionalid## 3. Servicios, alcance y entregables
+| Servicio | Alcance | Entregable | Dependencia técnica (estado al 2026-12-03) |
 |---|---|---|---|
-| Reporte periódico de inteligencia | Tres hallazgos, evidencia en lenguaje claro, incertidumbre y recomendaciones, de 2 páginas | PDF mensual o trimestral | El formato existe como esquema ([`reporte-inteligencia-esquema.md`](reporte-inteligencia-esquema.md)); los hallazgos están pendientes |
-| Tablero con pronóstico | Acceso al tablero público con pronóstico e intervalos | URL | Existe (Streamlit); disponibilidad de la captura **no** cumple el criterio del Sello |
-| Auditoría de calidad de datos | Revisión de los datos de un cliente con métricas ISO/IEC 25012, con informe | Informe y lista de hallazgos | Hay metodología aplicada a nuestros propios datos ([`iso25012.md`](../E2/iso25012.md)); no se ha aplicado a datos de un cliente |
+| Reporte periódico de inteligencia | Tres hallazgos, evidencia en lenguaje claro, incertidumbre y recomendaciones, de 2 páginas | PDF mensual o trimestral | **Existe un ejemplar real**: [`reporte-inteligencia.md`](reporte-inteligencia.md) y su [PDF](evidencia/reporte-inteligencia.pdf), con cálculo reproducible ([`hallazgos.md`](hallazgos.md)) |
+| Plataforma pública con pronóstico e inteligencia territorial | Ocho secciones (demanda, comparador de destinos, AGEB, ecosistema, pronósticos, laboratorio, transparencia) y Streamlit de respaldo | URL | Publicada en GitHub Pages y Streamlit; la disponibilidad de la captura **no** cumple el criterio del Sello (43.75 % en 14 días al 3-dic) |
+| Auditoría de calidad de datos | Revisión de los datos de un cliente con métricas ISO/IEC 25012, con informe | Informe y lista de hallazgos | Metodología aplicada a nuestros propios datos ([`iso25012.md`](../E2/iso25012.md)); no aplicada a datos de un cliente |
 | Acceso al dataset | Capa oro publicada con licencia y datasheet | Archivos del repositorio (CC BY 4.0) | Existe; gratuito por licencia: **no puede cobrarse el acceso a lo que ya es abierto**, solo el servicio añadido (soporte, entregas a la medida) |
 
-Fuera de alcance hoy (declarado): tarifas y RevPAR, escenarios tipo COVID, datos posteriores a 2024 de DataTur.
+Fuera de alcance hoy (declarado): tarifas y RevPAR (sin fuente oficial), datos de DataTur posteriores a 2024, ocupación por establecimiento.
 
 ## 4. Costos de operar
-### 4.1 Lo gratuito, con verificación (consultada el 2026-12-01)
-| Elemento | Qué se verificó | Fuente | Límite o condición |
+### 4.1 Costos actuales (lo que cuesta hoy operar el observatorio publicado)
+| Elemento | Costo monetario actual | Verificación | Límite o condición |
 |---|---|---|---|
-| GitHub Actions en repositorio público | Los ejecutores estándar de GitHub son gratuitos en repositorios públicos | [Documentación de facturación de Actions](https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-actions/about-billing-for-github-actions) | Aplica mientras el repositorio sea público |
-| GitHub Pages | Sitio publicado ≤ 1 GB; límite blando de 100 GB/mes de ancho de banda; 10 compilaciones por hora (no aplica con un flujo propio de Actions); despliegue con tiempo máximo de 10 min | [Límites de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) | **Importante:** la misma página dice que Pages no está pensado ni permitido como alojamiento gratuito de un negocio en línea, comercio electrónico o software como servicio comercial. Si el observatorio vende un servicio, Pages no debe ser la base del servicio de pago sin revisar esa condición |
-| Cloudflare Pages (plan gratuito) | 500 compilaciones/mes; 20,000 archivos por sitio; 25 MiB por archivo; 100 dominios propios por proyecto | [Límites de Cloudflare Pages](https://developers.cloudflare.com/pages/platform/limits) | No se verificaron aquí sus condiciones de uso comercial |
-| Streamlit Community Cloud | La documentación dice que crear, desplegar y administrar apps es gratuito | [Documentación de Streamlit](https://docs.streamlit.io/deploy/streamlit-community-cloud) | **No verificado:** límites de recursos, suspensión de apps inactivas y uso comercial (la página consultada no los declara; hay otra página de «status y limitaciones» que no se leyó). Ya hubo un fallo de despliegue por actualización en caliente (defecto 47) |
-| Token DENUE | El repositorio documenta una API con token gratuito del INEGI y términos de libre uso con crédito | [`docs/fuentes/denue.md`](../fuentes/denue.md) | El INEGI no publica cuota; el extractor usa una pausa mínima y pocas solicitudes por ejecución |
-| DataTur | CC BY 4.0, descarga abierta | [`docs/fuentes/datatur.md`](../fuentes/datatur.md) | SECTUR puede revisar cifras |
+| GitHub Actions (captura 2 veces al día, actualización y despliegue) | $0 | Ejecutores estándar gratuitos en repositorios públicos ([facturación de Actions](https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-actions/about-billing-for-github-actions), consultada el 2026-12-01) | Solo mientras el repositorio sea público |
+| GitHub Pages (plataforma React) | $0 | [Límites de Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits): ≤ 1 GB, 100 GB/mes de ancho de banda (límite blando) | **No permitido como base de un servicio comercial**: sirve para la demostración académica, no para un servicio de pago |
+| Streamlit Community Cloud (respaldo) | $0 | [Documentación](https://docs.streamlit.io/deploy/streamlit-community-cloud) | Límites de recursos y uso comercial no verificados |
+| Token DENUE y DataTur | $0 | [`docs/fuentes/denue.md`](../fuentes/denue.md), [`docs/fuentes/datatur.md`](../fuentes/datatur.md) | Términos de libre uso con crédito; sin cuota publicada |
+| Dominio propio | $0 (no se usa) | — | Se usa la dirección de GitHub Pages |
+| Tiempo humano de operación | **No monetizado** | PSP de E4 en registro ([`calidad/e4/`](../../calidad/e4/README.md)); incidentes reales: 7 capturas perdidas (23–29-nov), fallo de `actualizar-datos` #7 (2-dic) y de `agebs` (3-dic) | Cada incidente exigió diagnóstico y corrección; las horas se confirman en el PSP, no aquí |
+| Herramientas de IA usadas por el equipo | Por declarar por el equipo | — | Gasto de las integrantes, no del observatorio; se declara su uso |
 
-### 4.2 Lo que no es cero
-| Costo | Naturaleza | Cifra |
-|---|---|---|
-| Dominio propio | Pago anual a un registrador | **No verificada**; se cotizará antes de fijar precios |
-| Mantenimiento de la captura y del pipeline | Tiempo humano: la disponibilidad pasó de 93.75 % (E2) a 43.75 % en 14 días (E3) por un defecto de pruebas; cada incidente consumió horas | Sin dato fiable: los tiempos de A en E3 son estimaciones retrospectivas ([`retrospectiva-psp.md`](../E3/retrospectiva-psp.md)); se medirá con el registro de tiempo real, no con estos estimados |
-| Soporte al cliente | Tiempo humano por consulta | Por medir |
-| Revisión humana de calidad antes de cada reporte | Tiempo humano; incluye la verificación de los hallazgos y la privacidad | Por medir |
-| Herramientas de asistencia con IA | Suscripciones del equipo (se declara su uso en las relatorías) | **No cuantificado aquí** |
-| Cumplimiento y privacidad | Revisión de cualquier nuevo producto con datos por establecimiento (riesgo residual aceptado en E3) | Tiempo |
-| Mayor escala (más destinos, más fuentes) | Posible plan de pago de alojamiento si se superan límites gratuitos | **No verificado**; solo si se supera un límite |
+**Conclusión:** el costo monetario de infraestructura hoy es $0; el costo real es el tiempo humano de mantenimiento, que todavía no está medido con registros confiables.
 
-## 5. Precio: hipótesis con fórmula visible
-No hay precio fijado. Se propone esta estructura para calcularlo cuando existan los datos de §7:
+### 4.2 Costos futuros estimados (si el observatorio se ofrece como servicio)
+| Costo | Por qué aparece | Cifra | Estado |
+|---|---|---|---|
+| Alojamiento comercial de la plataforma (en lugar de Pages) | Pages no permite un servicio comercial | **Por cotizar** (plan de pago de un servicio de alojamiento estático) | Dato a obtener con fuente y fecha |
+| Dominio propio | Identidad y continuidad del servicio | **Por cotizar** con un registrador (pago anual) | Dato a obtener con fuente y fecha |
+| Mantenimiento de captura y pipeline | Revisar fallos, actualizar dependencias, conciliar disponibilidad | H_m horas al mes | Medir con el PSP |
+| Elaboración y revisión del reporte | Validar hallazgos, privacidad y redacción | H_r horas por reporte | Medir con el PSP |
+| Soporte al cliente | Consultas y entregas a la medida | H_s horas al mes | Por medir |
+| Fuente de tarifas u ocupación reciente | Respondería la pregunta 17 y daría datos posteriores a 2024 | Desconocido (fuente de pago o convenio) | Solo si un cliente lo exige |
 
+## 5. Hipótesis comerciales y precio
+### 5.1 Fórmula (sin cambios)
 ```
-Costo mensual de servir  =  costos fijos mensuales  +  (horas de mantenimiento + horas de soporte + horas de revisión) × costo por hora
+Costo mensual de servir  =  costos fijos mensuales  +  (H_m + H_s + H_r × reportes al mes) × costo por hora
 Precio mínimo por cliente =  (Costo mensual de servir × (1 + margen)) / número de clientes que comparten el servicio
-Precio máximo defendible  =  valor que el cliente obtiene al año (decisión mejorada, tiempo ahorrado) × fracción que está dispuesto a pagar
+Precio máximo defendible  =  valor que el cliente obtiene al año × fracción que está dispuesto a pagar
 Precio propuesto          =  valor entre el mínimo y el máximo, acordado con el cliente
 ```
 
-- Todas las variables son **por medir o por preguntar**; no se asignan números en este documento. Los valores que se usen en el pitch deben llevar la etiqueta «hipótesis».
-- Referencias externas de precios (tarifas de consultoría, plataformas de inteligencia turística): **no se usan**; si se agregan, deben verificarse y citarse con fecha.
-- Cualquier cifra del pitch sobre precio debe decir de qué fórmula sale y qué dato falta.
+### 5.2 Escenario ilustrativo (SUPUESTOS del equipo, no datos)
+Sirve para mostrar que el precio se puede calcular y qué lo mueve; **todas las entradas son supuestos por confirmar** y deben decirse así en el pitch.
 
-Modelo de ingresos preferido (sujeto a validación): **convenio institucional o suscripción de reporte para asociaciones y dependencias**, con el acceso a datos abiertos como beneficio de transparencia, no como producto de pago.
+| Entrada | Supuesto | Por qué ese valor |
+|---|---|---|
+| Costos fijos mensuales | C_f (hoy $0; sube con alojamiento comercial y dominio, §4.2) | Infraestructura actual gratuita |
+| Horas al mes (H_m + H_s + H_r) | 10 h | Supuesto: un reporte trimestral prorrateado, revisión semanal de la captura y una consulta al mes. **Reemplazar con el PSP** |
+| Costo por hora | 150, 250 o 400 MXN | Tres niveles para ver la sensibilidad; el equipo elige y justifica el suyo |
+| Margen | 30 % | Supuesto |
+| Clientes que comparten el servicio | 3 | Supuesto: el servicio es el mismo para varias organizaciones (reporte del destino) |
+
+| Costo por hora | Costo mensual de servir (C_f = 0) | Precio mínimo por cliente al mes (margen 30 %, 3 clientes) |
+|---|---|---|
+| 150 MXN | 1,500 MXN | 650 MXN |
+| 250 MXN | 2,500 MXN | 1,083 MXN |
+| 400 MXN | 4,000 MXN | 1,733 MXN |
+
+Lectura: con un solo cliente el precio mínimo se triplica; con alojamiento comercial C_f deja de ser cero. El precio máximo defendible **no se puede calcular** sin preguntar a un cliente cuánto vale su decisión (§7).
+
+### 5.3 Hipótesis de cliente y modelo de ingreso
+- **H1 (preferida):** convenio institucional o suscripción del reporte para una asociación hotelera o una dependencia de turismo, que comparten el costo; el acceso a los datos sigue abierto como garantía de transparencia.
+- **H2:** auditoría de calidad de datos (ISO/IEC 25012) como servicio por proyecto, aprovechando la metodología ya aplicada.
+- **H3 (descartada por ahora):** pago individual de hoteles, por las dudas de costo de la encuesta y porque no hay datos por establecimiento.
+- **Evidencia:** solo la encuesta y la entrevista de E0 (§1); 1 de 9 pagaría sin condiciones. **No hay cliente identificado ni precio aceptado**; ninguna de estas hipótesis está validada.
+
+rte para asociaciones y dependencias**, con el acceso a datos abiertos como beneficio de transparencia, no como producto de pago.
 
 ## 6. Plan para conseguir evidencia auténtica de un cliente real (bono del PDF, p. 28)
 El PDF pide «carta o video de alguien del sector que usaría o pagaría el observatorio». **No se redactan cartas ni testimonios por nadie; solo se solicita y se recibe lo que la persona escriba o grabe por su cuenta.**
@@ -77,7 +97,7 @@ El PDF pide «carta o video de alguien del sector que usaría o pagaría el obse
 2. **Qué preguntar:** ¿qué decisión tomaría con la ocupación y el pronóstico?, ¿qué le haría confiar o desconfiar de los datos?, ¿qué tendría que mostrar el tablero para que lo usara?, ¿pagaría por ello, quién decide en su organización y qué presupuesto o proceso hay? Después de presentar el tablero real, con sus limitaciones (disponibilidad, pronóstico histórico). Registrar la respuesta tal cual.
 3. **Cómo pedir la evidencia:** explicar para qué se usará, que es voluntario y que puede negarse o pedir anonimato; dejar que la persona decida el formato (carta o video) y no sugerirle el contenido. Confirmar por escrito el consentimiento de publicación.
 4. **Si hay negativa o silencio:** se acepta y se documenta como resultado honesto («se contactó a X personas; ninguna dio carta o video»). No se sustituye con material de terceros, textos escritos por el equipo ni simulaciones. El bono no se menciona como obtenido. La respuesta, aun siendo negativa («no pagaría»), se usa para ajustar este documento.
-5. **Tiempo:** el 4-dic es la fecha de entrega; el bono solo aplica si llega a tiempo y es real. Lo pendiente de este paso es una decisión del usuario (D5 de la propuesta).
+5. **Tiempo:** el 4-dic es la fecha de entrega; el bono solo aplica si llega a tiempo y es real. Al 2026-12-03 no hay carta ni video: **el bono no se declara**.
 
 ## 7. Lo que falta validar con clientes
 - [ ] Quién paga realmente (asociación, dependencia, organismo u hotel) y quién decide.

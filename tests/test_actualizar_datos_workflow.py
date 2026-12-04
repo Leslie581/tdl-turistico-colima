@@ -111,3 +111,21 @@ def test_agebs_confirma_solo_el_agregado_con_skip_ci(wf):
     assert "git add -A -- data/oro/manzanillo_oferta_ageb.csv data/oro/manzanillo_oferta_ageb.meta.json" in run
     assert "[skip ci]" in run and "git diff --cached --quiet" in run and "--force" not in run
     assert wf["jobs"]["agebs"]["steps"][0]["with"]["ssh-key"] == "${{ secrets.CAPTURA_DEPLOY_KEY }}"
+
+
+def test_agebs_parte_de_la_punta_de_la_rama_y_no_del_commit_del_disparo(wf):
+    """Regresión del 3-dic (ejecución 47144022002): con el commit del disparo, agebs regeneraba los cambios de oro que `actualizar` ya
+    había confirmado; quedaban sin confirmar y `git pull --rebase` fallaba con «You have unstaged changes»."""
+    co = wf["jobs"]["agebs"]["steps"][0]
+    assert co["uses"].startswith("actions/checkout@") and co["with"]["ref"] == "${{ github.ref_name }}"
+    assert wf["jobs"]["web-datos"]["steps"][0]["with"]["ref"] == "${{ github.ref_name }}"      # mismo criterio en web-datos
+
+
+@pytest.mark.parametrize("trabajo", ["actualizar", "agebs"])
+def test_antes_del_pull_se_exige_un_arbol_limpio_sin_descartar_nada(wf, trabajo):
+    run = next(p for p in wf["jobs"][trabajo]["steps"] if "git commit" in p.get("run", ""))["run"]
+    guardia = run.index("git status --porcelain --untracked-files=no")
+    assert run.index("git commit") < guardia < run.index("git pull --rebase origin") < run.index("git push")
+    assert "exit 1" in run[guardia:run.index("git pull --rebase origin")]
+    for destructivo in ("git stash", "git checkout --", "git restore", "git reset", "git clean", "--autostash", "--force"):
+        assert destructivo not in run, destructivo

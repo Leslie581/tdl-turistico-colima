@@ -7,7 +7,7 @@ Separa lo **obligatorio del PDF** (línea A) de las **mejoras propias** (línea 
 |---|---|---|---|
 | Diapositivas (contenido en [`diapositivas-contenido.md`](diapositivas-contenido.md)) | A | A y B | Contenido listo; falta diseñarlas |
 | Ensayo cronometrado del pitch con la señal de entrada y salida de la demo | A | A y B | Pendiente |
-| Video de respaldo del flujo completo (PDF p. 34) | A | A (graba) y B | Secuencia lista en [`plan-videos.md`](plan-videos.md) §5; falta grabar |
+| Video de respaldo del flujo completo (PDF p. 34) | A | A (graba) y B | Secuencia lista en [`plan-videos.md`](plan-videos.md) §2; falta grabar |
 | Verificación de los 10 minutos previos: Actions, React, Streamlit, copia local | A | A | Lista en el guion |
 | Defensa individual: cada integrante estudia la parte de la otra | A | A y B | Guía en [`preguntas-cruzadas.md`](preguntas-cruzadas.md) |
 | Congelar `main` (sin merges salvo emergencia) | A | Usuaria | Decisión pendiente |
