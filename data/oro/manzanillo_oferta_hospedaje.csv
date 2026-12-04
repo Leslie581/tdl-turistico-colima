@@ -395,3 +395,25 @@ fecha_captura_local,municipio_clave,clase_actividad,scian_clase,estrato,establec
 2026-12-03,06007,Departamentos y casas amueblados con servicios de hotelería,721312,11 a 30 personas,4,,44
 2026-12-03,06007,Departamentos y casas amueblados con servicios de hotelería,721312,31 a 50 personas,,1-2,
 2026-12-03,06007,Departamentos y casas amueblados con servicios de hotelería,721312,6 a 10 personas,4,,24
+2026-12-04,06007,Hoteles con otros servicios integrados,721111,0 a 5 personas,7,,0
+2026-12-04,06007,Hoteles con otros servicios integrados,721111,101 a 250 personas,,1-2,
+2026-12-04,06007,Hoteles con otros servicios integrados,721111,11 a 30 personas,14,,154
+2026-12-04,06007,Hoteles con otros servicios integrados,721111,251 y más personas,4,,1004
+2026-12-04,06007,Hoteles con otros servicios integrados,721111,31 a 50 personas,4,,124
+2026-12-04,06007,Hoteles con otros servicios integrados,721111,51 a 100 personas,4,,204
+2026-12-04,06007,Hoteles con otros servicios integrados,721111,6 a 10 personas,8,,48
+2026-12-04,06007,Hoteles sin otros servicios integrados,721112,0 a 5 personas,26,,0
+2026-12-04,06007,Hoteles sin otros servicios integrados,721112,11 a 30 personas,5,,55
+2026-12-04,06007,Hoteles sin otros servicios integrados,721112,6 a 10 personas,12,,72
+2026-12-04,06007,Moteles,721113,0 a 5 personas,,1-2,
+2026-12-04,06007,Moteles,721113,11 a 30 personas,,1-2,
+2026-12-04,06007,Moteles,721113,6 a 10 personas,,1-2,
+2026-12-04,06007,"Cabañas, villas y similares",721190,0 a 5 personas,7,,0
+2026-12-04,06007,"Cabañas, villas y similares",721190,11 a 30 personas,,1-2,
+2026-12-04,06007,"Cabañas, villas y similares",721190,6 a 10 personas,3,,18
+2026-12-04,06007,Pensiones y casas de huéspedes,721311,0 a 5 personas,8,,0
+2026-12-04,06007,Pensiones y casas de huéspedes,721311,6 a 10 personas,,1-2,
+2026-12-04,06007,Departamentos y casas amueblados con servicios de hotelería,721312,0 a 5 personas,13,,0
+2026-12-04,06007,Departamentos y casas amueblados con servicios de hotelería,721312,11 a 30 personas,4,,44
+2026-12-04,06007,Departamentos y casas amueblados con servicios de hotelería,721312,31 a 50 personas,,1-2,
+2026-12-04,06007,Departamentos y casas amueblados con servicios de hotelería,721312,6 a 10 personas,4,,24
