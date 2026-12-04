@@ -1,6 +1,6 @@
-# Plan de videos: respaldo del Demo Day y video de 2 minutos para el portafolio
+# Plan de videos: respaldo del flujo completo y video de 2 minutos para el portafolio
 
-Dos piezas distintas. El PDF exige un video grabado del flujo completo como plan B (p. 34; con él, el criterio de demo baja a la mitad) y un video de 2 minutos para el portafolio (p. 22). Ninguna grabación existe todavía. Todo lo que se muestre debe ser real y estar en `main`; no se simulan resultados ni se editan cifras.
+Versión definitiva del 2026-12-03. Dos piezas distintas: el video del flujo completo que el PDF exige como plan B (p. 34) y el video de 2 minutos para el portafolio (p. 22). **Ninguna grabación existe todavía.** Todo lo que se muestra es real y está publicado (código del PR #47; métricas con corte en la captura del 2026-12-03 de las 09:51). Si al grabar las cifras dinámicas ya cambiaron, se dice la cifra que aparece en pantalla y su fecha de corte: no se edita para que coincida con este guion.
 
 ## 1. Herramientas de grabación en Windows (conocidas)
 Verifique cada una en su equipo antes del Demo Day: las versiones de Windows difieren.
@@ -13,71 +13,35 @@ Verifique cada una en su equipo antes del Demo Day: las versiones de Windows dif
 
 Elegir **una** herramienta y probarla hoy con una grabación de 10 segundos (imagen y audio). Si se usa Game Bar, abrir la terminal y el navegador por separado y grabar cada paso (la barra graba ventanas, no el escritorio completo).
 
-## 2. Video de respaldo del flujo completo (plan B)
-- **Objetivo:** mostrar, sin cortes engañosos, que los datos llegan, pasan la puerta de calidad y actualizan el tablero. Se reproduce solo si la demo en vivo falla ([`pitch-guion.md`](pitch-guion.md) §5).
-- **Duración objetivo:** 3 minutos (la misma ventana de la demo), narración de B o A.
-- **Hay que grabarlo antes del Demo Day (2-dic).**
+## 2. Video del flujo completo (plan B) · 3:00 · graba A, narra B (o A)
+**Antes de grabar:** notificaciones desactivadas, navegador al 125 %, sin token, correos ni configuraciones a la vista. Pestañas en este orden: (1) Actions → `captura-diaria-denue`; (2) Actions → `actualizar-datos`, ejecución 47160432505 (o la más reciente en verde); (3) Actions → `web`, su despliegue; (4) plataforma web; (5) Streamlit. Una toma continua por bloque; si hay espera, se dice.
 
-| Toma | Duración | Qué se muestra | Qué se dice |
+| Toma | Tiempo | Qué se muestra (pantalla) | Qué se dice (texto de la narración) |
 |---|---|---|---|
-| 1 | 0:20 | Actions: el flujo `captura-diaria-denue` con su historial; lanzar la ejecución manual (o mostrar la del día) | «Los datos llegan de DENUE y quedan en el bronce con su hash» |
-| 2 | 0:40 | Resultado de la puerta de calidad (`pipeline.ejecutar`): leídos, aceptados, rechazados, cuarentena | «Nada se descarta en silencio; lo rechazado va a cuarentena con su motivo» |
-| 3 | 0:30 | Línea nueva en la bitácora de capturas y el bronce con su manifiesto | «Cada captura queda registrada» |
-| 4 | 0:50 | Tablero: pestaña «Resumen», bloque «Calidad de la captura», «Proyección 2025–2027» con el rótulo de pronóstico histórico | «El pronóstico se hizo con datos hasta 2024; la franja es su incertidumbre» |
-| 5 | 0:40 | «Fuentes y datos» y los límites: disponibilidad 43.75 %, Sello no obtenido | «Decimos lo que no cumplimos» |
+| 1 | 0:00–0:25 | Historial de `captura-diaria-denue`: ejecuciones programadas de las 07:17 y 13:17 (hora local) y la última en verde | «Dos veces al día, GitHub Actions consulta la API del DENUE del INEGI. Lo que llega se guarda intacto, con su huella digital, en la capa bronce.» |
+| 2 | 0:25–1:05 | `actualizar-datos`: los trabajos `actualizar`, `agebs` y `web-datos` en verde; abrir el resumen de la puerta de calidad (leídos, aceptados, rechazados) | «Al terminar la captura empieza la actualización. Primero la puerta de calidad: cada registro leído se acepta o se rechaza con su motivo, y las cuentas deben cuadrar. Si algo falla, se conserva la última publicación válida.» |
+| 3 | 1:05–1:30 | El flujo `web` disparado por `actualizar-datos` y su despliegue a GitHub Pages | «Si todo pasa, se regeneran los datos de la plataforma y se publica sin intervención.» |
+| 4 | 1:30–2:20 | Plataforma web: Panorama (fecha de corte), Inteligencia territorial (mapa por AGEB), Pronósticos (rótulo «pronóstico histórico con datos hasta 2024»); después Streamlit con la misma fecha | «La plataforma muestra el corte de los datos. El mapa agrega por zona: nunca se publica un negocio individual. El pronóstico se calculó con datos hasta 2024 y lleva su franja de incertidumbre. Streamlit es el respaldo y muestra los mismos datos.» |
+| 5 | 2:20–3:00 | Transparencia y calidad: disponibilidad en 14 días, acumulada, desde la reparación y «Sello no obtenido» | «Y mostramos lo que no cumplimos: al corte del <fecha en pantalla>, la captura funcionó <cifra en pantalla> de las veces en 14 días, lejos del 95 % que pide el Sello TDL. El Sello no está obtenido; la fecha estimada es un escenario.» |
 
-**Lista de verificación**
-- [ ] Resolución legible (texto del navegador al 125 % o más) y audio probado.
-- [ ] Notificaciones del sistema desactivadas; sin token, correos ni datos personales a la vista.
-- [ ] El token y `TDL_CONTACTO` no aparecen en pantalla (el código enmascara el token, pero no abrir configuraciones).
-- [ ] Una sola toma continua por bloque; no recortar para esconder esperas: si hay espera, se dice.
-- [ ] El flujo grabado coincide con la demo en vivo (mismos pasos).
-- [ ] Archivo guardado en el equipo del Demo Day y en un segundo medio (USB o nube).
-- [ ] Nombre y fecha en el archivo; no se sube al repositorio si pesa mucho (un enlace en la ficha basta).
-- [ ] Se graba sobre el flujo real `actualizar-datos` y `web` (ya en `main`); si una ejecución falla durante la grabación, se muestra el fallo y la restauración, no se esconde.
+**Sobre el fallo de `agebs`:** si la ejecución que se graba es la automática de un día con datos nuevos y la corrección todavía no está en `main`, `agebs` puede fallar: se graba tal cual y se dice («la puerta conservó la publicación anterior; una ejecución posterior la completó»). No se recorta.
 
-## 3. Video de 2 minutos para el portafolio
-- **Objetivo:** que una persona sin formación estadística entienda qué descubrió el equipo, por qué es cierto y por qué puede confiar (criterio «terminado cuando» del PDF, p. 22).
-- **Duración:** 2:00 exactos o menos; ritmo de unas 280 palabras habladas como máximo.
-- **Estructura (guion de 2 min)**
-| Tiempo | Contenido | Qué mostrar |
+## 3. Video de portafolio · 2:00 · narración de 270 palabras
+Lo graban las dos (la locución la graba quien la firma). Texto en pantalla con las cifras clave; enlace al repositorio al final; declaración de IA generativa en la descripción.
+
+| Tiempo | Pantalla | Narración (borrador para ajustar con su voz) |
 |---|---|---|
-| 0:00–0:15 | El problema: quién necesita la ocupación de Manzanillo y para qué | Portada y una frase |
-| 0:15–0:40 | De dónde salen los datos (DataTur, DENUE) y su licencia | Esquema bronce, plata, oro |
-| 0:40–1:10 | Un hallazgo y su incertidumbre | Uno de los tres hallazgos validados ([`reporte-inteligencia.md`](reporte-inteligencia.md)), por ejemplo «+8.3 puntos desde 2019, pero 2.6 por menor oferta», con su margen |
-| 1:10–1:35 | Cómo sabemos que es cierto: puerta de calidad, pruebas, error del pronóstico | Resumen de la puerta de calidad |
-| 1:35–1:55 | Lo que no cumplimos y lo que aprendimos: disponibilidad 43.75 %, MANOVA sin diferencia detectable | Semáforo de las seis condiciones del Sello |
-| 1:55–2:00 | Cierre y enlace al repositorio | URL |
+| 0:00–0:15 | Portada de la plataforma con la bahía | «Si administras un hotel en Manzanillo, decides cuánto personal contratar y cuándo lanzar promociones. Construimos un observatorio para decidirlo con datos oficiales.» |
+| 0:15–0:40 | Esquema bronce → plata → oro y las fuentes | «Usamos la ocupación hotelera de la Secretaría de Turismo, de 2016 a 2024, y el directorio de negocios del INEGI, que capturamos dos veces al día. Cada dato pasa una puerta de calidad antes de publicarse.» |
+| 0:40–1:10 | Hallazgo 2 con su gráfica y el margen | «Un hallazgo: de 2019 a 2024 la ocupación de Manzanillo subió 8.3 puntos, mucho más que la mediana del país. Pero 2.6 de esos puntos vienen de que hay menos cuartos, no de más turistas. Por eso cada cifra lleva su margen.» |
+| 1:10–1:35 | Pronóstico con franja; puerta de calidad | «¿Cómo sabemos que es cierto? Comparamos modelos con un criterio fijado antes, y reportamos que el elegido apenas supera a uno simple. Las pruebas automáticas cubren la mayor parte del código.» |
+| 1:35–1:55 | Transparencia y calidad: disponibilidad | «Y decimos lo que falla: un error nuestro detuvo la captura una semana; hoy la disponibilidad está por debajo del 95 % y el Sello de calidad no está obtenido.» |
+| 1:55–2:00 | URL del repositorio y nombres | «Observatorio Turístico Colima-Manzanillo. Leslie Valadez y Eimy Urbina.» |
 
-**Lista de verificación**
-- [ ] Sin cifras que no estén en el repositorio; el hallazgo se dice con su margen.
-- [ ] Rótulo visible: «pronóstico histórico generado con datos hasta 2024».
-- [ ] No se dice «Sello obtenido» ni se muestran logos de organismos que no lo respaldan.
-- [ ] No se incluyen testimonios ni citas de terceros.
-- [ ] Subtítulos o texto en pantalla de las cifras clave.
-- [ ] Declaración de IA generativa en la descripción o en la ficha ([`ENTREGA.md`](ENTREGA.md)).
-- [ ] Ambas integrantes aparecen o son mencionadas; la locución la graba quien la firma.
-
-## 4. Orden de trabajo
-1. Hoy: probar la herramienta y ensayar las tomas 1 a 3 del respaldo.
-2. Antes del Demo Day: grabar el respaldo completo y copiarlo.
-3. 3 y 4-dic: grabar el video de 2 minutos con los hallazgos validados y enlazarlo en [`ENTREGA.md`](ENTREGA.md).
-
-## 5. Secuencia exacta de grabación
-Cada paso se graba en una sola toma; si hay espera, se dice. Nada de tokens, correos ni configuraciones a la vista.
-
-**Video de respaldo del flujo (3:00) · grabar antes del Demo Day**
-1. Preparar: cerrar notificaciones, navegador al 125 %, pestañas abiertas en este orden: Actions (`actualizar-datos`), la última ejecución terminada, la plataforma React, el tablero de Streamlit.
-2. Toma 1 (0:20): Actions → `captura-diaria-denue`, historial y última captura exitosa.
-3. Toma 2 (0:40): ejecución de `actualizar-datos`: trabajos `actualizar`, `agebs` y `web-datos` en verde; abrir el registro de la puerta de calidad (leídos, aceptados, rechazados).
-4. Toma 3 (0:30): el flujo `web` disparado por `actualizar-datos` y su despliegue; la nueva línea de la bitácora de capturas.
-5. Toma 4 (0:50): la plataforma React: «Transparencia» (corte y fecha de generación), «Territorio» (mapa por AGEB) y «Pronósticos» con su rótulo de pronóstico histórico; después, el tablero de Streamlit con el mismo corte.
-6. Toma 5 (0:40): «Transparencia»: disponibilidad 43.75 % y Sello no obtenido.
-7. Guardar en dos medios; revisar que se oiga y se lea; no subir al repositorio si pesa mucho.
-
-**Video de portafolio (2:00) · grabar el 3 o el 4-dic**
-1. Escribir el texto (máximo 280 palabras) con las cifras del reporte de inteligencia y confirmarlo contra el repositorio.
-2. Grabar primero la pantalla: portada, esquema de capas, un hallazgo con su gráfica, resumen de la puerta de calidad, semáforo del Sello.
-3. Grabar después la locución de quien firma y montar con subtítulos de las cifras.
-4. Revisar la lista de verificación del §3 y declarar el uso de IA generativa en la ficha.
-5. Enlazar el video en [`ENTREGA.md`](ENTREGA.md).
+## 4. Lista de verificación (ambos videos)
+- [ ] Herramienta probada con 10 segundos de imagen y audio (§1).
+- [ ] Ninguna cifra que no esté en pantalla o en el repositorio; los hallazgos con su margen.
+- [ ] Rótulo visible «pronóstico histórico con datos hasta 2024».
+- [ ] No se dice «Sello obtenido», «cliente» ni «Demo Day» como hechos sin evidencia; sin testimonios ni logos ajenos.
+- [ ] Sin token, `TDL_CONTACTO`, correos ni datos personales en pantalla.
+- [ ] Archivos con nombre y fecha, en dos medios; se publican como enlace (YouTube no listado o Drive) y el enlace va en [`ENTREGA.md`](ENTREGA.md); no se suben al repositorio si pesan mucho.

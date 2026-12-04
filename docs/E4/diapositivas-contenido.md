@@ -1,25 +1,25 @@
-# Contenido de las diapositivas del Demo Day
+# Contenido definitivo de las diapositivas (pitch de 7 minutos)
 
-Siete diapositivas para 7 minutos (ver tiempos en [`pitch-guion.md`](pitch-guion.md)). Una idea por diapositiva, sin párrafos; lo que se explica va en voz alta. El diseño usa la paleta del producto: azul #103B56, turquesa #078B95, arena #E9DCC6 y fondo claro. Toda cifra tiene su evidencia en el repositorio.
+Versión del 2026-12-03, con la plataforma publicada (código del PR #47) y las métricas dinámicas con corte en la captura del 2026-12-03 de las 09:51. Ocho diapositivas, una idea por diapositiva; lo que se explica va en voz alta. Paleta del producto: azul #103B56, turquesa #078B95, arena #E9DCC6, fondo claro; tipografía sin serifa; cifras grandes y su margen debajo. Toda cifra tiene su evidencia en el repositorio (columna «Fuente»). Los tiempos de esta tabla sustituyen a los del guion del 1-dic ([`pitch-guion.md`](pitch-guion.md)), que conserva las frases de transición y el plan B.
 
-| # | Título (la conclusión) | Qué se ve | Qué se dice | Tiempo | Voz |
-|---|---|---|---|---|---|
-| 1 | Un hotelero de Manzanillo decide con datos oficiales y verificables | Nombre del observatorio, la pregunta del cliente y las tres preguntas como índice | Quién decide (hoteleros, asociación, dependencia) y qué: personal, compras y promociones | 0:30 | A |
-| 2 | Los datos vienen de dos fuentes oficiales y abiertas | Dos tarjetas: DataTur (SECTUR, 64 destinos, 2016–2024, CC BY 4.0) y DENUE (INEGI, 134 establecimientos de hospedaje, captura diaria); flecha bronce, plata, oro | Institución, cobertura, licencia y que el bronce queda intacto con su hash | 1:00 | A |
-| 3 | Y también decimos lo que no tenemos | Tres iconos tachados: tarifas, cuartos por establecimiento, datos posteriores a 2024 | El histórico hasta 2024 está autorizado por el profesor; lo posterior es pronóstico | (incluida en 2) | A |
-| 4 | Demo: así llegan los datos y así actualizan la plataforma | Cinco pasos en línea: captura, puerta de calidad, plata y oro, agregado por AGEB, publicación web | Se conduce la demo; señal de salida a los 3:00 | 3:00 | A conduce, B narra |
-| 5 | Sabemos que es cierto porque medimos su incertidumbre | Gráfica del pronóstico con franja y la leyenda «pronóstico histórico con datos hasta 2024»; los tres hallazgos del reporte de inteligencia (54.7 %, lugar 30 de 63; +8.3 pp con 2.6 pp por menor oferta; septiembre como mes bajo) | El modelo elegido casi no supera al método ingenuo; el MANOVA no detecta diferencias (n = 19, no es «iguales»); hallazgos con su margen | 1:10 | B |
-| 6 | Se puede confiar porque mostramos también lo que falla | Semáforo de los seis criterios del Sello: cuatro cumplen, reproducibilidad parcial, disponibilidad en rojo (43.75 % en 14 días) | La puerta de calidad, el CI y la auditoría cruzada; **el Sello no está obtenido**; el 14-dic es escenario | 1:00 | A |
-| 7 | Quién pagaría y qué falta validar | Cuatro clientes y servicios; costo de operar casi nulo en alojamiento; precios como hipótesis | Una frase de valor y una de lo que falta validar con clientes reales | 0:20 | B y A |
+| # | Título (la conclusión) | Qué se ve | Qué se dice (ideas clave, no lectura) | Fuente | Tiempo | Voz |
+|---|---|---|---|---|---|---|
+| 1 | Manzanillo decide su temporada con datos oficiales y verificables | Nombre del observatorio, foto de la bahía (con atribución), la pregunta del cliente y las tres preguntas como índice: ¿de dónde salen los datos?, ¿cómo sabemos que es cierto?, ¿por qué confiar? | Quién decide (hoteleros, asociación, dependencia de turismo) y qué decide: personal, compras, promociones | [`propuesta.md`](../E0/propuesta.md) | 0:30 | A |
+| 2 | Los datos vienen de fuentes oficiales y abiertas | Tres tarjetas: DataTur (SECTUR, 64 destinos, mensual 2016–2024, CC BY 4.0); DENUE (INEGI, captura diaria, 134 establecimientos de hospedaje en Manzanillo); Anuario de Colima 2022 (5,406 cuartos en Manzanillo, corte 2021). Debajo: bronce → plata → oro | El bronce queda intacto con su hash; lo que se rechaza va a cuarentena con su motivo | [`docs/fuentes/`](../fuentes/README.md), [`datasheet.md`](../E3/datasheet.md) | 0:40 | A |
+| 3 | Y decimos lo que no tenemos | Tres iconos tachados: tarifas, cuartos por establecimiento, ocupación posterior a 2024 | DataTur llega a 2024 (autorizado por el profesor); 2025 en adelante es pronóstico histórico, no observación | [`reporte-tecnico.md`](reporte-tecnico.md) §12 | 0:20 | A |
+| 4 | Demo: los datos llegan, pasan la puerta de calidad y actualizan la plataforma | Cinco pasos: captura (07:17 y 13:17) → puerta de calidad → plata y oro → agregado por AGEB → plataforma web y Streamlit | Se conduce la demo en vivo (o el video de respaldo si falla, diciéndolo) | [`demo-en-vivo.md`](demo-en-vivo.md), [`automatizacion-flujos.md`](automatizacion-flujos.md) | 2:30 | A conduce, B narra |
+| 5 | Tres hallazgos, cada uno con su margen | 1) 54.7 % en 2024, lugar 30 de 63 (margen 24 a 32), 3.2 puntos bajo la mediana de playa. 2) +8.3 puntos desde 2019, pero 2.6 por menor oferta. 3) Septiembre, el mes bajo: 43.3 %, 9.4 puntos bajo el promedio | Qué significa para el hotelero y qué **no** podemos decir con estos datos | [`reporte-inteligencia.md`](reporte-inteligencia.md), [`hallazgos.md`](hallazgos.md) | 1:00 | B |
+| 6 | Sabemos que es cierto porque medimos la incertidumbre | Gráfica del pronóstico con su franja y el rótulo «pronóstico histórico con datos hasta 2024»; dos frases: «el modelo casi no supera al ingenuo (2.64 frente a 2.75 puntos)» y «MANOVA: no se detecta diferencia (n = 19), que no es lo mismo que “son iguales”» | Elegimos el modelo con un criterio fijado antes de comparar y reportamos que su ventaja es pequeña | [`pronostico.md`](../E1/pronostico.md), [`multivariado.md`](../E3/multivariado.md) | 0:40 | B |
+| 7 | Se puede confiar porque mostramos también lo que falla | Semáforo de los seis criterios del Sello: completitud 100 %, cobertura 87 %, 0 secretos y 0 hallazgos críticos en verde; reproducibilidad parcial en ámbar; disponibilidad en rojo: **43.75 % en 14 días** (7 de 16), 65.52 % acumulada, 4 de 6 desde la reparación. Leyenda: «Sello TDL no obtenido · corte 3-dic» | Puerta de calidad, CI, auditoría cruzada; un fallo nuestro costó siete capturas; la misma cifra en las dos plataformas; el 14-dic es un escenario, no una promesa | [`solicitud-sello-tdl.md`](../E3/solicitud-sello-tdl.md), plataforma «Transparencia» | 0:50 | A |
+| 8 | Quién pagaría, cuánto cuesta operar y qué falta validar | Izquierda: hoy cuesta $0 en infraestructura (Actions, Pages, Streamlit, APIs abiertas); el costo real es el tiempo humano. Centro: hipótesis H1, convenio o suscripción del reporte para una asociación o dependencia. Derecha: escenario ilustrativo «10 h/mes, 3 clientes, margen 30 % → 650 a 1,733 MXN por cliente al mes, según el costo por hora». Rótulo grande: **SUPUESTOS · sin cliente validado** | Una frase de valor y una de lo que falta: preguntar a clientes reales cuánto vale su decisión; Pages no sirve para un servicio comercial | [`modelo-negocio.md`](modelo-negocio.md) §4 y §5 | 0:30 | B y A |
 
-## Énfasis pedidos
-- **Valor del producto:** la plataforma responde preguntas de decisión (posición entre destinos, recuperación, temporada baja, territorio), no solo muestra gráficas.
-- **Hallazgos:** los tres del reporte de inteligencia, con su margen y su límite.
-- **Demostración técnica:** de la captura a la publicación, con puerta de calidad y restauración si falla una puerta.
-- **Modelo de negocio:** hipótesis claramente rotuladas; ningún precio ni cliente se presenta como validado.
+Total: 7:00 (la demo absorbe cualquier atraso; si se pasa, se recortan las diapositivas 3 y 6).
 
 ## Qué no va en las diapositivas
 - Calificaciones, puntos ni autoevaluaciones.
-- El Sello TDL como obtenido, o la disponibilidad proyectada como resultado.
-- Cartas, testimonios o clientes que no existan.
+- El Sello TDL como obtenido, o la fecha del 14-dic como resultado.
+- Cartas, testimonios, logotipos o clientes que no existan; el escenario de precio sin su rótulo de supuesto.
 - Datos individuales de establecimientos (coordenadas, claves, nombres).
+
+## Entrega del archivo
+Exportar a PDF y guardarlo como `docs/E4/evidencia/diapositivas-e4.pdf` (o enlazarlo en [`ENTREGA.md`](ENTREGA.md) si se usa otra herramienta). Si se presentó con una versión anterior, se entrega la que se presentó y se anota la diferencia.

@@ -1,38 +1,46 @@
 # E4: requisitos oficiales frente a mejoras propias
 
-Corte: 2026-12-01. Fuente de los requisitos: PDF del Proyecto Integrador (páginas citadas). Este documento es una lista interna de requisitos y de la evidencia que existe; **no asigna puntos ni estima calificaciones**. Lo que aún no existe se marca «pendiente» y no lleva enlace.
+Corte: 2026-12-03. Versión publicada: código del PR #47 (`d1815f2`), desplegada el 2026-12-03 a las 11:18 (hora de la Ciudad de México); métricas dinámicas con corte en la captura del 2026-12-03 de las 09:51 (ejecución 47143508684). Fuente de los requisitos: PDF del Proyecto Integrador (páginas citadas). Lista interna de requisitos y evidencia; **no asigna puntos ni estima calificaciones**. Lo que no existe se marca «pendiente» y no lleva enlace.
 
-## 1. Requisitos del PDF
-| # | Requisito (PDF) | Pág. | Evidencia que existe en `main` | Estado |
+## 1. Requisitos del PDF (entregables obligatorios de E4)
+| # | Requisito (PDF) | Pág. | Evidencia en el repositorio | Estado al 2026-12-03 |
 |---|---|---|---|---|
-| 1 | Pitch de 7 min (pitch y demo) más 5 min de preguntas cruzadas de los tres docentes, organizado en las tres preguntas del cliente; al minuto 7 se corta | 22, 34 | [`pitch-guion.md`](pitch-guion.md), [`preguntas-cruzadas.md`](preguntas-cruzadas.md) | Guion listo; diapositivas y ensayo pendientes (las prepara el equipo) |
-| 2 | Demo en vivo: datos que llegan, pasan la puerta de calidad y actualizan el tablero | 22 | Captura DENUE en Actions ([`captura-diaria.yml`](../../.github/workflows/captura-diaria.yml)), [`pipeline/`](../../pipeline), [`tablero/streamlit_app.py`](../../tablero/streamlit_app.py) | El oro se regenera a mano al cerrar cada entrega: el flujo automático captura a tablero está pendiente (se creará en otra rama; sin ese flujo la demo usa el comando local, ver [`pitch-guion.md`](pitch-guion.md) §4) |
-| 3 | Plan B obligatorio: video grabado del flujo completo (con él, el criterio de demo baja a la mitad) | 34 | [`plan-videos.md`](plan-videos.md) | Plan escrito; grabación pendiente |
-| 4 | Reporte de inteligencia de 2 páginas: tres hallazgos, evidencia en lenguaje claro, recomendaciones, incertidumbre comunicada | 22, 28 | [`reporte-inteligencia-esquema.md`](reporte-inteligencia-esquema.md) | Esquema listo; **pendiente de hallazgos validados** (los valida otra línea de trabajo, rama `feature/e4-datos-web`) |
-| 5 | Reporte técnico final en el repositorio (arquitectura, fuentes, limpieza, análisis con supuestos, sistema de calidad, auditoría, lecciones) | 22 | [`reporte-tecnico-estructura.md`](reporte-tecnico-estructura.md) (índice) | Índice listo; el reporte (`docs/E4/reporte-tecnico.md`) está pendiente |
-| 6 | Relatoría final E0 a E4 con una reflexión de cada integrante sobre las tres materias | 22 | [`relatoria-final-estructura.md`](relatoria-final-estructura.md); [`relatoria-E1.md`](../relatoria-E1.md), [`relatoria-E2.md`](../relatoria-E2.md), [`relatoria-E3.md`](../relatoria-E3.md) | Estructura lista; las reflexiones las escribe cada integrante (sin texto escrito aquí) |
-| 7 | Modelo de negocio: quién paga, cuánto y por qué, con el costo de operar | 22 | [`modelo-negocio.md`](modelo-negocio.md) | Escrito con precios como hipótesis; falta validar con clientes |
-| 8 | Video de 2 minutos para el portafolio | 22 | [`plan-videos.md`](plan-videos.md) | Guion listo; grabación pendiente |
-| 9 | Defensa individual: cada integrante responde sobre su parte y la de su compañera (factor 1.0 / 0.8 / 0.5); aplica en el Demo Day a E2, E3 y E4 | 23 | Guía de estudio cruzada en [`preguntas-cruzadas.md`](preguntas-cruzadas.md) | Material listo; el estudio es de cada integrante |
-| 10 | Ficha `docs/E4/ENTREGA.md` con tres apartados por materia, relatoría e issues anteriores | 12, 33 | [`ENTREGA.md`](ENTREGA.md) | Borrador con lo existente y «pendiente» donde no |
-| 11 | Etiqueta `e4` antes de las 23:59 del día de entrega (lo tardío se evalúa sobre 70) | 8 | — | Pendiente; solo con autorización del usuario y CI en verde |
-| 12 | Uso de IA generativa declarado (herramienta y para qué) | 8, 33 | Sección en cada relatoría; [`ENTREGA.md`](ENTREGA.md) | Declarado; se repite en la relatoría final |
-| 13 | Reproducibilidad: cualquier persona clona y corre el análisis | 8 | [`README.md`](../../README.md), [`reproducibilidad-clon-limpio-b.md`](../E3/evidencia/reproducibilidad-clon-limpio-b.md) | Revisión dentro del equipo; no hay un tercero ajeno |
-| 14 | Bono: Sello TDL obtenido (todos los criterios con evidencia) | 20, 28 | [`solicitud-sello-tdl.md`](../E3/solicitud-sello-tdl.md), [`disponibilidad-y-sello.md`](../E3/disponibilidad-y-sello.md) | **No obtenido**: disponibilidad 43.75 % en 14 días frente a 95 %; recuperación proyectada 2026-12-14, solo escenario |
-| 15 | Bono: cliente real (carta o video de alguien del sector que usaría o pagaría) | 28 | Plan en [`modelo-negocio.md`](modelo-negocio.md) §6 | Sin evidencia: no se fabrica |
-| 16 | Registros PSP de cada integrante (E4 separado) | 32 | [`calidad/`](../../calidad/README.md) | Filas de E4 solo con actividades reales; nada se registra desde estos documentos |
+| 1 | Pitch de 7 min más 5 min de preguntas cruzadas, organizado en las tres preguntas del cliente | 22, 28, 34 | [`pitch-guion.md`](pitch-guion.md), [`diapositivas-contenido.md`](diapositivas-contenido.md) | Contenido definitivo de las diapositivas listo; archivo diseñado pendiente. La presentación del 2-dic no se registra aquí sin evidencia |
+| 2 | Demo en vivo: datos que llegan, pasan la puerta de calidad y actualizan el tablero | 22, 28 | [`demo-en-vivo.md`](demo-en-vivo.md), [`automatizacion-flujos.md`](automatizacion-flujos.md), [`actualizar-datos.yml`](../../.github/workflows/actualizar-datos.yml) | Cadena automática funcionando: `actualizar-datos` 47160432505 y `web` 47160775699 en verde el 3-dic. Defecto de `agebs` del 3-dic corregido (pendiente de aprobación) |
+| 3 | Plan B obligatorio: video grabado del flujo completo | 34 | [`plan-videos.md`](plan-videos.md) §2 | Guion definitivo; grabación pendiente |
+| 4 | Reporte de inteligencia de 2 páginas: tres hallazgos, evidencia clara, recomendaciones, incertidumbre | 22, 28 | [`reporte-inteligencia.md`](reporte-inteligencia.md), [PDF](evidencia/reporte-inteligencia.pdf), [`hallazgos.md`](hallazgos.md) | Completo; usa DataTur hasta 2024 y no cambia con la captura diaria. Pendiente revisión final de B |
+| 5 | Reporte técnico final (arquitectura, fuentes, limpieza, análisis con supuestos, calidad, auditoría, lecciones) | 22, 28 | [`reporte-tecnico.md`](reporte-tecnico.md) | Actualizado con la versión publicada; pendiente revisión de B (§5 y §10) |
+| 6 | Relatoría final E0 a E4 con una reflexión de cada integrante | 22 | [`relatoria-E4.md`](../relatoria-E4.md) | Historia actualizada al 3-dic; **pendientes las dos reflexiones y la conformidad** |
+| 7 | Modelo de negocio: quién paga, cuánto y por qué, con el costo de operar | 22, 28 | [`modelo-negocio.md`](modelo-negocio.md) | Costos actuales, costos futuros y escenario de precio con supuestos rotulados; sin cliente ni precio validado |
+| 8 | Video de 2 minutos para el portafolio | 22 | [`plan-videos.md`](plan-videos.md) §3 | Guion definitivo; grabación pendiente |
+| 9 | Preguntas cruzadas y defensa individual | 23, 28 | [`preguntas-cruzadas.md`](preguntas-cruzadas.md) | Material listo |
+| 10 | Ficha `docs/E4/ENTREGA.md` con tres apartados por materia | 12 | [`ENTREGA.md`](ENTREGA.md) | Actualizada al 3-dic; faltan los enlaces de videos y diapositivas |
+| 11 | Etiqueta `e4` antes de las 23:59 del 4-dic y registro en el formulario | 12 | — | Pendiente; solo con autorización y CI en verde |
+| 12 | Ningún issue abierto sin respuesta antes de la entrega | 13 | Issues #37 y #43 (alertas del bot) | Comentarios de resolución preparados; se cierran al publicarlos |
+| 13 | Umbrales de E4: completitud ≥ 95 %, cobertura ≥ 60 %, 0 secretos, 0 hallazgos críticos, reproducibilidad | 21 | [`solicitud-sello-tdl.md`](../E3/solicitud-sello-tdl.md) | Cumplen salvo reproducibilidad por un tercero ajeno (no existe; se declara) |
+| 14 | Registros PSP/TSP de cada integrante (E4 separado) | 21 | [`calidad/e4/`](../../calidad/e4/README.md) | Actividades y defectos con evidencia recuperados; **duraciones por confirmar por cada integrante** |
+| 15 | Uso de IA generativa declarado | 8 | [`ENTREGA.md`](ENTREGA.md), [`relatoria-E4.md`](../relatoria-E4.md) | Declarado |
+
+### Bonos opcionales
+| Bono | Pág. | Estado |
+|---|---|---|
+| Sello TDL obtenido (+5) | 20, 28 | **No obtenido**: 43.75 % en 14 días (7 de 16) frente a 95 %; 65.52 % acumulada; 4 de 6 desde la reparación. La fecha 2026-12-14 es un escenario |
+| Cliente real (+5) | 28 | **Sin evidencia**; no se fabrica ni se declara |
 
 ## 2. Mejoras propias (no las pide el PDF)
-Estas mejoras no sustituyen ningún requisito; se presentan como valor añadido y con su estado real. Ninguna debe consumir tiempo de los requisitos 1 a 10.
+No sustituyen ningún requisito; se presentan como valor añadido con su estado real.
 
-| Mejora | Qué aporta | Estado a 2026-12-01 | Riesgo |
-|---|---|---|---|
-| Aplicación web en React (estática, sin FastAPI) | Sitio estable y rápido que lee JSON generados por el pipeline | Propuesta; línea paralela en otra rama. El tablero oficial de la demo es el de Streamlit | Doble mantenimiento; poco tiempo antes del 2-dic |
-| Comparador de 64 destinos | La capa plata ya contiene los 64 destinos de DataTur; el oro solo publica Manzanillo | Propuesta; las cifras exploratorias no están versionadas ni publicadas | Definición comparable entre destinos por verificar |
-| DENUE ampliado (restaurantes, agencias, transporte, cultura) | Ecosistema económico turístico | Propuesta; un piloto limitado como máximo | Volumen, privacidad (no versionar coordenadas), una regla de calidad por código nuevo |
-| Flujo automatizado captura, calidad, tablero (`actualizar-datos`) | Cierra el lazo que pide la demo (requisito 2): es **mejora de proceso y a la vez condición práctica del requisito** | Propuesto; pendiente de autorización y de prueba | No tocar la ruta de captura; no añadir pruebas que dependan de datos vivos (lección de las ejecuciones 31 y 32) |
-| Comparaciones y pronóstico presentados con intervalos y límites en cada gráfica | Comunicación honesta de la incertidumbre (la pide el PDF; el estilo es nuestro) | En el tablero actual | — |
+| Mejora | Qué aporta | Estado al 2026-12-03 |
+|---|---|---|
+| Plataforma web React en GitHub Pages (8 secciones, contrato 1.4.0) | Vista principal del observatorio, sin servidor | Publicada ([`web-plataforma.md`](web-plataforma.md)) |
+| Automatización captura → actualizar-datos → web | Publicación sin intervención (también sostiene el requisito 2) | Funcionando; corrección de `agebs` preparada ([`automatizacion-flujos.md`](automatizacion-flujos.md) §8) |
+| Comparador de destinos de DataTur | Posición de Manzanillo entre 63 destinos | Publicado |
+| DENUE ampliado (servicios por AGEB y 10 municipios de Colima) | Ecosistema económico turístico | Publicado con control de privacidad entre archivos |
+| Capacidad de alojamiento (Anuario de Colima 2022) | Cuartos por municipio, tipo y categoría (corte 2021) | Publicado |
+| Un solo cálculo del Sello para web y Streamlit | Mismas cifras en las dos plataformas | Publicado (PR #47) |
+| Rediseño de interfaz de B (rama `feature/e4-ux-paneles-eimy`, desde `main` `77ac739`): panel comercial y analítico, modo claro y oscuro, mejoras visuales y de accesibilidad, correcciones de gráficas y aclaración del indicador de estacionalidad | Mejor lectura para el cliente y accesibilidad | **Implementado localmente por B y en revisión** (66 pruebas de React y 64 capturas revisadas, según B); **no publicado**. Su documentación va en [`web-plataforma.md`](web-plataforma.md) con su PR |
+| Manual de usuario de la plataforma | Revisión de diseño y base del manual definitivo | Revisado por B; se actualiza con las capturas definitivas después de integrar el rediseño (fuera del repositorio) |
 
 ## 3. Cómo usar esta tabla
 - Si una mejora compite por tiempo con un requisito de la sección 1, gana el requisito.
-- Una mejora no se menciona en el pitch como hecha si no está en `main` y verificada.
+- Una mejora no se menciona en el pitch como hecha si no está publicada y verificada.
