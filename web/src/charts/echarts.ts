@@ -3,6 +3,7 @@ import * as echarts from 'echarts/core'
 import { BarChart, HeatmapChart, LineChart, ScatterChart } from 'echarts/charts'
 import { AriaComponent, GridComponent, LegendComponent, MarkAreaComponent, MarkLineComponent, TooltipComponent, VisualMapComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
+import { adaptarColores } from '../lib/tema'
 
 echarts.use([BarChart, HeatmapChart, LineChart, ScatterChart, AriaComponent, GridComponent, LegendComponent, MarkAreaComponent, MarkLineComponent, TooltipComponent, VisualMapComponent, CanvasRenderer])
 
@@ -28,7 +29,7 @@ export const TRAZOS = ['solid', 'dashed', 'dotted'] as const
 
 const fuente = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
 
-echarts.registerTheme('colima', {
+const TEMA_CLARO = {
   color: PALETA,
   backgroundColor: 'transparent',
   textStyle: { fontFamily: fuente, color: COLORES.texto },
@@ -53,7 +54,15 @@ echarts.registerTheme('colima', {
     splitLine: { lineStyle: { color: '#E3E9EE' } },
   },
   line: { symbolSize: 6, lineStyle: { width: 2.4 } },
-})
+  visualMap: { textStyle: { color: COLORES.textoSuave } },
+}
+
+// Mismo tema con los colores traducidos al modo oscuro (lib/tema.ts).
+echarts.registerTheme('colima', TEMA_CLARO)
+const temaOscuro = adaptarColores(TEMA_CLARO, 'oscuro')
+// En fondo oscuro, los rótulos de barras y líneas van en texto claro y sin el contorno blanco que ECharts añade por omisión.
+const rotuloOscuro = { color: '#E3EAF0', textBorderWidth: 0 }
+echarts.registerTheme('colima-oscuro', { ...temaOscuro, bar: { label: rotuloOscuro }, line: { ...temaOscuro.line, label: rotuloOscuro }, scatter: { label: rotuloOscuro } })
 
 export { echarts }
 export type { EChartsCoreOption } from 'echarts/core'

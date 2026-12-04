@@ -54,7 +54,7 @@ export function CapacidadAlojamiento() {
         const estPor = (v: string) => est[dim].find((f) => f.valor === v)
         const corte = fmtFecha(c.fecha_corte)
         const opcion = {
-          aria: { enabled: true, decal: { show: true } },
+          aria: { enabled: true },
           legend: { top: 0 },
           grid: { left: 170, right: 40, top: 36, bottom: 24 },
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
@@ -72,7 +72,7 @@ export function CapacidadAlojamiento() {
                 ],
         }
         const boton = (activo: boolean) =>
-          `rounded-lg border px-3 py-1.5 text-sm font-semibold ${activo ? 'border-azul bg-azul text-white' : 'border-suave bg-white text-azul hover:bg-arena-suave'}`
+          `rounded-lg border px-3 py-1.5 text-sm font-semibold ${activo ? 'border-marca bg-marca text-white' : 'border-suave bg-superficie text-azul hover:bg-arena-suave'}`
         return (
           <div className="space-y-4">
             <Aviso titulo="Registro de 2021, no de hoy" tono="azul">

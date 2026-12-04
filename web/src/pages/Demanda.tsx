@@ -4,7 +4,7 @@ import { Chart } from '../charts/Chart'
 import { COLORES } from '../charts/echarts'
 import { CategoriasHotel } from '../components/CategoriasHotel'
 import { Descomposicion } from '../components/Descomposicion'
-import { ChartCard, Estado, SeccionTitulo } from '../components/ui'
+import { ChartCard, Estado, MasEnAnalitico, SeccionTitulo, SoloAnalitico } from '../components/ui'
 import { cargarDestinos, cargarMeta, cargarSeries } from '../lib/archivos'
 import { matrizAnioMes, participacionMensual, perfilMensual, sumaAnual } from '../lib/analytics'
 import { useArchivos } from '../lib/data'
@@ -65,7 +65,7 @@ function Panel({ destino, datos, corte }: { destino: Destino; datos: SeriesDesti
   const kMax = indiceMax(perfil)
   const kMin = indiceMin(perfil)
   const fuente = FUENTE_DATATUR
-  const aria = { enabled: true, decal: { show: true } }
+  const aria = { enabled: true }
 
   const optSerie = {
     aria,
@@ -91,7 +91,7 @@ function Panel({ destino, datos, corte }: { destino: Destino; datos: SeriesDesti
     aria,
     grid: { left: 48, right: 16, top: 8, bottom: 56 },
     tooltip: { formatter: (p: { value: [number, number, number | null] }) => `${heat.anios[p.value[1]]} · ${MESES[p.value[0]]}: ${fmtPct(p.value[2])}` },
-    xAxis: { type: 'category', data: MESES, splitArea: { show: true } },
+    xAxis: { type: 'category', data: MESES, axisTick: { show: false } },
     yAxis: { type: 'category', data: heat.anios.map(String), inverse: true },
     visualMap: { min: 0, max: 90, calculable: false, orient: 'horizontal', left: 'center', bottom: 0, itemWidth: 14, itemHeight: 140, text: ['90 %', '0 %'], inRange: { color: ['#F4EEE2', '#9FD3D6', '#078B95', '#103B56'] } },
     series: [
@@ -100,6 +100,9 @@ function Panel({ destino, datos, corte }: { destino: Destino; datos: SeriesDesti
         type: 'heatmap',
         data: heat.valores.flatMap((fila, y) => fila.map((v, x) => [x, y, v])),
         label: { show: true, fontSize: 10, formatter: (p: { value: [number, number, number | null] }) => (p.value[2] == null ? '' : String(Math.round(p.value[2]))) },
+        // Color liso por celda (sin tramas) separado por un borde del color de la tarjeta; la celda señalada se resalta.
+        itemStyle: { borderColor: '#FFFFFF', borderWidth: 2, borderRadius: 3 },
+        emphasis: { itemStyle: { borderColor: COLORES.calido, borderWidth: 3, shadowBlur: 10, shadowColor: 'rgba(16,59,86,0.35)' }, label: { fontWeight: 'bold', fontSize: 12 } },
       },
     ],
   }
@@ -263,11 +266,11 @@ export function Demanda() {
           const actual = locales.find((d) => d.id === id) ?? locales[0]
           return (
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center gap-3 rounded-xl border border-linea bg-white p-4">
+              <div className="sticky top-[7.5rem] z-10 flex flex-wrap items-center gap-3 rounded-xl border border-linea bg-superficie/95 p-3 shadow-sm backdrop-blur lg:top-3">
                 <label htmlFor="destino" className="font-semibold text-azul">
                   Destino
                 </label>
-                <select id="destino" value={actual?.id} onChange={(e) => setId(e.target.value)} className="min-w-0 max-w-full rounded-lg border border-suave bg-white px-3 py-2">
+                <select id="destino" value={actual?.id} onChange={(e) => setId(e.target.value)} className="min-w-0 max-w-full rounded-lg border border-suave bg-superficie px-3 py-2">
                   {locales.map((d) => (
                     <option key={d.id} value={d.id}>
                       {d.nombre} ({d.tipo === 'Centros de Playa' ? 'centro de playa' : 'ciudad'})
@@ -276,7 +279,7 @@ export function Demanda() {
                 </select>
                 <span className="text-sm text-suave">Cobertura: {actual?.periodo_inicio} a {actual?.periodo_fin}</span>
               </div>
-              <p className="rounded-xl border border-linea bg-white p-4 text-sm text-suave">
+              <p className="rounded-xl border border-linea bg-superficie p-4 text-sm text-suave">
                 DataTur reporta destinos turísticos, no el estado completo: <strong>Colima</strong> es la ciudad capital (hoteles de 2 a 5 estrellas) y{' '}
                 <strong>Manzanillo</strong> es un centro de playa. Ninguno representa por sí solo a todo el estado de Colima.{' '}
                 <Link to="/comparador" className="font-semibold text-turquesa-texto underline">
@@ -288,17 +291,20 @@ export function Demanda() {
               {actual && (
                 <>
                   <section aria-labelledby="cat-t" className="space-y-3">
-                    <h3 id="cat-t" className="text-xl font-bold text-azul">
+                    <h2 id="cat-t" className="text-xl font-bold text-azul">
                       ¿Qué categoría de hotel se llena más?
-                    </h3>
+                    </h2>
                     <CategoriasHotel destino={actual.id} corte={fmtFecha(meta.generado_utc)} />
                   </section>
+                  <MasEnAnalitico temas="la descomposición de la serie en estación, tendencia y ruido, y los meses que se salieron de lo normal" />
+                  <SoloAnalitico>
                   <section aria-labelledby="des-t" className="space-y-3">
-                    <h3 id="des-t" className="text-xl font-bold text-azul">
+                    <h2 id="des-t" className="text-xl font-bold text-azul">
                       ¿Cuánto es estación, cuánto tendencia y qué meses se salieron de lo normal?
-                    </h3>
+                    </h2>
                     <Descomposicion destino={actual.id} corte={fmtFecha(meta.generado_utc)} />
                   </section>
+                  </SoloAnalitico>
                 </>
               )}
             </div>

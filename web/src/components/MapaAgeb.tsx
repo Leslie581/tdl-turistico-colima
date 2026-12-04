@@ -7,6 +7,8 @@ import urlWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 
 maplibregl.setWorkerUrl(urlWorker)
 import { cajaDe, descripcionAgeb } from '../lib/mapa'
+import { useTema } from '../lib/preferencias'
+import { colorTema } from '../lib/tema'
 import type { GeoJsonAgeb, PropiedadesAgeb } from '../lib/types'
 
 // Rangos de establecimientos de hospedaje por AGEB. Cada paso cambia de tono Y de nombre en la leyenda (no solo color).
@@ -23,6 +25,7 @@ export function MapaAgeb({ geo, resaltar }: { geo: GeoJsonAgeb; resaltar?: strin
   const cont = useRef<HTMLDivElement>(null)
   const claveResaltar = (resaltar ?? []).join(',')
   const [fallo, setFallo] = useState<string | null>(null)
+  const tema = useTema()
   const [detalle, setDetalle] = useState<string>('Pasa el cursor o toca una AGEB para ver su rango.')
 
   useEffect(() => {
@@ -33,7 +36,7 @@ export function MapaAgeb({ geo, resaltar }: { geo: GeoJsonAgeb; resaltar?: strin
       mapa = new maplibregl.Map({
         container: el,
         // Sin mapa base de teselas: solo un fondo liso y los polígonos propios.
-        style: { version: 8, sources: {}, layers: [{ id: 'fondo', type: 'background', paint: { 'background-color': '#E6EEF4' } }] },
+        style: { version: 8, sources: {}, layers: [{ id: 'fondo', type: 'background', paint: { 'background-color': colorTema('#E6EEF4', tema) } }] },
         attributionControl: { compact: true, customAttribution: 'Límites: INEGI, Marco Geoestadístico 2020 · Oferta: DENUE (INEGI)' },
         cooperativeGestures: true,
       })
@@ -53,14 +56,14 @@ export function MapaAgeb({ geo, resaltar }: { geo: GeoJsonAgeb; resaltar?: strin
       for (const r of RANGOS) pasos.push(r.rango, r.color)
       pasos.push('#FFFFFF')
       mapa.addLayer({ id: 'ageb-relleno', type: 'fill', source: 'ageb', paint: { 'fill-color': pasos as never, 'fill-opacity': 0.92 } })
-      mapa.addLayer({ id: 'ageb-borde', type: 'line', source: 'ageb', paint: { 'line-color': '#4A5D6C', 'line-width': 0.6 } })
+      mapa.addLayer({ id: 'ageb-borde', type: 'line', source: 'ageb', paint: { 'line-color': colorTema('#4A5D6C', tema), 'line-width': 0.6 } })
       // Celdas con conteo oculto: borde discontinuo (segundo canal además del color)
       mapa.addLayer({
         id: 'ageb-ocultas',
         type: 'line',
         source: 'ageb',
         filter: ['==', ['get', 'suprimida'], true],
-        paint: { 'line-color': '#B4530F', 'line-width': 1.4, 'line-dasharray': [2, 2] },
+        paint: { 'line-color': colorTema('#B4530F', tema), 'line-width': 1.4, 'line-dasharray': [2, 2] },
       })
       if (marcadas.size > 0) {
         mapa.addLayer({
@@ -68,7 +71,7 @@ export function MapaAgeb({ geo, resaltar }: { geo: GeoJsonAgeb; resaltar?: strin
           type: 'line',
           source: 'ageb',
           filter: ['==', ['get', 'resaltada'], true],
-          paint: { 'line-color': '#7A4E9E', 'line-width': 3.2 },
+          paint: { 'line-color': colorTema('#7A4E9E', tema), 'line-width': 3.2 },
         })
       }
       // Con AGEB resaltadas, el encuadre inicial se centra en ellas (el resto del municipio sigue visible al alejar).
@@ -90,7 +93,7 @@ export function MapaAgeb({ geo, resaltar }: { geo: GeoJsonAgeb; resaltar?: strin
       ro.disconnect()
       mapa.remove()
     }
-  }, [geo, claveResaltar])
+  }, [geo, claveResaltar, tema])
 
   if (fallo) {
     return (

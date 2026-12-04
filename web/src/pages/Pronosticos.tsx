@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react'
 import { Chart } from '../charts/Chart'
 import { COLORES } from '../charts/echarts'
 import { EscenarioEstres } from '../components/EscenarioEstres'
-import { Aviso, ChartCard, Estado, SeccionTitulo, Tarjeta } from '../components/ui'
+import { Aviso, ChartCard, Estado, MasEnAnalitico, SeccionTitulo, SoloAnalitico, Tarjeta } from '../components/ui'
+import { usePanel } from '../lib/preferencias'
 import { cargarMeta, cargarPronostico } from '../lib/archivos'
 import { alinearSeries, rangoPeriodos } from '../lib/analytics'
 import { useArchivos } from '../lib/data'
@@ -13,6 +14,7 @@ const FUENTE = 'DataTur Base70 (SECTUR, CC BY 4.0), oro de Manzanillo; modelo y 
 
 function Contenido({ p, corte }: { p: PronosticoFile; corte: string }) {
   const [metodo, setMetodo] = useState<'gauss' | 'bootstrap'>('gauss')
+  const comercial = usePanel() === 'comercial'
   const calc = useMemo(() => {
     const periodos = rangoPeriodos('2016-01', '2027-12')
     const pr = p.proyeccion_2025_2027
@@ -52,7 +54,7 @@ function Contenido({ p, corte }: { p: PronosticoFile; corte: string }) {
   ]
 
   const opcion = {
-    aria: { enabled: true, decal: { show: true } },
+    aria: { enabled: true },
     grid: { left: 46, right: 14, top: 64, bottom: 44 },
     legend: { top: 0, data: ['Observado', 'Pronóstico histórico 2024 (modelo con datos hasta 2023-12)', 'Pronóstico histórico 2025-2027 (datos hasta 2024-12)', 'Intervalo de 95 %'], type: 'scroll' },
     tooltip: { trigger: 'axis', formatter: tooltip },
@@ -83,7 +85,7 @@ function Contenido({ p, corte }: { p: PronosticoFile; corte: string }) {
 
   const errores = [...p.errores_modelos_2024].sort((a, b) => (a.rmse ?? Infinity) - (b.rmse ?? Infinity))
   const optErr = {
-    aria: { enabled: true, decal: { show: true } },
+    aria: { enabled: true },
     grid: { left: 190, right: 40, top: 8, bottom: 24 },
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (v: unknown) => `${v} pp` },
     xAxis: { type: 'value', name: 'RMSE (pp)', nameLocation: 'middle', nameGap: 24 },
@@ -109,7 +111,7 @@ function Contenido({ p, corte }: { p: PronosticoFile; corte: string }) {
         limite="El intervalo cubre el 95 % de los casos solo si el modelo es adecuado; los meses de COVID se tratan con una variable indicadora y no hay nada posterior a 2024. No sustituye datos observados."
         tipo="pronostico_historico"
         acciones={
-          <fieldset className="flex flex-wrap items-center gap-3 text-sm">
+          comercial ? undefined : <fieldset className="flex flex-wrap items-center gap-3 text-sm">
             <legend className="sr-only">Método del intervalo</legend>
             <span className="font-semibold">Intervalo:</span>
             {(['gauss', 'bootstrap'] as const).map((m) => (
@@ -123,6 +125,7 @@ function Contenido({ p, corte }: { p: PronosticoFile; corte: string }) {
         <Chart option={opcion} etiqueta="Serie de ocupación observada de Manzanillo de 2016 a 2024 y pronóstico histórico de 2025 a 2027 con intervalos" alto={380} />
       </ChartCard>
 
+      <SoloAnalitico>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <ChartCard
           titulo={elegido ? `El modelo elegido tuvo un error de ${elegido.rmse} pp en 2024 (RMSE)` : 'Error de los modelos en 2024'}
@@ -160,6 +163,7 @@ function Contenido({ p, corte }: { p: PronosticoFile; corte: string }) {
           <p className="mt-2 text-sm text-suave">{p.modelo.elegido_por}.</p>
         </Tarjeta>
       </div>
+      </SoloAnalitico>
     </div>
   )
 }
@@ -170,12 +174,17 @@ export function Pronosticos() {
     <>
       <SeccionTitulo titulo="Pronósticos con intervalos" lead="Qué esperaría el modelo de E1 para la ocupación de Manzanillo, con qué margen y qué tan bien acertó en el pasado. Rotulado siempre como pronóstico histórico." />
       <Estado s={s}>{([p, m]) => <Contenido p={p} corte={fmtFecha(m.generado_utc)} />}</Estado>
+      <div className="mt-8">
+        <MasEnAnalitico temas="el error de cada modelo en la prueba de 2024, el método del intervalo y un escenario de estrés como el de 2020" />
+      </div>
+      <SoloAnalitico>
       <section aria-labelledby="estres-t" className="mt-8 space-y-3">
-        <h3 id="estres-t" className="text-xl font-bold text-azul">
+        <h2 id="estres-t" className="text-xl font-bold text-azul">
           ¿Qué pasaría si se repitiera un choque como el de 2020?
-        </h3>
+        </h2>
         <Estado s={s}>{([, m]) => <EscenarioEstres corte={fmtFecha(m.generado_utc)} />}</Estado>
       </section>
+      </SoloAnalitico>
     </>
   )
 }

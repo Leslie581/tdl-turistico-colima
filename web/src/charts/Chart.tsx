@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { echarts, type EChartsCoreOption } from './echarts'
+import { useTema } from '../lib/preferencias'
+import { adaptarColores } from '../lib/tema'
 
 interface Props {
   option: EChartsCoreOption
@@ -12,11 +14,14 @@ interface Props {
 export function Chart({ option, etiqueta, alto = 320 }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const inst = useRef<ReturnType<typeof echarts.init> | null>(null)
+  const tema = useTema()
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const chart = echarts.init(el, 'colima', { renderer: 'canvas' })
+    // Al cambiar de tema se vuelve a crear la instancia con el tema de ECharts correspondiente;
+    // el efecto siguiente (declarado después, corre después) le aplica la opción.
+    const chart = echarts.init(el, tema === 'oscuro' ? 'colima-oscuro' : 'colima', { renderer: 'canvas' })
     inst.current = chart
     const ro = new ResizeObserver(() => chart.resize())
     ro.observe(el)
@@ -25,11 +30,11 @@ export function Chart({ option, etiqueta, alto = 320 }: Props) {
       chart.dispose()
       inst.current = null
     }
-  }, [])
+  }, [tema])
 
   useEffect(() => {
-    inst.current?.setOption(option, true)
-  }, [option])
+    inst.current?.setOption(adaptarColores(option, tema), true)
+  }, [option, tema])
 
   return <div ref={ref} role="img" aria-label={etiqueta} style={{ height: alto, width: '100%' }} />
 }

@@ -78,7 +78,7 @@ export function CategoriasHotel({ destino, corte }: { destino: string; corte: st
           })
         }
         const opcion = {
-          aria: { enabled: true, decal: { show: true } },
+          aria: { enabled: true },
           legend: { top: 0, type: 'scroll' },
           grid: { left: 48, right: 16, top: 44, bottom: 28 },
           tooltip: { trigger: 'axis', valueFormatter: (v: unknown) => (v == null ? 'sin año completo' : fmtPct(v as number)) },
@@ -115,7 +115,7 @@ export function CategoriasHotel({ destino, corte }: { destino: string; corte: st
                       type="button"
                       aria-pressed={metrica === m}
                       onClick={() => setMetrica(m)}
-                      className={`rounded-lg border px-3 py-1.5 font-semibold ${metrica === m ? 'border-azul bg-azul text-white' : 'border-suave bg-white text-azul hover:bg-arena-suave'}`}
+                      className={`rounded-lg border px-3 py-1.5 font-semibold ${metrica === m ? 'border-marca bg-marca text-white' : 'border-suave bg-superficie text-azul hover:bg-arena-suave'}`}
                     >
                       {m === 'ocupacion' ? 'Ocupación por categoría' : 'Peso de cada categoría en la oferta'}
                     </button>

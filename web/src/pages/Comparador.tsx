@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Chart } from '../charts/Chart'
 import { COLORES, PALETA, SIMBOLOS, TRAZOS } from '../charts/echarts'
 import { PlayaCiudades, ParecidosManzanillo } from '../components/ContextoNacional'
-import { Aviso, ChartCard, Estado, SeccionTitulo, Tarjeta } from '../components/ui'
+import { Aviso, ChartCard, Estado, MasEnAnalitico, SeccionTitulo, SoloAnalitico, Tarjeta } from '../components/ui'
 import { cargarComparador, cargarDestinos, cargarMeta } from '../lib/archivos'
 import { construirRanking, filtrarDestinos, ordenarFilas, valoresUnicos, type ClaveOrden } from '../lib/analytics'
 import { useArchivos } from '../lib/data'
@@ -11,6 +11,9 @@ import { FUENTE_DATATUR } from '../lib/useCorte'
 import type { ComparadorFile, Destino } from '../lib/types'
 
 const MAX_SELECCION = 6
+/** Con más destinos que esto, la gráfica del ranking muestra los primeros, Manzanillo y los seleccionados (con botón para ver todos). */
+const MAX_BARRAS = 20
+const PRIMEROS = 15
 
 function Contenido({ destinos, comp, corte }: { destinos: Destino[]; comp: ComparadorFile; corte: string }) {
   const [tipo, setTipo] = useState('todos')
@@ -18,6 +21,7 @@ function Contenido({ destinos, comp, corte }: { destinos: Destino[]; comp: Compa
   const [busqueda, setBusqueda] = useState('')
   const [anio, setAnio] = useState(2024)
   const [orden, setOrden] = useState<ClaveOrden>('ocupacion')
+  const [verTodos, setVerTodos] = useState(false)
   const [sel, setSel] = useState<string[]>(() => {
     const man = destinos.find((d) => d.es_manzanillo)
     const i = comp.anios.indexOf(2024)
@@ -34,6 +38,8 @@ function Contenido({ destinos, comp, corte }: { destinos: Destino[]; comp: Compa
   const sinAnio = filtrados.length - ranking.length
   const porId = useMemo(() => new Map(destinos.map((d) => [d.id, d])), [destinos])
   const selSet = new Set(sel)
+  const recortado = !verTodos && ranking.length > MAX_BARRAS
+  const barras = recortado ? ranking.filter((f, i) => i < PRIMEROS || f.esManzanillo || selSet.has(f.id)) : ranking
 
   function alternar(id: string) {
     setSel((p) => (p.includes(id) ? p.filter((x) => x !== id) : p.length >= MAX_SELECCION ? p : [...p, id]))
@@ -43,31 +49,31 @@ function Contenido({ destinos, comp, corte }: { destinos: Destino[]; comp: Compa
   const manFila = ranking.find((f) => f.esManzanillo)
 
   const optRanking = {
-    aria: { enabled: true, decal: { show: true } },
-    grid: { left: 150, right: 44, top: 8, bottom: 24 },
+    aria: { enabled: true },
+    grid: { left: 130, right: 44, top: 8, bottom: 24 },
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'shadow' },
       formatter: (ps: { dataIndex: number }[]) => {
-        const f = ranking[ranking.length - 1 - (ps[0]?.dataIndex ?? 0)]
+        const f = barras[barras.length - 1 - (ps[0]?.dataIndex ?? 0)]
         if (!f) return ''
         return `<b>${f.nombre}</b><br/>${f.tipo} · ${f.subtipo}<br/>Ocupación ${anio}: ${fmtPct(f.ocupacion)}<br/>Lugar ${fmtLugar(f.lugar, f.de)}`
       },
     },
     xAxis: { type: 'value', min: 0, max: 100, axisLabel: { formatter: '{value} %' } },
-    yAxis: { type: 'category', data: [...ranking].reverse().map((f) => f.nombre), axisLabel: { fontSize: 11, width: 140, overflow: 'truncate' } },
+    yAxis: { type: 'category', data: [...barras].reverse().map((f) => f.nombre), axisLabel: { fontSize: 11, width: 120, overflow: 'truncate' } },
     series: [
       {
         name: `Ocupación ${anio} (observado)`,
         type: 'bar',
         barMaxWidth: 14,
-        data: [...ranking].reverse().map((f) => ({
+        data: [...barras].reverse().map((f) => ({
           value: f.ocupacion,
           itemStyle: f.esManzanillo
             ? { color: COLORES.azul, borderColor: COLORES.calido, borderWidth: 2 }
             : selSet.has(f.id)
               ? { color: COLORES.turquesa }
-              : { color: '#B7C3CD', decal: { symbol: 'none' } },
+              : { color: '#B7C3CD' },
         })),
         label: { show: true, position: 'right', fontSize: 10, formatter: (p: { value: number }) => p.value.toFixed(1) },
       },
@@ -76,7 +82,7 @@ function Contenido({ destinos, comp, corte }: { destinos: Destino[]; comp: Compa
 
   const idsLineas = sel.filter((id) => comp.destinos[id])
   const optEvolucion = {
-    aria: { enabled: true, decal: { show: true } },
+    aria: { enabled: true },
     grid: { left: 46, right: 12, top: 56, bottom: 28 },
     legend: { top: 0, type: 'scroll' },
     tooltip: { trigger: 'axis', valueFormatter: (v: unknown) => fmtPct(v as number | null) },
@@ -94,7 +100,7 @@ function Contenido({ destinos, comp, corte }: { destinos: Destino[]; comp: Compa
   }
 
   const optPendiente = {
-    aria: { enabled: true, decal: { show: true } },
+    aria: { enabled: true },
     grid: { left: 46, right: 130, top: 16, bottom: 28 },
     tooltip: { trigger: 'axis', valueFormatter: (v: unknown) => fmtPct(v as number | null) },
     xAxis: { type: 'category', data: ['2019', '2024'], boundaryGap: false },
@@ -124,27 +130,27 @@ function Contenido({ destinos, comp, corte }: { destinos: Destino[]; comp: Compa
           <div className="space-y-3 text-sm">
             <div>
               <label htmlFor="f-tipo" className="block font-semibold">Tipo de destino</label>
-              <select id="f-tipo" value={tipo} onChange={(e) => { setTipo(e.target.value); setSubtipo('todos') }} className="mt-1 w-full rounded-lg border border-suave bg-white px-3 py-2">
+              <select id="f-tipo" value={tipo} onChange={(e) => { setTipo(e.target.value); setSubtipo('todos') }} className="mt-1 w-full rounded-lg border border-suave bg-superficie px-3 py-2">
                 <option value="todos">Todos</option>
                 {valoresUnicos(destinos, 'tipo').map((t) => <option key={t} value={t}>{t}</option>)}
               </select>
             </div>
             <div>
               <label htmlFor="f-sub" className="block font-semibold">Subtipo</label>
-              <select id="f-sub" value={subtipo} onChange={(e) => setSubtipo(e.target.value)} className="mt-1 w-full rounded-lg border border-suave bg-white px-3 py-2">
+              <select id="f-sub" value={subtipo} onChange={(e) => setSubtipo(e.target.value)} className="mt-1 w-full rounded-lg border border-suave bg-superficie px-3 py-2">
                 <option value="todos">Todos</option>
                 {subtipos.map((t) => <option key={t} value={t}>{t}</option>)}
               </select>
             </div>
             <div>
               <label htmlFor="f-anio" className="block font-semibold">Año del ranking</label>
-              <select id="f-anio" value={anio} onChange={(e) => setAnio(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-suave bg-white px-3 py-2">
+              <select id="f-anio" value={anio} onChange={(e) => setAnio(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-suave bg-superficie px-3 py-2">
                 {comp.anios.map((a) => <option key={a} value={a}>{a}</option>)}
               </select>
             </div>
             <div>
               <label htmlFor="f-q" className="block font-semibold">Buscar destino</label>
-              <input id="f-q" type="search" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} placeholder="Ej. Cancún" className="mt-1 w-full rounded-lg border border-suave bg-white px-3 py-2" />
+              <input id="f-q" type="search" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} placeholder="Ej. Cancún" className="mt-1 w-full rounded-lg border border-suave bg-superficie px-3 py-2" />
             </div>
           </div>
         </Tarjeta>
@@ -191,7 +197,7 @@ function Contenido({ destinos, comp, corte }: { destinos: Destino[]; comp: Compa
           acciones={
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <label htmlFor="orden" className="font-semibold">Ordenar por</label>
-              <select id="orden" value={orden} onChange={(e) => setOrden(e.target.value as ClaveOrden)} className="rounded-lg border border-suave bg-white px-2 py-1">
+              <select id="orden" value={orden} onChange={(e) => setOrden(e.target.value as ClaveOrden)} className="rounded-lg border border-suave bg-superficie px-2 py-1">
                 <option value="ocupacion">Ocupación</option>
                 <option value="cambio">Cambio 2019 a 2024</option>
                 <option value="amplitud">Amplitud estacional</option>
@@ -200,7 +206,19 @@ function Contenido({ destinos, comp, corte }: { destinos: Destino[]; comp: Compa
             </div>
           }
         >
-          {ranking.length === 0 ? <p className="py-8 text-center text-suave">Sin destinos comparables con estos filtros.</p> : <Chart option={optRanking} etiqueta={`Ranking de ocupación ${anio} de ${ranking.length} destinos`} alto={Math.max(220, ranking.length * 20 + 40)} />}
+          {ranking.length === 0 ? <p className="py-8 text-center text-suave">Sin destinos comparables con estos filtros.</p> : (
+            <>
+              <Chart option={optRanking} etiqueta={`Ranking de ocupación ${anio}: ${barras.length} de ${ranking.length} destinos`} alto={Math.max(220, barras.length * 22 + 40)} />
+              {ranking.length > MAX_BARRAS && (
+                <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-suave">
+                  <span>{recortado ? `Se muestran los ${PRIMEROS} primeros, Manzanillo y los seleccionados (${barras.length} de ${ranking.length}).` : `Se muestran los ${ranking.length} destinos.`}</span>
+                  <button type="button" onClick={() => setVerTodos((v) => !v)} aria-expanded={!recortado} className="rounded-lg border border-linea px-3 py-1 font-semibold text-turquesa-texto hover:bg-arena-suave">
+                    {recortado ? `Ver los ${ranking.length} destinos` : 'Ver menos'}
+                  </button>
+                </div>
+              )}
+            </>
+          )}
         </ChartCard>
 
         <ChartCard
@@ -228,6 +246,7 @@ function Contenido({ destinos, comp, corte }: { destinos: Destino[]; comp: Compa
           <p className="mt-2 text-sm text-suave">Mediana de {comp.resumen_nacional.n_destinos_cambio} destinos: {fmtPp(comp.resumen_nacional.mediana_cambio_2019_2024_pp)}.</p>
         </ChartCard>
 
+        <SoloAnalitico>
         <Tarjeta>
           <h3 className="text-lg font-bold text-azul">Tabla del ranking {anio}</h3>
           <p className="mb-2 text-sm text-suave">Observado. Ordenada según el selector del ranking. Los lugares y percentiles son nacionales; el cambio y la amplitud son del destino.</p>
@@ -255,6 +274,7 @@ function Contenido({ destinos, comp, corte }: { destinos: Destino[]; comp: Compa
             </table>
           </div>
         </Tarjeta>
+        </SoloAnalitico>
       </div>
     </div>
   )
@@ -271,17 +291,20 @@ export function Comparador() {
       <Estado s={s}>{([d, c, m]) => <Contenido destinos={d.destinos} comp={c} corte={fmtFecha(m.generado_utc)} />}</Estado>
       <div className="mt-8 space-y-6">
         <section aria-labelledby="playa-t" className="space-y-3">
-          <h3 id="playa-t" className="text-xl font-bold text-azul">
+          <h2 id="playa-t" className="text-xl font-bold text-azul">
             ¿Cuánto pesan los destinos de playa frente a las ciudades?
-          </h3>
+          </h2>
           <PlayaCiudades />
         </section>
+        <MasEnAnalitico temas="la tabla completa del ranking con percentiles nacionales y los destinos de playa con un perfil parecido al de Manzanillo (análisis multivariado)" />
+        <SoloAnalitico>
         <section aria-labelledby="par-t" className="space-y-3">
-          <h3 id="par-t" className="text-xl font-bold text-azul">
+          <h2 id="par-t" className="text-xl font-bold text-azul">
             ¿Con quién conviene compararse?
-          </h3>
+          </h2>
           <ParecidosManzanillo />
         </section>
+        </SoloAnalitico>
       </div>
     </>
   )

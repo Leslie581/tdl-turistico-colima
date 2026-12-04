@@ -46,7 +46,7 @@ export function EscenarioEstres({ corte }: { corte: string }) {
         if (!d) return null
         const etiquetas = d.trayectoria.map((p) => `M${p.mes_del_choque} (${nombreMes(p.mes_calendario).slice(0, 3)})`)
         const opcion = {
-          aria: { enabled: true, decal: { show: true } },
+          aria: { enabled: true },
           legend: { top: 0 },
           grid: { left: 44, right: 12, top: 40, bottom: 40 },
           tooltip: { trigger: 'axis', valueFormatter: (v: unknown) => fmtPct(v as number) },
@@ -77,7 +77,7 @@ export function EscenarioEstres({ corte }: { corte: string }) {
                   type="button"
                   aria-pressed={k === id}
                   onClick={() => setId(k)}
-                  className={`rounded-lg border px-3 py-1.5 font-semibold ${k === id ? 'border-azul bg-azul text-white' : 'border-suave bg-white text-azul hover:bg-arena-suave'}`}
+                  className={`rounded-lg border px-3 py-1.5 font-semibold ${k === id ? 'border-marca bg-marca text-white' : 'border-suave bg-superficie text-azul hover:bg-arena-suave'}`}
                 >
                   {v.nombre}
                 </button>
