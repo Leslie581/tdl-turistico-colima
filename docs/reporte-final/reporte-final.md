@@ -259,11 +259,31 @@ La relatoría final de E4 (Anexo X) integra las etapas con sus decisiones, defec
 
 # 23. Reflexiones individuales
 
-**Pendiente.** Cada integrante escribe su reflexión en primera persona, sin IA, sobre las tres materias y con un ejemplo concreto del proyecto; se incorporan aquí y en la relatoría final (§6) cuando las entreguen. No se redactan en nombre de nadie.
+Cada integrante escribe su reflexión en primera persona, sin IA; se incorporan sin cambios aquí y en la relatoría final (§6). No se redactan en nombre de nadie.
+
+**Leslie Valadez Macías (A).** *Texto proporcionado por Leslie el 2026-12-04.*
+
+Al inicio del proyecto imaginaba que desarrollaríamos algo útil y funcional, pero no esperaba que la obtención de los datos fuera tan complicada. Las indicaciones del proyecto establecían un enfoque muy específico; sin embargo, conforme avanzamos, encontramos la oportunidad de aprovechar la información para realizar más análisis y responder otras preguntas de interés para el sector turístico, sin perder el enfoque de nuestra variable principal.
+
+Algo que me pareció increíble durante este proyecto fue comprender cómo podemos obtener datos, procesarlos y convertirlos en información valiosa que puede influir en la dirección de un negocio y en sus decisiones futuras. También comprendí que las tres materias están relacionadas entre sí, ya que no basta con obtener los datos y realizar análisis estadísticos, sino que debemos garantizar su calidad, confiabilidad y seguridad para que los resultados realmente sean útiles.
+
+Una de las mayores dificultades fue mantener funcionando las capturas diarias y la automatización del pipeline. Durante el desarrollo se presentaron problemas con las ejecuciones programadas de GitHub Actions, las dependencias, la integración de cambios y la publicación de los datos. Esto me permitió comprender que desarrollar un sistema funcional no es lo mismo que mantenerlo funcionando constantemente. También aprendí la importancia de identificar las causas de los errores, documentarlos y comprobar que las soluciones funcionen en condiciones reales.
+
+Aunque no conseguimos el Sello TDL, considero que fue una experiencia importante para comprender que la calidad no se demuestra únicamente con el resultado final, sino con la constancia y el seguimiento durante todo el desarrollo. Corregir un problema no elimina los errores anteriores, pero sí nos permite aprender de ellos y mejorar nuestros procesos.
+
+Me siento satisfecha con la información que logramos obtener, aunque una de nuestras limitaciones fue no contar con datos más recientes de algunas fuentes. Sin embargo, de lo que más orgullosa me siento es de los análisis realizados y de cómo logramos presentarlos mediante un observatorio que permite consultar e interpretar la información desde diferentes perspectivas.
+
+También considero que el trabajo en equipo fue fundamental. Aprendí a coordinar actividades, revisar cambios, integrar diferentes aportaciones y tomar decisiones considerando tanto el funcionamiento técnico como las necesidades de los posibles usuarios.
+
+Si volviera a comenzar el proyecto, dedicaría más tiempo desde las primeras etapas a investigar la disponibilidad de las fuentes, establecer mecanismos de monitoreo y prevenir problemas de automatización. También buscaría desde el principio que el observatorio fuera más funcional y aprovechara mejor la información disponible, sin limitarlo únicamente al cumplimiento de los requisitos académicos.
+
+Finalmente, este proyecto me permitió comprender que la ingeniería de datos, el análisis estadístico y la calidad de los sistemas de información pueden complementarse para desarrollar soluciones con un valor real. Más allá de entregar un proyecto escolar, me satisface haber participado en la construcción de un producto funcional que tiene posibilidades de seguir creciendo y ser utilizado por personas del sector turístico.
+
+**Eimy Melissa Urbina Meza (B).** **Pendiente:** la entrega B.
 
 # 24. Registros PSP de E4
 
-Actividades y defectos con evidencia (fechas, PR y ejecuciones) están identificados; las duraciones las confirma cada integrante como estimación retrospectiva rotulada. El defecto 1 de E4 de A es el de `agebs` (capítulo 20). Estado al corte: **duraciones pendientes de confirmación**; los registros de E0 a E3 no se modifican. Ver [`calidad/e4/`](../../calidad/e4/README.md) y la retrospectiva de E0 a E3 (Anexo R).
+Actividades y defectos con evidencia (fechas, PR y ejecuciones), con duraciones confirmadas por cada integrante como estimación retrospectiva rotulada. **A (Leslie):** 600 min registrados en 17 actividades (1-dic 180, 2-dic 120, 3-dic 120, 4-dic 180); de los 240 min que reportó el 2-dic, 120 quedan sin asignar porque no hay confirmación personal del Demo Day. Seis defectos con 85 min de corrección dentro de esos tiempos (el de `agebs`, capítulo 20, es el 1); dos defectos candidatos quedan sin registrar por falta de evidencia de participación humana. **B (Eimy):** pendiente de su confirmación. Los registros de E0 a E3 no se modifican. Ver [`calidad/e4/`](../../calidad/e4/README.md) y la retrospectiva de E0 a E3 (Anexo R).
 
 # 25. Declaración de uso de IA generativa
 

@@ -38,7 +38,23 @@ El cronograma completo, con números de defecto de cada registro, está en [`doc
 
 ## 6. Reflexiones individuales
 ### Reflexión de A (Leslie Valadez Macías)
-*Pendiente: la escribe A en primera persona, sobre las tres materias, con un ejemplo concreto del proyecto (guía en [`relatoria-final-estructura.md`](E4/relatoria-final-estructura.md) §4).*
+*Texto proporcionado por Leslie el 2026-12-04 e incorporado sin cambios.*
+
+Al inicio del proyecto imaginaba que desarrollaríamos algo útil y funcional, pero no esperaba que la obtención de los datos fuera tan complicada. Las indicaciones del proyecto establecían un enfoque muy específico; sin embargo, conforme avanzamos, encontramos la oportunidad de aprovechar la información para realizar más análisis y responder otras preguntas de interés para el sector turístico, sin perder el enfoque de nuestra variable principal.
+
+Algo que me pareció increíble durante este proyecto fue comprender cómo podemos obtener datos, procesarlos y convertirlos en información valiosa que puede influir en la dirección de un negocio y en sus decisiones futuras. También comprendí que las tres materias están relacionadas entre sí, ya que no basta con obtener los datos y realizar análisis estadísticos, sino que debemos garantizar su calidad, confiabilidad y seguridad para que los resultados realmente sean útiles.
+
+Una de las mayores dificultades fue mantener funcionando las capturas diarias y la automatización del pipeline. Durante el desarrollo se presentaron problemas con las ejecuciones programadas de GitHub Actions, las dependencias, la integración de cambios y la publicación de los datos. Esto me permitió comprender que desarrollar un sistema funcional no es lo mismo que mantenerlo funcionando constantemente. También aprendí la importancia de identificar las causas de los errores, documentarlos y comprobar que las soluciones funcionen en condiciones reales.
+
+Aunque no conseguimos el Sello TDL, considero que fue una experiencia importante para comprender que la calidad no se demuestra únicamente con el resultado final, sino con la constancia y el seguimiento durante todo el desarrollo. Corregir un problema no elimina los errores anteriores, pero sí nos permite aprender de ellos y mejorar nuestros procesos.
+
+Me siento satisfecha con la información que logramos obtener, aunque una de nuestras limitaciones fue no contar con datos más recientes de algunas fuentes. Sin embargo, de lo que más orgullosa me siento es de los análisis realizados y de cómo logramos presentarlos mediante un observatorio que permite consultar e interpretar la información desde diferentes perspectivas.
+
+También considero que el trabajo en equipo fue fundamental. Aprendí a coordinar actividades, revisar cambios, integrar diferentes aportaciones y tomar decisiones considerando tanto el funcionamiento técnico como las necesidades de los posibles usuarios.
+
+Si volviera a comenzar el proyecto, dedicaría más tiempo desde las primeras etapas a investigar la disponibilidad de las fuentes, establecer mecanismos de monitoreo y prevenir problemas de automatización. También buscaría desde el principio que el observatorio fuera más funcional y aprovechara mejor la información disponible, sin limitarlo únicamente al cumplimiento de los requisitos académicos.
+
+Finalmente, este proyecto me permitió comprender que la ingeniería de datos, el análisis estadístico y la calidad de los sistemas de información pueden complementarse para desarrollar soluciones con un valor real. Más allá de entregar un proyecto escolar, me satisface haber participado en la construcción de un producto funcional que tiene posibilidades de seguir creciendo y ser utilizado por personas del sector turístico.
 
 ### Reflexión de B (Eimy Melissa Urbina Meza)
 *Pendiente: la escribe B en primera persona, sobre las tres materias, con un ejemplo concreto del proyecto.*

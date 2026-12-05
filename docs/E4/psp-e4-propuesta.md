@@ -1,6 +1,8 @@
 # PSP de E4: propuesta de distribución de tiempos (pendiente de confirmación)
 
-**Estado: PROPUESTA, no registro.** Los totales diarios los reportó cada integrante como estimación de su tiempo personal; la distribución entre actividades es una propuesta construida sobre la evidencia con hora de GitHub. Nada de esto se copia a [`calidad/e4/`](../../calidad/e4/README.md) hasta que cada integrante confirme sus filas; al hacerlo se rotulan `[ESTIMADO RETROSPECTIVO POR <NOMBRE>]`. No se cuenta la espera de GitHub Actions ni la ejecución autónoma de agentes de IA. Los registros de E0 a E3 no se modifican. Horas en hora de la Ciudad de México.
+**Estado (2026-12-04): A registrada en [`calidad/e4/`](../../calidad/e4/README.md); B sigue como propuesta.** Leslie confirmó sus totales y la distribución; se registraron 600 de sus 720 min: el Demo Day (120 min del 2-dic) no se registró por falta de confirmación personal y esos minutos quedan sin asignar. Los 110 min del 4-dic incluyen su reflexión ya escrita, no los videos. De los 105 min de defectos propuestos se registraron 85; relatoría PDF y favicon/título con empate quedan sin registrar (sin evidencia de detección humana).
+
+**Texto original de la propuesta:** Los totales diarios los reportó cada integrante como estimación de su tiempo personal; la distribución entre actividades es una propuesta construida sobre la evidencia con hora de GitHub. Nada de esto se copia a [`calidad/e4/`](../../calidad/e4/README.md) hasta que cada integrante confirme sus filas; al hacerlo se rotulan `[ESTIMADO RETROSPECTIVO POR <NOMBRE>]`. No se cuenta la espera de GitHub Actions ni la ejecución autónoma de agentes de IA. Los registros de E0 a E3 no se modifican. Horas en hora de la Ciudad de México.
 
 ## Leslie (A): 720 minutos reportados (1-dic 180, 2-dic 240, 3-dic 120, 4-dic 180)
 | Fecha | Fase | Actividad | Evidencia | Min. propuestos |

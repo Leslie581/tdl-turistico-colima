@@ -9,14 +9,14 @@ Equipo: Leslie Valadez Macías (integrante A, `Leslie581`) y Eimy Melissa Urbina
 | **Reporte Técnico Ejecutivo** (ruta exigida) | [`docs/reporte-final.pdf`](../reporte-final.pdf) · fuente editable y regeneración: [`docs/reporte-final/`](../reporte-final/README.md) | Generado; integra la relatoría y el modelo de negocio. Se regenera al recibir las reflexiones |
 | Reporte técnico (Markdown) | [`reporte-tecnico.md`](reporte-tecnico.md) | Actualizado al 4-dic |
 | Reporte de inteligencia (2 páginas) | [`evidencia/reporte-inteligencia.pdf`](evidencia/reporte-inteligencia.pdf) · [`reporte-inteligencia.md`](reporte-inteligencia.md) · [`hallazgos.md`](hallazgos.md) | Completo |
-| Relatoría final E0 a E4 | [`docs/relatoria-E4.md`](../relatoria-E4.md) | **Pendientes las dos reflexiones y la conformidad** |
+| Relatoría final E0 a E4 | [`docs/relatoria-E4.md`](../relatoria-E4.md) | Reflexión de A incorporada (§6); **pendientes la reflexión de B y la conformidad** |
 | Modelo de negocio | [`modelo-negocio.md`](modelo-negocio.md) | Completo con supuestos rotulados; sin cliente ni precio validado |
-| Registros PSP de E4 | [`calidad/e4/`](../../calidad/e4/README.md) · propuesta de distribución: [`psp-e4-propuesta.md`](psp-e4-propuesta.md) | **Duraciones pendientes de confirmación** de cada integrante |
+| Registros PSP de E4 | [`calidad/e4/`](../../calidad/e4/README.md) · propuesta de distribución: [`psp-e4-propuesta.md`](psp-e4-propuesta.md) | A: 600 min y 6 defectos (85 min) registrados como estimación retrospectiva de Leslie; 120 min del 2-dic sin asignar (Demo Day sin confirmación personal). **B: pendiente de su confirmación** |
 | Dataset publicado, licencia y ficha técnica | [`data/oro/`](../../data/oro) · [`LICENCIA-DATOS.md`](../../LICENCIA-DATOS.md) · [`datasheet.md`](../E3/datasheet.md) | Publicado (CC BY 4.0 de origen) |
 | Observatorio (plataforma web) | <https://leslie581.github.io/tdl-turistico-colima/> | Publicado (paneles Comercial y Analítico; modo claro y oscuro) |
 | Tablero de respaldo (Streamlit) | <https://tdl-turistico-colima.streamlit.app> | Publicado; mismo cálculo del Sello |
 | Manual de usuario | [`evidencia/manual-usuario.pdf`](evidencia/manual-usuario.pdf) | Versión del 4-dic (mejora propia; no la pide el PDF) |
-| Presentación (pitch) | Contenido: [`diapositivas-contenido.md`](diapositivas-contenido.md) · guion: [`pitch-guion.md`](pitch-guion.md) · archivo: pendiente (`evidencia/diapositivas-e4.pdf`) | **Archivo diseñado pendiente** |
+| Presentación (pitch) | Contenido: [`diapositivas-contenido.md`](diapositivas-contenido.md) · guion: [`pitch-guion.md`](pitch-guion.md) · archivo: [`evidencia/diapositivas-e4.pdf`](evidencia/diapositivas-e4.pdf) · fuente editable: [`presentacion/`](presentacion/README.md) | Hecho: 10 diapositivas, 7:00 con la demo; ensayo pendiente |
 | Video de respaldo de la demo (plan B) | Guion: [`plan-videos.md`](plan-videos.md) §2 · enlace: pendiente | **Grabación pendiente** |
 | Video de portafolio (2 min) | Guion: [`plan-videos.md`](plan-videos.md) §3 · enlace: pendiente | **Grabación pendiente** |
 | Preparación de preguntas cruzadas | [`preguntas-cruzadas.md`](preguntas-cruzadas.md) | Lista |
@@ -25,12 +25,12 @@ Equipo: Leslie Valadez Macías (integrante A, `Leslie581`) y Eimy Melissa Urbina
 ## Rúbrica de E4 (PDF p. 28; una calificación para las tres materias)
 | Criterio (puntos) | Evidencia principal | Estado |
 |---|---|---|
-| Pitch (20): tres preguntas del cliente con evidencia y en tiempo | [`diapositivas-contenido.md`](diapositivas-contenido.md), [`pitch-guion.md`](pitch-guion.md) | Se evalúa en la sesión del Demo Day; el repositorio no registra la presentación. Archivo de diapositivas pendiente |
+| Pitch (20): tres preguntas del cliente con evidencia y en tiempo | [`diapositivas-contenido.md`](diapositivas-contenido.md), [`pitch-guion.md`](pitch-guion.md) | Se evalúa en la sesión del Demo Day; el repositorio no registra la presentación. Diapositivas: [`evidencia/diapositivas-e4.pdf`](evidencia/diapositivas-e4.pdf) |
 | Demo en vivo (20): datos que llegan, pasan la puerta de calidad y actualizan el tablero | [`demo-en-vivo.md`](demo-en-vivo.md), [`automatizacion-flujos.md`](automatizacion-flujos.md) §8, [`evidencia/cadena-2026-12-04.md`](evidencia/cadena-2026-12-04.md); plan B: [`plan-videos.md`](plan-videos.md) §2 | Cadena validada en producción el 4-dic; video de respaldo pendiente |
 | Reporte de inteligencia (20): tres hallazgos con incertidumbre | [`evidencia/reporte-inteligencia.pdf`](evidencia/reporte-inteligencia.pdf) | Completo |
-| Reporte técnico y relatoría final (20): un tercero podría reproducir y operar | [`docs/reporte-final.pdf`](../reporte-final.pdf) caps. 17 a 20; [`README.md`](../../README.md); [`docs/relatoria-E4.md`](../relatoria-E4.md) | Completo salvo reflexiones y conformidad; reproducción verificada por B, sin tercero ajeno |
+| Reporte técnico y relatoría final (20): un tercero podría reproducir y operar | [`docs/reporte-final.pdf`](../reporte-final.pdf) caps. 17 a 20; [`README.md`](../../README.md); [`docs/relatoria-E4.md`](../relatoria-E4.md) | Completo salvo la reflexión de B y la conformidad; reproducción verificada por B, sin tercero ajeno |
 | Preguntas cruzadas (10): ambas responden cualquier materia | [`preguntas-cruzadas.md`](preguntas-cruzadas.md) | Se evalúa en la sesión |
-| Modelo de negocio (10): cliente, precio y costo de operación | [`modelo-negocio.md`](modelo-negocio.md) | Con números y supuestos rotulados; precio no validado |
+| Modelo de negocio (10): cliente, precio y costo de operación | [`modelo-negocio.md`](modelo-negocio.md) | Síntesis en §0 (cliente, necesidad, valor, precio, costos actuales y futuros, sostenibilidad, interés frente a ventas); supuestos rotulados; sin ventas ni precio aceptado |
 | Bono Sello TDL (+5) | [`docs/reporte-final.pdf`](../reporte-final.pdf) cap. 16; [`disponibilidad-y-sello.md`](../E3/disponibilidad-y-sello.md) | **No obtenido**: disponibilidad 43.75 % en 14 días frente a 95 % |
 | Bono cliente real (+5) | [`modelo-negocio.md`](modelo-negocio.md) §1 y §6 | **No acreditado**: interés de la persona entrevistada en E0 tras ver una demo; sin carta ni video |
 
@@ -57,11 +57,11 @@ Equipo: Leslie Valadez Macías (integrante A, `Leslie581`) y Eimy Melissa Urbina
 | Sistema de calidad, CI y pruebas | [`docs/reporte-final.pdf`](../reporte-final.pdf) caps. 5 y 9 a 12; [`plan_sqa.md`](../E1/plan_sqa.md); [`ci.yml`](../../.github/workflows/ci.yml); [`iso25010.md`](../E2/iso25010.md); [`iso25012.md`](../E2/iso25012.md) | 723 pruebas de Python en verde al corte |
 | Sello TDL: estado de los seis criterios | [`docs/reporte-final.pdf`](../reporte-final.pdf) cap. 16; [`solicitud-sello-tdl.md`](../E3/solicitud-sello-tdl.md); [`disponibilidad-y-sello.md`](../E3/disponibilidad-y-sello.md) | **No obtenido**; 43.75 % en 14 días (7 de 16), 66.67 % acumulada (20 de 30), 5 de 7 desde la reparación; el 14-dic es un escenario |
 | Auditoría y defectos | [`cierre-auditoria.md`](../E3/cierre-auditoria.md); [`calidad/e4/`](../../calidad/e4/README.md) | 0 críticos; AC-E2-02 (mayor) abierto |
-| Modelos de proceso y PSP | [`modelos-proceso.md`](../E3/modelos-proceso.md), [`retrospectiva-psp.md`](../E3/retrospectiva-psp.md), [`psp-e4-propuesta.md`](psp-e4-propuesta.md) | PSP de E4 por confirmar |
+| Modelos de proceso y PSP | [`modelos-proceso.md`](../E3/modelos-proceso.md), [`retrospectiva-psp.md`](../E3/retrospectiva-psp.md), [`psp-e4-propuesta.md`](psp-e4-propuesta.md) | PSP de E4: A registrado; B por confirmar |
 | Modelo de negocio | [`modelo-negocio.md`](modelo-negocio.md) | $0 de infraestructura; escenario de 650 a 1,733 MXN por cliente al mes (supuestos) |
 
 ## Relatoría
-Relatoría final: [`docs/relatoria-E4.md`](../relatoria-E4.md) (también Anexo X del reporte final). Relatorías de etapa: [`relatoria-E1.md`](../relatoria-E1.md), [`relatoria-E2.md`](../relatoria-E2.md), [`relatoria-E3.md`](../relatoria-E3.md). **Reflexiones individuales y conformidad de A y B: pendientes.**
+Relatoría final: [`docs/relatoria-E4.md`](../relatoria-E4.md) (también Anexo X del reporte final). Relatorías de etapa: [`relatoria-E1.md`](../relatoria-E1.md), [`relatoria-E2.md`](../relatoria-E2.md), [`relatoria-E3.md`](../relatoria-E3.md). **Reflexión de A incorporada; reflexión de B y conformidad de A y B: pendientes.**
 
 ## Issues
 - **#37** (`captura-fallida`): cerrado con el comentario de resolución.
