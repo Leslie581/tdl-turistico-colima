@@ -61,7 +61,7 @@ Reglas por fila con identificador (R-D01 a R-D08 para DataTur, R-E01 a R-E07 par
 # 5. Puertas de calidad, CI y supuestos estadísticos
 
 - **Puerta de calidad** en cada ejecución del pipeline: si no deja una salida confiable, termina con código 2 y no publica.
-- **CI** (`ci.yml`) en cada push y pull request: `ruff`, `pytest` con cobertura mínima de 75 %, `pip-audit` de dependencias, `gitleaks` (secretos), bloqueo del tablero y, para la web, `eslint`, `vitest`, compilación y prueba de humo. Al corte: **723 pruebas de Python** pasan (6 omitidas) en el entorno del proyecto; cobertura medida en el clon limpio de B: 87 %.
+- **CI** (`ci.yml`) en cada push y pull request: `ruff`, `pytest` con cobertura mínima de 75 %, `pip-audit` de dependencias, `gitleaks` (secretos), bloqueo del tablero y, para la web, `eslint`, `vitest`, compilación y prueba de humo. Al corte: **723 pruebas de Python** pasan (6 omitidas) en el entorno del proyecto; cobertura de `pipeline` y `extractores` medida por B en un clon limpio el 2026-11-30: 87 %.
 - **Supuestos estadísticos** junto a cada resultado (capítulos 6 a 8): normalidad, homocedasticidad, independencia, autocorrelación de residuos, potencia y tamaño de muestra.
 
 # 6. Series de tiempo, pronóstico, selección de modelos y residuos
