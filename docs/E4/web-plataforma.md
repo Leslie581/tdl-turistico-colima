@@ -27,7 +27,7 @@ Python (pipeline)  ──exportar_web──►  web/public/data/*.json, *.geojso
 | Inteligencia territorial (`#/territorio`) | Mapa MapLibre de 154 AGEB por rango, leyenda, privacidad, HHI y Gini, conteo por rango | Funciona; la AGEB insular (Revillagigedo) queda fuera del encuadre y se avisa |
 | Pronósticos (`#/pronosticos`) | Observado continuo; retrospectiva 2024 y pronóstico 2025-2027 discontinuos con franja de 95 % (gaussiano o bootstrap); errores 2024 por modelo | Funciona |
 | Laboratorio (`#/laboratorio`) | PCA (dispersión, cargas, varianza), MANOVA con supuestos, experimento E2 (2³, 3×2, confirmación) | Funciona; lectura defensiva de estructuras abiertas |
-| Transparencia (`#/transparencia`) | Disponibilidad REAL (43.75 % en 14 días; 61.54 % acumulada), escenario rotulado, fuentes y licencias, límites, frescura, linaje con SHA-256, definiciones; Sello no obtenido | Funciona |
+| Transparencia (`#/transparencia`) | Disponibilidad REAL (43.75 % en 14 días; 66.67 % acumulada al 4-dic), escenario rotulado, fuentes y licencias, límites, frescura, linaje con SHA-256, definiciones; Sello no obtenido | Funciona |
 | Ecosistema (`#/ecosistema`) | Estado vacío honesto: `ecosistema.json` dice `disponible: false` | Funciona (sin datos, a propósito) |
 
 Reglas de honestidad implementadas: el pronóstico se rotula siempre como **pronóstico histórico generado con datos hasta 2024-12, no una predicción hecha en diciembre de 2026**; el escenario de recuperación de la captura se rotula **ESCENARIO (no es medición)** frente a **REAL**; el Sello TDL se declara **no obtenido**; ningún archivo de datos contiene coordenadas, CLEE ni nombres de establecimientos (lo verifica una prueba).
