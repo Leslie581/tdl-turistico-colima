@@ -1,1 +1,21 @@
 fecha,inicio,fin,interrupcion_min,fase,actividad,minutos_estimados
+2026-12-01,,,,planeacion,[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Revision y aprobacion de la propuesta de evolucion de E4 (D1 a D9),40
+2026-12-01,,,,revision,[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Revision y fusion del PR #42,70
+2026-12-01,,,,codigo,[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Configuracion de GitHub Pages y de la variable PAGES_AUTO,30
+2026-12-01,,,,revision,[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Apertura y primera revision del PR #44,40
+2026-12-02,,,,revision,[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Revision final y fusion del PR #44,40
+2026-12-02,,,,pruebas,[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Lanzamiento y verificacion de servicios y municipios del DENUE ampliado (ejecuciones 46972414678 y 46972849220; sin contar la espera),30
+2026-12-02,,,,revision,[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Revision del PR #45 y aporte de la foto de la bahia,50
+2026-12-02,,,,revision,[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Preparacion de la defensa tecnica y revision del pipeline (contexto recuperado por Leslie de sus sesiones 54-55 con ChatGPT; sin artefacto en el repositorio),40
+2026-12-02,,,,revision,"[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Revision de la optimizacion, las fuentes y sus licencias (ese dia se incorporaron el Anuario de Colima 2022 y el DENUE ampliado con control de privacidad, commits de las 14:00 a 16:08)",30
+2026-12-02,,,,revision,"[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Preauditoria y revision de los requisitos de entrega (relatoria final, reporte tecnico, ENTREGA y pendientes actualizados en el commit de las 11:52)",50
+2026-12-03,,,,codigo,[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Diagnostico y aprobacion de la correccion de web-datos (PR #46),20
+2026-12-03,,,,revision,[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Revision final y fusion del PR #47,30
+2026-12-03,,,,pruebas,[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Publicacion y verificacion del sitio tras el PR #47,15
+2026-12-03,,,,documentacion,[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Revision del manual de usuario y envio a B,20
+2026-12-03,,,,pruebas,[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Revision del registro del fallo de agebs (ejecucion 47144022002),15
+2026-12-03,,,,revision,[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Apertura y fusion del PR #48,20
+2026-12-04,,,,revision,[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Apertura y fusion del PR #49,30
+2026-12-04,,,,pruebas,[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Lanzamiento manual de web y verificacion de Pages (ejecucion 47385034662),20
+2026-12-04,,,,pruebas,[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Revision de la ausencia de las capturas programadas del 4-dic,20
+2026-12-04,,,,documentacion,"[E4][ESTIMADO RETROSPECTIVO POR LESLIE] Revision documental del cierre (matriz, PSP, modelo de negocio, entrevista y reporte final) y redaccion de su reflexion individual",110

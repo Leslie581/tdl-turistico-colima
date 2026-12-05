@@ -10,7 +10,7 @@ Corte: 2026-12-04 · rama `docs/e4-cierre-final`. Fuente de verdad: el PDF ofici
 | 28 | «Un tercero podría reproducir y operar el observatorio» | `docs/reporte-final.pdf`; [`README.md`](../../README.md) | RF caps. 17 a 19 (pp. 25 a 27) | Parcial | Comandos reales del CI; clon limpio de B ([evidencia](../E3/evidencia/reproducibilidad-clon-limpio-b.md)) | Sin tercero ajeno; se declara (—) |
 | 22, 28 | Relatoría final E0 a E4 con una reflexión de cada integrante | [`docs/relatoria-E4.md`](../relatoria-E4.md); RF Anexo X | §1 a §7; RF p. 158 | Parcial | Historia, decisiones y defectos numerados | Reflexión de A (A), reflexión de B (B), conformidad (A y B) |
 | 22, 28 | Reporte de inteligencia de 2 páginas: tres hallazgos con incertidumbre y recomendaciones | [`evidencia/reporte-inteligencia.pdf`](evidencia/reporte-inteligencia.pdf) | 2 páginas | Cumple | Intervalos de 95 % en [`hallazgos.md`](hallazgos.md) | — |
-| 22, 28 | Modelo de negocio: quién paga, cuánto y por qué, con el costo de operar | [`modelo-negocio.md`](modelo-negocio.md); RF cap. 21 | §1 a §7; RF p. 29 | Cumple | Costos actuales, futuros y escenario con fórmula; supuestos rotulados | Validar precio con clientes (fuera del plazo) |
+| 22, 28 | Modelo de negocio: quién paga, cuánto y por qué, con el costo de operar | [`modelo-negocio.md`](modelo-negocio.md); RF cap. 21 | §0 a §7; RF p. 29 | Cumple | Síntesis §0 con las ocho distinciones; costos actuales, futuros y escenario con fórmula; supuestos rotulados; interés sin ventas | Validar precio con clientes (fuera del plazo) |
 | 22, 34 | Pitch de 7 min con demo y 5 min de preguntas cruzadas, en las tres preguntas del cliente | [`diapositivas-contenido.md`](diapositivas-contenido.md), [`pitch-guion.md`](pitch-guion.md) | 8 diapositivas, 7:00 | Parcial | Contenido y guion; la presentación se evalúa en sesión | Archivo `evidencia/diapositivas-e4.pdf` (A y B) |
 | 22, 28 | Demo en vivo: datos que llegan, pasan la puerta de calidad y actualizan el tablero | [`automatizacion-flujos.md`](automatizacion-flujos.md) §8; [`evidencia/cadena-2026-12-04.md`](evidencia/cadena-2026-12-04.md); RF cap. 20 | RF p. 28 | Cumple | Ejecuciones 47428923010 → 47429270427 → 47429576803 en verde con oro nuevo | — |
 | 34 | Plan B obligatorio: video del flujo completo | [`plan-videos.md`](plan-videos.md) §2 | Guion de 3:00 | Pendiente | Guion con las ejecuciones reales | Grabar y enlazar en `ENTREGA.md` (A graba, B narra) |
@@ -20,10 +20,10 @@ Corte: 2026-12-04 · rama `docs/e4-cierre-final`. Fuente de verdad: el PDF ofici
 | 28 | Bono cliente real (+5): carta o video de alguien del sector | [`modelo-negocio.md`](modelo-negocio.md) §1 y §6 | §6 | No acreditado | Interés tras ver una demo; sin carta ni video | Solo si llega una carta o video auténtico (A y B) |
 | 21 | Umbrales del Sello: completitud ≥ 95 %, cobertura ≥ 60 %, 0 secretos, 0 críticos, reproducibilidad por un tercero | RF cap. 16; [`solicitud-sello-tdl.md`](../E3/solicitud-sello-tdl.md) | RF p. 23 | Parcial | 100 %; 87 %; 0; 0; reproducibilidad parcial | — |
 | 21 | Temas de E3/E4: Mahalanobis, normal multivariada, MANOVA, PCA; MoProSoft, CMMI, PSP/TSP, SPICE y tendencias; optimización; documentación de datasets y licencias; presentación de resultados | [`multivariado.md`](../E3/multivariado.md), [`modelos-proceso.md`](../E3/modelos-proceso.md), [`tendencias.md`](../E3/tendencias.md), [`optimizacion.md`](../E3/optimizacion.md), [`datasheet.md`](../E3/datasheet.md) | RF caps. 8, 12, 13 y anexos J, R, S | Cumple | Documentos entregados en E3 e integrados | — |
-| 12 | Ficha `docs/E4/ENTREGA.md` con tres apartados por materia y enlaces directos | [`ENTREGA.md`](ENTREGA.md) | Apartados por materia | Cumple | Enlaces solo a archivos del repositorio o sitios públicos | Agregar enlaces de videos y diapositivas (A) |
+| 12 | Ficha `docs/E4/ENTREGA.md` con tres apartados por materia y enlaces directos | [`ENTREGA.md`](ENTREGA.md) | Apartados por materia | Cumple | Enlaces solo a archivos del repositorio o sitios públicos | Agregar enlaces de los videos (A); diapositivas ya enlazadas |
 | 8, 12 | Etiqueta `e4` antes de las 23:59 del día de entrega y registro en el formulario | — | — | Pendiente | — | Crear la etiqueta con autorización, CI en verde y conformidad; registrar el enlace (A) |
 | 13 | Ningún issue abierto sin respuesta | Issues #37 y #43; [`evidencia/comentarios-issues.md`](evidencia/comentarios-issues.md) | — | Parcial | #37 cerrado; #43 con condición de cierre cumplida | Publicar el comentario 2 y cerrar #43 (A) |
-| 21 | Registros PSP/TSP de E4 | [`calidad/e4/`](../../calidad/e4/README.md), [`psp-e4-propuesta.md`](psp-e4-propuesta.md) | — | Pendiente | Actividades con evidencia; defecto 1 de A registrado | Confirmar minutos (A); confirmar propuesta (B) |
+| 21 | Registros PSP/TSP de E4 | [`calidad/e4/`](../../calidad/e4/README.md), [`psp-e4-propuesta.md`](psp-e4-propuesta.md) | — | Parcial | A: 20 actividades (720 min) y 6 defectos (85 min, dentro del total), estimación retrospectiva de Leslie; dos defectos candidatos sin registrar por falta de evidencia humana | Confirmar propuesta (B) |
 | 8 | Uso de IA generativa declarado | [`ENTREGA.md`](ENTREGA.md); RF cap. 25 | RF p. 33 | Cumple | Herramienta y uso declarados | — |
 
 ## 2. Contenidos exigidos por el docente para el reporte final
@@ -41,7 +41,7 @@ Corte: 2026-12-04 · rama `docs/e4-cierre-final`. Fuente de verdad: el PDF ofici
 | SQA, IEEE 730, ISO/IEC 25010 y 25012 | cap. 9 (p. 13); Anexos K, L y M | Cumple |
 | Seguridad, respaldo y privacidad | cap. 10 (p. 14); Anexo N | Cumple |
 | Auditoría cruzada, hallazgos y correcciones | cap. 11 (p. 15); Anexo O | Cumple (AC-E2-02 abierto y declarado) |
-| MoProSoft, CMMI, PSP y tendencias | cap. 12 (p. 16); Anexo R | Cumple; PSP de E4 pendiente |
+| MoProSoft, CMMI, PSP y tendencias | cap. 12 (p. 16); Anexo R | Cumple; PSP de E4: A registrado, B pendiente |
 | Optimización medida antes y después | cap. 13 (p. 17); Anexo R | Cumple |
 | Seis criterios del Sello TDL | cap. 16 (p. 23); Anexo U | Cumple (estado real: no obtenido) |
 | Observatorio React y Streamlit con capturas definitivas | cap. 15 (p. 19); Anexo Q | Cumple |
@@ -51,7 +51,7 @@ Corte: 2026-12-04 · rama `docs/e4-cierre-final`. Fuente de verdad: el PDF ofici
 | Inteligencia, incertidumbre y recomendaciones | cap. 14 (p. 18); Anexo T | Cumple |
 | Modelo de negocio y sostenibilidad | cap. 21 (p. 29); Anexo V | Cumple |
 | Relatoría completa de E0 a E4 | cap. 22 (p. 30); Anexos W y X | Cumple |
-| Reflexiones individuales | cap. 23 (p. 31) | **Pendiente** (A y B) |
+| Reflexiones individuales | cap. 23 (p. 31) | A incorporada (texto propio, sin cambios); **B pendiente**; el PDF se regenera al recibirla |
 | Declaración de uso de IA | cap. 25 (p. 33) | Cumple |
 | Conclusiones, limitaciones, referencias y anexos | cap. 26 (p. 34); Parte II | Cumple |
 
@@ -70,7 +70,7 @@ Corte: 2026-12-04 · rama `docs/e4-cierre-final`. Fuente de verdad: el PDF ofici
 ## 4. Validación final antes de la etiqueta `e4`
 | Comprobación | Estado al corte |
 |---|---|
-| Archivos obligatorios presentes | Faltan: diapositivas, enlaces de los dos videos, reflexiones y conformidad |
+| Archivos obligatorios presentes | Faltan: enlaces de los dos videos, reflexión de B y conformidad. Diapositivas: [`evidencia/diapositivas-e4.pdf`](evidencia/diapositivas-e4.pdf) |
 | Enlaces y rutas válidos | Revisión automática de enlaces relativos de `ENTREGA.md` y de esta matriz: sin rotos |
 | Cifras consistentes y fechadas | Corte 2026-12-04 en reporte final, ENTREGA, relatoría, reporte técnico y requisitos |
 | Evidencias accesibles desde el repositorio | Evidencias de cierre copiadas a `docs/E4/evidencia/` |
