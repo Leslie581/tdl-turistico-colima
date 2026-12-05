@@ -166,7 +166,7 @@ s.addChart(pres.charts.BAR, [{
   valAxisMinVal: 0, valAxisMaxVal: 60, valAxisHidden: true,
   showTitle: true, title: "Ocupación hotelera anual de Manzanillo (%)", titleFontSize: 14, titleColor: "5D6D7E", titleFontFace: "Calibri",
 }));
-cifra(s, 8.5, 1.7, 4.2, "+8.3 pp", "de 46.5 % (2019) a 54.7 % (2024)");
+cifra(s, 8.5, 1.7, 4.2, "+8.3 pp", "de 46.45 % (2019) a 54.72 % (2024); 8.27 sin redondear");
 cifra(s, 8.5, 3.4, 4.2, "+12.2 %", "cuartos ocupados; los disponibles bajaron 4.8 %");
 texto(s, "Con la oferta de 2019, la ocupación de 2024 habría sido 52.1 %", { x: 8.5, y: 5.25, w: 4.2, h: 0.9, fontSize: 16, color: C.text1 });
 fuente(s, "Fuente: DataTur Base70 (SECTUR, CC BY 4.0); laboratorio/hallazgos/resultados/hallazgos.json (h2)");

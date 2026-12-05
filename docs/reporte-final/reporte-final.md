@@ -85,7 +85,7 @@ La descomposición STL de E4 da una fuerza estacional de 0.27 con todos los mese
 
 Experimento controlado sobre el propio extractor (ruta de ingeniería; nunca sobre un sitio ajeno).
 
-- **Factorial 2³** (procesos 1/4, analizador json/orjson, formato CSV/Parquet), 8 tratamientos × 2 réplicas en dos bloques (16 corridas, semilla 20261113): R² = 0.555 y **ningún término significativo al 5 %**; supuestos sin indicios en contra (Shapiro-Wilk p = 0.994). El diseño solo detecta efectos mayores de 2.42 s, y para 80 % de potencia harían falta 3.34 s: no tenía potencia para efectos del tamaño observado. Las líneas de la interacción AB se cruzan, pero p = 0.39.
+- **Factorial 2³** (procesos 1/4, analizador json/orjson, formato CSV/Parquet), 8 tratamientos × 2 réplicas en dos bloques (16 corridas, semilla 20261113): R² = 0.555 y **ningún término significativo al 5 %**; normalidad de residuos sin indicios en contra (Shapiro-Wilk p = 0.994), pero **varianzas heterogéneas según el número de procesos** (Brown-Forsythe p = 0.0008: varianza 3.61 con 1 proceso frente a 0.58 con 4). En E2 se trató comparando el modelo principal con log(tiempo), 1/tiempo, mínimos cuadrados ponderados con varianza por nivel de procesos y permutación dentro de bloques (20,000): ningún término es significativo al 5 % con ningún método (la permutación no supone normalidad, aunque la heterogeneidad debilita su supuesto de intercambiabilidad). El diseño solo detecta efectos mayores de 2.42 s, y para 80 % de potencia harían falta 3.34 s: no tenía potencia para efectos del tamaño observado. Las líneas de la interacción AB se cruzan, pero p = 0.39.
 - **Confirmación** preestablecida (12 corridas, T1 frente a T8): diferencia de 3.854 s (mejora de 36.8 %), IC 95 % [0.51, 7.19] s, Welch unilateral p = 0.0143.
 - **Diseño de dos factores 3×2** (carga × procesos, 24 corridas): la carga y los procesos **interactúan** (p = 0.0002, η² parcial = 0.67); 4 procesos empeoran el tiempo con cargas bajas y empatan con 10×. Robusto con log(t), HC3 y bloqueo de la deriva temporal.
 - Comparación teórica de un 2⁴ completo frente a un 2⁴⁻¹ fraccionado (matrices sin mediciones).
@@ -94,7 +94,7 @@ Detalle: Anexo G (experimento y ANOVA 2³ con confirmación), Anexo H (3×2) y A
 
 # 8. PCA, MANOVA, supuestos e interpretación de negocio
 
-Unidad de análisis: **19 centros de playa** (5, 7 y 7 por tipo), no las 171 filas centro-año, que serían pseudorreplicación. Siete variables. PCA: PC1 42.7 %, PC2 25.4 %, PC3 15.4 %. MANOVA por tipo de centro: Wilks 0.434 (p = 0.150), permutación p = 0.151. Mardia rechaza la normalidad multivariada y la M de Box es poco fiable, por eso se reporta también la prueba por permutación. **Interpretación de negocio:** no se detecta diferencia entre los tipos de centro de playa; eso no prueba que sean iguales (potencia baja con 19 centros), así que un hotelero no debe elegir su referencia solo por el tipo de centro, sino por el perfil observado (comparador de la plataforma). Detalle: Anexo J.
+Dos unidades de análisis distintas: el **PCA** usa las **171 observaciones centro-año** (19 centros de playa × 9 años, siete variables estandarizadas), y la **MANOVA** usa las **medias de los 19 centros** (5, 7 y 7 por tipo) con **cuatro respuestas** (ocupación, estadía, llegadas por cuarto y % de no residentes), porque hacerla con las 171 filas sería pseudorreplicación. PCA: PC1 42.7 %, PC2 25.4 %, PC3 15.4 %. MANOVA por tipo de centro: Wilks 0.434 (p = 0.150), permutación p = 0.151. Mardia **rechaza** la normalidad multivariada en las 171 observaciones (7 variables y 4 respuestas) pero **no la rechaza** en los residuos de las 19 medias (asimetría p = 0.63, curtosis p = 0.21, con muy poca potencia); la M de Box es poco fiable, por eso se reporta también la prueba por permutación. **Interpretación de negocio:** no se detecta diferencia entre los tipos de centro de playa; eso no prueba que sean iguales (potencia baja con 19 centros), así que un hotelero no debe elegir su referencia solo por el tipo de centro, sino por el perfil observado (comparador de la plataforma). Detalle: Anexo J.
 
 # 9. Sistema SQA, IEEE 730, ISO/IEC 25010 y 25012
 
@@ -154,7 +154,7 @@ Tabla: Criterios del Sello TDL al corte del 2026-12-04 (misma cifra en la web y 
 |---|---|---|---|---|
 | 1 | Disponibilidad medida de la captura | 95 % en los últimos 14 días | 43.75 % (7 de 16, del 21-nov al 4-dic); 66.67 % acumulada (20 de 30); 5 de 7 desde la reparación | **No cumple** |
 | 2 | Completitud de la capa oro (ISO/IEC 25012) | 95 % | 100 % de celdas no nulas | Cumple |
-| 3 | Cobertura de pruebas automáticas | 60 % | 87 % en el clon limpio de B; el CI exige 75 % | Cumple |
+| 3 | Cobertura de pruebas automáticas | 60 % | 87 % de `pipeline` y `extractores`, medido por B en un clon limpio el 2026-11-30; el CI exige 75 % | Cumple |
 | 4 | Secretos expuestos | 0 | 0 hallazgos de gitleaks en el CI | Cumple |
 | 5 | Hallazgos críticos de auditoría abiertos | 0 | 0 críticos; un mayor (AC-E2-02) abierto | Cumple |
 | 6 | Reproducibilidad | Un tercero clona y obtiene los mismos resultados | Verificada por B, no por un tercero ajeno | Parcial |
