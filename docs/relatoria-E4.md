@@ -1,5 +1,5 @@
 # Relatoría final E0 a E4 · Observatorio de Ocupación Hotelera de Colima — Manzanillo
-Leslie Valadez Macías (A) y Eimy Melissa Urbina Meza (B) · 2026-11-09 a 2026-12-04 · Hora de la Ciudad de México. Integra las relatorías de etapa ([E1](relatoria-E1.md), [E2](relatoria-E2.md), [E3](relatoria-E3.md)) y la ficha de [E0](E0/ENTREGA.md). Versión publicada: rediseño de B (PR #49, `636f105`) con la corrección de `agebs` (PR #48); métricas dinámicas con corte en la captura programada del 2026-12-04 de las 15:28 (ejecución 47428923010). **Conformidad con esta relatoría:** B (Eimy) **conforme**, confirmado personalmente el 2026-12-04 (contenido, aportaciones individuales, aprendizajes y resultados); A (Leslie), pendiente (no registrada). Las reflexiones individuales (§6) las escribe cada integrante.
+Leslie Valadez Macías (A) y Eimy Melissa Urbina Meza (B) · 2026-11-09 a 2026-12-04 · Hora de la Ciudad de México. Integra las relatorías de etapa ([E1](relatoria-E1.md), [E2](relatoria-E2.md), [E3](relatoria-E3.md)) y la ficha de [E0](E0/ENTREGA.md). Versión publicada: rediseño de B (PR #49, `636f105`) con la corrección de `agebs` (PR #48); métricas dinámicas con corte en la captura programada del 2026-12-04 de las 15:28 (ejecución 47428923010). **Conformidad con esta relatoría:** A (Leslie) y B (Eimy) **conformes**, confirmado personalmente por cada una el 2026-12-04 (§8). Las reflexiones individuales (§6) las escribe cada integrante.
 
 ## 1. ¿Qué nos propusimos?
 Responder, con datos oficiales y verificables, **cómo ha evolucionado la ocupación hotelera de Manzanillo entre 2016 y 2024, qué patrón estacional tiene y con qué error puede pronosticarse** ([propuesta](E0/propuesta.md) §2), para propietarios, gerentes e inversionistas hoteleros, con una asociación o una dependencia de turismo como clientes alternativos. Criterios de éxito: datos que viajan de bronce a oro sin intervención y con puerta de calidad; análisis estadístico con supuestos declarados; un tablero público; y el Sello TDL, que exige 95 % de disponibilidad de la captura.
@@ -88,7 +88,7 @@ Finalmente, considero que este proyecto fue una oportunidad para aplicar nuestro
 
 ## 8. Conformidad de las integrantes
 - **A (Leslie Valadez Macías), 2026-12-04:** «Confirmo personalmente mi conformidad con la relatoría final del proyecto Trusted Data Lab Turístico Colima, incluyendo su contenido, mis aportaciones individuales, los aprendizajes y los resultados documentados.»
-- **B (Eimy Melissa Urbina Meza):** pendiente de su confirmación personal.
+- **B (Eimy Melissa Urbina Meza), 2026-12-04:** conforme, confirmado personalmente (contenido, aportaciones individuales, aprendizajes y resultados; commit `964e791`).
 
 ## 9. Evidencias
 [`docs/E4/ENTREGA.md`](E4/ENTREGA.md) · [`reporte-tecnico.md`](E4/reporte-tecnico.md) · [`reporte-inteligencia.md`](E4/reporte-inteligencia.md) · [`hallazgos.md`](E4/hallazgos.md) · [`automatizacion-flujos.md`](E4/automatizacion-flujos.md) · [`web-plataforma.md`](E4/web-plataforma.md) · [`cobertura-preguntas-negocio.md`](E4/cobertura-preguntas-negocio.md) · relatorías de etapa y fichas de entrega de E0 a E3.

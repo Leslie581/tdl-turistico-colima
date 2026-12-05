@@ -1,6 +1,6 @@
 # Plan de videos: respaldo del flujo completo y video de 2 minutos para el portafolio
 
-Versión definitiva del 2026-12-04 (el video de respaldo se ajustó a 2:15, el bloque de la demo en el pitch de 7 minutos). Dos piezas distintas: el video del flujo completo que el PDF exige como plan B (p. 34) y el video de 2 minutos para el portafolio (p. 22). **Ninguna grabación existe todavía.** Todo lo que se muestra es real y está publicado (código del PR #47; métricas con corte en la captura del 2026-12-03 de las 09:51). Si al grabar las cifras dinámicas ya cambiaron, se dice la cifra que aparece en pantalla y su fecha de corte: no se edita para que coincida con este guion.
+Versión definitiva del 2026-12-04 (el video de respaldo se ajustó a 2:15, el bloque de la demo en el pitch de 7 minutos). Dos piezas distintas: el video del flujo completo que el PDF exige como plan B (p. 34) y el video de 2 minutos para el portafolio (p. 22). **Ambas grabaciones existen (2026-12-04); enlaces en [`ENTREGA.md`](ENTREGA.md).** Todo lo que se muestra es real y está publicado (código del PR #47; métricas con corte en la captura del 2026-12-03 de las 09:51). Si al grabar las cifras dinámicas ya cambiaron, se dice la cifra que aparece en pantalla y su fecha de corte: no se edita para que coincida con este guion.
 
 ## 1. Herramientas de grabación en Windows (conocidas)
 Verifique cada una en su equipo antes del Demo Day: las versiones de Windows difieren.

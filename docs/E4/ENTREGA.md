@@ -9,7 +9,7 @@ Equipo: Leslie Valadez Macías (integrante A, `Leslie581`) y Eimy Melissa Urbina
 | **Reporte Técnico Ejecutivo** (ruta exigida) | [`docs/reporte-final.pdf`](../reporte-final.pdf) · fuente editable y regeneración: [`docs/reporte-final/`](../reporte-final/README.md) | Generado; integra la relatoría y el modelo de negocio. Se regenera al recibir las reflexiones |
 | Reporte técnico (Markdown) | [`reporte-tecnico.md`](reporte-tecnico.md) | Actualizado al 4-dic |
 | Reporte de inteligencia (2 páginas) | [`evidencia/reporte-inteligencia.pdf`](evidencia/reporte-inteligencia.pdf) · [`reporte-inteligencia.md`](reporte-inteligencia.md) · [`hallazgos.md`](hallazgos.md) | Completo |
-| Relatoría final E0 a E4 | [`docs/relatoria-E4.md`](../relatoria-E4.md) | Reflexiones de A y B incorporadas (§6); conformidad de A registrada (§8); **conformidad de B pendiente** |
+| Relatoría final E0 a E4 | [`docs/relatoria-E4.md`](../relatoria-E4.md) | Reflexiones de A y B incorporadas (§6); conformidad de A y de B registradas el 2026-12-04 (§8) |
 | Modelo de negocio | [`modelo-negocio.md`](modelo-negocio.md) | Completo con supuestos rotulados; sin cliente ni precio validado |
 | Registros PSP de E4 | [`calidad/e4/`](../../calidad/e4/README.md) · propuesta de distribución: [`psp-e4-propuesta.md`](psp-e4-propuesta.md) | A: 720 min (20 actividades) y 6 defectos (85 min, dentro del total) registrados como estimación retrospectiva de Leslie; sin minutos de Demo Day. B: 360 min (12 actividades, incluido su Demo Day confirmado) y 7 defectos dentro del rediseño. **Equipo: 1,080 min (18 h) de esfuerzo sumado, no tiempo transcurrido; 13 defectos** |
 | Dataset publicado, licencia y ficha técnica | [`data/oro/`](../../data/oro) · [`LICENCIA-DATOS.md`](../../LICENCIA-DATOS.md) · [`datasheet.md`](../E3/datasheet.md) | Publicado (CC BY 4.0 de origen) |
@@ -17,8 +17,8 @@ Equipo: Leslie Valadez Macías (integrante A, `Leslie581`) y Eimy Melissa Urbina
 | Tablero de respaldo (Streamlit) | <https://tdl-turistico-colima.streamlit.app> | Publicado; mismo cálculo del Sello |
 | Manual de usuario | [`evidencia/manual-usuario.pdf`](evidencia/manual-usuario.pdf) | Versión del 4-dic (mejora propia; no la pide el PDF) |
 | Presentación (pitch) | Contenido: [`diapositivas-contenido.md`](diapositivas-contenido.md) · guion: [`pitch-guion.md`](pitch-guion.md) · archivo: [`evidencia/diapositivas-e4.pdf`](evidencia/diapositivas-e4.pdf) · fuente editable: [`presentacion/`](presentacion/README.md) | Hecho: 10 diapositivas, 7:00 con la demo; ensayo pendiente |
-| Video de respaldo de la demo (plan B) | Guion: [`plan-videos.md`](plan-videos.md) §2 · enlace: pendiente | **Grabación pendiente** |
-| Video de portafolio (2 min) | Guion: [`plan-videos.md`](plan-videos.md) §3 · enlace: pendiente | **Grabación pendiente** |
+| Video de respaldo de la demo (plan B) | [Video en Google Drive](https://drive.google.com/file/d/1dnmzn2Nro73nvpRuVXh_2faSabZgh1de/view?usp=sharing) · guion: [`plan-videos.md`](plan-videos.md) §2 | Grabado y publicado (2:15, ejecuciones reales del 4-dic) |
+| Video de portafolio (2 min) | [Carpeta en Google Drive](https://drive.google.com/drive/folders/1FQXISFDDemhhKf6BcweL9BCrYsHMdS2z?usp=drive_link) · guion: [`plan-videos.md`](plan-videos.md) §3 | Grabado y publicado (2:00, sobre las 10 diapositivas) |
 | Preparación de preguntas cruzadas | [`preguntas-cruzadas.md`](preguntas-cruzadas.md) | Lista |
 | Evidencias de cierre | [`evidencia/cadena-2026-12-04.md`](evidencia/cadena-2026-12-04.md) · [`evidencia/simulacion-agebs-2026-12-04.md`](evidencia/simulacion-agebs-2026-12-04.md) · [`evidencia/diagnostico-capturas-2026-12-04.md`](evidencia/diagnostico-capturas-2026-12-04.md) · [`evidencia/comentarios-issues.md`](evidencia/comentarios-issues.md) | Verificadas con la API pública de GitHub |
 
@@ -61,7 +61,7 @@ Equipo: Leslie Valadez Macías (integrante A, `Leslie581`) y Eimy Melissa Urbina
 | Modelo de negocio | [`modelo-negocio.md`](modelo-negocio.md) | $0 de infraestructura; escenario de 650 a 1,733 MXN por cliente al mes (supuestos) |
 
 ## Relatoría
-Relatoría final: [`docs/relatoria-E4.md`](../relatoria-E4.md) (también Anexo X del reporte final). Relatorías de etapa: [`relatoria-E1.md`](../relatoria-E1.md), [`relatoria-E2.md`](../relatoria-E2.md), [`relatoria-E3.md`](../relatoria-E3.md). **Reflexiones de A y B incorporadas; conformidad de A registrada; conformidad de B pendiente.**
+Relatoría final: [`docs/relatoria-E4.md`](../relatoria-E4.md) (también Anexo X del reporte final). Relatorías de etapa: [`relatoria-E1.md`](../relatoria-E1.md), [`relatoria-E2.md`](../relatoria-E2.md), [`relatoria-E3.md`](../relatoria-E3.md). **Reflexiones y conformidad de A y B incorporadas.**
 
 ## Issues
 - **#37** (`captura-fallida`): cerrado con el comentario de resolución.
@@ -72,4 +72,4 @@ Relatoría final: [`docs/relatoria-E4.md`](../relatoria-E4.md) (también Anexo X
 Claude Code (Anthropic), en las cuentas de A y de B, para código, pruebas, análisis, documentación, capturas de pantalla y la integración del reporte final; no cuenta como revisión independiente. Las reflexiones individuales no se redactan con IA. Lo que no pueda explicarse en la defensa no cuenta (PDF p. 8).
 
 ## Pendientes antes de la etiqueta `e4`
-Conformidad de B; enlaces de los dos videos; cierre del issue #43; regenerar `docs/reporte-final.pdf` y el reporte de inteligencia; CI en verde en `main` tras fusionar `docs/e4-cierre-final`.
+Cierre del issue #43; CI en verde en `main` tras fusionar `docs/e4-cierre-final`.
