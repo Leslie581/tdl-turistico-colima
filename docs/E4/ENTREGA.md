@@ -9,9 +9,9 @@ Equipo: Leslie Valadez Macías (integrante A, `Leslie581`) y Eimy Melissa Urbina
 | **Reporte Técnico Ejecutivo** (ruta exigida) | [`docs/reporte-final.pdf`](../reporte-final.pdf) · fuente editable y regeneración: [`docs/reporte-final/`](../reporte-final/README.md) | Generado; integra la relatoría y el modelo de negocio. Se regenera al recibir las reflexiones |
 | Reporte técnico (Markdown) | [`reporte-tecnico.md`](reporte-tecnico.md) | Actualizado al 4-dic |
 | Reporte de inteligencia (2 páginas) | [`evidencia/reporte-inteligencia.pdf`](evidencia/reporte-inteligencia.pdf) · [`reporte-inteligencia.md`](reporte-inteligencia.md) · [`hallazgos.md`](hallazgos.md) | Completo |
-| Relatoría final E0 a E4 | [`docs/relatoria-E4.md`](../relatoria-E4.md) | Reflexión de A incorporada (§6); **pendientes la reflexión de B y la conformidad** |
+| Relatoría final E0 a E4 | [`docs/relatoria-E4.md`](../relatoria-E4.md) | Reflexiones de A y B incorporadas (§6); conformidad de A registrada (§8); **conformidad de B pendiente** |
 | Modelo de negocio | [`modelo-negocio.md`](modelo-negocio.md) | Completo con supuestos rotulados; sin cliente ni precio validado |
-| Registros PSP de E4 | [`calidad/e4/`](../../calidad/e4/README.md) · propuesta de distribución: [`psp-e4-propuesta.md`](psp-e4-propuesta.md) | A: 720 min (20 actividades) y 6 defectos (85 min, dentro del total) registrados como estimación retrospectiva de Leslie; sin minutos de Demo Day. **B: pendiente de su confirmación** |
+| Registros PSP de E4 | [`calidad/e4/`](../../calidad/e4/README.md) · propuesta de distribución: [`psp-e4-propuesta.md`](psp-e4-propuesta.md) | A: 720 min (20 actividades) y 6 defectos (85 min, dentro del total) registrados como estimación retrospectiva de Leslie; sin minutos de Demo Day. B: 360 min (12 actividades, incluido su Demo Day confirmado) y 7 defectos dentro del rediseño. **Equipo: 1,080 min (18 h) de esfuerzo sumado, no tiempo transcurrido; 13 defectos** |
 | Dataset publicado, licencia y ficha técnica | [`data/oro/`](../../data/oro) · [`LICENCIA-DATOS.md`](../../LICENCIA-DATOS.md) · [`datasheet.md`](../E3/datasheet.md) | Publicado (CC BY 4.0 de origen) |
 | Observatorio (plataforma web) | <https://leslie581.github.io/tdl-turistico-colima/> | Publicado (paneles Comercial y Analítico; modo claro y oscuro) |
 | Tablero de respaldo (Streamlit) | <https://tdl-turistico-colima.streamlit.app> | Publicado; mismo cálculo del Sello |
@@ -57,11 +57,11 @@ Equipo: Leslie Valadez Macías (integrante A, `Leslie581`) y Eimy Melissa Urbina
 | Sistema de calidad, CI y pruebas | [`docs/reporte-final.pdf`](../reporte-final.pdf) caps. 5 y 9 a 12; [`plan_sqa.md`](../E1/plan_sqa.md); [`ci.yml`](../../.github/workflows/ci.yml); [`iso25010.md`](../E2/iso25010.md); [`iso25012.md`](../E2/iso25012.md) | 723 pruebas de Python en verde al corte |
 | Sello TDL: estado de los seis criterios | [`docs/reporte-final.pdf`](../reporte-final.pdf) cap. 16; [`solicitud-sello-tdl.md`](../E3/solicitud-sello-tdl.md); [`disponibilidad-y-sello.md`](../E3/disponibilidad-y-sello.md) | **No obtenido**; 43.75 % en 14 días (7 de 16), 66.67 % acumulada (20 de 30), 5 de 7 desde la reparación; el 14-dic es un escenario |
 | Auditoría y defectos | [`cierre-auditoria.md`](../E3/cierre-auditoria.md); [`calidad/e4/`](../../calidad/e4/README.md) | 0 críticos; AC-E2-02 (mayor) abierto |
-| Modelos de proceso y PSP | [`modelos-proceso.md`](../E3/modelos-proceso.md), [`retrospectiva-psp.md`](../E3/retrospectiva-psp.md), [`psp-e4-propuesta.md`](psp-e4-propuesta.md) | PSP de E4: A registrado; B por confirmar |
+| Modelos de proceso y PSP | [`modelos-proceso.md`](../E3/modelos-proceso.md), [`retrospectiva-psp.md`](../E3/retrospectiva-psp.md), [`psp-e4-propuesta.md`](psp-e4-propuesta.md) | PSP de E4: A 720 min, B 360 min; equipo 1,080 min (esfuerzo sumado) |
 | Modelo de negocio | [`modelo-negocio.md`](modelo-negocio.md) | $0 de infraestructura; escenario de 650 a 1,733 MXN por cliente al mes (supuestos) |
 
 ## Relatoría
-Relatoría final: [`docs/relatoria-E4.md`](../relatoria-E4.md) (también Anexo X del reporte final). Relatorías de etapa: [`relatoria-E1.md`](../relatoria-E1.md), [`relatoria-E2.md`](../relatoria-E2.md), [`relatoria-E3.md`](../relatoria-E3.md). **Reflexión de A incorporada; reflexión de B y conformidad de A y B: pendientes.**
+Relatoría final: [`docs/relatoria-E4.md`](../relatoria-E4.md) (también Anexo X del reporte final). Relatorías de etapa: [`relatoria-E1.md`](../relatoria-E1.md), [`relatoria-E2.md`](../relatoria-E2.md), [`relatoria-E3.md`](../relatoria-E3.md). **Reflexiones de A y B incorporadas; conformidad de A registrada; conformidad de B pendiente.**
 
 ## Issues
 - **#37** (`captura-fallida`): cerrado con el comentario de resolución.
@@ -72,4 +72,4 @@ Relatoría final: [`docs/relatoria-E4.md`](../relatoria-E4.md) (también Anexo X
 Claude Code (Anthropic), en las cuentas de A y de B, para código, pruebas, análisis, documentación, capturas de pantalla y la integración del reporte final; no cuenta como revisión independiente. Las reflexiones individuales no se redactan con IA. Lo que no pueda explicarse en la defensa no cuenta (PDF p. 8).
 
 ## Pendientes antes de la etiqueta `e4`
-Reflexiones y conformidad de A y B; minutos del PSP de E4; archivo de diapositivas; enlaces de los dos videos; cierre del issue #43; regenerar `docs/reporte-final.pdf` con las reflexiones; CI en verde en `main` tras fusionar `docs/e4-cierre-final`.
+Conformidad de B; enlaces de los dos videos; cierre del issue #43; regenerar `docs/reporte-final.pdf` y el reporte de inteligencia; CI en verde en `main` tras fusionar `docs/e4-cierre-final`.
