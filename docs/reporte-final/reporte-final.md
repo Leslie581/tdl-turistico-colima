@@ -283,7 +283,7 @@ Finalmente, este proyecto me permitió comprender que la ingeniería de datos, e
 
 # 24. Registros PSP de E4
 
-Actividades y defectos con evidencia (fechas, PR y ejecuciones), con duraciones confirmadas por cada integrante como estimación retrospectiva rotulada. **A (Leslie):** 600 min registrados en 17 actividades (1-dic 180, 2-dic 120, 3-dic 120, 4-dic 180); de los 240 min que reportó el 2-dic, 120 quedan sin asignar porque no hay confirmación personal del Demo Day. Seis defectos con 85 min de corrección dentro de esos tiempos (el de `agebs`, capítulo 20, es el 1); dos defectos candidatos quedan sin registrar por falta de evidencia de participación humana. **B (Eimy):** pendiente de su confirmación. Los registros de E0 a E3 no se modifican. Ver [`calidad/e4/`](../../calidad/e4/README.md) y la retrospectiva de E0 a E3 (Anexo R).
+Actividades y defectos con evidencia (fechas, PR y ejecuciones), con duraciones confirmadas por cada integrante como estimación retrospectiva rotulada. **A (Leslie):** 720 min (12 h) registrados en 20 actividades (1-dic 180, 2-dic 240, 3-dic 120, 4-dic 180), sin minutos de Demo Day. Seis defectos con 85 min de corrección dentro de esos tiempos, sin sumarse (el de `agebs`, capítulo 20, es el 1); dos defectos candidatos quedan sin registrar por falta de evidencia de participación humana. **B (Eimy):** pendiente de su confirmación. Los registros de E0 a E3 no se modifican. Ver [`calidad/e4/`](../../calidad/e4/README.md) y la retrospectiva de E0 a E3 (Anexo R).
 
 # 25. Declaración de uso de IA generativa
 

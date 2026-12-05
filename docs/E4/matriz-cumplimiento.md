@@ -23,7 +23,7 @@ Corte: 2026-12-04 · rama `docs/e4-cierre-final`. Fuente de verdad: el PDF ofici
 | 12 | Ficha `docs/E4/ENTREGA.md` con tres apartados por materia y enlaces directos | [`ENTREGA.md`](ENTREGA.md) | Apartados por materia | Cumple | Enlaces solo a archivos del repositorio o sitios públicos | Agregar enlaces de los videos (A); diapositivas ya enlazadas |
 | 8, 12 | Etiqueta `e4` antes de las 23:59 del día de entrega y registro en el formulario | — | — | Pendiente | — | Crear la etiqueta con autorización, CI en verde y conformidad; registrar el enlace (A) |
 | 13 | Ningún issue abierto sin respuesta | Issues #37 y #43; [`evidencia/comentarios-issues.md`](evidencia/comentarios-issues.md) | — | Parcial | #37 cerrado; #43 con condición de cierre cumplida | Publicar el comentario 2 y cerrar #43 (A) |
-| 21 | Registros PSP/TSP de E4 | [`calidad/e4/`](../../calidad/e4/README.md), [`psp-e4-propuesta.md`](psp-e4-propuesta.md) | — | Parcial | A: 17 actividades (600 min) y 6 defectos (85 min), estimación retrospectiva de Leslie; dos defectos candidatos sin registrar por falta de evidencia humana | Confirmar 120 min del 2-dic (A); confirmar propuesta (B) |
+| 21 | Registros PSP/TSP de E4 | [`calidad/e4/`](../../calidad/e4/README.md), [`psp-e4-propuesta.md`](psp-e4-propuesta.md) | — | Parcial | A: 20 actividades (720 min) y 6 defectos (85 min, dentro del total), estimación retrospectiva de Leslie; dos defectos candidatos sin registrar por falta de evidencia humana | Confirmar propuesta (B) |
 | 8 | Uso de IA generativa declarado | [`ENTREGA.md`](ENTREGA.md); RF cap. 25 | RF p. 33 | Cumple | Herramienta y uso declarados | — |
 
 ## 2. Contenidos exigidos por el docente para el reporte final

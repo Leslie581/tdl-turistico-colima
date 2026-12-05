@@ -11,7 +11,7 @@ Equipo: Leslie Valadez Macías (integrante A, `Leslie581`) y Eimy Melissa Urbina
 | Reporte de inteligencia (2 páginas) | [`evidencia/reporte-inteligencia.pdf`](evidencia/reporte-inteligencia.pdf) · [`reporte-inteligencia.md`](reporte-inteligencia.md) · [`hallazgos.md`](hallazgos.md) | Completo |
 | Relatoría final E0 a E4 | [`docs/relatoria-E4.md`](../relatoria-E4.md) | Reflexión de A incorporada (§6); **pendientes la reflexión de B y la conformidad** |
 | Modelo de negocio | [`modelo-negocio.md`](modelo-negocio.md) | Completo con supuestos rotulados; sin cliente ni precio validado |
-| Registros PSP de E4 | [`calidad/e4/`](../../calidad/e4/README.md) · propuesta de distribución: [`psp-e4-propuesta.md`](psp-e4-propuesta.md) | A: 600 min y 6 defectos (85 min) registrados como estimación retrospectiva de Leslie; 120 min del 2-dic sin asignar (Demo Day sin confirmación personal). **B: pendiente de su confirmación** |
+| Registros PSP de E4 | [`calidad/e4/`](../../calidad/e4/README.md) · propuesta de distribución: [`psp-e4-propuesta.md`](psp-e4-propuesta.md) | A: 720 min (20 actividades) y 6 defectos (85 min, dentro del total) registrados como estimación retrospectiva de Leslie; sin minutos de Demo Day. **B: pendiente de su confirmación** |
 | Dataset publicado, licencia y ficha técnica | [`data/oro/`](../../data/oro) · [`LICENCIA-DATOS.md`](../../LICENCIA-DATOS.md) · [`datasheet.md`](../E3/datasheet.md) | Publicado (CC BY 4.0 de origen) |
 | Observatorio (plataforma web) | <https://leslie581.github.io/tdl-turistico-colima/> | Publicado (paneles Comercial y Analítico; modo claro y oscuro) |
 | Tablero de respaldo (Streamlit) | <https://tdl-turistico-colima.streamlit.app> | Publicado; mismo cálculo del Sello |
