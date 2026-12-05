@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#103B56"/></marker>
+    <style>
+      .c{fill:#fff;stroke:#103B56;stroke-width:1.5;rx:8}
+      .b{fill:#E9DCC6;stroke:#8a6d3b;stroke-width:1.2;rx:8}
+      .p{fill:#dfe9ef;stroke:#103B56;stroke-width:1.2;rx:8}
+      .o{fill:#cdebe9;stroke:#078B95;stroke-width:1.5;rx:8}
+      .w{fill:#103B56;rx:8}
+      .t{font-weight:700;fill:#103B56}
+      .s{font-size:11px;fill:#333}
+      .l{stroke:#103B56;stroke-width:1.6;fill:none;marker-end:url(#f)}
+      .g{fill:none;stroke:#999;stroke-dasharray:5 4;rx:10}
+      .gt{font-size:11px;fill:#666;font-weight:600}
+    </style>
+  </defs>
+  <rect class="g" x="8" y="8" width="944" height="544"/>
+  <text class="gt" x="20" y="26">GitHub (repositorio Leslie581/tdl-turistico-colima) · GitHub Actions · GitHub Pages</text>
+
+  <!-- Fuentes -->
+  <text class="gt" x="24" y="56">FUENTES OFICIALES</text>
+  <rect class="c" x="20" y="64" width="190" height="62"/><text class="t" x="32" y="86">DENUE (INEGI)</text><text class="s" x="32" y="104">API con token; 134 hospedajes</text><text class="s" x="32" y="118">captura 07:17 y 13:17 (UTC-6)</text>
+  <rect class="c" x="20" y="138" width="190" height="62"/><text class="t" x="32" y="160">DataTur Base70 (SECTUR)</text><text class="s" x="32" y="178">64 destinos, mensual 2016–2024</text><text class="s" x="32" y="192">CC BY 4.0 · histórico fijo</text>
+  <rect class="c" x="20" y="212" width="190" height="62"/><text class="t" x="32" y="234">Marco Geoestadístico</text><text class="s" x="32" y="252">AGEB (INEGI) · Anuario</text><text class="s" x="32" y="266">de Colima 2022 (cuartos)</text>
+
+  <!-- Captura -->
+  <rect class="c" x="250" y="64" width="170" height="62"/><text class="t" x="262" y="86">captura-diaria-denue</text><text class="s" x="262" y="104">schedule + workflow_dispatch</text><text class="s" x="262" y="118">bitácora de capturas</text>
+  <path class="l" d="M210,95 H248"/>
+
+  <!-- Bronce plata oro -->
+  <rect class="b" x="470" y="64" width="130" height="62"/><text class="t" x="482" y="86">BRONCE</text><text class="s" x="482" y="104">copia intacta</text><text class="s" x="482" y="118">+ SHA-256</text>
+  <path class="l" d="M420,95 H468"/>
+  <path class="l" d="M210,169 H440 V110 H468"/>
+  <rect class="c" x="470" y="160" width="130" height="70"/><text class="t" x="482" y="182">Puerta de calidad</text><text class="s" x="482" y="200">reglas R-D/R-E</text><text class="s" x="482" y="214">leídos = acept. + rech.</text>
+  <path class="l" d="M535,126 V158"/>
+  <rect class="c" x="640" y="160" width="130" height="70"/><text class="t" x="652" y="182">Cuarentena</text><text class="s" x="652" y="200">registro rechazado</text><text class="s" x="652" y="214">con su motivo</text>
+  <path class="l" d="M600,195 H638"/>
+  <rect class="p" x="470" y="262" width="130" height="56"/><text class="t" x="482" y="284">PLATA</text><text class="s" x="482" y="302">limpia y tipada</text>
+  <path class="l" d="M535,230 V260"/>
+  <rect class="o" x="470" y="350" width="130" height="56"/><text class="t" x="482" y="372">ORO</text><text class="s" x="482" y="390">agregados publicados</text>
+  <path class="l" d="M535,318 V348"/>
+  <path class="l" d="M210,243 H300 V378 H468"/>
+
+  <!-- actualizar-datos -->
+  <rect class="g" x="236" y="430" width="560" height="110"/>
+  <text class="gt" x="248" y="448">actualizar-datos (workflow_run tras la captura; concurrencia «captura-denue»)</text>
+  <rect class="c" x="250" y="458" width="150" height="66"/><text class="t" x="262" y="480">actualizar</text><text class="s" x="262" y="498">pipeline.publicar</text><text class="s" x="262" y="512">--geoespacial no</text>
+  <rect class="c" x="420" y="458" width="150" height="66"/><text class="t" x="432" y="480">agebs</text><text class="s" x="432" y="498">agregado por AGEB</text><text class="s" x="432" y="512">(privacidad &lt; 3 → rango)</text>
+  <rect class="c" x="590" y="458" width="190" height="66"/><text class="t" x="602" y="480">web-datos</text><text class="s" x="602" y="498">pipeline.exportar_web</text><text class="s" x="602" y="512">19 JSON (contrato 1.4.0)</text>
+  <path class="l" d="M400,491 H418"/><path class="l" d="M570,491 H588"/>
+  <path class="l" d="M535,406 V456"/>
+
+  <!-- Salidas -->
+  <rect class="w" x="820" y="300" width="120" height="70"/><text x="832" y="324" fill="#fff" font-weight="700">web → Pages</text><text x="832" y="342" fill="#E9DCC6" font-size="11">React (Comercial</text><text x="832" y="356" fill="#E9DCC6" font-size="11">y Analítico)</text>
+  <path class="l" d="M780,491 H880 V372"/>
+  <rect class="w" x="820" y="160" width="120" height="70"/><text x="832" y="184" fill="#fff" font-weight="700">Streamlit</text><text x="832" y="202" fill="#E9DCC6" font-size="11">respaldo; lee oro</text><text x="832" y="216" fill="#E9DCC6" font-size="11">mismo pipeline.sello</text>
+  <path class="l" d="M600,378 H800 V200 H818"/>
+  <rect class="c" x="640" y="64" width="300" height="62"/><text class="t" x="652" y="86">CI (ci.yml) en cada push y PR</text><text class="s" x="652" y="104">ruff · pytest (cobertura ≥ 75 %) · pip-audit · gitleaks</text><text class="s" x="652" y="118">npm lint, test, build y smoke de la web</text>
+  <rect class="c" x="640" y="262" width="160" height="56"/><text class="t" x="652" y="284">Laboratorio</text><text class="s" x="652" y="302">pronóstico, DOE, PCA</text>
+  <path class="l" d="M600,385 H620 V290 H638"/>
+</svg>
