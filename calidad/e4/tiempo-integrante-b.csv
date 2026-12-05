@@ -1,1 +1,13 @@
 fecha,inicio,fin,interrupcion_min,fase,actividad,minutos_estimados
+2026-12-01,,,,revision,[E4][ESTIMADO RETROSPECTIVO POR EIMY] Revisión del PR #42 (aprobación de eimymuz a las 10:16),25
+2026-12-01,,,,revision,"[E4][ESTIMADO RETROSPECTIVO POR EIMY] Revisión del PR #44, ronda 1 (revisión de eimymuz a las 19:29)",20
+2026-12-02,,,,revision,"[E4][ESTIMADO RETROSPECTIVO POR EIMY] Revisión del PR #44, rondas 2 a 4 (12:18 y 15:04; aprobación a las 15:31)",25
+2026-12-02,,,,revision,[E4][ESTIMADO RETROSPECTIVO POR EIMY] Revisión del PR #45 (aprobaciones de eimymuz a las 23:20 y 23:23),15
+2026-12-02,,,,presentacion,[E4][ESTIMADO RETROSPECTIVO POR EIMY] Participación en el Demo Day (confirmada por Eimy),20
+2026-12-03,,,,revision,[E4][ESTIMADO RETROSPECTIVO POR EIMY] Revisión del PR #46 (aprobación de eimymuz a las 00:04),15
+2026-12-03,,,,revision,[E4][ESTIMADO RETROSPECTIVO POR EIMY] Revisión del PR #47 en dos rondas (aprobaciones a las 07:33 y 10:30),40
+2026-12-03,,,,revision,[E4][ESTIMADO RETROSPECTIVO POR EIMY] Revisión del PR #48 (aprobación de eimymuz a las 19:33),15
+2026-12-03,,,,revision,[E4][ESTIMADO RETROSPECTIVO POR EIMY] Revisión del manual de usuario del 3-dic y diagnóstico de diseño y usabilidad de la plataforma,20
+2026-12-03,,,,codigo,"[E4][ESTIMADO RETROSPECTIVO POR EIMY] Rediseño de la plataforma React: paneles comercial y analítico, modo oscuro, accesibilidad y gráficas; tiempo humano de dirección, decisiones y revisión de resultados, sin la ejecución autónoma del agente (commit bcb0ddd, 23:58)",120
+2026-12-04,,,,revision,[E4][ESTIMADO RETROSPECTIVO POR EIMY] Revisión del PR #49 (aprobación de eimymuz a las 08:00),15
+2026-12-04,,,,codigo,[E4][ESTIMADO RETROSPECTIVO POR EIMY] Ajustes finales del rediseño antes de la fusión del PR #49 (confirmados por Eimy; no dejaron commits propios: el PR #49 contiene solo bcb0ddd),30

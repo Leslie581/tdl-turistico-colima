@@ -1,5 +1,5 @@
 # Relatoría final E0 a E4 · Observatorio de Ocupación Hotelera de Colima — Manzanillo
-Leslie Valadez Macías (A) y Eimy Melissa Urbina Meza (B) · 2026-11-09 a 2026-12-04 · Hora de la Ciudad de México. Integra las relatorías de etapa ([E1](relatoria-E1.md), [E2](relatoria-E2.md), [E3](relatoria-E3.md)) y la ficha de [E0](E0/ENTREGA.md). Versión publicada: rediseño de B (PR #49, `636f105`) con la corrección de `agebs` (PR #48); métricas dinámicas con corte en la captura programada del 2026-12-04 de las 15:28 (ejecución 47428923010). **Conformidad de A y B con esta relatoría: pendiente** (no registrada). Las reflexiones individuales (§6) las escribe cada integrante.
+Leslie Valadez Macías (A) y Eimy Melissa Urbina Meza (B) · 2026-11-09 a 2026-12-04 · Hora de la Ciudad de México. Integra las relatorías de etapa ([E1](relatoria-E1.md), [E2](relatoria-E2.md), [E3](relatoria-E3.md)) y la ficha de [E0](E0/ENTREGA.md). Versión publicada: rediseño de B (PR #49, `636f105`) con la corrección de `agebs` (PR #48); métricas dinámicas con corte en la captura programada del 2026-12-04 de las 15:28 (ejecución 47428923010). **Conformidad con esta relatoría:** B (Eimy) **conforme**, confirmado personalmente el 2026-12-04 (contenido, aportaciones individuales, aprendizajes y resultados); A (Leslie), pendiente (no registrada). Las reflexiones individuales (§6) las escribe cada integrante.
 
 ## 1. ¿Qué nos propusimos?
 Responder, con datos oficiales y verificables, **cómo ha evolucionado la ocupación hotelera de Manzanillo entre 2016 y 2024, qué patrón estacional tiene y con qué error puede pronosticarse** ([propuesta](E0/propuesta.md) §2), para propietarios, gerentes e inversionistas hoteleros, con una asociación o una dependencia de turismo como clientes alternativos. Criterios de éxito: datos que viajan de bronce a oro sin intervención y con puerta de calidad; análisis estadístico con supuestos declarados; un tablero público; y el Sello TDL, que exige 95 % de disponibilidad de la captura.
@@ -57,7 +57,25 @@ Si volviera a comenzar el proyecto, dedicaría más tiempo desde las primeras et
 Finalmente, este proyecto me permitió comprender que la ingeniería de datos, el análisis estadístico y la calidad de los sistemas de información pueden complementarse para desarrollar soluciones con un valor real. Más allá de entregar un proyecto escolar, me satisface haber participado en la construcción de un producto funcional que tiene posibilidades de seguir creciendo y ser utilizado por personas del sector turístico.
 
 ### Reflexión de B (Eimy Melissa Urbina Meza)
-*Pendiente: la escribe B en primera persona, sobre las tres materias, con un ejemplo concreto del proyecto.*
+*Texto proporcionado por Eimy el 2026-12-04 e incorporado sin cambios.*
+
+Durante el desarrollo de este proyecto pude comprender cómo los conocimientos adquiridos en diferentes materias pueden complementarse para resolver una problemática real. Al principio, cada etapa parecía tener objetivos independientes, pero conforme avanzamos entendí que la obtención de datos, el análisis estadístico y la calidad son partes de un mismo proceso.
+
+Uno de mis principales aprendizajes fue la aplicación de los métodos estadísticos en un contexto real. Trabajar con series de tiempo, diseños de experimentos y análisis multivariados me permitió comprender mejor su utilidad, más allá de resolver ejercicios en clase. También aprendí que no basta con obtener resultados numéricos, sino que es necesario interpretar lo que representan, comprobar los supuestos y reconocer las limitaciones de cada análisis.
+
+En Ingeniería de Datos comprendí la importancia de contar con información organizada, actualizada y confiable. Cada resultado que mostramos en el observatorio depende del tratamiento previo de los datos, por lo que cualquier error durante ese proceso puede afectar las conclusiones.
+
+Respecto a la calidad de los sistemas de información, aprendí que las pruebas, las auditorías y la documentación son necesarias durante todo el desarrollo. Los problemas que se presentaron con la automatización y el cumplimiento del Sello TDL nos permitieron identificar aspectos que debíamos mejorar y comprender la importancia de prevenir errores, en lugar de únicamente corregirlos cuando aparecen.
+
+Una de mis principales aportaciones durante la etapa final fue el rediseño de la plataforma. Busqué que la información pudiera ser comprendida tanto por personas interesadas en conocer el comportamiento del sector turístico como por usuarios que necesitaran realizar análisis más detallados. La separación entre el panel Comercial y el Analítico permitió presentar los mismos datos de diferentes maneras, dependiendo de las necesidades del usuario.
+
+También aprendí que la presentación de los resultados es tan importante como su procesamiento. Una gráfica puede contener información correcta, pero si sus etiquetas, explicaciones o elementos visuales no son claros, puede generar interpretaciones equivocadas.
+
+El trabajo en equipo nos permitió complementar nuestras habilidades, distribuir responsabilidades y revisar mutuamente nuestras aportaciones. Considero que esto fue fundamental para mejorar el resultado final y detectar errores que podían pasar desapercibidos.
+
+Si volviera a realizar este proyecto, buscaría definir desde las primeras etapas cómo se presentarían los resultados al usuario final, establecer controles de calidad más frecuentes y dedicar mayor atención a la interpretación y comunicación de los análisis.
+
+Finalmente, considero que este proyecto fue una oportunidad para aplicar nuestros conocimientos en el desarrollo de un producto funcional. Me satisface que el resultado no se limitara a cumplir con una actividad académica, sino que se convirtiera en una herramienta con potencial para apoyar la toma de decisiones dentro del sector turístico.
 
 ## 7. Resultado final frente al objetivo
 | Objetivo | Resultado |
