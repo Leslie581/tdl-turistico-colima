@@ -36,7 +36,7 @@ y en el **lugar 11 de 19 destinos de playa**, cuya mediana es 57.9 %. Los tres p
 
 ## Hallazgo 2. La recuperación posterior al COVID fue de las mejores del país, pero casi un tercio es por menos cuartos disponibles
 
-**En lenguaje llano.** Entre 2019 y 2024 la ocupación de Manzanillo subió de 46.5 % a 54.7 %: **+8.3 puntos porcentuales (pp)**, frente a una **mediana nacional de +1.2 pp**; es el **lugar 11 de 63** en mejora. Recuperó su nivel de 2019 (ocupación móvil de 12 meses) 30 meses
+**En lenguaje llano.** Entre 2019 y 2024 la ocupación de Manzanillo subió de 46.5 % a 54.7 %: **+8.3 puntos porcentuales (pp)** (calculado sin redondear: 54.72 − 46.45 = 8.27; restar las cifras ya redondeadas da 8.2), frente a una **mediana nacional de +1.2 pp**; es el **lugar 11 de 63** en mejora. Recuperó su nivel de 2019 (ocupación móvil de 12 meses) 30 meses
 después de marzo de 2020, contra 32 meses de mediana (45 de 63 destinos ya lo habían recuperado). Pero la mejora **no es solo más huéspedes**: los cuartos disponibles bajaron 4.8 % (de 1 658 014 a 1 578 560 cuartos-noche al año)
 mientras los ocupados subieron 12.1 % (de 770 190 a 863 754). Con la oferta de 2019, la ocupación de 2024 habría sido 52.1 %: **2.6 de los 8.3 pp vienen de la menor oferta**; los otros 5.6 pp, de más demanda.
 

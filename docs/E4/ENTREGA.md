@@ -1,56 +1,75 @@
-# Entrega E4 · Observatorio de Ocupación Hotelera de Colima — Manzanillo
-Equipo: Leslie Valadez Macías (integrante A, `Leslie581`) y Eimy Melissa Urbina Meza (integrante B, `eimymuz`) · Etiqueta: `e4` (pendiente: no creada; se crea solo con autorización y con el CI en verde) · Plataforma web: https://leslie581.github.io/tdl-turistico-colima/ · Respaldo (Streamlit): https://tdl-turistico-colima.streamlit.app
+# Entrega E4 · Observatorio Turístico Colima-Manzanillo
+Equipo: Leslie Valadez Macías (integrante A, `Leslie581`) y Eimy Melissa Urbina Meza (integrante B, `eimymuz`) · Etiqueta: `e4` (**pendiente**: se crea solo con autorización, conformidad de ambas y CI en verde) · Demo Day: 2026-12-02 · Reporte final: 2026-12-04.
 
-**Estado al 2026-12-03, versión publicada:** código del PR #47 (`d1815f2`), desplegado el 2026-12-03 a las 11:18 (hora de la Ciudad de México). **Corte de las métricas dinámicas** (disponibilidad y Sello): captura del 2026-12-03 de las 09:51 (ejecución 47143508684), publicada por `actualizar-datos` 47160432505; DataTur hasta 2024-12; DENUE al 2026-12-03. Repositorio: https://github.com/Leslie581/tdl-turistico-colima · Demo Day: 2026-12-02 · Entrega: 2026-12-04 · Plantilla: PDF del Proyecto Integrador (p. 33) y «E4 — Demo Day y reporte final» (pp. 21–22, 28). Esta ficha enlaza solo lo que existe en `main`; lo demás figura como **pendiente**, sin enlace. No contiene calificaciones ni estimaciones de calificación.
+**Corte:** 2026-12-04 (hora de la Ciudad de México). Versión publicada: rediseño de B (PR #49, `636f105`) con la corrección de `agebs` (PR #48), actualizada por la cadena automática del 4-dic; métricas dinámicas con la captura programada del 2026-12-04 de las 15:28 (ejecución 47428923010); DataTur hasta 2024-12; DENUE al 2026-12-04. Esta ficha enlaza solo archivos del repositorio o sitios públicos; lo que no existe figura como **pendiente**, sin enlace. No contiene calificaciones ni estimaciones de calificación. Control requisito por requisito: [`matriz-cumplimiento.md`](matriz-cumplimiento.md).
 
-## Resumen en tres líneas
-1. **Hecho:** cadena automática captura → calidad → oro → AGEB → datos web → publicación (verde el 3-dic: `actualizar-datos` 47160432505 y `web` 47160775699); plataforma React y Streamlit con las mismas cifras; tres hallazgos validados y reporte de inteligencia de 2 páginas; reporte técnico, relatoría (sin reflexiones), modelo de negocio, contenido de diapositivas y guiones de video actualizados al 3-dic.
-2. **Pendiente:** las dos reflexiones y la conformidad; el PSP de E4 con duraciones confirmadas; el archivo de diapositivas; la grabación de los dos videos; la revisión de B del reporte técnico y del de inteligencia; la aprobación de la corrección de `agebs` y su comprobación con una ejecución automática con oro nuevo; la integración del rediseño de interfaz de B (rama `feature/e4-ux-paneles-eimy`, implementado localmente, **no publicado**) y, después, el manual y las capturas definitivas; el cierre de los issues #37 y #43; la etiqueta `e4`.
-3. **Límites declarados:** el Sello TDL **no está obtenido** (43.75 % en 14 días frente a 95 %; 65.52 % acumulada; 4 de 6 desde la reparación; la fecha 2026-12-14 es un escenario); no hay cliente real ni precio validado; el pronóstico es **histórico, con datos hasta 2024** (autorizado por el profesor); la optimización del pipeline completo fue de 2.2 %; el MANOVA no detecta diferencia entre tipos de centro.
+## Paquete de entrega (enlaces directos)
+| Entregable | Archivo o enlace | Estado |
+|---|---|---|
+| **Reporte Técnico Ejecutivo** (ruta exigida) | [`docs/reporte-final.pdf`](../reporte-final.pdf) · fuente editable y regeneración: [`docs/reporte-final/`](../reporte-final/README.md) | Generado; integra la relatoría y el modelo de negocio. Se regenera al recibir las reflexiones |
+| Reporte técnico (Markdown) | [`reporte-tecnico.md`](reporte-tecnico.md) | Actualizado al 4-dic |
+| Reporte de inteligencia (2 páginas) | [`evidencia/reporte-inteligencia.pdf`](evidencia/reporte-inteligencia.pdf) · [`reporte-inteligencia.md`](reporte-inteligencia.md) · [`hallazgos.md`](hallazgos.md) | Completo |
+| Relatoría final E0 a E4 | [`docs/relatoria-E4.md`](../relatoria-E4.md) | Reflexiones de A y B incorporadas (§6); conformidad de A y de B registradas el 2026-12-04 (§8) |
+| Modelo de negocio | [`modelo-negocio.md`](modelo-negocio.md) | Completo con supuestos rotulados; sin cliente ni precio validado |
+| Registros PSP de E4 | [`calidad/e4/`](../../calidad/e4/README.md) · propuesta de distribución: [`psp-e4-propuesta.md`](psp-e4-propuesta.md) | A: 720 min (20 actividades) y 6 defectos (85 min, dentro del total) registrados como estimación retrospectiva de Leslie; sin minutos de Demo Day. B: 360 min (12 actividades, incluido su Demo Day confirmado) y 7 defectos dentro del rediseño. **Equipo: 1,080 min (18 h) de esfuerzo sumado, no tiempo transcurrido; 13 defectos** |
+| Dataset publicado, licencia y ficha técnica | [`data/oro/`](../../data/oro) · [`LICENCIA-DATOS.md`](../../LICENCIA-DATOS.md) · [`datasheet.md`](../E3/datasheet.md) | Publicado (CC BY 4.0 de origen) |
+| Observatorio (plataforma web) | <https://leslie581.github.io/tdl-turistico-colima/> | Publicado (paneles Comercial y Analítico; modo claro y oscuro) |
+| Tablero de respaldo (Streamlit) | <https://tdl-turistico-colima.streamlit.app> | Publicado; mismo cálculo del Sello |
+| Manual de usuario | [`evidencia/manual-usuario.pdf`](evidencia/manual-usuario.pdf) | Versión del 4-dic (mejora propia; no la pide el PDF) |
+| Presentación (pitch) | Contenido: [`diapositivas-contenido.md`](diapositivas-contenido.md) · guion: [`pitch-guion.md`](pitch-guion.md) · archivo: [`evidencia/diapositivas-e4.pdf`](evidencia/diapositivas-e4.pdf) · fuente editable: [`presentacion/`](presentacion/README.md) | Hecho: 10 diapositivas, 7:00 con la demo; ensayo pendiente |
+| Video de respaldo de la demo (plan B) | [Video en Google Drive](https://drive.google.com/file/d/1dnmzn2Nro73nvpRuVXh_2faSabZgh1de/view?usp=sharing) · guion: [`plan-videos.md`](plan-videos.md) §2 | Grabado y publicado (2:15, ejecuciones reales del 4-dic) |
+| Video de portafolio (2 min) | [Video en Google Drive](https://drive.google.com/file/d/1QBBU5BBiAHfosfTDrQgxVzzObZYDboVq/view?usp=sharing) · guion: [`plan-videos.md`](plan-videos.md) §3 | Grabado y publicado (2:00, sobre las 10 diapositivas) |
+| Preparación de preguntas cruzadas | [`preguntas-cruzadas.md`](preguntas-cruzadas.md) | Lista |
+| Evidencias de cierre | [`evidencia/cadena-2026-12-04.md`](evidencia/cadena-2026-12-04.md) · [`evidencia/simulacion-agebs-2026-12-04.md`](evidencia/simulacion-agebs-2026-12-04.md) · [`evidencia/diagnostico-capturas-2026-12-04.md`](evidencia/diagnostico-capturas-2026-12-04.md) · [`evidencia/comentarios-issues.md`](evidencia/comentarios-issues.md) | Verificadas con la API pública de GitHub |
+
+## Rúbrica de E4 (PDF p. 28; una calificación para las tres materias)
+| Criterio (puntos) | Evidencia principal | Estado |
+|---|---|---|
+| Pitch (20): tres preguntas del cliente con evidencia y en tiempo | [`diapositivas-contenido.md`](diapositivas-contenido.md), [`pitch-guion.md`](pitch-guion.md) | Se evalúa en la sesión del Demo Day; el repositorio no registra la presentación. Diapositivas: [`evidencia/diapositivas-e4.pdf`](evidencia/diapositivas-e4.pdf) |
+| Demo en vivo (20): datos que llegan, pasan la puerta de calidad y actualizan el tablero | [`demo-en-vivo.md`](demo-en-vivo.md), [`automatizacion-flujos.md`](automatizacion-flujos.md) §8, [`evidencia/cadena-2026-12-04.md`](evidencia/cadena-2026-12-04.md); plan B: [`plan-videos.md`](plan-videos.md) §2 | Cadena validada en producción el 4-dic; video de respaldo pendiente |
+| Reporte de inteligencia (20): tres hallazgos con incertidumbre | [`evidencia/reporte-inteligencia.pdf`](evidencia/reporte-inteligencia.pdf) | Completo |
+| Reporte técnico y relatoría final (20): un tercero podría reproducir y operar | [`docs/reporte-final.pdf`](../reporte-final.pdf) caps. 17 a 20; [`README.md`](../../README.md); [`docs/relatoria-E4.md`](../relatoria-E4.md) | Completo salvo la reflexión de B y la conformidad; reproducción verificada por B, sin tercero ajeno |
+| Preguntas cruzadas (10): ambas responden cualquier materia | [`preguntas-cruzadas.md`](preguntas-cruzadas.md) | Se evalúa en la sesión |
+| Modelo de negocio (10): cliente, precio y costo de operación | [`modelo-negocio.md`](modelo-negocio.md) | Síntesis en §0 (cliente, necesidad, valor, precio, costos actuales y futuros, sostenibilidad, interés frente a ventas); supuestos rotulados; sin ventas ni precio aceptado |
+| Bono Sello TDL (+5) | [`docs/reporte-final.pdf`](../reporte-final.pdf) cap. 16; [`disponibilidad-y-sello.md`](../E3/disponibilidad-y-sello.md) | **No obtenido**: disponibilidad 43.75 % en 14 días frente a 95 % |
+| Bono cliente real (+5) | [`modelo-negocio.md`](modelo-negocio.md) §1 y §6 | **No acreditado**: interés de la persona entrevistada en E0 tras ver una demo; sin carta ni video |
 
 ## Ingeniería de Datos
-| Criterio de la rúbrica E4 | Evidencia (enlace) | Nota del equipo |
+| Requisito | Evidencia | Nota |
 |---|---|---|
-| **Demo en vivo**: datos que llegan, pasan la puerta de calidad y actualizan el tablero (PDF p. 22) | [`pitch-guion.md`](pitch-guion.md) §4 y §5, [`captura-diaria.yml`](../../.github/workflows/captura-diaria.yml), [`pipeline/`](../../pipeline), [`tablero/streamlit_app.py`](../../tablero/streamlit_app.py), [`bitacora_capturas.jsonl`](../../calidad/bitacora_capturas.jsonl) | [`demo-en-vivo.md`](demo-en-vivo.md), [`automatizacion-flujos.md`](automatizacion-flujos.md), [`actualizar-datos.yml`](../../.github/workflows/actualizar-datos.yml). Validado el 2-dic (#4) y de nuevo el 3-dic (47160432505 → `web` 47160775699). Las ejecuciones automáticas 1, 5 y 9 (1 al 3-dic, días con oro nuevo) fallaron en `agebs` (checkout del commit del disparo) y la web se publicó con una ejecución posterior; corrección y prueba de regresión preparadas ([`automatizacion-flujos.md`](automatizacion-flujos.md) §8) |
-| **Plan B**: video grabado del flujo completo (p. 34) | [`plan-videos.md`](plan-videos.md) | Guion definitivo en [`plan-videos.md`](plan-videos.md); **grabación pendiente** (enlace: pendiente) |
-| **Fuentes y dataset**: de dónde salen los datos (primera pregunta del cliente) | [`docs/fuentes/README.md`](../fuentes/README.md), [`datasheet.md`](../E3/datasheet.md), [`LICENCIA-DATOS.md`](../../LICENCIA-DATOS.md), [`data/oro/`](../../data/oro) | Sin cambios respecto de E3; datos CC BY 4.0 |
-| **Optimización medida** | [`optimizacion.md`](../E3/optimizacion.md) | Pequeña en el pipeline completo (2.2 %); no se presenta como logro mayor |
-| **Reporte técnico: arquitectura, fuentes y limpieza** | [`reporte-tecnico-estructura.md`](reporte-tecnico-estructura.md) (índice) | [`reporte-tecnico.md`](reporte-tecnico.md) actualizado con la versión publicada del 3-dic; **pendiente** la revisión de B |
+| Arquitectura, fuentes y limpieza (reporte técnico) | [`docs/reporte-final.pdf`](../reporte-final.pdf) caps. 2 a 4 y anexos B a E; [`docs/fuentes/README.md`](../fuentes/README.md); [`pipeline.md`](../E1/pipeline.md); [`contrato_datos.md`](../E1/contrato_datos.md) | Bronce con hash, plata, oro, cuarentena con motivo |
+| Captura automática y demo | [`captura-diaria.yml`](../../.github/workflows/captura-diaria.yml), [`actualizar-datos.yml`](../../.github/workflows/actualizar-datos.yml), [`web.yml`](../../.github/workflows/web.yml), [`bitacora_capturas.jsonl`](../../calidad/bitacora_capturas.jsonl) | Validada en producción con oro nuevo: captura [47428923010](https://github.com/Leslie581/tdl-turistico-colima/actions/runs/47428923010) → `actualizar-datos` [47429270427](https://github.com/Leslie581/tdl-turistico-colima/actions/runs/47429270427) → `web` [47429576803](https://github.com/Leslie581/tdl-turistico-colima/actions/runs/47429576803) |
+| Reproducción y operación por un tercero | [`docs/reporte-final.pdf`](../reporte-final.pdf) caps. 17 a 19; [`README.md`](../../README.md); [`reproducibilidad-clon-limpio-b.md`](../E3/evidencia/reproducibilidad-clon-limpio-b.md) | Comandos reales del CI; sin tercero ajeno que lo haya hecho |
+| Dataset y optimización | [`datasheet.md`](../E3/datasheet.md), [`LICENCIA-DATOS.md`](../../LICENCIA-DATOS.md), [`optimizacion.md`](../E3/optimizacion.md) | Mejora del proceso completo: 2.2 % |
+| Plataforma | [`web-plataforma.md`](web-plataforma.md), [`web/CONTRATO.md`](../../web/CONTRATO.md), [`evidencia/manual-usuario.pdf`](evidencia/manual-usuario.pdf) | Mejora propia; contrato 1.4.0 |
 
 ## Análisis Estadístico
-| Criterio de la rúbrica E4 | Evidencia (enlace) | Nota del equipo |
+| Requisito | Evidencia | Nota |
 |---|---|---|
-| **Reporte de inteligencia de 2 páginas**: tres hallazgos claros, con incertidumbre comunicada (pp. 22, 28) | [`reporte-inteligencia-esquema.md`](reporte-inteligencia-esquema.md) | [`reporte-inteligencia.md`](reporte-inteligencia.md) (PDF de 2 páginas en [`evidencia/`](evidencia/reporte-inteligencia.pdf)) con tres hallazgos validados ([`hallazgos.md`](hallazgos.md)). Pendiente: revisión final de B |
-| **Cómo sabemos que es cierto** (segunda pregunta del cliente): pronóstico con intervalos, supuestos y límites | [`pronostico.md`](../E1/pronostico.md), [`multivariado.md`](../E3/multivariado.md), [`anova_2x3.md`](../E2/anova_2x3.md) | El modelo elegido por RMSE no supera a la referencia ingenua en MAE ni MAPE; MANOVA sin diferencia detectable (n = 19, potencia baja); M de Box no confiable |
-| **Preguntas cruzadas** sobre estadística y defensa individual (p. 23) | [`preguntas-cruzadas.md`](preguntas-cruzadas.md) §2 y §4 | Guía de estudio cruzada lista; el estudio es de cada integrante |
+| Reporte de inteligencia: tres hallazgos con incertidumbre | [`evidencia/reporte-inteligencia.pdf`](evidencia/reporte-inteligencia.pdf), [`hallazgos.md`](hallazgos.md) | 54.7 % y lugar 30 de 63; +8.3 pp con 2.6 pp por menor oferta; septiembre 43.3 % |
+| Cómo sabemos que es cierto: supuestos de cada análisis | [`docs/reporte-final.pdf`](../reporte-final.pdf) caps. 6 a 8 y anexos F a J; [`pronostico.md`](../E1/pronostico.md); [`anova_2x3.md`](../E2/anova_2x3.md); [`multivariado.md`](../E3/multivariado.md) | El pronóstico casi no supera al ingenuo; MANOVA sin diferencia detectable (n = 19) |
+| Laboratorio reproducible | [`laboratorio/`](../../laboratorio) | `python -m laboratorio.hallazgos.calcular`, `python -m laboratorio.pronosticos.ejecutar --fuente oro` |
+| Preguntas cruzadas | [`preguntas-cruzadas.md`](preguntas-cruzadas.md) | Guía cruzada |
 
 ## Calidad en los Sistemas de Información
-| Criterio de la rúbrica E4 | Evidencia (enlace) | Nota del equipo |
+| Requisito | Evidencia | Nota |
 |---|---|---|
-| **Pitch** de 7 minutos (con demo) y 5 de preguntas cruzadas (pp. 22, 34) | [`pitch-guion.md`](pitch-guion.md), [`preguntas-cruzadas.md`](preguntas-cruzadas.md) | Contenido definitivo en [`diapositivas-contenido.md`](diapositivas-contenido.md); **archivo de diapositivas pendiente** (enlace: pendiente) |
-| **Por qué se puede confiar** (tercera pregunta): calidad, auditoría, Sello | [`solicitud-sello-tdl.md`](../E3/solicitud-sello-tdl.md), [`disponibilidad-y-sello.md`](../E3/disponibilidad-y-sello.md), [`cierre-auditoria.md`](../E3/cierre-auditoria.md) | **Sello no obtenido.** 4 de 6 criterios cumplen, reproducibilidad parcial (sin tercero ajeno), disponibilidad no cumple (corte 2026-12-03). AC-E2-02 abierto |
-| **Modelo de negocio**: quién paga, cuánto y por qué, con costo de operar (p. 22) | [`modelo-negocio.md`](modelo-negocio.md) | Costos actuales ($0 de infraestructura, tiempo humano por medir), costos futuros por cotizar y escenario de precio con supuestos rotulados; sin cliente ni precio validado (1 de 9 pagaría sin condiciones en la encuesta de E0) |
-| **Relatoría final** E0 a E4 con una reflexión de cada integrante (p. 22) | [`relatoria-E4.md`](../relatoria-E4.md), [`relatoria-final-estructura.md`](relatoria-final-estructura.md) | Historia de E0 a E4, decisiones, defectos y resultado final redactados; **pendientes las dos reflexiones individuales y la conformidad** (las escribe cada integrante) |
-| **Bono: cliente real** (carta o video; p. 28) | Plan en [`modelo-negocio.md`](modelo-negocio.md) §6 | **Sin evidencia.** No se fabrica; no se declara |
-| **Registros PSP** (E4 separado) | [`calidad/README.md`](../../calidad/README.md) | Actividades y defectos con evidencia recuperados; **duraciones por confirmar** por cada integrante |
-| **Requisitos oficiales y mejoras propias** | [`requisitos-oficiales-vs-mejoras.md`](requisitos-oficiales-vs-mejoras.md) | Lista interna de requisitos y evidencia; las mejoras (React, comparador de 64 destinos, DENUE ampliado, flujo automatizado) no sustituyen ningún requisito |
+| Sistema de calidad, CI y pruebas | [`docs/reporte-final.pdf`](../reporte-final.pdf) caps. 5 y 9 a 12; [`plan_sqa.md`](../E1/plan_sqa.md); [`ci.yml`](../../.github/workflows/ci.yml); [`iso25010.md`](../E2/iso25010.md); [`iso25012.md`](../E2/iso25012.md) | 723 pruebas de Python en verde al corte |
+| Sello TDL: estado de los seis criterios | [`docs/reporte-final.pdf`](../reporte-final.pdf) cap. 16; [`solicitud-sello-tdl.md`](../E3/solicitud-sello-tdl.md); [`disponibilidad-y-sello.md`](../E3/disponibilidad-y-sello.md) | **No obtenido**; 43.75 % en 14 días (7 de 16), 66.67 % acumulada (20 de 30), 5 de 7 desde la reparación; el 14-dic es un escenario |
+| Auditoría y defectos | [`cierre-auditoria.md`](../E3/cierre-auditoria.md); [`calidad/e4/`](../../calidad/e4/README.md) | 0 críticos; AC-E2-02 (mayor) abierto |
+| Modelos de proceso y PSP | [`modelos-proceso.md`](../E3/modelos-proceso.md), [`retrospectiva-psp.md`](../E3/retrospectiva-psp.md), [`psp-e4-propuesta.md`](psp-e4-propuesta.md) | PSP de E4: A 720 min, B 360 min; equipo 1,080 min (esfuerzo sumado) |
+| Modelo de negocio | [`modelo-negocio.md`](modelo-negocio.md) | $0 de infraestructura; escenario de 650 a 1,733 MXN por cliente al mes (supuestos) |
 
-## Relatoría de etapa
-La relatoría final está en [`relatoria-E4.md`](../relatoria-E4.md), con las reflexiones individuales pendientes; su estructura y cronogramas, en [`relatoria-final-estructura.md`](relatoria-final-estructura.md). Relatorías de etapa existentes: [`relatoria-E1.md`](../relatoria-E1.md), [`relatoria-E2.md`](../relatoria-E2.md), [`relatoria-E3.md`](../relatoria-E3.md). Conformidad de A y B: pendiente (no registrada).
+## Relatoría
+Relatoría final: [`docs/relatoria-E4.md`](../relatoria-E4.md) (también Anexo X del reporte final). Relatorías de etapa: [`relatoria-E1.md`](../relatoria-E1.md), [`relatoria-E2.md`](../relatoria-E2.md), [`relatoria-E3.md`](../relatoria-E3.md). **Reflexiones y conformidad de A y B incorporadas.**
 
-## Issues de la entrega anterior
-Consulta a la API pública de GitHub el 2026-12-03:
-- **Issues de docentes sobre E3:** ninguno.
-- **Issue #37** (`captura-fallida`, abierto por el bot el 2026-12-01 por la ejecución n.º 29): la captura programada volvió a terminar en verde (última: 47143508684, 2026-12-03). Comentario de resolución preparado; se cierra con ese enlace.
-- **Issue #43** (`publicacion-fallida`, abierto por el bot el 2026-12-01 y actualizado por la ejecución 47144022002 del 3-dic): `actualizar-datos` 47160432505 publicó todo en verde; la causa del fallo de `agebs` está diagnosticada y corregida (pendiente de aprobación). Se cierra cuando la corrección esté en `main`.
-- Hallazgos de la auditoría cruzada recibida: AC-E2-01, AC-E2-03 y AC-E2-04 atendidos; **AC-E2-02 (disponibilidad) abierto**. Detalle en [`docs/E3/ENTREGA.md`](../E3/ENTREGA.md) y [`cierre-auditoria.md`](../E3/cierre-auditoria.md).
+## Issues
+- **#37** (`captura-fallida`): cerrado con el comentario de resolución.
+- **#43** (`publicacion-fallida`): corregido en el PR #48 y comprobado en producción el 4-dic; comentario de cierre preparado en [`evidencia/comentarios-issues.md`](evidencia/comentarios-issues.md). **Pendiente de cerrar** en GitHub.
+- Issues de docentes sobre E3: ninguno (consulta a la API pública del 2026-12-03).
 
 ## Uso de IA generativa
-Claude Code (Anthropic), en las cuentas de A y de B, para código, pruebas, análisis, documentación y verificaciones, incluidos los documentos de esta carpeta; no cuenta como revisión independiente. Las reflexiones individuales no se redactan con IA. Lo que no pueda explicarse en la defensa no cuenta (PDF p. 8).
+Claude Code (Anthropic), en las cuentas de A y de B, para código, pruebas, análisis, documentación, capturas de pantalla y la integración del reporte final; no cuenta como revisión independiente. Las reflexiones individuales no se redactan con IA. Lo que no pueda explicarse en la defensa no cuenta (PDF p. 8).
 
-## Pendientes y limitaciones
-- **Disponibilidad (corte 2026-12-03):** NO CUMPLE; 2026-12-14 solo bajo el escenario de una captura programada exitosa por día desde el 4-dic. Detalle en [`disponibilidad-y-sello.md`](../E3/disponibilidad-y-sello.md).
-- **Piloto de DENUE ampliado y plataforma web:** son mejoras propias, no requisitos del PDF; la plataforma responde 25 de 27 preguntas de negocio con datos reales, la 16 en parte (Anuario de Colima 2022) y la 17 queda pendiente (sin fuente oficial de tarifas); el DENUE ampliado (ejecuciones 46972414678 y 46972849220) alimenta «Ecosistema económico» y la comparación de los 10 municipios de Colima. Prioridades y estado: [`prioridades-e4.md`](prioridades-e4.md) y [`cobertura-preguntas-negocio.md`](cobertura-preguntas-negocio.md).
-- **Cliente real y precio:** sin validar.
-- **Reproducibilidad por un tercero ajeno al equipo:** no existe; la revisión independiente la hizo B ([evidencia](../E3/evidencia/reproducibilidad-clon-limpio-b.md)).
-- **Etiqueta `e4`:** no creada; requiere autorización y CI en verde en `main`.
+## Pendientes antes de la etiqueta `e4`
+Cierre del issue #43; CI en verde en `main` tras fusionar `docs/e4-cierre-final`.
