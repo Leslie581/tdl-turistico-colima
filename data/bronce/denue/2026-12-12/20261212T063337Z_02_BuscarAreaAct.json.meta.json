@@ -1,0 +1,69 @@
+{
+  "archivo": "20261212T063337Z_02_BuscarAreaAct.json",
+  "sha256": "5e26fcd469687b9c5c07d09237d86f71b53f25ecea9254ded3f6bddd1b3a5e24",
+  "bytes": 96570,
+  "capturado_utc": "2026-12-12T06:33:41+00:00",
+  "metodo": "BuscarAreaAct",
+  "url": "https://www.inegi.org.mx/app/api/denue/v1/consulta/BuscarAreaAct/06/007/0/0/0/72/721/0/0/0/1/1000/0/***TOKEN***",
+  "estado_http": 200,
+  "encabezados": {
+    "Content-Type": "application/json; charset=utf-8",
+    "Date": "Sat, 12 Dec 2026 06:33:39 GMT"
+  },
+  "fuente": "INEGI DENUE API",
+  "origen": "oficial",
+  "ejecucion": "20261212T063337Z",
+  "parametros": "Colima 06 / Manzanillo 007 / subsector SCIAN 721",
+  "sha256_respuesta_original": "deeccf11436d9c505a351fb90315fb41f65516d65f51481cf01d9ef6f5775a5f",
+  "bytes_respuesta_original": 117846,
+  "campos_personales_eliminados": [
+    "Correo_e",
+    "Nombre",
+    "Razon_social",
+    "Sitio_internet",
+    "Telefono"
+  ],
+  "campos_domicilio_eliminados": [
+    "Calle",
+    "EDIFICIO",
+    "EDIFICIO_PISO",
+    "Num_Exterior",
+    "Num_Interior",
+    "numero_local"
+  ],
+  "registros_con_campos_eliminados": 134,
+  "capturas": [
+    {
+      "capturado_utc": "2026-12-12T06:33:41+00:00",
+      "metodo": "BuscarAreaAct",
+      "url": "https://www.inegi.org.mx/app/api/denue/v1/consulta/BuscarAreaAct/06/007/0/0/0/72/721/0/0/0/1/1000/0/***TOKEN***",
+      "estado_http": 200,
+      "encabezados": {
+        "Content-Type": "application/json; charset=utf-8",
+        "Date": "Sat, 12 Dec 2026 06:33:39 GMT"
+      },
+      "fuente": "INEGI DENUE API",
+      "origen": "oficial",
+      "ejecucion": "20261212T063337Z",
+      "parametros": "Colima 06 / Manzanillo 007 / subsector SCIAN 721",
+      "sha256_respuesta_original": "deeccf11436d9c505a351fb90315fb41f65516d65f51481cf01d9ef6f5775a5f",
+      "bytes_respuesta_original": 117846,
+      "campos_personales_eliminados": [
+        "Correo_e",
+        "Nombre",
+        "Razon_social",
+        "Sitio_internet",
+        "Telefono"
+      ],
+      "campos_domicilio_eliminados": [
+        "Calle",
+        "EDIFICIO",
+        "EDIFICIO_PISO",
+        "Num_Exterior",
+        "Num_Interior",
+        "numero_local"
+      ],
+      "registros_con_campos_eliminados": 134
+    }
+  ]
+}
