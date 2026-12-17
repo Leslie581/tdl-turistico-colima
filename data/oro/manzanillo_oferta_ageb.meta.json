@@ -9,16 +9,16 @@
   "establecimientos_con_ageb": 134,
   "establecimientos_en_plata": 134,
   "establecimientos_sin_ageb": 0,
-  "fecha_referencia": "2026-12-16",
+  "fecha_referencia": "2026-12-17",
   "filas": 154,
   "fuentes": {
-    "denue": "plata de DENUE, captura 2026-12-16 (data/bronce/denue/2026-12-16/)",
+    "denue": "plata de DENUE, captura 2026-12-17 (data/bronce/denue/2026-12-17/)",
     "poligonos": "manzanillo_ageb_poligonos.geojson",
-    "sha256_bronce": "13f808593ef41b3d1bb030a08e052f8bd73cf7063322a7153f3e57646cb46d8e",
+    "sha256_bronce": "5e26fcd469687b9c5c07d09237d86f71b53f25ecea9254ded3f6bddd1b3a5e24",
     "sha256_poligonos": "82dfb73a1ea790737188fd6613dda714e5264a4d1e47de91f25630a2c985bce4"
   },
   "nota": "Conteo de establecimientos del DENUE por AGEB; no es ocupación hotelera ni mide demanda. Sin CLEE, nombres ni coordenadas.",
-  "sha256_csv": "4dad5f2672c944c2fdcc80c35844681e44df38592003a90eed83636bfbd59548",
+  "sha256_csv": "2dfba2130287531c0148a66352e97ce4afc5c8d4872588cc02920a07e2d320eb",
   "umbral_celda": 3,
   "version_contrato_agregado": "1.1.0"
 }
