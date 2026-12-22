@@ -1,19 +1,19 @@
 {
   "archivo": "manzanillo_oferta_hospedaje.csv",
   "atribucion": "Fuente: INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE), API de consulta; términos de libre uso del INEGI. Agregado propio; no es un producto del INEGI.",
-  "corrida": "e1-d70d7606a1b2",
-  "fecha_proceso_utc": "2026-12-21T21:42:01+00:00",
-  "filas": 792,
+  "corrida": "e1-7764e53e7a71",
+  "fecha_proceso_utc": "2026-12-22T19:58:02+00:00",
+  "filas": 814,
   "nota": "contexto agregado por municipio, sin coordenadas ni CLEE; no se asigna ocupación a establecimientos",
   "privacidad": {
     "celdas_con_conteo_exacto_menor_a_3": 0,
-    "celdas_suprimidas": 252,
+    "celdas_suprimidas": 259,
     "limitacion": "el bronce publicado conserva los conteos exactos (docs/etica-datos.md); la regla rige para los productos del oro y el tablero",
     "regla": "las celdas con menos de 3 establecimientos no publican conteo ni personal (columna rango_establecimientos); supresión complementaria por captura para que no se recupere por diferencia con el total",
     "requisito": "RNF-PRI-03",
     "umbral_celda": 3
   },
-  "sha256_csv": "63ea9f04b686c952b0249389e1a2ea72474219a2387ab481fe1bf70e05d405e2",
+  "sha256_csv": "b7e74c5d9d3babaac718792e9ed99baade0ce77855716addff01a800d33dbdd3",
   "version_contrato": "1.0.0",
   "version_contrato_oferta": "1.1.0"
 }
